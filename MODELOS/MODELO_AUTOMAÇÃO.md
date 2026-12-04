@@ -1,0 +1,29 @@
+# Modelo de automação
+
+- ID:
+- Nome:
+- Descrição:
+- Problema resolvido:
+- Objetivo:
+- Funcionamento:
+- Fluxo de execução:
+- Gatilhos:
+- Condições:
+- Ações executadas:
+- Variáveis:
+- Dependências:
+- Permissões:
+- Requisitos Android:
+- Compatibilidade:
+- Implementação passo a passo:
+- Instruções de utilização:
+- Prompt original:
+- Prompt reproduzível:
+- Testes realizados:
+- Resultados:
+- Limitações:
+- Solução de problemas:
+- Segurança e privacidade:
+- Histórico de alterações:
+- Status: Planejada
+- Versão:
