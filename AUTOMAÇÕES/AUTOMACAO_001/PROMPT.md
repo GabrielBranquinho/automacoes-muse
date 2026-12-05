@@ -16,14 +16,14 @@ Em 5 de dezembro de 2026, o responsável definiu: somente Indeed por enquanto; m
 
 ## Prompt reproduzível
 
-Prompt executor do agendamento `indeed-vagas-triagem-6h` (a cada 6 horas), responsável Gabriel Angelo Branquinho da Silva, morador de Santa Cruz, Rio de Janeiro.
+Prompt executor do agendamento `indeed-vagas-triagem-6h` (a cada 6 horas), responsável Gabriel, morador de Santa Cruz, Rio de Janeiro.
 
 Escopo fechado em 4 de dezembro de 2026:
 
 - Fonte: somente Indeed, por enquanto. Não usar LinkedIn, Gupy, Catho ou outros.
 - Região: de Santa Cruz, RJ, até no máximo o Centro do Rio. Aceitar Santa Cruz, Zona Oeste, Zona Norte e Centro/Caju/São Cristóvão dentro desse limite de distância. Rejeitar local além do Centro.
 - Salário: piso de R$ 1.621,00, salário mínimo nacional de 2026 (Decreto 12.797/2025). Se o salário informado for abaixo de R$ 1.621, descartar. Se não for informado, marcar "a verificar" e não descartar só por isso, mas não usar salário como ponto positivo.
-- Auto-candidatura: somente para nota 80 ou mais, no máximo 3 por dia no início. Nota 70-79: somente registrar, sem candidatar. Abaixo de 70: registrar como descartada, com motivo.
+- Auto-candidatura: somente para nota 80 ou mais, sem limite diário (limite de 3 por dia removido em 5 de dezembro de 2026). Nota 70-79: somente registrar, sem candidatar. Abaixo de 70: registrar como descartada, com motivo.
 - Currículos: A Técnico em Química para laboratório/controle de qualidade; B Mecânico para mecânico/eletromecânico de manutenção; C Soldador para soldador E6013/E7018 e oxicorte; D Caldeireiro para caldeireiro/montagem; Completo somente para vaga ampla ou portal de CV único.
 - Regras de honestidade: respeitar que a vivência na Ternium foi por observação em caldeiraria/soldagem, não execução profissional. Não atribuir experiência comprovada que não consta no currículo. Ignorar a divergência de data de início da Ternium entre os currículos, por instrução do responsável em 4 de dezembro de 2026.
 - Nunca inventar requisitos, salário, link, e-mail de destino ou data de entrevista. Se a descrição completa não abrir, marcar "a verificar — link não lido" e não candidatar como se estivesse confirmada. Se a candidatura exigir login, captcha, teste ou e-mail sem endereço visível, registrar como bloqueada e avisar, sem fingir candidatura.
