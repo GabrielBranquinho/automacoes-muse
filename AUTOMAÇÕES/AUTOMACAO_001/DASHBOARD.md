@@ -3,17 +3,17 @@
 
 - Automação: AUTOMACAO_001
 - Versão: 1.0.0 — criado em 2026-12-05, por decisão do Gabriel ("Sim, criar agora")
-- Data de corte: 2026-12-05, 11h15
+- Data de corte: 2026-12-05, 20h04
 - Fontes: ledger `vagas-avaliadas.md`, planilha Muse_Registro_Operacional (abas VAGAS e EXECUÇÕES), Notion "Automações Muse: Central", GitHub (TESTES.md e pasta ANALISE/)
-- População: linhas avaliadas nas 3 checagens do monitoramento (04/12 20h32, 05/12 02h32, 05/12 08h32). Total do ledger: 29 linhas (26 nas checagens + 3 pré-monitoramento, sem leitura completa).
-- Atualização: na consolidação diária da 001 (20h), somente quando houver mudança. Próxima atualização prevista: 2026-12-05, 20h04.
+- População: linhas avaliadas nas 5 checagens do monitoramento (04/12 20h32, 05/12 02h32, 05/12 08h32, 05/12 14h32, 05/12 18h37). Total do ledger: 47 linhas (44 nas checagens + 3 pré-monitoramento, com leitura completa nas 3 linhas).
+- Atualização: na consolidação diária da 001 (20h), somente quando houver mudança. Próxima atualização prevista: 2026-12-06, 20h04.
 - Detalhes e metodologia: `ANALISE/RESULTADOS.md`, `ANALISE/METRICAS.md`, `ANALISE/METODOLOGIA.md`, `ANALISE/QUALIDADE_DOS_DADOS.md`, `ANALISE/LIMITACOES_ANALITICAS.md`.
 
 ## Regra de leitura
 
 - Todo número traz data de corte, fonte e população. Sem isso, não vai para a versão pública.
 - Estados: PROPOSTO, CONFIGURADO, EXECUTADO, VERIFICADO, BLOQUEADO, NÃO VERIFICÁVEL.
-- "26 avaliadas" significa 26 linhas avaliadas. "26 vagas únicas" é NÃO VERIFICÁVEL (ver D3 em QUALIDADE_DOS_DADOS.md).
+- "44 avaliadas" significa 44 linhas avaliadas. "44 vagas únicas" é NÃO VERIFICÁVEL (ver D3 em QUALIDADE_DOS_DADOS.md).
 - Nota 83 não é 83% de chance de aprovação. A nota mede aderência ao perfil, não probabilidade.
 - Ausência de resposta do recrutador não é rejeição. A SILIMED está em Etapa 1/3, aguardando retorno.
 - Nenhuma taxa, previsão ou economia de tempo com estes números: 1 envio não sustenta taxa.
@@ -22,16 +22,16 @@
 
 | Indicador | Valor | Estado |
 |---|---|---|
-| Avaliadas (3 checagens) | 26 linhas (9 + 5 + 12) | VERIFICADO |
+| Avaliadas (5 checagens) | 44 linhas (9 + 5 + 12 + 17 + 1) | VERIFICADO |
 | Vagas únicas | NÃO VERIFICÁVEL (7 linhas sem jk; 1 duplicata contada 2 vezes) | NÃO VERIFICÁVEL |
 | Notas 80+ | 1 (SILIMED, 83) | VERIFICADO |
-| Notas 70–79 | 5 | VERIFICADO |
-| Descartadas abaixo de 70 | 20 | VERIFICADO |
+| Notas 70–79 | 8 | VERIFICADO |
+| Descartadas abaixo de 70 | 35 | VERIFICADO |
 | Candidaturas enviadas | 1 (SILIMED, 05/12, Sólides 962940, Etapa 1/3) | VERIFICADO |
 | Respostas de recrutadores | 0 | VERIFICADO |
 | Entrevistas | 0 | VERIFICADO |
 | Issues no GitHub | 5 criadas em 2026-12-05 (E1 #1 aberta; E2 #2 e E3 #3 resolvidas; backlog #4 e #5 abertas) | VERIFICADO |
-| Cobertura | 4 buscas incompletas em 05/12 08h32; percentual NÃO VERIFICÁVEL (denominador não registrado) | PARCIAL |
+| Cobertura | Lacuna das 08h32 resolvida em 05/12 14h32 (12 termos enumerados por completo, 84 cartões); checagens de 14h32 e 18h37 sem lacuna registrada; percentual NÃO VERIFICÁVEL (denominador não registrado) | VERIFICADO |
 | Validação | 1 semana, até 12/12/2026; revisão 12/12, 9h | CONFIGURADO |
 
 ## 1. Funil por semana — todas as 5 análises públicas
@@ -40,10 +40,10 @@ Semana de validação, 04–05/12/2026 (parcial, 2 dias). Funil em contagens, n�
 
 | Etapa | Contagem | Fonte |
 |---|---|---|
-| Avaliadas com descrição completa | 26 linhas | Ledger, 3 checagens |
+| Avaliadas com descrição completa | 44 linhas | Ledger, 5 checagens |
 | Notas 80+ | 1 | Ledger |
 | Candidaturas enviadas | 1 | Ledger + confirmação Sólides |
-| Respostas de recrutadores | 0 | Gmail, até 05/12 08h32 |
+| Respostas de recrutadores | 0 | Gmail, até 05/12 20h08 |
 | Entrevistas (convite com data e hora) | 0 | Gmail |
 
 ![Funil](IMAGENS/funil.svg)
@@ -59,7 +59,9 @@ Decisão que apoia: se o volume de 80+ é suficiente ou se precisa expandir a fo
 | 2026-12-04 20h32 | 9 | 1 (SILIMED, 83) | 0 | 8 | 0 |
 | 2026-12-05 02h32 | 5 | 0 | 3 | 2 | 0 |
 | 2026-12-05 08h32 | 12 | 0 | 2 | 10 | 0 |
-| **Total (3 checagens)** | **26** | **1** | **5** | **20** | **0** |
+| 2026-12-05 14h32 | 17 | 0 | 3 | 14 | 0 |
+| 2026-12-05 18h37 | 1 | 0 | 0 | 1 | 0 |
+| **Total (5 checagens)** | **44** | **1** | **8** | **35** | **0** |
 
 Candidatura enviada fora das checagens: SILIMED, 2026-12-05, 09h05–09h37, pelo navegador (Sólides 962940), Etapa 1/3. Total de envios até a data de corte: 1.
 
@@ -69,32 +71,32 @@ Gráfico sugerido: linha por dia com duas séries — avaliadas e 80+. Com 2 dia
 
 ## 3. Distribuição das notas finais
 
-Contagem conferida nota por nota no ledger. Soma: 1 + 5 + 10 + 7 + 2 + 1 = 26.
+Contagem conferida nota por nota no ledger. Soma: 1 + 8 + 16 + 13 + 5 + 1 = 44.
 
 | Faixa de nota | Quantidade |
 |---|---|
 | 80–89 | 1 |
-| 70–79 | 5 |
-| 60–69 | 10 |
-| 50–59 | 7 |
-| 40–49 | 2 |
+| 70–79 | 8 |
+| 60–69 | 16 |
+| 50–59 | 13 |
+| 40–49 | 5 |
 | 30–39 | 1 |
 
 ![Distribuição das notas](IMAGENS/distribuicao-notas.svg)
 
-Gráfico sugerido: histograma / barras por faixa. Com 26 linhas, esta tabela já basta para a versão pública.
+Gráfico sugerido: histograma / barras por faixa. Com 44 linhas, esta tabela já basta para a versão pública.
 
 ### Qualidade da pontuação — preliminar × final
 
 | Vaga | Nota preliminar | Nota final | Variação |
 |---|---|---|---|
 | Savixx — Eletromecânico Industrial | 82 | cerca de 55 | −27 |
-| Flexpoli — Mecânico de Manutenção Industrial | 74 | sem leitura completa | pendente |
-| Cladtek — Analista de Desenho Industrial | 68 | sem leitura completa | pendente |
+| Flexpoli — Mecânico de Manutenção Industrial | 74 | 75 | +1 |
+| Cladtek — Analista de Desenho Industrial | 68 | 51 | −17 |
 
 Falso 80+: 1 (Savixx). A nota preliminar não decide candidatura: sem a descrição completa, a Savixx teria sido enviada com 82.
 
-Gráfico sugerido: dispersão preliminar × final, com a linha do corte 80. Com 1 par completo, preferir esta tabela.
+Gráfico sugerido: dispersão preliminar × final, com a linha do corte 80. Com 3 pares completos, preferir esta tabela.
 
 ## 4. Vagas 70–79 — só registrar, sem candidatura
 
@@ -105,6 +107,9 @@ Gráfico sugerido: dispersão preliminar × final, com a linha do corte 80. Com 
 | CALDEIREIRO | IB NDT | Santa Cruz, RJ | 70 | D |
 | Mecânico de Manutenção | Atento Brasil | Madureira, RJ | 71 | B |
 | Ajudante Geral (Temporário) - Metalúrgica | Consultoria de RH | Cordovil, RJ | 79 | — |
+| ESTAGIARIO TECNICO | 3corações | Rio de Janeiro, RJ (sem bairro) | 71 | B |
+| Auxiliar de Manutenção | Revitalis Barra | Barra da Tijuca, RJ | 72 | B |
+| AJUDANTE GERAL - Barros Filho | Jobbol | Barros Filho, RJ | 72 | — |
 
 Ajudante Geral, nota 79, está a 1 ponto do corte de 80. Sem experiência exigida, metalúrgica com manutenção preventiva, temporário com possibilidade de efetivação.
 
@@ -117,10 +122,10 @@ Com 1 envio, não calcular taxas por dimensão. Apresentar contagens.
 | CV | Avaliadas com CV indicado | 80+ |
 |---|---|---|
 | A (Técnico em Química) | 1 (SILIMED) | 1 |
-| B (Mecânico) | 2 (IB NDT Mecânico 72; Atento 71) | 0 |
-| C (Soldador) | 2 (IB NDT Soldador 70; Ternium Soldador 62) | 0 |
+| B (Mecânico) | 4 (IB NDT Mecânico 72; Atento 71; Estagiário Técnico 3corações 71; Auxiliar de Manutenção Revitalis 72) | 0 |
+| C (Soldador) | 3 (IB NDT Soldador 70; Ternium Soldador 62; soldador industrial Multidiesel 63) | 0 |
 | D (Caldeireiro) | 1 (IB NDT Caldeireiro 70) | 0 |
-| Sem CV indicado | 20 | 0 |
+| Sem CV indicado | 35 | 0 |
 
 ### Por região (contagens)
 
@@ -130,21 +135,21 @@ Com 1 envio, não calcular taxas por dimensão. Apresentar contagens.
 | Vigário Geral, RJ | 1 (SILIMED) | 1 |
 | Madureira, RJ | 1 (Atento) | 0 |
 | Cordovil, RJ | 1 (Ajudante Geral) | 0 |
-| Demais localidades no Rio de Janeiro | 19 | 0 |
+| Demais localidades no Rio de Janeiro | 37 | 0 |
 
 ### Por faixa salarial (contagens)
 
 | Salário | Avaliadas | 80+ |
 |---|---|---|
-| Não informado (literal) | 7 | 0 |
+| Não informado (literal) | 12 | 0 |
 | Só na entrevista ou "a combinar" | 5 | 0 |
-| Informado (inclui 3 no piso de R$ 1.621,00) | 14 | 1 (SILIMED, R$ 1.950) |
+| Informado (inclui 3 no piso de R$ 1.621,00) | 27 | 1 (SILIMED, R$ 1.950) |
 
 Gráfico sugerido: barras por CV e por região, com taxa de 80+ — somente quando houver amostra suficiente. Hoje, usar estas tabelas.
 
 Decisão que apoia: focar num tipo de vaga ou manter a busca ampla. Com estes números, ainda não há base para focar.
 
-## 6. Motivos de descarte — 20 descartadas
+## 6. Motivos de descarte — 35 descartadas
 
 Contagem exata por motivo: ainda não tabulada (backlog B2 em LIMITACOES_ANALITICAS.md). Não publicar contagem por motivo até a tabulação.
 
@@ -154,11 +159,11 @@ Gráfico sugerido: barras ordenadas / Pareto por motivo — somente após a tabu
 
 ## 7. Erros e confiabilidade — issues
 
-Decisão do Gabriel em 2026-12-05: issues — GitHub Issues. Issues criadas em 2026-12-05 (v0.3.0): E1 #1 aberta; E2 #2 e E3 #3 resolvidas; backlog #4 (capturar jk) e #5 (Flexpoli/Cladtek) abertas. Os 3 erros abaixo estão classificados em `ANALISE/LIMITACOES_ANALITICAS.md` (E1–E3).
+Decisão do Gabriel em 2026-12-05: issues — GitHub Issues. Issues criadas em 2026-12-05 (v0.3.0): E1 #1 aberta (lacuna resolvida em 14h32, fechamento pendente); E2 #2 e E3 #3 resolvidas; backlog #4 (capturar jk) aberta e #5 (Flexpoli/Cladtek) aberta (releituras concluídas em 14h32, fechamento pendente). Os 3 erros abaixo estão classificados em `ANALISE/LIMITACOES_ANALITICAS.md` (E1–E3).
 
 | Erro | Tipo | Data | Estado | Impacto |
 |---|---|---|---|---|
-| E1 — Cobertura incompleta | Cobertura | 2026-12-05 08h32 | BLOQUEADO | 4 buscas com leitura só da primeira vaga (eletromecânico, desenhista, trainee, auxiliar de produção industrial); demais resultados não avaliados; não é possível afirmar que não existe vaga 80+ oculta |
+| E1 — Cobertura incompleta | Cobertura | 2026-12-05 08h32 | Resolvido em 05/12 14h32 (issue #1 segue aberta — fechamento pendente) | 4 buscas com leitura só da primeira vaga (eletromecânico, desenhista, trainee, auxiliar de produção industrial); demais resultados não avaliados; não era possível afirmar que não existe vaga 80+ oculta — lacuna resolvida em 14h32, com os 12 termos enumerados por completo (84 cartões) |
 | E2 — Login recusado | Bloqueio externo / autenticação | 2026-12-04 e 2026-12-05 | Resolvido (VERIFICADO) | Candidatura SILIMED atrasada; enviada em 05/12, 09h37, após redefinição de senha e atualização do cofre |
 | E3 — Profiler obrigatório | Bloqueio externo | 2026-12-05 | Resolvido para a SILIMED (VERIFICADO) | Candidatura travada até autorização expressa para responder o questionário, só com base no perfil documentado; o risco se repete em cada candidatura por ATS com questionário obrigatório |
 
@@ -173,8 +178,10 @@ Decisão do Gabriel em 2026-12-05: a medição de tempo entra já, desde agora �
 | Tempo por checagem — 04/12 20h32 | ≈11 min | PARCIAL (aproximação do registro na aba EXECUÇÕES, não medição por etapa) |
 | Tempo por checagem — 05/12 02h32 | ≈3 min | PARCIAL (aproximação do registro na aba EXECUÇÕES, não medição por etapa) |
 | Tempo por checagem — 05/12 08h32 | ≈5 min | PARCIAL (aproximação do registro na aba EXECUÇÕES, não medição por etapa) |
+| Tempo por checagem — 05/12 14h32 | ≈12 min | PARCIAL (aproximação do registro na aba EXECUÇÕES, não medição por etapa) |
+| Tempo por checagem — 05/12 18h37 (alerta, fora do ciclo) | não medido — duração total não registrada; leitura do anúncio 18:36–18:37 | NÃO VERIFICÁVEL |
 | Tempo do navegador para candidatar — SILIMED | 32 min (09h05–09h37, 05/12), 1 caso | VERIFICADO (1 caso) |
-| Tempo da candidatura até a resposta do recrutador | Ainda não medido — 0 respostas até 05/12 08h32; candidatura enviada 05/12 09h37, aguardando retorno | NÃO VERIFICÁVEL (pendente) |
+| Tempo da candidatura até a resposta do recrutador | Ainda não medido — 0 respostas até 05/12 20h08; candidatura enviada 05/12 09h37, aguardando retorno | NÃO VERIFICÁVEL (pendente) |
 | Tempo economizado | NÃO ESTIMADO — sem referência manual comparável medida | NÃO VERIFICÁVEL |
 
 Regra: 32 minutos de navegador não equivalem a 32 minutos de trabalho humano economizado. Sem referência manual medida, não afirmar economia.
@@ -182,8 +189,8 @@ Regra: 32 minutos de navegador não equivalem a 32 minutos de trabalho humano ec
 ## 9. Divergências que afetam este dashboard
 
 - D1 (média) — Notion desatualizado: CORRIGIDO em 2026-12-05 — a tarefa SILIMED foi atualizada para Status "Em andamento", enviada, Etapa 1/3, verificado por leitura de volta.
-- D2 (baixa) — Pré-monitoramento só no ledger: CORRIGIDO em 2026-12-05 — as 3 linhas foram registradas na aba VAGAS (linhas 28–30), marcadas como pré-monitoramento. "26 avaliadas" = 3 checagens; total do ledger = 29. Em 2026-12-05 as linhas 28–30 foram realinhadas (a coluna L, Risco, estava ausente e o jk estava na coluna errada); jk agora na coluna R, verificado por leitura de volta.
-- D3 (alta) — Unicidade não comprovável: 7 de 12 linhas de 05/12 08h32 sem jk; a aba VAGAS tem as colunas de jk, CV, motivo e decisão (R:U) desde 2026-12-05, e as linhas 28–30 (pré-monitoramento) foram realinhadas em 2026-12-05 com o jk na coluna R; as 7 linhas sem jk seguem registradas como "sem jk capturado"; duplicata El Misti/V&D contada 2 vezes. Vagas únicas entre 25 e um valor menor, sem prova.
+- D2 (baixa) — Pré-monitoramento só no ledger: CORRIGIDO em 2026-12-05 — as 3 linhas foram registradas na aba VAGAS (linhas 28–30), marcadas como pré-monitoramento. "44 avaliadas" = 5 checagens; total do ledger = 47. Em 2026-12-05 as linhas 28–30 foram realinhadas (a coluna L, Risco, estava ausente e o jk estava na coluna errada); jk agora na coluna R, verificado por leitura de volta.
+- D3 (alta) — Unicidade não comprovável: 7 de 12 linhas de 05/12 08h32 sem jk; a aba VAGAS tem as colunas de jk, CV, motivo e decisão (R:U) desde 2026-12-05, e as linhas 28–30 (pré-monitoramento) foram realinhadas em 2026-12-05 com o jk na coluna R; as 7 linhas sem jk seguem registradas como "sem jk capturado"; duplicata El Misti/V&D contada 2 vezes. Vagas únicas entre 36 e 43, sem prova.
 - D4 (baixa) — Aba EXECUÇÕES com versão "rascunho": CORRIGIDO em 2026-12-05 — versão nas 3 execuções corrigida para 1.0.0, verificado por leitura de volta.
 
 Detalhes em `ANALISE/QUALIDADE_DOS_DADOS.md`.

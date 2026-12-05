@@ -80,7 +80,8 @@ def grafico_distribuicao(stats):
     maximo = max(valores)
     n = len(ordem)
     largura_barra = largura / n * 0.6
-    partes = [_svg_cabecalho("Distribuição das notas finais — 26 avaliadas")]
+    partes = [_svg_cabecalho(
+        f"Distribuição das notas finais — {stats['total']} avaliadas")]
     for i in (0, 5, 10):
         y = y0 + altura - altura * i / maximo
         partes.append(
@@ -103,7 +104,9 @@ def grafico_distribuicao(stats):
         f"<line x1='{x0}' y1='{y0 + altura}' x2='{x0 + largura}' "
         f"y2='{y0 + altura}' stroke='{COR_TEXTO}' stroke-width='1'/>")
     partes.append(_svg_rodape(
-        "ledger dados/vagas-avaliadas.md, 3 checagens (04/12 20h32, 05/12 02h32, 05/12 08h32)"))
+        "ledger dados/vagas-avaliadas.md, "
+        f"{len(stats['por_checagem'])} checagens ("
+        + ", ".join(c["rotulo"] for c in stats["por_checagem"]) + ")"))
     return "".join(partes)
 
 
@@ -173,7 +176,8 @@ def grafico_linha_temporal(stats):
         f"<line x1='{x0}' y1='{y0 + altura}' x2='{x0 + largura}' "
         f"y2='{y0 + altura}' stroke='{COR_TEXTO}' stroke-width='1'/>")
     partes.append(_svg_rodape(
-        "ledger dados/vagas-avaliadas.md; total 26 avaliadas em 3 checagens"))
+        f"ledger dados/vagas-avaliadas.md; total {stats['total']} avaliadas "
+        f"em {len(stats['por_checagem'])} checagens"))
     return "".join(partes)
 
 

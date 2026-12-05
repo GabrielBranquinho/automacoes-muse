@@ -8,8 +8,8 @@ recandidatar o que já está aqui, salvo se o próprio anúncio mudar.
 | jk | Vaga | Empresa | Local | Salário | Nota | Status |
 |----|------|---------|-------|---------|------|--------|
 | 44c440dd40c135cd | Eletromecânico Industrial | Savixx Comercio Internacional S/A | Caju, Rio de Janeiro, RJ | R$ 4.000–5.000 | ~55 (revisada após leitura completa) | Descartada — exige experiência comprovada em CCM, inversores/soft starters, pneumática e sensores. Não candidatar. |
-| d05db28c3ccec3e3 | Mecânico de Manutenção Industrial | FLEXPOLI INDÚSTRIA E COMERCIO LTDA | Rio de Janeiro, RJ | R$ 2.600 | 74 (preliminar, sem leitura completa) | Não verificada — sem leitura da descrição completa do anúncio exato. Não candidatar sem ler. |
-| 70c4dbd4f1ebe58c | Analista de Desenho Industrial | CLADTEK DO BRASIL INDUSTRIA E COMERCIO DE TUBOS E REVESTIMEN | Rio de Janeiro, RJ | não informado | 68 (preliminar, sem leitura completa) | Não verificada — sem leitura da descrição completa do anúncio exato. Não candidatar sem ler. |
+| d05db28c3ccec3e3 | Mecânico de Manutenção Industrial | FLEXPOLI INDÚSTRIA E COMERCIO LTDA | Rio de Janeiro, RJ | R$ 2.600 | 75 (verificada após leitura completa em 05/12 14:35) | 70-79 — só registrar; manutenção preventiva/corretiva em extrusoras Carnevalli e máquinas de filme plástico, sem exigência explícita de anos de experiência na descrição; local sem bairro informado. |
+| 70c4dbd4f1ebe58c | Analista de Desenho Industrial | CLADTEK DO BRASIL INDUSTRIA E COMERCIO DE TUBOS E REVESTIMEN | Rio de Janeiro, RJ (Distrito Industrial de Santa Cruz) | não informado | 51 (revisada após leitura completa em 05/12 14:35) | Descartada — exige superior completo em Engenharia Mecânica/Produção, inglês avançado, SolidWorks/Inventor, análise por elementos finitos e experiência em função similar; local ideal não compensa. |
 
 ## Checagem 2026-12-04 20:32 (agendamento indeed-vagas-triagem-6h)
 
@@ -158,3 +158,79 @@ Registros desta checagem:
 Candidaturas feitas em 2026-12-05: 0 (limite diário: 3; nenhuma enviada).
 Pendente: acesso ao Indeed de Gabriel para destravar a candidatura SILIMED
 (nota 83, CV A) — prazo da tarefa no Notion vence hoje, 2026-12-05.
+
+## Checagem 2026-12-05 14:32 (agendamento indeed-vagas-triagem-6h)
+
+Alertas lidos no Gmail (desde a checagem das 08:32):
+- 2026-12-05 10:02 — "Auxiliar Administrativo na empresa Novação Corretora de Seguros ... e mais 10 novas vagas" (id 1a2464cd07c4518c): 11 vagas listadas, todas fora dos termos monitorados (Auxiliar Administrativo, Vendedor, Consultor de Vendas, Customer Service, Vendedora Interna, Consultor Comercial em Duque de Caxias, Vendedor Projetista, Vendas Internas). Nenhuma pontuada.
+- 2026-12-05 10:02 — "Projetista Revit na empresa PARANÁFRIGOR" (id 1a2464c5bada0886): Cascavel/PR e Curitiba/PR — fora da região (além do Centro do Rio). Descartada sem pontuar. Exige cursar Arquitetura e Revit.
+- 2026-12-05 09:17 — e-mail de código de login do Indeed (id 1a246233a1762318): não é alerta de vaga; ignorado.
+
+Respostas de recrutadores: e-mail da Sólides 2026-12-05 09:36 (id 1a246350f84c5a62) confirma a candidatura SILIMED efetuada com sucesso — é a confirmação da candidatura já registrada, não mudança de etapa. Nenhum convite para entrevista, aprovação ou reprovação até 14:32. Infojobs ignorado (fonte: só Indeed).
+
+Releituras completas dos anúncios exatos (resolvem as pendências "não verificada"):
+- FLEXPOLI Mecânico de Manutenção Industrial (jk d05db28c3ccec3e3, R$ 2.600): nota revisada 74 → 75 (27/14/8/11/8/7). 70-79 — só registrar; sem exigência explícita de anos de experiência; local sem bairro.
+- CLADTEK Analista de Desenho Industrial (jk 70c4dbd4f1ebe58c, salário não informado): nota revisada 68 → 51 (20/5/15/5/2/4). Descartada — exige superior completo, inglês avançado, SolidWorks/Inventor, análise por elementos finitos e experiência em função similar.
+- Planilha atualizada: linhas 29-30 da aba VAGAS com notas e critérios corrigidos (verificado por leitura de volta).
+
+Coleta no Indeed: navegador (browser-task:5ca6884c, 14:35–14:40) enumerou os 12 termos por completo (84 cartões, últimas 24h, ordenado por data): 35 vagas novas detalhadas. Lacuna de cobertura das 08:32 resolvida — eletromecânico, desenhista industrial, trainee manutenção e auxiliar de produção industrial agora enumerados por completo. Nenhuma busca falhou, sem captcha, nenhuma vaga bloqueada por login.
+
+Critérios: função 0-30, experiência 0-20, local 0-15, salário 0-15, formação 0-10, risco negativo 0-10. Piso R$ 1.621,00. Região até o Centro do Rio.
+
+| jk | Vaga | Empresa | Local | Salário | Nota (F/E/L/S/Fo/R) | Classificação / motivo | CV | Candidatura |
+|----|------|---------|-------|---------|---------------------|------------------------|----|-------------|
+| de9eb61d504deac8 | 260703486 MECANICO DE MINERACAO II | Sotreq | Rio de Janeiro, RJ (sem bairro) | não informado | 54 (26/6/6/5/6/5) | Descartada — exige experiência com máquinas pesadas/mineração; local sem bairro | — | Não candidatada |
+| 00c1469f96818980 | MECÂNICO DE AR CONDICIONADO - Barra da Tijuca | Jobbol (AgrRH) | Barra da Tijuca, RJ | R$ 2.500 | 63 (18/8/12/12/7/6) | Descartada — ar-condicionado/climatização, exige experiência comprovada em refrigeração | — | Não candidatada |
+| d65dacd03dc2bedb | ESTAGIARIO TECNICO | 3corações | Rio de Janeiro, RJ (sem bairro) | não informado (bolsa) | 71 (26/18/6/5/8/8) | 70-79 — só registrar; estágio técnico em manutenção, sem exigência de experiência comprovada; local sem bairro e bolsa não informada | B | Não candidatada |
+| 63ed1bcf46516e43 | Eletricista de mobilidade elétrica Sênior | Brainly | Rio de Janeiro, RJ (sem bairro) | R$ 2.500–3.500 | 49 (16/5/6/13/5/4) | Descartada — sênior em veículos elétricos, exige experiência comprovada com VE e CNH B | — | Não candidatada |
+| 583ca3af5117d7dc | Técnico em Eletrônica - Assistência Técnica e Produção | Physiometrix | Rio de Janeiro, RJ (sem bairro) | R$ 1.717–3.556 | 46 (14/6/6/11/4/5) | Descartada — eletrônica/equipamentos médicos, exige técnico em Eletrônica, solda SMD e leitura de esquemáticos | — | Não candidatada |
+| 733ab619f57a8dc0 | Oficial de manutenção - Civil | Operplano | Rio de Janeiro, RJ (sem bairro) | R$ 258.513/ano (a verificar) | 52 (16/8/6/10/7/5) | Descartada — manutenção civil/predial fora do foco industrial; salário anual informado destoa do cargo | — | Não candidatada |
+| 8e416be3263f64af | Operador de Produção (Manipulador) | LEADERH | Rio de Janeiro, RJ (sem bairro) | R$ 2.868,61 | 64 (18/14/6/12/7/7) | Descartada — produção genérica sem vínculo com a formação técnica; local sem bairro | — | Não candidatada |
+| b6dcfa57adf1b7c6 | Auxiliar de Manutenção | TOP SERVICE SERVICOS E SISTEMAS S/A | Rio de Janeiro, RJ (sem bairro) | R$ 2.000–2.080,30 | 65 (20/14/6/11/7/7) | Descartada — manutenção predial, apoio a mecânicos/eletricistas; local sem bairro | — | Não candidatada |
+| 90ae013d39145416 | ASSISTENTE TÉCNICO | ENGEMAR ENGENHARIA | Rio de Janeiro, RJ (sem bairro) | não informado | 56 (22/12/6/5/5/6) | Descartada — exige técnico em Edificações/Civil; salário não informado | — | Não candidatada |
+| 5f27629e077efa73 | TÉCNICO DE MANUTENÇÃO | Hilton | Rio de Janeiro, RJ (sem bairro) | R$ 4.800 | 65 (20/12/6/14/7/6) | Descartada — manutenção hoteleira/predial fora do foco industrial, apesar do salário; local sem bairro | — | Não candidatada |
+| 76f8f9e276b66712 | Pessoa Engenheira/Analista de Manutenção e Confiabilidade | Siemens | Rio de Janeiro, RJ (Home Office) | não informado | 44 (20/5/8/5/2/4) | Descartada — exige superior em Engenharia e experiência em manutenção/confiabilidade | — | Não candidatada |
+| dccca9fab8be3b5d | Agente de Manutenção | cieds | Rio de Janeiro, RJ (sem bairro) | R$ 2.754,91 | 59 (18/10/6/12/7/6) | Descartada — manutenção predial em unidades de saúde, exige experiência; local sem bairro | — | Não candidatada |
+| ef2d014411e29221 | Auxiliar de Manutenção | Revitalis Barra | Barra da Tijuca, RJ | R$ 2.566,26 | 72 (20/14/12/12/7/7) | 70-79 — só registrar; apoio a técnicos de manutenção predial/clínica, sem exigência de experiência comprovada | B | Não candidatada |
+| f34c2dceac0ce88e | soldador industrial | Grupo Multidiesel | Rio de Janeiro, RJ (sem bairro) | R$ 2.100–3.626 | 63 (27/6/6/12/7/5) | Descartada — exige experiência comprovada em soldagem industrial (MIG/MAG/TIG); local sem bairro | C | Não candidatada |
+| a1a712fdf9b94c6a | AJUDANTE GERAL - Barros Filho | Jobbol | Barros Filho, RJ | R$ 2.500 | 72 (16/18/12/12/7/7) | 70-79 — só registrar; apoio geral operacional sem experiência exigida, Zona Norte; função genérica sem vínculo com a formação técnica | — | Não candidatada |
+| 7c1f0a545851b0f9 | Jovem Aprendiz - Sem experiência | Caderno Nacional | Rio de Janeiro, RJ (sem bairro) | não informado (bolsa) | 55 (16/18/6/5/4/6) | Descartada — exige estar cursando ensino médio/técnico; Gabriel já concluiu os cursos; bolsa não informada | — | Não candidatada |
+| 4226188f1e3df11f | AUXILIAR DE PRODUÇAO - PAVUNA | Limppano | Pavuna, RJ | não informado | 61 (18/13/12/5/7/6) | Descartada — produção genérica, salário não informado | — | Não candidatada |
+
+Vagas fora da região (não pontuadas): Trainee Samarco 2027 (Mariana/MG e Anchieta/ES, exige graduação); Eletricista de Veículos Jobbol (Duque de Caxias); Auxiliar de Conservação Patrimonial Cavalinho (Duque de Caxias); Almoxarife Shopee (Duque de Caxias).
+
+Vagas fora dos termos (não pontuadas): Auxiliar Administrativo Novação; Analista Administrativo I SENAI CETIQT; Auxiliar de Serviços Gerais — Campo Grande (Casa Imperial), Tijuca/Shopping Tijuca, Nonna Jacarepaguá, Grupo Trigo PCD Barra da Tijuca, Grupo Sena Jacarepaguá, Calebito Bangu; Repositor de Hortifruti Jobbol (Rio das Pedras); Auxiliar de Serviços Gerais/Limpeza Logmans; Auxiliar de Cozinha — Campo Grande (Casa Imperial) e Tijuca (Casa 7); Taifeiro Breeze Services; Lista de Espera Reação Offshore (banco de talentos, sem vaga definida).
+
+Observações: (1) Sotreq Mecânico de Mineração II — o cartão indica Rio de Janeiro, RJ, sem bairro; o mesmo empregador tinha vaga de Mecânico de Mineração em Canaã dos Carajás/PA na checagem das 08:32, então o local de trabalho efetivo não está verificado; pontuado com local 6 e motivo registrado. (2) Operplano — salário de R$ 258.513,00 por ano destoa do cargo; registrado como informado, com "a verificar", sem contar como ponto positivo forte. (3) MVM Montador Caldeireiro Industrial apareceu como principal na busca "soldador" e foi tratado como dedup do MVM Montador Industrial (Barra da Tijuca) já avaliado — mesmo empregador e local, título levemente diferente.
+
+Respostas de recrutadores: nenhuma mudança de etapa. SILIMED segue em andamento, Etapa 1/3.
+
+Registros desta checagem:
+- Planilha Muse_Registro_Operacional (id 1iqhklGXUkbtbw9GmOoDSRKzFn6bvLxPifXrax8X7mF8):
+  aba VAGAS com as 17 avaliadas (linhas 31-47); aba EXECUÇÕES com a linha A01-20261205-1432.
+- Notion "Automações Muse: Central" acessível; tarefa SILIMED já estava atualizada (Status "Em andamento", título "enviada, Etapa 1/3", editada 2026-12-05 11:32 -03) — divergência D1 resolvida antes desta checagem. Nenhuma tarefa nova criada (nenhuma vaga 80+, nenhuma mudança de etapa).
+
+Candidaturas feitas em 2026-12-05: 0 (nesta checagem; 1 no dia — SILIMED, enviada de manhã).
+Pendente: aguardar retorno do recrutador SILIMED.
+
+## Checagem 2026-12-05 18:37 (alerta Indeed 16:14, fora do ciclo 6h)
+
+Alerta lido no Gmail: 2026-12-05 16:14 — "Auxiliar de Controle de Qualidade em SILIMED ... Mais 20 vagas de auxiliar de produção" (id 1a247a0b996e55d4). 21 vagas listadas; 20 já avaliadas, fora dos termos ou fora da região. Uma vaga nova em escopo, lida na íntegra no Indeed.
+
+Respostas de recrutadores: nenhuma nova desde 14:32. SILIMED segue em andamento, Etapa 1/3.
+
+Critérios: função 0-30, experiência 0-20, local 0-15, salário 0-15, formação 0-10, risco negativo 0-10. Piso R$ 1.621,00. Região até o Centro do Rio.
+
+| jk | Vaga | Empresa | Local | Salário | Nota (F/E/L/S/Fo/R) | Classificação / motivo | CV | Candidatura |
+|----|------|---------|-------|---------|---------------------|------------------------|----|-------------|
+| 77ec33e02ca54bf2 | Oficial de manutenção | Schreiber Foods | Rio de Janeiro, RJ (sem bairro) | não informado | 59 (24/9/6/5/8/7) | Descartada — manutenção industrial alinhada, mas exige experiência prévia na função, salário não informado e local sem bairro; candidatura externa, no site da empresa | — | Não candidatada |
+
+Detalhe da leitura completa (Indeed, 18:36-18:37, sem login, sem candidatura): tempo integral; ensino médio completo e capacitação técnica em mecânica e elétrica "são importantes"; experiência prévia na função exigida, sem número de anos; conhecimentos básicos de normas de segurança do trabalho, sem NR específica nomeada; conhecimento em manutenção corretiva e preventiva; duties incluem desmontagem/montagem, lubrificação, regulagem e calibragem, manutenção de motores e motobombas, troca de selo mecânico, rolamentos e buchas, pequenos trabalhos de pintura e solda, e preenchimento de relatórios de operação e não conformidades. Aplicação: "Candidatar-se no site da empresa", não é Indeed Easy Apply.
+
+Dedup / fora de escopo neste alerta: SILIMED (425c60a27009e7a3, já enviada), Caderno Nacional Auxiliar de Produção (4aec00ea5ce52b2e), SKAFE (d71843cbaca5819a), Bioxxi (075754d65d9f12e5), velar controles (9b43c0e50c0b7179), CAPEANS (522b75ba0b4f4fe5), Savixx (44c440dd40c135cd), MVM Montador Caldeireiro (dedup do Montador Industrial já avaliado), Calebito Bangu (2da19f8bc5b5c50c); fora dos termos: Ajudante Geral Cordovil, Auxiliar Administrativo REFRIO, Auxiliar de Produção (Cozinha), Marinheiro de Convés II, Ajudante de Produção Nonna, Atendente Bangu, Auxiliar de Serviços Gerais Bangu, Auxiliar de Bar, ajudante de cozinha industrial; fora da região: Operador de Produção JR Queimados (Knauf), Auxiliar de Movimentação São João de Meriti (Engetech).
+
+Registros desta checagem intermediária: ledger atualizado aqui; planilha sincronizada na consolidação diária de 05/12 20h04 (aba VAGAS, linha 48; EXECUÇÕES A01-20261205-1837); Notion sem mudança (nenhuma tarefa, decisão ou incidente novo).
+
+Candidaturas feitas em 2026-12-05: 0 (nesta checagem; 1 no dia — SILIMED, enviada de manhã).
+Total avaliadas: 47 (46 até 14:32 + 1 nesta intermediária).
+Pendente: aguardar retorno do recrutador SILIMED.

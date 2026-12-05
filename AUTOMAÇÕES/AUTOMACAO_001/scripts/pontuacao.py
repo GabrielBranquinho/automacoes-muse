@@ -32,19 +32,20 @@ TETOS = {
 CORTE_CANDIDATURA = 80
 FAIXA_REGISTRAR = 70
 
-# Valores esperados do ledger na data de corte 2026-12-05 11h15.
-# O --check falha se qualquer um divergir: número errado não é publicado.
+# Valores esperados do ledger na data de corte 2026-12-05 20h04
+# (consolidação diária: 5 checagens — 04/12 20h32, 05/12 02h32,
+# 05/12 08h32, 05/12 14h32 e 05/12 18h37 — + 3 pré-monitoramento).
 ESPERADO = {
-    "total_checagens": 26,
-    "por_checagem": [9, 5, 12],
+    "total_checagens": 44,
+    "por_checagem": [9, 5, 12, 17, 1],
     "notas_80_mais": 1,
-    "notas_70_79": 5,
-    "descartadas": 20,
+    "notas_70_79": 8,
+    "descartadas": 35,
     "enviadas": 1,
     "respostas": 0,
     "pre_monitoramento": 3,
-    "distribuicao": {"80-89": 1, "70-79": 5, "60-69": 10,
-                     "50-59": 7, "40-49": 2, "30-39": 1},
+    "distribuicao": {"80-89": 1, "70-79": 8, "60-69": 16,
+                     "50-59": 13, "40-49": 5, "30-39": 1},
     "sem_jk_checagem_3": 7,
 }
 
@@ -377,7 +378,7 @@ def verificar(checagens, pre, texto_ledger):
                     erros.append(f"classificação incoerente: {linha['vaga']}")
                 if esperado_cls == "descartada" and "Descartada" not in linha["classificacao"]:
                     erros.append(f"classificação incoerente: {linha['vaga']}")
-    # Respostas: o ledger afirma "nenhuma" nas 3 checagens.
+    # Respostas: o ledger afirma "nenhuma" nas 5 checagens.
     mencoes = texto_ledger.count("Respostas de recrutadores: nenhuma")
     if mencoes != len(checagens):
         erros.append(
