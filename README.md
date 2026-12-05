@@ -29,8 +29,8 @@ Pessoas interessadas em automação, desenvolvimento de software e documentaçã
 
 ## Automações
 
-Quantidade de automações: 1.
-Categorias: Automação agêntica: 1.
+Quantidade de automações: 2.
+Categorias: Automação agêntica: 1; Monitoramento: 1.
 Última atualização: 2026-12-05.
 
 ## Regras de autorização
@@ -39,7 +39,7 @@ Em 5 de dezembro de 2026 o responsável concedeu autonomia total para atualizar 
 
 ## Código e execução
 
-Cada automação tem código real e executável na sua pasta (por exemplo, `AUTOMAÇÕES/AUTOMACAO_001/scripts/`), arquivo de configuração (`config.yaml`) e, quando aplicável, workflow de validação em `.github/workflows/` (o da 001 está preparado, mas pendente de push: a integração do GitHub não tem permissão para arquivos de workflow). Nenhuma integração com API é afirmada sem existir: a Automação 001 usa agendamento, Gmail, Indeed, Planilhas e Notion, sem API própria do Indeed.
+Cada automação tem código real e executável na sua pasta (por exemplo, `AUTOMAÇÕES/AUTOMACAO_001/scripts/`), arquivo de configuração (`config.yaml`) e, quando aplicável, workflow de validação em `.github/workflows/` (o da 001 está preparado, mas pendente de push: a integração do GitHub não tem permissão para arquivos de workflow). Nenhuma integração com API é afirmada sem existir: a Automação 001 usa agendamento, Gmail, Indeed, Planilhas e Notion, sem API própria do Indeed. A Automação 002 usa pesquisa na web e atualização de página Space, sem API própria de portais de imóveis; sua validação é local, com `AUTOMAÇÕES/AUTOMACAO_002/scripts/validar_imoveis.py`.
 
 ## Licença
 

@@ -10,6 +10,10 @@
 - [AUTOMAÇÕES/AUTOMACAO_001/scripts/](AUTOMAÇÕES/AUTOMACAO_001/scripts/) — código executável da Automação 001 (pontuação, dashboard, gráficos).
 - [AUTOMAÇÕES/AUTOMACAO_001/config.yaml](AUTOMAÇÕES/AUTOMACAO_001/config.yaml) — configuração da Automação 001.
 - [.github/workflows/validate.yml](.github/workflows/validate.yml) — workflow de validação (ativo desde 2026-12-05, commit c1cbbf4; versão simplificada, sem a etapa de verificação de existência dos arquivos obrigatórios).
+- [AUTOMAÇÕES/AUTOMACAO_002/](AUTOMAÇÕES/AUTOMACAO_002/) — documentação da Automação 002 (monitoramento de imóveis em Santa Cruz).
+- [AUTOMAÇÕES/AUTOMACAO_002/scripts/](AUTOMAÇÕES/AUTOMACAO_002/scripts/) — código executável da Automação 002 (validação dos dados de imóveis).
+- [AUTOMAÇÕES/AUTOMACAO_002/config.yaml](AUTOMAÇÕES/AUTOMACAO_002/config.yaml) — configuração da Automação 002.
+- [AUTOMAÇÕES/AUTOMACAO_002/dados/imoveis.md](AUTOMAÇÕES/AUTOMACAO_002/dados/imoveis.md) — registro dos achados de imóveis de 05/12/2026 (109 achados).
 - [PROJETOS/](PROJETOS/) — softwares, apps e sites.
 - [CONECTORES/](CONECTORES/) — documentação de cada conector.
 - [MODELOS/](MODELOS/) — modelos de automação, prompt e testes.

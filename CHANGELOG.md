@@ -2,6 +2,24 @@
 
 Histórico de alterações do projeto, em ordem cronológica inversa. Versionamento semântico: MAJOR (mudança incompatível), MINOR (nova funcionalidade), PATCH (correção).
 
+## [0.4.0] — 2026-12-05
+
+### Adicionado
+
+- Automação 002 — Monitoramento de imóveis — aluguel e compra em Santa Cruz: monitoramento semanal (sábado ~15h58, agendamento `alugueis-atualizacao-semanal`) de aluguéis até R$ 600/mês de custo total e de compra sem teto de preço (apartamentos, casas e terrenos) em Santa Cruz, Sepetiba, Paciência, Cosmos, Inhoaíba, Campo Grande e Bangu. Documentação em `AUTOMAÇÕES/AUTOMACAO_002/`.
+- Pesquisa inicial de 05/12/2026 registrada em `AUTOMAÇÕES/AUTOMACAO_002/dados/imoveis.md`: 8 achados de aluguel dentro do teto, 35 apartamentos, 46 casas e 20 terrenos (109 achados), todos com preço, bairro, link e data — nenhum valor inventado; dado ausente registrado como "não informado".
+- Script de validação `AUTOMAÇÕES/AUTOMACAO_002/scripts/validar_imoveis.py` (Python 3.12, somente biblioteca padrão): confere contagens por categoria, preço e link em cada achado e ausência de valores bloqueados. Executado de verdade em 2026-12-05, exit 0 (109 achados: 8 + 35 + 46 + 20); saída registrada em `TESTES.md`.
+- Configuração da Automação 002 em `config.yaml` (região, teto de aluguel, categorias de compra, portais, frequência semanal, Space slug, cron) e `requirements.txt` (só biblioteca padrão Python 3.12).
+- `DASHBOARD.md` e `ANALISE/RESULTADOS.md` da Automação 002 com o snapshot e as faixas da pesquisa inicial, incluindo financiamento (MCMV Faixas 1–4, Caixa SBPE) e custos de fechamento (~4%–6%, ITBI 3%).
+- Página Space criada em 05/12/2026 (slug `alugueis-ate-r-600-santa-cruz-e-arredores`, 5 abas: Aluguel, Comprar apartamento, Comprar casa, Comprar terreno, Financiamento e custos), com filtros de preço e de proximidade.
+
+### Corrigido
+
+- README geral: quantidade de automações 1 → 2, categorias e última atualização 2026-12-05.
+- `CATÁLOGO.md`: linha da Automação 002 adicionada; versão do repositório 0.3.0 → 0.4.0.
+- `DASHBOARD.md` do repositório: totais atualizados (2 automações; Automação agêntica: 1, Monitoramento: 1).
+
+
 ## [0.3.0] — 2026-12-05
 
 ### Adicionado

@@ -1,0 +1,12 @@
+# Automação 002 — Monitoramento de imóveis — aluguel e compra em Santa Cruz
+#
+# Dependências: NENHUMA dependência externa.
+# O script em scripts/ usa SOMENTE a biblioteca padrão do
+# Python 3.12 (stdlib): argparse, re, sys, pathlib.
+#
+# Este arquivo existe para documentar explicitamente essa decisão:
+# sem matplotlib, sem pandas, sem requests, sem nenhuma biblioteca
+# de terceiros.
+#
+# Para rodar o script basta o Python 3.12 instalado:
+#   python3 scripts/validar_imoveis.py --check
