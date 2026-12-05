@@ -1,0 +1,24 @@
+name: validate
+on:
+  push:
+    paths:
+      - 'AUTOMAÇÕES/**'
+      - 'CATÁLOGO.md'
+      - 'DASHBOARD.md'
+      - 'CHANGELOG.md'
+      - 'README.md'
+  pull_request:
+    paths:
+      - 'AUTOMAÇÕES/**'
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verificar pontuação e dashboard da Automação 001
+        run: |
+          python3 "AUTOMAÇÕES/AUTOMACAO_001/scripts/pontuacao.py" --check
+          python3 "AUTOMAÇÕES/AUTOMACAO_001/scripts/gerar_dashboard.py" --check
