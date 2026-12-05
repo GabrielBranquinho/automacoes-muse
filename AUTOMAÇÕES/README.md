@@ -2,4 +2,4 @@
 
 Cada automação fica em `AUTOMAÇÕES/AUTOMACAO_NNN/`, com README, FUNCIONAMENTO, IMPLEMENTAÇÃO, PROMPT, TESTES, LIMITAÇÕES e IMAGENS.
 
-Nenhuma automação registrada até o momento.
+- [AUTOMACAO_001](AUTOMACAO_001/README.md) — Triagem agêntica de vagas industriais — Implementada

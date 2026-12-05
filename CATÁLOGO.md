@@ -4,9 +4,7 @@ Catálogo central das automações do projeto. Organizado por finalidade, sem du
 
 | ID | Nome | Descrição | Categoria | Objetivo | Compatibilidade | Dificuldade | Status | Versão | Criação | Atualização | Documentação |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| — | — | — | — | — | — | — | — | — | — | — | — |
-
-Sem automações registradas até o momento. Nenhum dado foi inventado: novas linhas entram somente após autorização e com os dados reais da automação.
+| AUTOMACAO_001 | Triagem agêntica de vagas industriais | Triagem agêntica de vagas industriais no Indeed, com pontuação de 0 a 100 e auto-candidatura para nota 80 ou mais | Automação agêntica | Avaliar vagas industriais no Indeed, candidatar-se somente às de alta aderência e acompanhar a etapa do processo seletivo | Zapier, Gmail, Google Sheets, Notion, Indeed, Sólides | Alta | Implementada | 1.0.0 | 2026-12-04 | 2026-12-05 | AUTOMAÇÕES/AUTOMACAO_001/README.md |
 
 ## Status permitidos
 

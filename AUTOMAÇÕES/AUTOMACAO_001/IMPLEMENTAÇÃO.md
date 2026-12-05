@@ -1,0 +1,37 @@
+# Implementação — Automação 001
+
+## Conectores usados
+
+- Gmail via Zapier (conectado) — alertas do Indeed e respostas de recrutadores.
+- RSS via Zapier (habilitado).
+- Google Sheets via Zapier (conectado) — planilha `Muse_Registro_Operacional`, aba `VAGAS` e aba `EXECUÇÕES`.
+- Notion via Zapier e via conector direto (conectado) — página "Automações Muse: Central", 7 bases.
+- Telegram via Zapier (conectado) — previsto na ficha inicial como saída; a implementação atual notifica no chat.
+- Zapier Tables / Storage by Zapier (habilitados) — dedup e estado.
+- AI by Zapier (habilitado) — apoio em classificação simples; o julgamento final é do Muse.
+- GitHub — este repositório, documentação da automação.
+- Google Drive — planilha de registro e pasta "Automações Muse".
+- Navegador — candidatura no Indeed e no site da empresa.
+
+## Passo a passo
+
+1. **Ficha de desenho (2026-12-04).** A ficha foi preparada como rascunho, com pontuação de 0 a 100 e corte proposto de 70 para envio ao Telegram. O escopo final foi fechado depois, com as decisões do responsável.
+2. **Escopo fechado (2026-12-04).** Somente Indeed; Santa Cruz, RJ, até no máximo o Centro do Rio; piso de R$ 1.621,00 (salário mínimo nacional de 2026, Decreto 12.797/2025); auto-candidatura somente nota 80 ou mais, no máximo 3 por dia; currículos A a D e Completo com o mapeamento em `FUNCIONAMENTO.md`.
+3. **Currículos.** Os 5 currículos do responsável foram lidos e mapeados por objetivo. A divergência de data de início da Ternium entre eles é ignorada por instrução do responsável.
+4. **Monitoramento (2026-12-04).** Criado o agendamento `indeed-vagas-triagem-6h`, a cada 6 horas, com o prompt executor em `PROMPT.md`. Termos de nível de entrada incluídos no mesmo dia.
+5. **Registro.** Criadas a aba `VAGAS` na planilha `Muse_Registro_Operacional` e a tarefa correspondente no Notion. O ledger de dedup fica em `workspace/goals/candidaturas-a-vagas-industriais-no-indeed/hidden_files/vagas-avaliadas.md` (não publicado neste repositório).
+6. **Logins no cofre.** Login do Indeed e login da Sólides salvos no cofre e usados automaticamente. Senhas nunca são registradas em arquivos ou memória.
+7. **Candidatura pelo navegador (2026-12-05).** Primeira candidatura enviada para a SILIMED com o currículo A. O fluxo exigiu login direto na Sólides e o preenchimento do questionário de perfil (Profiler) como etapa obrigatória, respondido somente após autorização expressa do responsável e somente com base no perfil documentado.
+8. **Validação (até 2026-12-12).** Validação de 1 semana somente no Indeed. Revisão agendada para 12 de dezembro de 2026, às 9h (`indeed-validacao-revisao-1-semana`), com evento na agenda. Somente depois da revisão será decidida a expansão para LinkedIn, Catho, InfoJobs e outros.
+9. **Atualização diária.** Por instrução de 5 de dezembro de 2026, a atualização no GitHub, no Notion e no Drive é feita todo dia para esta automação. A cada nova automação implementada, a frequência de atualização nesses meios deve ser perguntada ao responsável.
+10. **Documentação neste repositório (2026-12-05).** Esta pasta, mais a linha no `CATÁLOGO.md`, o painel em `DASHBOARD.md` e a versão 0.2.0 no `CHANGELOG.md`.
+
+## Arquivos desta pasta
+
+- `README.md` — ficha completa da automação, seguindo o modelo em `MODELOS/MODELO_AUTOMAÇÃO.md`.
+- `FUNCIONAMENTO.md` — critério de pontuação, classificação, mapeamento de currículos e fluxo.
+- `IMPLEMENTAÇÃO.md` — este arquivo.
+- `PROMPT.md` — prompt original e prompt reproduzível.
+- `TESTES.md` — testes realizados e resultados.
+- `LIMITAÇÕES.md` — limitações e solução de problemas.
+- `IMAGENS/` — sem imagens até o momento.
