@@ -39,7 +39,7 @@ Em 5 de dezembro de 2026 o responsável concedeu autonomia total para atualizar 
 
 ## Código e execução
 
-Cada automação tem código real e executável na sua pasta (por exemplo, `AUTOMAÇÕES/AUTOMACAO_001/scripts/`), arquivo de configuração (`config.yaml`) e, quando aplicável, workflow de validação em `.github/workflows/`. Nenhuma integração com API é afirmada sem existir: a Automação 001 usa agendamento, Gmail, Indeed, Planilhas e Notion, sem API própria do Indeed.
+Cada automação tem código real e executável na sua pasta (por exemplo, `AUTOMAÇÕES/AUTOMACAO_001/scripts/`), arquivo de configuração (`config.yaml`) e, quando aplicável, workflow de validação em `.github/workflows/` (o da 001 está preparado, mas pendente de push: a integração do GitHub não tem permissão para arquivos de workflow). Nenhuma integração com API é afirmada sem existir: a Automação 001 usa agendamento, Gmail, Indeed, Planilhas e Notion, sem API própria do Indeed.
 
 ## Licença
 

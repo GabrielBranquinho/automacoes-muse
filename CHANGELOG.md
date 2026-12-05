@@ -8,7 +8,7 @@ Histórico de alterações do projeto, em ordem cronológica inversa. Versioname
 
 - Código real e executável da Automação 001 em `AUTOMAÇÕES/AUTOMACAO_001/scripts/`: pontuação 0–100 com os critérios da ficha, dedup por jk, leitura do ledger e geração do `DASHBOARD.md` a partir dos dados (`gerar_dashboard.py`), e gráficos em SVG (`gerar_graficos.py`). Testado de verdade; ver `TESTES.md`.
 - Configuração da Automação 001 em `config.yaml` (fonte, região, piso, corte, currículos) e `requirements.txt` (só biblioteca padrão Python 3.12).
-- Workflow de validação em `.github/workflows/validate.yml`: valida os arquivos .md da 001 e roda os scripts em modo verificação.
+- Workflow de validação preparado em `.github/workflows/validate.yml`: valida os arquivos .md da 001 e roda os scripts em modo verificação. Pendente de push: a integração do GitHub não tem permissão para criar arquivos de workflow (erro 403); o arquivo está validado localmente e documentado em `AUTOMAÇÕES/AUTOMACAO_001/IMPLEMENTAÇÃO.md`.
 - Gráficos reais em `AUTOMAÇÕES/AUTOMACAO_001/IMAGENS/`: distribuição de notas, funil e linha temporal, gerados a partir do ledger.
 - Pasta `ANALISE/` da Automação 001 (Fase 1 Diagnóstico) e `DASHBOARD.md` por automação.
 - Issues no GitHub para os erros E1, E2 e E3 e para o backlog P1.

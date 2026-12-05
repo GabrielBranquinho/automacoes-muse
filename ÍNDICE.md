@@ -9,7 +9,7 @@
 - [AUTOMAÇÕES/](AUTOMAÇÕES/) — documentação individual de cada automação.
 - [AUTOMAÇÕES/AUTOMACAO_001/scripts/](AUTOMAÇÕES/AUTOMACAO_001/scripts/) — código executável da Automação 001 (pontuação, dashboard, gráficos).
 - [AUTOMAÇÕES/AUTOMACAO_001/config.yaml](AUTOMAÇÕES/AUTOMACAO_001/config.yaml) — configuração da Automação 001.
-- [.github/workflows/validate.yml](.github/workflows/validate.yml) — workflow de validação.
+- [.github/workflows/validate.yml](.github/workflows/validate.yml) — workflow de validação (preparado e validado localmente; pendente de push — a integração do GitHub não tem permissão para arquivos de workflow).
 - [PROJETOS/](PROJETOS/) — softwares, apps e sites.
 - [CONECTORES/](CONECTORES/) — documentação de cada conector.
 - [MODELOS/](MODELOS/) — modelos de automação, prompt e testes.

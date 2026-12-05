@@ -71,6 +71,6 @@
   - 2026-12-05: primeira candidatura enviada (SILIMED, nota 83, currículo A, etapa 1/3 na Sólides).
   - 2026-12-05: decisão de validar só o Indeed por 1 semana, até 12 de dezembro de 2026; atualização diária no GitHub, no Notion e no Drive; autonomia total concedida para atualização de repositório e arquivos.
   - 2026-12-05: limite de 3 candidaturas por dia removido — nota 80+ inscreve, sem limite diário, até a contratação.
-  - 2026-12-05: código executável em `scripts/` (pontuação, dedup, geração do `DASHBOARD.md` e gráficos), `config.yaml` e workflow de validação em `.github/workflows/validate.yml` (v0.3.0).
+  - 2026-12-05: código executável em `scripts/` (pontuação, dedup, geração do `DASHBOARD.md` e gráficos), `config.yaml` e workflow de validação preparado em `.github/workflows/validate.yml` (v0.3.0; pendente de push — a integração do GitHub não tem permissão para arquivos de workflow).
 - Status: Implementada
 - Versão: 1.0.0
