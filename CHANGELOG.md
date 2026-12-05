@@ -12,7 +12,7 @@ Histórico de alterações do projeto, em ordem cronológica inversa. Versioname
 - Gráficos reais em `AUTOMAÇÕES/AUTOMACAO_001/IMAGENS/`: distribuição de notas, funil e linha temporal, gerados a partir do ledger.
 - Pasta `ANALISE/` da Automação 001 (Fase 1 Diagnóstico) e `DASHBOARD.md` por automação.
 - Issues no GitHub para os erros E1, E2 e E3 e para o backlog P1.
-- Tag `v0.3.0` e release correspondente.
+- Tag `v0.3.0` e release: pendentes — as ferramentas disponíveis do GitHub só permitem ler tags/releases, não criá-las; `gh` não está autenticado nesta máquina e não há credencial git verificada para clonar. Criar pelo GitHub web ou com credencial git.
 - Conteúdo real mínimo em `PROJETOS/`, `CONECTORES/`, `MODELOS/`, `GUIAS/` e `PADRÕES/` (antes só READMEs vazios ou genéricos).
 
 ### Corrigido
