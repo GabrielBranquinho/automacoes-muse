@@ -66,7 +66,7 @@ Saídas reais da execução de 2026-12-05: ver "Teste automatizado — 2026-12-0
 `.github/workflows/validate.yml` (na raiz do repositório) roda em push e
 pull request que toquem `AUTOMAÇÕES/AUTOMACAO_001/**`, no Python 3.12:
 
-> Estado em 2026-12-05: o arquivo foi preparado e validado localmente (YAML válido), mas **não está no repositório** — a integração do GitHub usada para o push não tem permissão para criar arquivos em `.github/workflows/` (erro 403 nos dois métodos tentados). Para ativar, enviar o arquivo por git com uma credencial com permissão de workflow, ou ampliar a permissão da integração. Até lá, rodar as verificações localmente com os comandos acima.
+> Estado em 2026-12-05: o arquivo **está no repositório** desde 2026-12-05 (commit `c1cbbf4`, criado pelo GitHub web, após a integração do GitHub ter recusado a criação por erro 403). Atenção: o workflow commitado é uma **versão simplificada** — sem a etapa de verificação de existência dos arquivos obrigatórios e com paths de push mais amplos — e não o arquivo preparado em `~/workspace/automacoes-muse-fix/.github/workflows/validate.yml`. A tag `v0.3.0` foi publicada antes desse commit e não o inclui; decisão pendente sobre mover a tag ou criar v0.3.1.
 
 1. Verifica que os arquivos obrigatórios da 001 existem (os 6 `.md`, `config.yaml`, `requirements.txt`, `dados/vagas-avaliadas.md`, os 3 scripts e os 3 SVGs).
 2. Roda `python3 scripts/pontuacao.py --check` e `python3 scripts/gerar_dashboard.py --check` a partir de `AUTOMAÇÕES/AUTOMACAO_001/`.

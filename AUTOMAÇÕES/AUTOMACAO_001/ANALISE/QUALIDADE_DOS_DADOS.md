@@ -13,7 +13,7 @@
 | GitHub, AUTOMACAO_001 | README, FUNCIONAMENTO, IMPLEMENTAÇÃO, PROMPT, TESTES, LIMITAÇÕES, IMAGENS | Arquivos do commit d6eb1ab; TESTES.md confere com o ledger |
 | GitHub, CATÁLOGO / DASHBOARD / CHANGELOG | Arquivos na branch main | CATÁLOGO: 001 Implementada v1.0.0; CHANGELOG: 0.2.0 em 5/12; DASHBOARD: total 1, ativa 1 |
 | GitHub Issues | Lista de issues abertas | 0 issues abertas |
-| Agendamentos | indeed-vagas-triagem-6h, automacao01-consolidacao-diaria, indeed-validacao-revisao-1-semana | Os 3 existem e estão ativos/configurados (ver D6) |
+| Agendamentos | indeed-vagas-triagem-6h, automacao01-consolidacao-diaria, indeed-validacao-revisao-1-semana | Os 3 existem e estão ativos/configurados |
 
 ## Inventário documentado vs verificado — Automação 001
 
@@ -42,7 +42,10 @@
 ### D2 — Pré-monitoramento só existe no ledger (CORRIGIDO em 2026-12-05, impacto baixo)
 - Ledger tem 3 linhas pré-monitoramento (Savixx ~55, Flexpoli 74 preliminar,
   Cladtek 68 preliminar). Em 2026-12-05 as 3 foram registradas na aba VAGAS
-  (linhas 28–30), marcadas como pré-monitoramento, fora das 26.
+  (linhas 28–30), marcadas como pré-monitoramento, fora das 26. As linhas
+  28–30 estavam desalinhadas (coluna L, Risco, ausente; jk na coluna errada)
+  e foram realinhadas em 2026-12-05, com o jk na coluna R, verificado por
+  leitura de volta.
 - Consequência: "26 avaliadas" é o total das 3 checagens; o total de linhas do
   ledger e da aba VAGAS é 29. Qualquer contagem deve dizer qual dos dois totais usa.
 
@@ -50,8 +53,10 @@
 - 7 das 12 linhas da checagem de 5/12 às 08h32 estão no ledger como
   "sem jk capturado". Sem jk, a dedup é por título + empresa + local, mais fraca.
 - Em 2026-12-05 a aba VAGAS ganhou as colunas de jk, CV, motivo e decisão
-  (colunas R:U), preenchidas para as 29 linhas; as 7 linhas sem jk seguem
-  registradas como "sem jk capturado" — nenhum jk foi inventado.
+  (colunas R:U), preenchidas para as 29 linhas; a coluna R das linhas 28–30
+  (pré-monitoramento) ficou vazia até o realinhamento de 2026-12-05, que
+  colocou o jk na coluna R. As 7 linhas sem jk seguem registradas como
+  "sem jk capturado" — nenhum jk foi inventado.
 - Uma duplicata de anúncio foi contada 2 vezes: El Misti Hostels e V&D Serviços
   (mesma descrição, empresas diferentes no anúncio). O ledger sinaliza a duplicata,
   mas as duas linhas entram na contagem de 26.

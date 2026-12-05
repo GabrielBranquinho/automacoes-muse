@@ -8,11 +8,11 @@ Histórico de alterações do projeto, em ordem cronológica inversa. Versioname
 
 - Código real e executável da Automação 001 em `AUTOMAÇÕES/AUTOMACAO_001/scripts/`: pontuação 0–100 com os critérios da ficha, dedup por jk, leitura do ledger e geração do `DASHBOARD.md` a partir dos dados (`gerar_dashboard.py`), e gráficos em SVG (`gerar_graficos.py`). Testado de verdade; ver `TESTES.md`.
 - Configuração da Automação 001 em `config.yaml` (fonte, região, piso, corte, currículos) e `requirements.txt` (só biblioteca padrão Python 3.12).
-- Workflow de validação preparado em `.github/workflows/validate.yml`: valida os arquivos .md da 001 e roda os scripts em modo verificação. Pendente de push: a integração do GitHub não tem permissão para criar arquivos de workflow (erro 403); o arquivo está validado localmente e documentado em `AUTOMAÇÕES/AUTOMACAO_001/IMPLEMENTAÇÃO.md`.
+- Workflow de validação em `.github/workflows/validate.yml`: valida os arquivos .md da 001 e roda os scripts em modo verificação. Criado no repositório em 2026-12-05 (commit c1cbbf4, via GitHub web, após a integração do GitHub recusar a criação por erro 403). Versão simplificada, sem a etapa de verificação de existência dos arquivos obrigatórios; o arquivo preparado com essa etapa segue em `~/workspace/automacoes-muse-fix/.github/workflows/validate.yml`. Documentado em `AUTOMAÇÕES/AUTOMACAO_001/IMPLEMENTAÇÃO.md`.
 - Gráficos reais em `AUTOMAÇÕES/AUTOMACAO_001/IMAGENS/`: distribuição de notas, funil e linha temporal, gerados a partir do ledger.
 - Pasta `ANALISE/` da Automação 001 (Fase 1 Diagnóstico) e `DASHBOARD.md` por automação.
 - Issues no GitHub para os erros E1, E2 e E3 e para o backlog P1.
-- Tag `v0.3.0` e release: pendentes — as ferramentas disponíveis do GitHub só permitem ler tags/releases, não criá-las; `gh` não está autenticado nesta máquina e não há credencial git verificada para clonar. Criar pelo GitHub web ou com credencial git.
+- Tag `v0.3.0` e release: criadas em 2026-12-05 às 12h55 pelo GitHub web (release marcada como Latest). A tag aponta para o commit 2dfc2caa; o commit do workflow (c1cbbf4) ficou fora da tag — decisão pendente sobre mover a tag ou criar v0.3.1. O corpo da release ainda diz que o workflow está pendente, porque a release foi publicada antes dele.
 - Conteúdo real mínimo em `PROJETOS/`, `CONECTORES/`, `MODELOS/`, `GUIAS/` e `PADRÕES/` (antes só READMEs vazios ou genéricos).
 
 ### Corrigido

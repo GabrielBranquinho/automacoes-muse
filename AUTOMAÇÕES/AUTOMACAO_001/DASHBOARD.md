@@ -182,8 +182,8 @@ Regra: 32 minutos de navegador não equivalem a 32 minutos de trabalho humano ec
 ## 9. Divergências que afetam este dashboard
 
 - D1 (média) — Notion desatualizado: CORRIGIDO em 2026-12-05 — a tarefa SILIMED foi atualizada para Status "Em andamento", enviada, Etapa 1/3, verificado por leitura de volta.
-- D2 (baixa) — Pré-monitoramento só no ledger: CORRIGIDO em 2026-12-05 — as 3 linhas foram registradas na aba VAGAS (linhas 28–30), marcadas como pré-monitoramento. "26 avaliadas" = 3 checagens; total do ledger = 29.
-- D3 (alta) — Unicidade não comprovável: 7 de 12 linhas de 05/12 08h32 sem jk; aba VAGAS sem colunas de jk, CV, motivo ou decisão; duplicata El Misti/V&D contada 2 vezes. Vagas únicas entre 25 e um valor menor, sem prova.
+- D2 (baixa) — Pré-monitoramento só no ledger: CORRIGIDO em 2026-12-05 — as 3 linhas foram registradas na aba VAGAS (linhas 28–30), marcadas como pré-monitoramento. "26 avaliadas" = 3 checagens; total do ledger = 29. Em 2026-12-05 as linhas 28–30 foram realinhadas (a coluna L, Risco, estava ausente e o jk estava na coluna errada); jk agora na coluna R, verificado por leitura de volta.
+- D3 (alta) — Unicidade não comprovável: 7 de 12 linhas de 05/12 08h32 sem jk; a aba VAGAS tem as colunas de jk, CV, motivo e decisão (R:U) desde 2026-12-05, e as linhas 28–30 (pré-monitoramento) foram realinhadas em 2026-12-05 com o jk na coluna R; as 7 linhas sem jk seguem registradas como "sem jk capturado"; duplicata El Misti/V&D contada 2 vezes. Vagas únicas entre 25 e um valor menor, sem prova.
 - D4 (baixa) — Aba EXECUÇÕES com versão "rascunho": CORRIGIDO em 2026-12-05 — versão nas 3 execuções corrigida para 1.0.0, verificado por leitura de volta.
 
 Detalhes em `ANALISE/QUALIDADE_DOS_DADOS.md`.
