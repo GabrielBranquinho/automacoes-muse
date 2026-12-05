@@ -1,0 +1,16 @@
+# Automação 001 — Triagem agêntica de vagas industriais (Indeed)
+#
+# Dependências: NENHUMA dependência externa.
+# Todos os scripts em scripts/ usam SOMENTE a biblioteca padrão do
+# Python 3.12 (stdlib): argparse, re, sys, pathlib, collections, html.
+#
+# Este arquivo existe para documentar explicitamente essa decisão:
+# sem matplotlib, sem pandas, sem requests, sem nenhuma biblioteca
+# de terceiros. Os gráficos são gerados como SVG puro (ver
+# scripts/gerar_graficos.py) e o dashboard é regenerado a partir de
+# um template embutido em scripts/gerar_dashboard.py.
+#
+# Para rodar os scripts basta o Python 3.12 instalado:
+#   python3 scripts/pontuacao.py --check
+#   python3 scripts/gerar_dashboard.py --check
+#   python3 scripts/gerar_graficos.py

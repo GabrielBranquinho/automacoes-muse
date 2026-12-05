@@ -30,7 +30,7 @@
 | Candidaturas enviadas | 1 (SILIMED, 05/12, Sólides 962940, Etapa 1/3) | VERIFICADO |
 | Respostas de recrutadores | 0 | VERIFICADO |
 | Entrevistas | 0 | VERIFICADO |
-| Issues no GitHub | 0 criadas até a data de corte; 3 erros classificados em LIMITACOES_ANALITICAS.md (E1–E3) | VERIFICADO |
+| Issues no GitHub | 5 criadas em 2026-12-05 (E1 #1 aberta; E2 #2 e E3 #3 resolvidas; backlog #4 e #5 abertas) | VERIFICADO |
 | Cobertura | 4 buscas incompletas em 05/12 08h32; percentual NÃO VERIFICÁVEL (denominador não registrado) | PARCIAL |
 | Validação | 1 semana, até 12/12/2026; revisão 12/12, 9h | CONFIGURADO |
 
@@ -45,6 +45,8 @@ Semana de validação, 04–05/12/2026 (parcial, 2 dias). Funil em contagens, n�
 | Candidaturas enviadas | 1 | Ledger + confirmação Sólides |
 | Respostas de recrutadores | 0 | Gmail, até 05/12 08h32 |
 | Entrevistas (convite com data e hora) | 0 | Gmail |
+
+![Funil](IMAGENS/funil.svg)
 
 Gráfico sugerido (quando houver série suficiente): funil por semana — avaliadas → 80+ → enviadas → respostas → entrevistas. Com 1 envio, preferir esta tabela.
 
@@ -61,6 +63,8 @@ Decisão que apoia: se o volume de 80+ é suficiente ou se precisa expandir a fo
 
 Candidatura enviada fora das checagens: SILIMED, 2026-12-05, 09h05–09h37, pelo navegador (Sólides 962940), Etapa 1/3. Total de envios até a data de corte: 1.
 
+![Linha temporal](IMAGENS/linha-temporal.svg)
+
 Gráfico sugerido: linha por dia com duas séries — avaliadas e 80+. Com 2 dias, preferir esta tabela. Não afirmar causa para a variação de volume entre checagens (sem período de comparação).
 
 ## 3. Distribuição das notas finais
@@ -75,6 +79,8 @@ Contagem conferida nota por nota no ledger. Soma: 1 + 5 + 10 + 7 + 2 + 1 = 26.
 | 50–59 | 7 |
 | 40–49 | 2 |
 | 30–39 | 1 |
+
+![Distribuição das notas](IMAGENS/distribuicao-notas.svg)
 
 Gráfico sugerido: histograma / barras por faixa. Com 26 linhas, esta tabela já basta para a versão pública.
 
@@ -148,7 +154,7 @@ Gráfico sugerido: barras ordenadas / Pareto por motivo — somente após a tabu
 
 ## 7. Erros e confiabilidade — issues
 
-Decisão do Gabriel em 2026-12-05: issues — GitHub Issues. Até a data de corte, 0 Issues criadas no GitHub. Os 3 erros abaixo estão classificados em `ANALISE/LIMITACOES_ANALITICAS.md` (E1–E3); E1 é o próximo a virar Issue.
+Decisão do Gabriel em 2026-12-05: issues — GitHub Issues. Issues criadas em 2026-12-05 (v0.3.0): E1 #1 aberta; E2 #2 e E3 #3 resolvidas; backlog #4 (capturar jk) e #5 (Flexpoli/Cladtek) abertas. Os 3 erros abaixo estão classificados em `ANALISE/LIMITACOES_ANALITICAS.md` (E1–E3).
 
 | Erro | Tipo | Data | Estado | Impacto |
 |---|---|---|---|---|
@@ -175,10 +181,10 @@ Regra: 32 minutos de navegador não equivalem a 32 minutos de trabalho humano ec
 
 ## 9. Divergências que afetam este dashboard
 
-- D1 (média) — Notion desatualizado: a tarefa SILIMED ainda diz "candidatura NÃO enviada. Bloqueada no login do Indeed", Status "A fazer", última edição 2026-12-04T23:42, enquanto ledger e GitHub dizem ENVIADA em 05/12, Etapa 1/3. Ação: atualizar na consolidação diária de 05/12 às 20h04.
-- D2 (baixa) — Pré-monitoramento só no ledger: Savixx, Flexpoli e Cladtek não estão na aba VAGAS. "26 avaliadas" = 3 checagens; total do ledger = 29.
+- D1 (média) — Notion desatualizado: CORRIGIDO em 2026-12-05 — a tarefa SILIMED foi atualizada para Status "Em andamento", enviada, Etapa 1/3, verificado por leitura de volta.
+- D2 (baixa) — Pré-monitoramento só no ledger: CORRIGIDO em 2026-12-05 — as 3 linhas foram registradas na aba VAGAS (linhas 28–30), marcadas como pré-monitoramento. "26 avaliadas" = 3 checagens; total do ledger = 29.
 - D3 (alta) — Unicidade não comprovável: 7 de 12 linhas de 05/12 08h32 sem jk; aba VAGAS sem colunas de jk, CV, motivo ou decisão; duplicata El Misti/V&D contada 2 vezes. Vagas únicas entre 25 e um valor menor, sem prova.
-- D4 (baixa) — Aba EXECUÇÕES com versão "rascunho", contra Implementada v1.0.0 no GitHub.
+- D4 (baixa) — Aba EXECUÇÕES com versão "rascunho": CORRIGIDO em 2026-12-05 — versão nas 3 execuções corrigida para 1.0.0, verificado por leitura de volta.
 
 Detalhes em `ANALISE/QUALIDADE_DOS_DADOS.md`.
 

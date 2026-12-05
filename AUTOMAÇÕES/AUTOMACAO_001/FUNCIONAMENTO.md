@@ -17,7 +17,7 @@ A cada 6 horas, o agendamento `indeed-vagas-triagem-6h` verifica novos alertas d
 
 ## Classificação
 
-- **80–100:** candidatar-se automaticamente, com o currículo adequado, no máximo 3 por dia.
+- **80–100:** candidatar-se automaticamente, com o currículo adequado, sem limite diário (decisão de 5 de dezembro de 2026; antes, máximo 3 por dia).
 - **70–79:** somente registrar, sem candidatar.
 - **50–69:** somente registrar.
 - **0–49:** registrar como descartada, com motivo.

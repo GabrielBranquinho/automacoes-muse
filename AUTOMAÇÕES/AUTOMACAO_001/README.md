@@ -12,7 +12,7 @@
   - Fonte: somente Indeed, por enquanto. LinkedIn, Catho, InfoJobs e outros não estão incluídos. Decisão de 5 de dezembro de 2026: validar só o Indeed por 1 semana primeiro, até 12 de dezembro de 2026, antes de expandir.
   - Região: de Santa Cruz, Rio de Janeiro, até no máximo o Centro do Rio.
   - Salário: piso de R$ 1.621,00, salário mínimo nacional de 2026 (Decreto 12.797/2025). Salário informado abaixo do piso descarta a vaga. Salário não informado fica como "a verificar" e não descarta sozinho.
-  - Auto-candidatura: somente nota 80 ou mais, no máximo 3 por dia no início.
+  - Auto-candidatura: somente nota 80 ou mais, sem limite diário (limite de 3 por dia removido em 5 de dezembro de 2026).
   - Nota 70 a 79: somente registrar, sem candidatar.
   - Abaixo de 70: registrar como descartada, com motivo.
 - Ações executadas:
@@ -25,7 +25,7 @@
   7. Avisar no chat somente o que mudou e merece atenção: candidatura feita, mudança de etapa, aprovação ou convite para entrevista.
 - Variáveis:
   - `CORTE_AUTO_CANDIDATURA`: 80
-  - `LIMITE_CANDIDATURAS_DIA`: 3
+  - `LIMITE_CANDIDATURAS_DIA`: sem limite (removido em 5 de dezembro de 2026; antes, 3 por dia)
   - `PISO_SALARIAL`: R$ 1.621,00
   - `REGIAO`: Santa Cruz, RJ, até o Centro do Rio
   - `INTERVALO_VERIFICACAO`: 6 horas
@@ -70,5 +70,7 @@
   - 2026-12-04: monitoramento criado (a cada 6 horas, agendamento `indeed-vagas-triagem-6h`); termos de nível de entrada incluídos.
   - 2026-12-05: primeira candidatura enviada (SILIMED, nota 83, currículo A, etapa 1/3 na Sólides).
   - 2026-12-05: decisão de validar só o Indeed por 1 semana, até 12 de dezembro de 2026; atualização diária no GitHub, no Notion e no Drive; autonomia total concedida para atualização de repositório e arquivos.
+  - 2026-12-05: limite de 3 candidaturas por dia removido — nota 80+ inscreve, sem limite diário, até a contratação.
+  - 2026-12-05: código executável em `scripts/` (pontuação, dedup, geração do `DASHBOARD.md` e gráficos), `config.yaml` e workflow de validação em `.github/workflows/validate.yml` (v0.3.0).
 - Status: Implementada
 - Versão: 1.0.0

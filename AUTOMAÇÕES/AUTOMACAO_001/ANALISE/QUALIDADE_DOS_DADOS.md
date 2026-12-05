@@ -24,44 +24,47 @@
 | Candidatura SILIMED enviada 5/12 | VERIFICADO | Ledger + TESTES.md + confirmação Sólides "Candidatura efetuada com sucesso!" + Etapa 1/3 na área do candidato |
 | Consolidação diária às 20h | CONFIGURADO | Agendamento criado 5/12; primeira execução prevista 5/12 às 20h04 — ainda não executada em 11h15 |
 | Revisão de 1 semana em 12/12, 9h | CONFIGURADO | Agendamento runonce + evento na agenda |
-| Dashboard por automação (DASHBOARD.md na pasta 001) | PROPOSTO | Não existe no GitHub; está no plano combinado como Fase 1 |
-| GitHub Issues para erros | PROPOSTO | 0 issues; decisão do responsável pendente |
-| Medição de tempo por etapa | PROPOSTO | Só durações aproximadas na aba EXECUÇÕES |
+| Dashboard por automação (DASHBOARD.md na pasta 001) | EXECUTADO | Criado em 5/12 (commit 9a599e7); em v0.3.0 gerado por scripts/gerar_dashboard.py |
+| GitHub Issues para erros | EXECUTADO | Decisão do responsável em 5/12: GitHub Issues; Issues criadas em v0.3.0 |
+| Medição de tempo por etapa | EXECUTADO | Decisão do responsável em 5/12: medir já, desde agora; seção de tempos no DASHBOARD da 001 |
 | OpenTelemetry / SLO formal | PROPOSTO | Arquitetura do Perplexity, não verificada nos conectores |
 
 ## Mapa de divergências
 
-### D1 — Notion desatualizado sobre a SILIMED (VERIFICADO, impacto médio)
+### D1 — Notion desatualizado sobre a SILIMED (CORRIGIDO em 2026-12-05, impacto médio)
 - Notion, tarefa "Candidatar SILIMED", última edição 2026-12-04T23:42: Status "A fazer",
   texto "candidatura NÃO enviada. Bloqueada em 2026-12-04 no passo do login do Indeed".
 - Ledger e GitHub TESTES.md: ENVIADA em 2026-12-05, Sólides 962940, Etapa 1/3.
-- Causa provável: a tarefa foi criada na checagem das 20h32 e ninguém a atualizou
-  após o envio pelo navegador às 09h37. A consolidação diária das 20h ainda não rodou.
-- Ação: atualizar a tarefa na consolidação diária de 5/12 às 20h04. Se não for
-  atualizada nessa execução, vira issue de registro.
+- Correção: em 2026-12-05 a tarefa foi atualizada no Notion para Status "Em andamento",
+  título "enviada, Etapa 1/3", verificado por leitura de volta. Decisão do responsável
+  em 2026-12-05: deixar como Em andamento até a resposta do recrutador.
 
-### D2 — Pré-monitoramento só existe no ledger (VERIFICADO, impacto baixo)
+### D2 — Pré-monitoramento só existe no ledger (CORRIGIDO em 2026-12-05, impacto baixo)
 - Ledger tem 3 linhas pré-monitoramento (Savixx ~55, Flexpoli 74 preliminar,
-  Cladtek 68 preliminar). A aba VAGAS tem 26 linhas e não inclui essas 3.
+  Cladtek 68 preliminar). Em 2026-12-05 as 3 foram registradas na aba VAGAS
+  (linhas 28–30), marcadas como pré-monitoramento, fora das 26.
 - Consequência: "26 avaliadas" é o total das 3 checagens; o total de linhas do
-  ledger é 29. Qualquer contagem deve dizer qual dos dois totais usa.
+  ledger e da aba VAGAS é 29. Qualquer contagem deve dizer qual dos dois totais usa.
 
 ### D3 — Unicidade das 26 não comprovável (VERIFICADO, impacto alto para o público)
 - 7 das 12 linhas da checagem de 5/12 às 08h32 estão no ledger como
   "sem jk capturado". Sem jk, a dedup é por título + empresa + local, mais fraca.
-- A aba VAGAS não tem coluna de jk, CV, motivo nem decisão.
+- Em 2026-12-05 a aba VAGAS ganhou as colunas de jk, CV, motivo e decisão
+  (colunas R:U), preenchidas para as 29 linhas; as 7 linhas sem jk seguem
+  registradas como "sem jk capturado" — nenhum jk foi inventado.
 - Uma duplicata de anúncio foi contada 2 vezes: El Misti Hostels e V&D Serviços
   (mesma descrição, empresas diferentes no anúncio). O ledger sinaliza a duplicata,
   mas as duas linhas entram na contagem de 26.
 - Conclusão: afirmar "26 vagas avaliadas" é VERIFICADO como linhas avaliadas;
   afirmar "26 vagas únicas" é NÃO VERIFICÁVEL. O número único fica entre 25
   (descontando a duplicata sinalizada) e um valor menor, sem prova por falta de jk.
+  Só será resolvido capturando o jk do anúncio exato em checagens futuras.
 
-### D4 — Versão "rascunho" na aba EXECUÇÕES (VERIFICADO, impacto baixo)
-- A aba EXECUÇÕES marca "rascunho" na coluna de versão das 3 execuções.
-- O GitHub marca a automação como Implementada (v1.0.0) e o repositório como 0.2.0.
-- Causa provável: a coluna foi preenchida quando a ficha ainda era rascunho.
-- Ação: corrigir a versão nas próximas execuções para 1.0.0.
+### D4 — Versão "rascunho" na aba EXECUÇÕES (CORRIGIDO em 2026-12-05, impacto baixo)
+- A aba EXECUÇÕES marcava "rascunho" na coluna de versão das 3 execuções.
+- O GitHub marca a automação como Implementada (v1.0.0) e o repositório como 0.3.0.
+- Correção: em 2026-12-05 a versão nas 3 linhas foi corrigida para 1.0.0,
+  verificado por leitura de volta; nenhum "rascunho" restante na aba.
 
 ### D5 — "Sem Google Agenda" no GitHub (VERIFICADO, sem divergência)
 - LIMITAÇÕES.md diz que a automação não usa agenda. A data da revisão de 12/12

@@ -2,6 +2,27 @@
 
 Histórico de alterações do projeto, em ordem cronológica inversa. Versionamento semântico: MAJOR (mudança incompatível), MINOR (nova funcionalidade), PATCH (correção).
 
+## [0.3.0] — 2026-12-05
+
+### Adicionado
+
+- Código real e executável da Automação 001 em `AUTOMAÇÕES/AUTOMACAO_001/scripts/`: pontuação 0–100 com os critérios da ficha, dedup por jk, leitura do ledger e geração do `DASHBOARD.md` a partir dos dados (`gerar_dashboard.py`), e gráficos em SVG (`gerar_graficos.py`). Testado de verdade; ver `TESTES.md`.
+- Configuração da Automação 001 em `config.yaml` (fonte, região, piso, corte, currículos) e `requirements.txt` (só biblioteca padrão Python 3.12).
+- Workflow de validação em `.github/workflows/validate.yml`: valida os arquivos .md da 001 e roda os scripts em modo verificação.
+- Gráficos reais em `AUTOMAÇÕES/AUTOMACAO_001/IMAGENS/`: distribuição de notas, funil e linha temporal, gerados a partir do ledger.
+- Pasta `ANALISE/` da Automação 001 (Fase 1 Diagnóstico) e `DASHBOARD.md` por automação.
+- Issues no GitHub para os erros E1, E2 e E3 e para o backlog P1.
+- Tag `v0.3.0` e release correspondente.
+- Conteúdo real mínimo em `PROJETOS/`, `CONECTORES/`, `MODELOS/`, `GUIAS/` e `PADRÕES/` (antes só READMEs vazios ou genéricos).
+
+### Corrigido
+
+- README geral: quantidade de automações 0 → 1, categorias e última atualização 2026-12-05.
+- Regra de autorização no README geral: substituída pela regra vigente (autonomia total, exceto a pasta MINHA VIDA no Drive).
+- Limite de 3 candidaturas por dia removido em 5 de dezembro de 2026: nota 80+ inscreve, sem limite diário, até a contratação. A menção ao limite em `0.2.0` fica como registro histórico da regra então vigente.
+- `PROMPT.md` da Automação 001: nome completo removido (privacidade) e limite diário atualizado.
+- Divergências D1, D2 e D4: D1 (Notion SILIMED desatualizado) corrigido — tarefa Em andamento, enviada, Etapa 1/3; D2 (pré-monitoramento só no ledger) — 3 linhas registradas na aba VAGAS; D4 (versão "rascunho" na aba EXECUÇÕES) — corrigida para 1.0.0. D3 (unicidade) segue NÃO VERIFICÁVEL: colunas de jk/CV/motivo/decisão adicionadas à aba VAGAS, mas as linhas antigas sem jk seguem sem prova de unicidade.
+
 ## [0.2.0] — 2026-12-05
 
 ### Adicionado

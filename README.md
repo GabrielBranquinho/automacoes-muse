@@ -29,15 +29,17 @@ Pessoas interessadas em automação, desenvolvimento de software e documentaçã
 
 ## Automações
 
-Quantidade de automações: 0.
-Categorias: sem dados.
-Última atualização: 2026-12-03.
+Quantidade de automações: 1.
+Categorias: Automação agêntica: 1.
+Última atualização: 2026-12-05.
 
 ## Regras de autorização
 
-Nenhuma automação ou atualização é registrada sem autorização prévia e inequívoca do responsável pelo projeto, com a pergunta exata:
+Em 5 de dezembro de 2026 o responsável concedeu autonomia total para atualizar o repositório e qualquer outro arquivo, revogando a regra anterior de pedir autorização com a pergunta exata a cada alteração. Exceção: arquivos pessoais do Drive na pasta "Minha Vida" (MINHA VIDA) — não alterar, mover ou excluir sem autorização explícita. Mantidas as regras de nunca registrar senhas, tokens ou chaves e de não declarar executado, testado ou compatível o que não foi verificado. "PARAR TUDO" suspende execuções e agendamentos. Falha crítica ou incidente de segurança continua com aviso imediato.
 
-> "Posso adicionar essa automação/atualização no seu repositório "Automações Muse"?"
+## Código e execução
+
+Cada automação tem código real e executável na sua pasta (por exemplo, `AUTOMAÇÕES/AUTOMACAO_001/scripts/`), arquivo de configuração (`config.yaml`) e, quando aplicável, workflow de validação em `.github/workflows/`. Nenhuma integração com API é afirmada sem existir: a Automação 001 usa agendamento, Gmail, Indeed, Planilhas e Notion, sem API própria do Indeed.
 
 ## Licença
 

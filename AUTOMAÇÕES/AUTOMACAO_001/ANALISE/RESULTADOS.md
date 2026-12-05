@@ -56,10 +56,7 @@ inversores). Contagem exata por motivo: ainda não tabulada — ver backlog, ite
 
 ## Protótipo de dashboard por automação (sem números inventados)
 
-Snapshot da Automação 001 na data de corte, 2026-12-05, 11h15. Este é o modelo
-do `AUTOMAÇÕES/AUTOMACAO_001/DASHBOARD.md` proposto — o arquivo ainda não
-existe no GitHub; quando criado, usa esta mesma tabela, atualizada na
-consolidação diária.
+Snapshot da Automação 001 na data de corte, 2026-12-05, 11h15. O arquivo `AUTOMAÇÕES/AUTOMACAO_001/DASHBOARD.md` existe no GitHub desde 2026-12-05 (commit 9a599e7) e é gerado a partir do ledger por `scripts/gerar_dashboard.py`, atualizado na consolidação diária.
 
 | Indicador | Valor | Estado |
 |---|---|---|

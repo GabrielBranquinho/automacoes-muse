@@ -47,3 +47,60 @@ Nenhuma encontrada até a checagem de 2026-12-05 08:32. Nenhuma candidatura havi
 - Validação de 1 semana, até 12 de dezembro de 2026, com revisão agendada para 12 de dezembro de 2026, às 9h.
 - Leitura completa dos anúncios exatos de Flexpoli e Cladtek no Indeed.
 - Cobertura completa das buscas: na checagem de 2026-12-05 08:32, em 4 buscas (eletromecânico, desenhista, trainee, auxiliar de produção industrial) somente a primeira vaga foi lida; os demais resultados seguem pendentes de verificação.
+
+## Teste automatizado — 2026-12-05
+
+Código real da automação criado em 2026-12-05 (Python 3.12.3, somente
+biblioteca padrão, sem dependências externas — ver `requirements.txt`).
+Comandos executados a partir de `AUTOMAÇÕES/AUTOMACAO_001/`, com as
+saídas reais:
+
+```
+$ python3 scripts/pontuacao.py --check
+AVISO dedup: par(es) com conteúdo idêntico e jk diferente (duplicata contada 2 vezes): ['El Misti Hostels / V&D Servicos de marketing e turismo ltda']
+AVISO dedup: 7 linha(s) sem jk — unicidade NÃO VERIFICÁVEL (D3).
+Ledger: /home/hatch/workspace/automacoes-muse-fix/AUTOMAÇÕES/AUTOMACAO_001/dados/vagas-avaliadas.md
+Checagens: 3 (9, 5, 12)
+Total nas checagens: 26
+Pré-monitoramento: 3 linhas
+Notas 80+: 1 | 70-79: 5 | descartadas: 20
+Enviadas: 1 | Respostas: 0 | Entrevistas: 0
+Distribuição: 80-89:1, 70-79:5, 60-69:10, 50-59:7, 40-49:2, 30-39:1
+OK: ledger confere com os valores esperados.
+```
+
+```
+$ python3 scripts/gerar_dashboard.py --check
+AVISO dedup: par(es) com conteúdo idêntico e jk diferente (duplicata contada 2 vezes): ['El Misti Hostels / V&D Servicos de marketing e turismo ltda']
+AVISO dedup: 7 linha(s) sem jk — unicidade NÃO VERIFICÁVEL (D3).
+OK: dashboard confere — 26 avaliadas, 1 nota(s) 80+, 5 nota(s) 70-79, 1 enviada(s), 0 resposta(s).
+Modo --check: nada foi escrito.
+```
+
+```
+$ python3 scripts/gerar_dashboard.py
+OK: dashboard confere — 26 avaliadas, 1 nota(s) 80+, 5 nota(s) 70-79, 1 enviada(s), 0 resposta(s).
+Escrito: /home/hatch/workspace/automacoes-muse-fix/AUTOMAÇÕES/AUTOMACAO_001/DASHBOARD.md (12158 caracteres)
+```
+
+```
+$ python3 scripts/gerar_graficos.py
+Distribuição: {'80-89': 1, '70-79': 5, '60-69': 10, '50-59': 7, '40-49': 2, '30-39': 1}
+Funil: 26 avaliadas -> 1 nota(s) 80+ -> 1 enviada(s) -> 0 resposta(s) -> 0 entrevista(s)
+Por checagem: 2026-12-04 20h32: 9, 2026-12-05 02h32: 5, 2026-12-05 08h32: 12
+Escrito: .../IMAGENS/distribuicao-notas.svg (2945 caracteres)
+Escrito: .../IMAGENS/funil.svg (1666 caracteres)
+Escrito: .../IMAGENS/linha-temporal.svg (2223 caracteres)
+```
+
+Verificações após a regeneração:
+
+- `DASHBOARD.md` regenerado é byte-idêntico ao anterior (`diff` sem saída): 26 avaliadas, 1 nota 80+, 5 notas 70–79, 0 respostas, distribuição 1/5/10/7/2/1. Nenhum número mudou.
+- Os 3 SVGs foram validados como XML (`xml.etree.ElementTree`) e os valores conferidos: distribuição 1, 5, 10, 7, 2, 1; funil 26, 1, 1, 0, 0; linha temporal 9, 5, 12.
+- Workflow `.github/workflows/validate.yml` validado com `yaml.safe_load` (YAML válido) e com conferência estrutural das chaves e dos passos.
+- O `--check` falha (exit 1) se qualquer número do ledger divergir dos valores esperados ou se o dashboard gerado diferir do commitado — número errado não é publicado.
+- Privacidade: antes de copiar o ledger para `dados/vagas-avaliadas.md`, foi verificado que ele não contém nome completo, telefone, CPF, data de nascimento, endereço completo nem currículos em PDF (só o primeiro nome "Gabriel"). Cópia byte-idêntica ao ledger de origem.
+
+## Atualização do template — 2026-12-05 (v0.3.0)
+
+Após a criação das Issues #1–#5, o template em `scripts/gerar_dashboard.py` foi atualizado: linha de Issues no snapshot, seção 7, referências aos gráficos em `IMAGENS/` e divergências D1, D2 e D4 marcadas como corrigidas. O script recusou escrever enquanto o gerado diferia do commitado (regra de segurança) e, após conferir que a única diferença era o texto do template, o dashboard foi regenerado com os números verificados: `gerar_dashboard.py --check` passa (26 avaliadas, 1 nota 80+, 5 notas 70–79, 1 enviada, 0 respostas; DASHBOARD.md com 12.372 caracteres).

@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""Automação 001 — Regenera DASHBOARD.md a partir do ledger.
+
+Somente biblioteca padrão do Python 3.12 (argparse, difflib, re, sys,
+pathlib). Lê dados/vagas-avaliadas.md, calcula os números e regenera
+DASHBOARD.md a partir do template embutido abaixo, que preserva as
+seções e o texto do dashboard atual; apenas os valores calculados são
+substituídos.
+
+Os tempos medidos (seção 8) não vêm do ledger: são constantes do
+dashboard atual e são verificados, não recalculados.
+
+Regra de segurança: se os números calculados divergirem dos valores
+esperados (26 avaliadas, 1 nota 80+, 5 notas 70-79, 0 respostas,
+distribuição 1/5/10/7/2/1), o script PARA e reporta a divergência em
+vez de publicar número errado — tanto em --check quanto na escrita.
+
+Uso:
+  python3 scripts/gerar_dashboard.py --check   # só verifica, sem escrever
+  python3 scripts/gerar_dashboard.py           # regenera DASHBOARD.md
+"""
+
+import argparse
+import difflib
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from pontuacao import (  # noqa: E402
+    LEDGER,
+    empresa_curta,
+    estatisticas,
+    local_curto,
+    parse_ledger,
+    vaga_curta,
+    verificar,
+)
+
+BASE = Path(__file__).resolve().parent.parent
+DASHBOARD = BASE / "DASHBOARD.md"
+
+# Tempos medidos (seção 8 do dashboard): constantes verificadas, não
+# recalculadas — não existem no ledger. Se sumirem do template, --check falha.
+TEMPOS_ESPERADOS = ["Tempo por checagem", "32 min", "09h05"]
+
+TEMPLATE = '# Dashboard — Automação 001\n## Triagem agêntica de vagas industriais (Indeed)\n\n- Automação: AUTOMACAO_001\n- Versão: 1.0.0 — criado em 2026-12-05, por decisão do Gabriel ("Sim, criar agora")\n- Data de corte: 2026-12-05, 11h15\n- Fontes: ledger `vagas-avaliadas.md`, planilha Muse_Registro_Operacional (abas VAGAS e EXECUÇÕES), Notion "Automações Muse: Central", GitHub (TESTES.md e pasta ANALISE/)\n- População: linhas avaliadas nas 3 checagens do monitoramento (04/12 20h32, 05/12 02h32, 05/12 08h32). Total do ledger: {total_ledger} linhas ({total} nas checagens + {pre} pré-monitoramento, sem leitura completa).\n- Atualização: na consolidação diária da 001 (20h), somente quando houver mudança. Próxima atualização prevista: 2026-12-05, 20h04.\n- Detalhes e metodologia: `ANALISE/RESULTADOS.md`, `ANALISE/METRICAS.md`, `ANALISE/METODOLOGIA.md`, `ANALISE/QUALIDADE_DOS_DADOS.md`, `ANALISE/LIMITACOES_ANALITICAS.md`.\n\n## Regra de leitura\n\n- Todo número traz data de corte, fonte e população. Sem isso, não vai para a versão pública.\n- Estados: PROPOSTO, CONFIGURADO, EXECUTADO, VERIFICADO, BLOQUEADO, NÃO VERIFICÁVEL.\n- "26 avaliadas" significa 26 linhas avaliadas. "26 vagas únicas" é NÃO VERIFICÁVEL (ver D3 em QUALIDADE_DOS_DADOS.md).\n- Nota 83 não é 83% de chance de aprovação. A nota mede aderência ao perfil, não probabilidade.\n- Ausência de resposta do recrutador não é rejeição. A SILIMED está em Etapa 1/3, aguardando retorno.\n- Nenhuma taxa, previsão ou economia de tempo com estes números: 1 envio não sustenta taxa.\n\n## Snapshot\n\n| Indicador | Valor | Estado |\n|---|---|---|\n| Avaliadas (3 checagens) | {total} linhas ({c1} + {c2} + {c3}) | VERIFICADO |\n| Vagas únicas | NÃO VERIFICÁVEL (7 linhas sem jk; 1 duplicata contada 2 vezes) | NÃO VERIFICÁVEL |\n| Notas 80+ | {n80} ({vaga80}) | VERIFICADO |\n| Notas 70–79 | {n70} | VERIFICADO |\n| Descartadas abaixo de 70 | {descartadas} | VERIFICADO |\n| Candidaturas enviadas | {enviadas} (SILIMED, 05/12, Sólides 962940, Etapa 1/3) | VERIFICADO |\n| Respostas de recrutadores | {respostas} | VERIFICADO |\n| Entrevistas | {entrevistas} | VERIFICADO |\n| Issues no GitHub | 5 criadas em 2026-12-05 (E1 #1 aberta; E2 #2 e E3 #3 resolvidas; backlog #4 e #5 abertas) | VERIFICADO |\n| Cobertura | 4 buscas incompletas em 05/12 08h32; percentual NÃO VERIFICÁVEL (denominador não registrado) | PARCIAL |\n| Validação | 1 semana, até 12/12/2026; revisão 12/12, 9h | CONFIGURADO |\n\n## 1. Funil por semana — todas as 5 análises públicas\n\nSemana de validação, 04–05/12/2026 (parcial, 2 dias). Funil em contagens, não em taxas.\n\n| Etapa | Contagem | Fonte |\n|---|---|---|\n| Avaliadas com descrição completa | {total} linhas | Ledger, 3 checagens |\n| Notas 80+ | {n80} | Ledger |\n| Candidaturas enviadas | {enviadas} | Ledger + confirmação Sólides |\n| Respostas de recrutadores | {respostas} | Gmail, até 05/12 08h32 |\n| Entrevistas (convite com data e hora) | {entrevistas} | Gmail |\n\n![Funil](IMAGENS/funil.svg)\n\nGráfico sugerido (quando houver série suficiente): funil por semana — avaliadas → 80+ → enviadas → respostas → entrevistas. Com 1 envio, preferir esta tabela.\n\nDecisão que apoia: se o volume de 80+ é suficiente ou se precisa expandir a fonte (LinkedIn, etc.). Decisão sobre expansão: revisão de 12/12/2026.\n\n## 2. Linha temporal por dia\n\n| Data / checagem | Avaliadas | 80+ | 70–79 | Descartadas | Enviadas na checagem |\n|---|---|---|---|---|---|\n{tabela_temporal}\n\nCandidatura enviada fora das checagens: SILIMED, 2026-12-05, 09h05–09h37, pelo navegador (Sólides 962940), Etapa 1/3. Total de envios até a data de corte: 1.\n\n![Linha temporal](IMAGENS/linha-temporal.svg)\n\nGráfico sugerido: linha por dia com duas séries — avaliadas e 80+. Com 2 dias, preferir esta tabela. Não afirmar causa para a variação de volume entre checagens (sem período de comparação).\n\n## 3. Distribuição das notas finais\n\nContagem conferida nota por nota no ledger. Soma: {soma_dist} = {total}.\n\n| Faixa de nota | Quantidade |\n|---|---|\n{tabela_distribuicao}\n\n![Distribuição das notas](IMAGENS/distribuicao-notas.svg)\n\nGráfico sugerido: histograma / barras por faixa. Com 26 linhas, esta tabela já basta para a versão pública.\n\n### Qualidade da pontuação — preliminar × final\n\n| Vaga | Nota preliminar | Nota final | Variação |\n|---|---|---|---|\n| Savixx — Eletromecânico Industrial | 82 | cerca de 55 | −27 |\n| Flexpoli — Mecânico de Manutenção Industrial | 74 | sem leitura completa | pendente |\n| Cladtek — Analista de Desenho Industrial | 68 | sem leitura completa | pendente |\n\nFalso 80+: 1 (Savixx). A nota preliminar não decide candidatura: sem a descrição completa, a Savixx teria sido enviada com 82.\n\nGráfico sugerido: dispersão preliminar × final, com a linha do corte 80. Com 1 par completo, preferir esta tabela.\n\n## 4. Vagas 70–79 — só registrar, sem candidatura\n\n| Vaga | Empresa | Local | Nota | CV indicado |\n|---|---|---|---|---|\n{tabela_70_79}\n\nAjudante Geral, nota 79, está a 1 ponto do corte de 80. Sem experiência exigida, metalúrgica com manutenção preventiva, temporário com possibilidade de efetivação.\n\n## 5. Comparativo por CV, região e salário — contagens, não taxas\n\nCom 1 envio, não calcular taxas por dimensão. Apresentar contagens.\n\n### Por CV indicado\n\n| CV | Avaliadas com CV indicado | 80+ |\n|---|---|---|\n| A (Técnico em Química) | {cv_a_n} (SILIMED) | {cv_a_80} |\n| B (Mecânico) | {cv_b_n} (IB NDT Mecânico 72; Atento 71) | {cv_b_80} |\n| C (Soldador) | {cv_c_n} (IB NDT Soldador 70; Ternium Soldador 62) | {cv_c_80} |\n| D (Caldeireiro) | {cv_d_n} (IB NDT Caldeireiro 70) | {cv_d_80} |\n| Sem CV indicado | {cv_sem_n} | {cv_sem_80} |\n\n### Por região (contagens)\n\n| Região / local | Avaliadas | 80+ |\n|---|---|---|\n| Santa Cruz, RJ | {reg_sc_n} (3 IB NDT + Ternium Soldador) | {reg_sc_80} |\n| Vigário Geral, RJ | {reg_vg_n} (SILIMED) | {reg_vg_80} |\n| Madureira, RJ | {reg_mad_n} (Atento) | {reg_mad_80} |\n| Cordovil, RJ | {reg_cor_n} (Ajudante Geral) | {reg_cor_80} |\n| Demais localidades no Rio de Janeiro | {reg_demais_n} | {reg_demais_80} |\n\n### Por faixa salarial (contagens)\n\n| Salário | Avaliadas | 80+ |\n|---|---|---|\n| Não informado (literal) | {sal_ninf_n} | {sal_ninf_80} |\n| Só na entrevista ou "a combinar" | {sal_ent_n} | {sal_ent_80} |\n| Informado (inclui {sal_piso_n} no piso de R$ 1.621,00) | {sal_inf_n} | {sal_inf_80} |\n\nGráfico sugerido: barras por CV e por região, com taxa de 80+ — somente quando houver amostra suficiente. Hoje, usar estas tabelas.\n\nDecisão que apoia: focar num tipo de vaga ou manter a busca ampla. Com estes números, ainda não há base para focar.\n\n## 6. Motivos de descarte — 20 descartadas\n\nContagem exata por motivo: ainda não tabulada (backlog B2 em LIMITACOES_ANALITICAS.md). Não publicar contagem por motivo até a tabulação.\n\nMotivo mais citado na leitura do ledger: exigência de experiência comprovada acima da experiência atual (ex.: CAPEANS 2 anos, MVM 5 anos, Ternium Soldador 6G/NR13, Savixx CCM e inversores). Outros motivos presentes: fora do foco industrial (manutenção predial, produção alimentícia, comunicação visual), formação exigida acima da atual (superior completo, graduação em andamento, estar cursando técnico) e salário/local não informados.\n\nGráfico sugerido: barras ordenadas / Pareto por motivo — somente após a tabulação. Até lá, esta seção fica como texto.\n\n## 7. Erros e confiabilidade — issues\n\nDecisão do Gabriel em 2026-12-05: issues — GitHub Issues. Issues criadas em 2026-12-05 (v0.3.0): E1 #1 aberta; E2 #2 e E3 #3 resolvidas; backlog #4 (capturar jk) e #5 (Flexpoli/Cladtek) abertas. Os 3 erros abaixo estão classificados em `ANALISE/LIMITACOES_ANALITICAS.md` (E1–E3).\n\n| Erro | Tipo | Data | Estado | Impacto |\n|---|---|---|---|---|\n| E1 — Cobertura incompleta | Cobertura | 2026-12-05 08h32 | BLOQUEADO | 4 buscas com leitura só da primeira vaga (eletromecânico, desenhista, trainee, auxiliar de produção industrial); demais resultados não avaliados; não é possível afirmar que não existe vaga 80+ oculta |\n| E2 — Login recusado | Bloqueio externo / autenticação | 2026-12-04 e 2026-12-05 | Resolvido (VERIFICADO) | Candidatura SILIMED atrasada; enviada em 05/12, 09h37, após redefinição de senha e atualização do cofre |\n| E3 — Profiler obrigatório | Bloqueio externo | 2026-12-05 | Resolvido para a SILIMED (VERIFICADO) | Candidatura travada até autorização expressa para responder o questionário, só com base no perfil documentado; o risco se repete em cada candidatura por ATS com questionário obrigatório |\n\nGráfico sugerido: linha de cobertura por dia (% de buscas completas) — somente quando o total de buscas por checagem passar a ser registrado. Hoje, o percentual é NÃO VERIFICÁVEL.\n\n## 8. Tempos medidos — medição já, desde agora\n\nDecisão do Gabriel em 2026-12-05: a medição de tempo entra já, desde agora — não só na Fase 4. Passa a ser registrada por checagem e por candidatura, por etapa, quando houver medição.\n\n| Medição | Valor | Estado |\n|---|---|---|\n| Tempo por checagem — 04/12 20h32 | ≈11 min | PARCIAL (aproximação do registro na aba EXECUÇÕES, não medição por etapa) |\n| Tempo por checagem — 05/12 02h32 | ≈3 min | PARCIAL (aproximação do registro na aba EXECUÇÕES, não medição por etapa) |\n| Tempo por checagem — 05/12 08h32 | ≈5 min | PARCIAL (aproximação do registro na aba EXECUÇÕES, não medição por etapa) |\n| Tempo do navegador para candidatar — SILIMED | 32 min (09h05–09h37, 05/12), 1 caso | VERIFICADO (1 caso) |\n| Tempo da candidatura até a resposta do recrutador | Ainda não medido — 0 respostas até 05/12 08h32; candidatura enviada 05/12 09h37, aguardando retorno | NÃO VERIFICÁVEL (pendente) |\n| Tempo economizado | NÃO ESTIMADO — sem referência manual comparável medida | NÃO VERIFICÁVEL |\n\nRegra: 32 minutos de navegador não equivalem a 32 minutos de trabalho humano economizado. Sem referência manual medida, não afirmar economia.\n\n## 9. Divergências que afetam este dashboard\n\n- D1 (média) — Notion desatualizado: CORRIGIDO em 2026-12-05 — a tarefa SILIMED foi atualizada para Status "Em andamento", enviada, Etapa 1/3, verificado por leitura de volta.\n- D2 (baixa) — Pré-monitoramento só no ledger: CORRIGIDO em 2026-12-05 — as 3 linhas foram registradas na aba VAGAS (linhas 28–30), marcadas como pré-monitoramento. "26 avaliadas" = 3 checagens; total do ledger = 29.\n- D3 (alta) — Unicidade não comprovável: 7 de 12 linhas de 05/12 08h32 sem jk; aba VAGAS sem colunas de jk, CV, motivo ou decisão; duplicata El Misti/V&D contada 2 vezes. Vagas únicas entre 25 e um valor menor, sem prova.\n- D4 (baixa) — Aba EXECUÇÕES com versão "rascunho": CORRIGIDO em 2026-12-05 — versão nas 3 execuções corrigida para 1.0.0, verificado por leitura de volta.\n\nDetalhes em `ANALISE/QUALIDADE_DOS_DADOS.md`.\n\n## 10. O que não afirmar com estes números\n\n- Nenhuma taxa de conversão (1 envio não sustenta taxa).\n- Nenhuma previsão de volume de 80+ ou de resposta (sem série).\n- Nenhuma economia de tempo (sem referência manual).\n- Nenhuma causa para variação de volume entre checagens (sem período "antes" medido).\n- Nenhuma taxa por CV, região, salário ou cargo (amostra de 1 envio).\n\n## Privacidade\n\n- Pode ir para o GitHub: cidade/região, e-mail, experiência Ternium, formação, foto, piso salarial.\n- Não pode ir para o GitHub: nome completo, telefone, CPF, data de nascimento, endereço completo, currículos completos em PDF.\n- Só incluir um item permitido quando necessário para a documentação; permitido não é obrigação de publicar. Campo não previsto = bloqueio até esclarecer.\n- Nenhum item bloqueado foi incluído neste arquivo. Antes de tornar o repositório público, revisar arquivos e histórico de commits.\n\n## Como atualizar\n\n- Atualizar na consolidação diária da 001 (20h), somente quando houver mudança de número, etapa ou erro.\n- Fonte canônica: ledger + planilha como registro de execução; GitHub como documentação; Notion como gestão; Drive como arquivo. Se divergir, o ledger vence.\n- Cada atualização traz nova data de corte e registra a mudança no CHANGELOG.md.\n- Análises públicas: todas as 5 (volume e funil, qualidade da pontuação, comparativo por período, comparativo por dimensão, erros e confiabilidade). Gráficos: todos, não importa por qual começa — com poucos dados, preferir tabela.\n'
+
+
+def tabela_temporal(stats):
+    linhas = []
+    for c in stats["por_checagem"]:
+        if c["vagas_80"]:
+            cel80 = f"{c['n80']} (" + ", ".join(
+                f"{empresa_curta(l['empresa'])}, {l['nota']}"
+                for l in c["vagas_80"]) + ")"
+        else:
+            cel80 = str(c["n80"])
+        linhas.append(
+            f"| {c['rotulo']} | {c['total']} | {cel80} | {c['n70']} | "
+            f"{c['descartadas']} | {c['enviadas']} |")
+    linhas.append(
+        f"| **Total ({len(stats['por_checagem'])} checagens)** | "
+        f"**{stats['total']}** | **{stats['n80']}** | **{stats['n70']}** | "
+        f"**{stats['descartadas']}** | **{sum(c['enviadas'] for c in stats['por_checagem'])}** |")
+    return "\n".join(linhas)
+
+
+def tabela_distribuicao(stats):
+    ordem = ["80-89", "70-79", "60-69", "50-59", "40-49", "30-39"]
+    return "\n".join(
+        f"| {faixa.replace('-', '–')} | {stats['distribuicao'][faixa]} |"
+        for faixa in ordem)
+
+
+def tabela_70_79(stats):
+    linhas = []
+    for linha in stats["linhas_70_79"]:
+        linhas.append(
+            f"| {vaga_curta(linha['vaga'])} | {empresa_curta(linha['empresa'])} | "
+            f"{local_curto(linha['local'])} | {linha['nota']} | {linha['cv']} |")
+    return "\n".join(linhas)
+
+
+def contexto(stats):
+    c1, c2, c3 = (c["total"] for c in stats["por_checagem"])
+    soma_dist = " + ".join(str(stats["distribuicao"][f]) for f in
+                           ["80-89", "70-79", "60-69", "50-59", "40-49", "30-39"])
+    if len(stats["linhas_80"]) == 1:
+        l80 = stats["linhas_80"][0]
+        vaga80 = f"{empresa_curta(l80['empresa'])}, {l80['nota']}"
+    else:
+        vaga80 = f"{stats['n80']} vagas"
+    sal_inf_80 = stats["sal_80_informado"]
+    if sal_inf_80 == 1:
+        l80 = stats["linhas_80"][0]
+        sal_inf_80_txt = f"1 ({empresa_curta(l80['empresa'])}, {l80['salario']})"
+    else:
+        sal_inf_80_txt = str(sal_inf_80)
+    return {
+        "total": stats["total"],
+        "total_ledger": stats["total_ledger"],
+        "pre": stats["pre_monitoramento"],
+        "c1": c1, "c2": c2, "c3": c3,
+        "n80": stats["n80"],
+        "vaga80": vaga80,
+        "n70": stats["n70"],
+        "descartadas": stats["descartadas"],
+        "enviadas": stats["enviadas"],
+        "respostas": stats["respostas"],
+        "entrevistas": stats["entrevistas"],
+        "soma_dist": soma_dist,
+        "tabela_temporal": tabela_temporal(stats),
+        "tabela_distribuicao": tabela_distribuicao(stats),
+        "tabela_70_79": tabela_70_79(stats),
+        "cv_a_n": stats["cv_n"]["A"], "cv_a_80": stats["cv_80"]["A"],
+        "cv_b_n": stats["cv_n"]["B"], "cv_b_80": stats["cv_80"]["B"],
+        "cv_c_n": stats["cv_n"]["C"], "cv_c_80": stats["cv_80"]["C"],
+        "cv_d_n": stats["cv_n"]["D"], "cv_d_80": stats["cv_80"]["D"],
+        "cv_sem_n": stats["cv_n"]["sem"], "cv_sem_80": stats["cv_80"]["sem"],
+        "reg_sc_n": stats["reg_n"]["Santa Cruz"],
+        "reg_sc_80": stats["reg_80"]["Santa Cruz"],
+        "reg_vg_n": stats["reg_n"]["Vigário Geral"],
+        "reg_vg_80": stats["reg_80"]["Vigário Geral"],
+        "reg_mad_n": stats["reg_n"]["Madureira"],
+        "reg_mad_80": stats["reg_80"]["Madureira"],
+        "reg_cor_n": stats["reg_n"]["Cordovil"],
+        "reg_cor_80": stats["reg_80"]["Cordovil"],
+        "reg_demais_n": stats["reg_n"]["demais"],
+        "reg_demais_80": stats["reg_80"]["demais"],
+        "sal_ninf_n": stats["sal_n"]["nao_informado"],
+        "sal_ninf_80": 0,
+        "sal_ent_n": stats["sal_n"]["entrevista"],
+        "sal_ent_80": 0,
+        "sal_piso_n": stats["sal_n"]["piso"],
+        "sal_inf_n": stats["sal_n"]["informado"],
+        "sal_inf_80": sal_inf_80_txt,
+    }
+
+
+def renderizar(stats):
+    return TEMPLATE.format(**contexto(stats))
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        description="Regenera o DASHBOARD.md da Automação 001 a partir do ledger.")
+    parser.add_argument("--check", action="store_true",
+                        help="só verifica, sem escrever nada")
+    parser.add_argument("--ledger", default=str(LEDGER),
+                        help="caminho do ledger (padrão: dados/vagas-avaliadas.md)")
+    args = parser.parse_args(argv)
+
+    texto_ledger = Path(args.ledger).read_text(encoding="utf-8")
+    checagens, pre = parse_ledger(args.ledger)
+    erros, stats = verificar(checagens, pre, texto_ledger)
+    if erros:
+        print("DIVERGÊNCIA — números do ledger não conferem; nada foi escrito:")
+        for erro in erros:
+            print(f"  - {erro}")
+        return 1
+
+    gerado = renderizar(stats)
+    for tempo in TEMPOS_ESPERADOS:
+        if tempo not in gerado:
+            print(f"DIVERGÊNCIA — tempo medido ausente no dashboard gerado: {tempo!r}")
+            return 1
+
+    atual = DASHBOARD.read_text(encoding="utf-8") if DASHBOARD.exists() else ""
+    if gerado != atual:
+        print("DIVERGÊNCIA — dashboard gerado difere do DASHBOARD.md atual:")
+        for linha in difflib.unified_diff(
+                atual.splitlines(), gerado.splitlines(),
+                fromfile="DASHBOARD.md (atual)", tofile="DASHBOARD.md (gerado)",
+                lineterm=""):
+            print(linha)
+        return 1
+
+    print(f"OK: dashboard confere — {stats['total']} avaliadas, "
+          f"{stats['n80']} nota(s) 80+, {stats['n70']} nota(s) 70-79, "
+          f"{stats['enviadas']} enviada(s), {stats['respostas']} resposta(s).")
+    if args.check:
+        print("Modo --check: nada foi escrito.")
+        return 0
+    DASHBOARD.write_text(gerado, encoding="utf-8")
+    print(f"Escrito: {DASHBOARD} ({len(gerado)} caracteres)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

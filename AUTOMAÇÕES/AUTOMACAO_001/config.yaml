@@ -1,0 +1,75 @@
+# Automação 001 — Triagem agêntica de vagas industriais (Indeed)
+# Fonte da verdade operacional: dados/vagas-avaliadas.md (ledger de dedup).
+# Nenhum dado bloqueado pode entrar neste arquivo (nome completo, telefone,
+# CPF, data de nascimento, endereço completo, currículos em PDF).
+
+fonte:
+  nome: indeed
+  fontes_permitidas:
+    - indeed
+  fontes_ignoradas:
+    - infojobs
+    - linkedin
+    - catho
+    - empregos.com.br
+
+regiao:
+  origem: Santa Cruz, Rio de Janeiro, RJ
+  limite: Centro do Rio de Janeiro, RJ
+  descricao: de Santa Cruz até no máximo o Centro do Rio
+
+salario:
+  piso: 1621.00
+  moeda: BRL
+  referencia: salário mínimo nacional de 2026 (Decreto 12.797/2025)
+
+pontuacao:
+  tetos:
+    funcao: 30
+    experiencia: 20
+    local: 15
+    salario: 15
+    formacao: 10
+    risco: 10
+  corte_candidatura: 80
+  faixa_registrar: 70
+  # 80+ candidatar; 70-79 só registrar; abaixo de 70 descartada.
+
+curriculos:
+  A:
+    nome: Técnico em Química
+    uso: laboratório e controle de qualidade
+  B:
+    nome: Mecânico
+    uso: mecânico e eletromecânico de manutenção
+  C:
+    nome: Soldador
+    uso: soldador E6013/E7018 e oxicorte
+  D:
+    nome: Caldeireiro
+    uso: caldeireiro e montagem
+  Completo:
+    nome: Completo
+    uso: somente para vaga ampla ou portal de CV único
+
+termos_busca:
+  - mecânico de manutenção
+  - eletromecânico
+  - soldador
+  - caldeireiro
+  - técnico em química
+  - desenhista industrial
+  - autocad
+  - auxiliar de manutenção
+  - auxiliar mecânico
+  - ajudante de soldador
+  - trainee manutenção
+  - jovem aprendiz técnico
+  - auxiliar de produção industrial
+
+agendamento:
+  triagem: a cada 6 horas
+  nome_agendamento: indeed-vagas-triagem-6h
+  consolidacao_diaria: "20:04"
+  validacao_ate: 2026-12-12
+  revisao_validacao: 2026-12-12T09:00:00-03:00
