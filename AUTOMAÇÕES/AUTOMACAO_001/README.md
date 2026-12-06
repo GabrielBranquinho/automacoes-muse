@@ -22,7 +22,7 @@
   4. Registrar a vaga na planilha e no Notion.
   5. Para nota 80 ou mais, candidatar-se com o currículo adequado e registrar a candidatura.
   6. Verificar respostas de recrutadores no Gmail e atualizar a etapa do processo.
-  7. Avisar no chat somente o que mudou e merece atenção: candidatura feita, mudança de etapa, aprovação ou convite para entrevista.
+  7. Avisar no chat e espelhar no Telegram somente o que mudou e merece atenção: candidatura feita, mudança de etapa, aprovação ou convite para entrevista.
 - Variáveis:
   - `CORTE_AUTO_CANDIDATURA`: 80
   - `LIMITE_CANDIDATURAS_DIA`: sem limite (removido em 5 de dezembro de 2026; antes, 3 por dia)
@@ -35,7 +35,7 @@
   - RSS via Zapier (habilitado).
   - Google Sheets via Zapier (conectado) — planilha `Muse_Registro_Operacional`, aba `VAGAS`.
   - Notion via Zapier e via conector direto (conectado) — página "Automações Muse: Central", 7 bases.
-  - Telegram via Zapier (conectado, bot @Zapiertelegrambot) — previsto na ficha inicial como saída; a implementação atual notifica no chat.
+  - Telegram via Zapier (conectado, bot @Zapiertelegrambot) — ativo desde 5 de dezembro de 2026: espelha os avisos do chat (vaga 80+ com candidatura feita, mudança de etapa, aprovação ou convite para entrevista).
   - Zapier Tables / Storage by Zapier (habilitados) — dedup e estado.
   - AI by Zapier (habilitado) — apoio em classificação simples; o julgamento final é do Muse.
   - Login do Indeed e da Sólides no cofre.
@@ -51,7 +51,7 @@
 - Instruções de utilização:
   - Não é preciso acionar manualmente: a verificação roda a cada 6 horas.
   - Para parar, dizer "PARAR TUDO" ou pedir para parar; o monitoramento também para quando houver confirmação de contratação.
-  - O responsável é avisado somente quando há candidatura feita, mudança de etapa, aprovação ou convite para entrevista.
+  - O responsável é avisado no chat e no Telegram somente quando há candidatura feita, mudança de etapa, aprovação ou convite para entrevista.
   - A revisão de 1 semana está marcada para 12 de dezembro de 2026, às 9h, com evento na agenda.
 - Prompt original: ver `PROMPT.md`.
 - Prompt reproduzível: ver `PROMPT.md`.

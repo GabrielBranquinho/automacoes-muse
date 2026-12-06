@@ -67,6 +67,14 @@ termos_busca:
   - jovem aprendiz técnico
   - auxiliar de produção industrial
 
+notificacoes:
+  telegram:
+    ativo: true
+    desde: 2026-12-05
+    espelhar: [candidatura_80, mudanca_etapa, aprovacao, entrevista]
+    # O chat de destino está na configuração local da triagem
+    # (agendamento indeed-vagas-triagem-6h), não neste arquivo.
+
 agendamento:
   triagem: a cada 6 horas
   nome_agendamento: indeed-vagas-triagem-6h

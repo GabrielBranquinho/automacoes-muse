@@ -6,7 +6,7 @@
 - RSS via Zapier (habilitado).
 - Google Sheets via Zapier (conectado) — planilha `Muse_Registro_Operacional`, aba `VAGAS` e aba `EXECUÇÕES`.
 - Notion via Zapier e via conector direto (conectado) — página "Automações Muse: Central", 7 bases.
-- Telegram via Zapier (conectado) — previsto na ficha inicial como saída; a implementação atual notifica no chat.
+- Telegram via Zapier (conectado, bot @Zapiertelegrambot) — ativo desde 5 de dezembro de 2026 (decisão do responsável): espelha os avisos do chat — nova vaga 80+ com candidatura feita, mudança de etapa, aprovação ou convite para entrevista. O chat de destino está registrado na configuração local da triagem, não neste repositório.
 - Zapier Tables / Storage by Zapier (habilitados) — dedup e estado.
 - AI by Zapier (habilitado) — apoio em classificação simples; o julgamento final é do Muse.
 - GitHub — este repositório, documentação da automação.
@@ -25,6 +25,7 @@
 8. **Validação (até 2026-12-12).** Validação de 1 semana somente no Indeed. Revisão agendada para 12 de dezembro de 2026, às 9h (`indeed-validacao-revisao-1-semana`), com evento na agenda. Somente depois da revisão será decidida a expansão para LinkedIn, Catho, InfoJobs e outros.
 9. **Atualização diária.** Por instrução de 5 de dezembro de 2026, a atualização no GitHub, no Notion e no Drive é feita todo dia para esta automação. A cada nova automação implementada, a frequência de atualização nesses meios deve ser perguntada ao responsável.
 10. **Documentação neste repositório (2026-12-05).** Esta pasta, mais a linha no `CATÁLOGO.md`, o painel em `DASHBOARD.md` e a versão 0.2.0 no `CHANGELOG.md`.
+11. **Telegram (2026-12-05).** Espelhamento dos avisos ativado por decisão do responsável: vaga 80+ com candidatura feita, mudança de etapa, aprovação ou convite para entrevista chegam no Telegram via Zapier, além do chat. Passo adicionado ao agendamento `indeed-vagas-triagem-6h`. Testado com mensagem de teste em 5 de dezembro de 2026 às 23h22 (message_id 4, entrega confirmada pelo Zapier). O chat de destino fica na configuração local da triagem, fora do repositório.
 
 ## Arquivos desta pasta
 
