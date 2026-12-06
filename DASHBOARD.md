@@ -12,6 +12,6 @@ Painel de acompanhamento do projeto. Sem dados, os campos registram "sem dados" 
 - Quantidade de atualizações: 3
 - Última manutenção: 2026-12-05 (v0.4.0 — Automação 002, monitoramento de imóveis em Santa Cruz)
 - Versão do repositório: 0.4.0
-- Issues abertas no GitHub: ver Issues do repositório (E1 cobertura incompleta aberta; E2 e E3 resolvidas)
+- Issues abertas no GitHub: 3 abertas (#1 E1 cobertura, #4 capturar jk, #5 Flexpoli/Cladtek); 2 resolvidas (#2 E2 login, #3 E3 Profiler). Verificação: 2026-12-05, 21h01.
 
 Última atualização do painel: 2026-12-05.
