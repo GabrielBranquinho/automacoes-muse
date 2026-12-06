@@ -109,8 +109,8 @@ formação 0-10, risco negativo 0-10. Piso R$ 1.621,00. Região até o Centro do
 | jk | Vaga | Empresa | Local | Salário | Nota (F/E/L/S/Fo/R) | Classificação / motivo | CV | Candidatura |
 |----|------|---------|-------|---------|---------------------|------------------------|----|-------------|
 | sem jk capturado | Especialista de Qualidade | Guerbet | Rio de Janeiro, RJ | R$ 8.000–11.000 | 53 (20/5/6/15/2/5) | Descartada — exige superior completo em Farmácia/Química, experiência em Sistemas da Qualidade e inglês avançado | — | Não candidatada |
-| sem jk capturado | Mecânico / Alinhador | Caderno Nacional | Vila Isabel, RJ | R$ 3.000–5.000 | 60 (15/8/12/13/6/6) | Descartada — mecânica automotiva, exige experiência com carros de passeio e CNH B | — | Não candidatada |
-| sem jk capturado | Montador Industrial | MVM Ar Condicionado Ltda. | Barra da Tijuca, RJ | R$ 2.500–3.500 | 55 (22/2/8/12/7/4) | Descartada — exige 5 anos comprovados em carteira | — | Não candidatada |
+| 51ade3aeb6a43018 (jk observado na checagem 20:32) | Mecânico / Alinhador | Caderno Nacional | Vila Isabel, RJ | R$ 3.000–5.000 | 60 (15/8/12/13/6/6) | Descartada — mecânica automotiva, exige experiência com carros de passeio e CNH B | — | Não candidatada |
+| 6792d081914cc318 (jk observado na checagem 20:32; título no anúncio: Montador Caldeireiro Industrial) | Montador Industrial | MVM Ar Condicionado Ltda. | Barra da Tijuca, RJ | R$ 2.500–3.500 | 55 (22/2/8/12/7/4) | Descartada — exige 5 anos comprovados em carteira | — | Não candidatada |
 | sem jk capturado | Mecânico de Manutenção | Atento Brasil | Madureira, RJ | R$ 2.100 | 71 (22/10/12/12/8/7) | 70-79 — só registrar; PMOC/ar-condicionado, exige 6 meses de experiência em refrigeração/climatização | B | Não candidatada |
 | sem jk capturado | Projetista de Elétrica e Instrumentação | Radix | Rio de Janeiro, RJ | não informado | 59 (22/8/12/5/6/6) | Descartada — exige 3D intermediário (AutoCAD/MicroStation/Revit/E3D) e documentos de elétrica/instrumentação | — | Não candidatada |
 | sem jk capturado | Especialista de Engenharia Elétrica (offshore) | Brava Energia | Rio de Janeiro, RJ | não informado | 37 (15/4/6/5/2/5) | Descartada — exige superior em Engenharia Elétrica, experiência offshore e inglês avançado | — | Não candidatada |
@@ -233,4 +233,277 @@ Registros desta checagem intermediária: ledger atualizado aqui; planilha sincro
 
 Candidaturas feitas em 2026-12-05: 0 (nesta checagem; 1 no dia — SILIMED, enviada de manhã).
 Total avaliadas: 47 (46 até 14:32 + 1 nesta intermediária).
+Pendente: aguardar retorno do recrutador SILIMED.
+
+## Checagem 2026-12-05 20:32 (agendamento indeed-vagas-triagem-6h)
+
+Alertas lidos no Gmail: nenhum alerta novo do Indeed desde a checagem
+anterior — só o já lido de 2026-12-05 16:14 (id 1a247a0b996e55d4, já
+processado às 18:37). E-mails do Indeed de 10:02 (ids 1a2464cd07c4518c e
+1a2464c5bada0886) e código de login 09:17 (id 1a246233a1762318) já lidos
+em checagens anteriores.
+
+Respostas de recrutadores: nenhuma nova desde 14:32. O e-mail da Sólides
+09:36 (id 1a246350f84c5a62) é a confirmação da candidatura já registrada.
+Nenhum convite para entrevista, aprovação ou reprovação até 20:32.
+SILIMED segue em andamento, Etapa 1/3. Infojobs ignorado (fonte: só Indeed).
+
+Coleta no Indeed: navegador (browser-task:e2a2b6bd, 20:33–20:35) enumerou
+os 12 termos (Rio de Janeiro, RJ, últimas 24h, ordenado por data). Nenhuma
+busca falhou, sem captcha, nenhum anúncio exigiu login. 2 vagas novas em
+escopo, lidas na íntegra.
+
+Critérios: função 0-30, experiência 0-20, local 0-15, salário 0-15,
+formação 0-10, risco negativo 0-10. Piso R$ 1.621,00. Região até o Centro do Rio.
+
+| jk | Vaga | Empresa | Local | Salário | Nota (F/E/L/S/Fo/R) | Classificação / motivo | CV | Candidatura |
+|----|------|---------|-------|---------|---------------------|------------------------|----|-------------|
+| f1d48527b51262e5 | Supervisor de Manutenção em Elevadores | ONE Elevadores (ONE DF) | Rio de Janeiro, RJ (sem bairro) | não informado | 34 (12/2/6/5/6/3) | Descartada — exige 5 anos de experiência em supervisão de manutenção e experiência com elevadores, além de CNH B | — | Não candidatada |
+| 1e7ed5e982f3a644 | Inspetor de Controle de Qualidade | SILIMED - INDUSTRIA DE IMPLANTES LTDA | Vigário Geral, Rio de Janeiro, RJ | não informado | 68 (27/10/10/5/9/7) | Descartada — exige experiência com apontamentos em ERP e conhecimento de inspeção de processos, acima da experiência atual dele, e salário não informado | — | Não candidatada |
+
+Detalhe da leitura completa (Indeed, 20:33–20:35, sem login, sem
+candidatura):
+- Supervisor ONE: supervisionar equipe de manutenção de elevadores,
+  escalas, visitas técnicas, NRs 06, 10, 11, 12, 18, 23, 33 e 35, controle
+  de EPIs, chamados e inspeções. Requisitos: curso técnico em
+  eletrotécnica, eletrônica ou mecânica industrial; experiência mínima de
+  5 anos em supervisão de manutenção e experiência com elevadores; CNH B;
+  Pacote Office/ERP; inglês intermediário desejável. Presencial, segunda
+  a sexta mais escala.
+- Inspetor SILIMED: Laboratório de Processos — ensaios de controle de
+  processo/produto, coleta de amostras, lançamento de resultados em
+  sistema, apontamentos de ordens de produção em ERP, relatórios de
+  inspeção, não conformidades e melhoria contínua. Obrigatório: ensino
+  médio técnico completo; conhecimento em controle de qualidade/inspeção
+  de processos produtivos, Excel, ferramentas da qualidade e relatórios de
+  inspeção; experiência com apontamentos em ERP; presencial em Vigário
+  Geral. Diferenciais: experiência em laboratório de controle de
+  qualidade e ISO 14607. É a segunda vaga da SILIMED em Vigário Geral
+  avaliada hoje (a primeira, Auxiliar de Controle de Qualidade, nota 83,
+  já teve candidatura enviada); esta é de nível inspetor, com exigência
+  de ERP, e ficou abaixo do corte.
+
+Dedup / jks observados nesta checagem: Mecânico/Alinhador — Caderno
+Nacional (Vila Isabel) agora com jk 51ade3aeb6a43018; Montador Industrial
+— MVM (Barra da Tijuca) agora com jk 6792d081914cc318 (título no anúncio:
+Montador Caldeireiro Industrial). Restam 5 vagas avaliadas sem jk
+capturado (Guerbet, Radix, Brava Energia, Ajudante Geral Cordovil,
+Atento Madureira).
+
+Vagas fora da região (não pontuadas): ELETRICISTA DE VEÍCULOS (OID) —
+Jobbol, Duque de Caxias (jk 2e1493caee38ea47); Auxiliar de Conservação
+Patrimonial — Transportes Cavalinho, Duque de Caxias, R$ 1.621
+(jk 9a9e9efa918dca66); Auxiliar de Montagem — Accumed, Duque de Caxias
+(jk a41211d73d5c813a); Auxiliar de Produção - Xerém — Valgroup, Duque de
+Caxias (jk 71a82f1a540883ee).
+
+Vagas fora dos termos (não pontuadas): Auxiliar de Serviços Gerais —
+Campo Grande, Centro/Tijuca e Bangu (Jobbol, jks 06efde1021d0b44d,
+7296d22efb063e85, 1b23a234174422ee), Repositor de Hortifruti — Jobbol
+(jk 83344e221e103707), Vaga PCD Auxiliar de Serviços Gerais — Grupo Trigo
+(R$ 1.966,80–R$ 2.858,80), Auxiliar de Cozinha — Campo Grande e Tijuca
+(Jobbol, jks b5c1ca70dd8a4e7b e 5aa8e259c457dab4), Auxiliar de padeiro —
+Brás de Pina (jk 99b2a9cbf5d7ea7b, R$ 2.800), Auxiliar de Serviços Gerais
+Limpeza — Logmans (jk e9fe3988e5119864), Auxiliar de Serviços Gerais —
+Kriativa Campo Grande (jk 4367dba07c6940ed), Reação Offshore
+(jk 94dd96fb858365d8, banco de talentos), Auxiliar Administrativo — RD
+(jk ed96d0548272f5c8).
+
+Ressalvas de cobertura: (1) em "soldador" o cabeçalho indicava 2 vagas,
+mas só 1 cartão principal foi exibido — o 2º cartão não foi enumerado e
+segue pendente de verificação na próxima checagem; (2) o jk
+1e12c5e3f8d81da9 foi reportado para dois anúncios distintos (Vaga PCD
+Grupo Trigo e Auxiliar de Serviços Gerais Bangu) — inconsistência do
+relato do navegador, ambos fora dos termos, sem impacto na triagem;
+(3) termos desenhista industrial, ajudante de soldador e jovem aprendiz
+técnico retornaram 0 cartões principais nas últimas 24h.
+
+Registros desta checagem:
+- Planilha Muse_Registro_Operacional (id 1iqhklGXUkbtbw9GmOoDSRKzFn6bvLxPifXrax8X7mF8):
+  aba VAGAS com as 2 avaliadas (linhas 49-50, verificado por leitura de
+  volta); aba EXECUÇÕES com a linha A01-20261205-2032.
+- Notion "Automações Muse: Central" acessível; nenhuma tarefa nova criada
+  (nenhuma vaga 80+, nenhuma mudança de etapa). Tarefa SILIMED segue "Em
+  andamento", Etapa 1/3.
+
+Candidaturas feitas em 2026-12-05: 0 (nesta checagem; 1 no dia — SILIMED, enviada de manhã).
+Total avaliadas: 49 (47 até 18:37 + 2 nesta checagem).
+Pendente: aguardar retorno do recrutador SILIMED.
+
+## Checagem 2026-12-06 02:32 (agendamento indeed-vagas-triagem-6h)
+
+Alertas lidos no Gmail: nenhum alerta novo do Indeed desde a checagem
+anterior — o mais recente segue o de 2026-12-05 16:14 (id 1a247a0b996e55d4,
+já processado às 18:37). E-mails do Indeed de 10:02 (ids 1a2464cd07c4518c e
+1a2464c5bada0886) e código de login 09:17 (id 1a246233a1762318) já lidos
+em checagens anteriores. Infojobs ignorado (fonte: só Indeed) — inclusive
+o alerta de 2026-12-06 00:16 (id 1a2495adc9ce7f6e, Pro Master Manutenção).
+
+Respostas de recrutadores: nenhuma nova desde 20:32 de 05/12. O e-mail da
+Sólides 09:36 de 05/12 (id 1a246350f84c5a62) é a confirmação da candidatura
+já registrada. Nenhum convite para entrevista, aprovação ou reprovação até
+02:32. SILIMED segue em andamento, Etapa 1/3.
+
+Coleta no Indeed: navegador (browser-task:9df86871, 02:34–02:37) enumerou
+os 12 termos (Rio de Janeiro, RJ, últimas 24h, ordenado por data). Nenhuma
+busca falhou, sem captcha, nenhum anúncio relevante exigiu login. 3 vagas
+novas em escopo, lidas na íntegra. Ressalva metodológica do navegador: o
+número do cabeçalho do Indeed ("X vagas") é frequentemente maior que os
+cartões principais exibidos; a contagem abaixo é de cartões principais,
+antes da seção "Semelhantes", que rotaciona entre recargas.
+
+Critérios: função 0-30, experiência 0-20, local 0-15, salário 0-15,
+formação 0-10, risco negativo 0-10. Piso R$ 1.621,00. Região até o Centro do Rio.
+
+| jk | Vaga | Empresa | Local | Salário | Nota (F/E/L/S/Fo/R) | Classificação / motivo | CV | Candidatura |
+|----|------|---------|-------|---------|---------------------|------------------------|----|-------------|
+| 4367dba07c6940ed | AUXILIAR DE PRODUÇÃO - Campo Grande - Sem experiência | Grupo Kriativa | Campo Grande, Rio de Janeiro, RJ | não informado | 66 (18/18/12/5/7/6) | Descartada — produção alimentícia (doces/salgados) sem vínculo com a formação técnica e salário não informado, apesar de não exigir experiência | — | Não candidatada |
+| 2998b9d0deb407ba | AUXILIAR TÉCNICO DE SEGURANÇA DO TRABALHO | Jobbol (EBSE - Engenharia de Soluções) | Santíssimo, Rio de Janeiro, RJ | não informado | 54 (16/14/12/5/2/5) | Descartada — exige formação técnica em Segurança do Trabalho, que Gabriel não possui, e salário não informado | — | Não candidatada |
+| 3f53ecb8980353ba | ORÇAMENTISTA DE SERVIÇOS OFFSHORE | Jobbol (EBSE - Engenharia de Soluções) | Santíssimo, Rio de Janeiro, RJ | não informado | 48 (14/6/12/5/6/5) | Descartada — função administrativo/comercial de orçamentos offshore, exige experiência em orçamentação e salário não informado | — | Não candidatada |
+
+Detalhe das leituras completas (Indeed, 02:34–02:37, sem login, sem
+candidatura):
+- Kriativa: sem experiência prévia; ensino fundamental completo; escala 6x1, 13h00–21h20; atividades de produção de doces/salgados (preparo, montagem, embalagem, etiquetagem); candidatura via site externo (Jobbol).
+- Aux. Téc. Segurança do Trabalho: formação técnica em Segurança do Trabalho (ou em andamento); conhecimento básico em normas de segurança e saúde ocupacional; apoio a inspeções de EPIs, DDS, registro de incidentes e relatórios; candidatura via Jobbol.
+- Orçamentista Offshore: formação técnica ou superior em Engenharia, Administração, Logística ou correlatas; experiência com elaboração de orçamentos de serviços/materiais/projetos; análise de custos, planilhas e precificação; candidatura via Jobbol.
+
+Dedup / já conhecidos nesta checagem (não reavaliados): Logmans Auxiliar
+de Serviços Gerais – Limpeza (jk e9fe3988e5119864, fora do termo, já
+registrado na checagem das 20:32); Lista de Espera Reação Offshore
+(jk 94dd96fb858365d8, banco de talentos, já registrado na checagem das
+14:32); Auxiliar de Conservação Patrimonial — Transportes Cavalinho
+(jk 9a9e9efa918dca66, Duque de Caxias, fora da região, já registrado na
+checagem das 20:32).
+
+Vagas fora da região (não pontuadas): ELETRICISTA DE VEÍCULOS — Jobbol/OID
+(jk 2e1493caee38ea47, Duque de Caxias, exige experiência como eletricista
+de veículos); Auxiliar de Conservação Patrimonial — Cavalinho (acima);
+Auxiliar em Laboratório — Procter & Gamble, Seropédica (sem jk no cartão);
+Auxiliar de RH PCD — Unimed, Niterói.
+
+Vagas fora dos termos (não pontuadas): Jovem Aprendiz Confeitaria —
+BESTFORK (jk c7d49503ea4b4ce8, exige estar cursando fundamental/médio);
+Auxiliar de Serviços Gerais — Campo Grande (Casa Imperial), Centro
+(Shopping Tijuca), Bangu (Calebito), Jacarepaguá (Nonna), Barra
+(Cucina Vogue e Grupo Trigo PCD); Auxiliar de Cozinha — MecChelão, Campo
+Grande (Casa Imperial), Tijuca (Casa7); Auxiliar de Padeiro Noturno —
+Brás de Pina; Repositor de Hortifruti — Jobbol (Rio das Pedras);
+Analista de Projetos Logísticos — Centro; Engenheira(o) de Negócios —
+Siemens (home office); Vendedora Interna — Novação; Auxiliar de Serviços
+Gerais — INOVE; Baker Hughes Cased Hole Geoscientist Advisor (sem jk,
+link patrocinado).
+
+Pendência resolvida: busca "soldador" — cabeçalho indica 2 vagas, mas só
+1 cartão principal é exibido (MVM Montador Caldeireiro, jk
+6792d081914cc318, já avaliada), inclusive na página 2 (start=10); não
+existe 2º cartão principal visível no Indeed nesta checagem.
+
+Pendente de verificação: Casbri "Auxiliar de Produção - Coelho Neto"
+apareceu transitoriamente entre os "Semelhantes" da busca "soldador" e
+sumiu na recarga seguinte; sem jk recuperável, anúncio não reaberto —
+não pontuada, sem inventar conteúdo. Verificar na próxima checagem se
+reaparecer como cartão principal.
+
+Registros desta checagem:
+- Planilha Muse_Registro_Operacional (id 1iqhklGXUkbtbw9GmOoDSRKzFn6bvLxPifXrax8X7mF8):
+  aba VAGAS com as 3 avaliadas (linhas 51-53, verificado por leitura de
+  volta); aba EXECUÇÕES com a linha A01-20261206-0232.
+- Notion "Automações Muse: Central" — nenhuma tarefa nova criada (nenhuma
+  vaga 80+, nenhuma mudança de etapa). Tarefa SILIMED segue "Em
+  andamento", Etapa 1/3.
+
+Candidaturas feitas em 2026-12-06: 0 (nesta checagem; 1 no total — SILIMED, enviada em 05/12).
+Total avaliadas: 52 (49 até 20:32 de 05/12 + 3 nesta checagem).
+Pendente: aguardar retorno do recrutador SILIMED.
+
+## Checagem 2026-12-06 08:32 (agendamento indeed-vagas-triagem-6h)
+
+Alertas lidos no Gmail (desde a checagem das 02:32):
+- 2026-12-06 03:07 — "Troca de Óleo veículos leves - Técnico em Lubrificação- Lubrificador Automotivo na empresa Trezenlub" (id 1a249f6dba3f8ec9): R$ 1.800/mês, preview exige experiência em troca de óleo e morar próximo ao Méier. Anúncio exato lido no Indeed (jk a08f602df73b6482) e pontuado abaixo.
+- Demais e-mails do Indeed são os já lidos (16:14 de 05/12 id 1a247a0b996e55d4; 10:02 ids 1a2464cd07c4518c e 1a2464c5bada0886; código 09:17 id 1a246233a1762318).
+
+Respostas de recrutadores: nenhuma nova desde 02:32. O e-mail da Sólides 09:36 de 05/12 (id 1a246350f84c5a62) é a confirmação da candidatura já registrada. Nenhum convite para entrevista, aprovação ou reprovação até 08:32. SILIMED segue em andamento, Etapa 1/3. Infojobs ignorado (fonte: só Indeed).
+
+Coleta no Indeed: navegador (browser-task:ca9055fb, 08:33–08:35) enumerou os 12 termos (Rio de Janeiro, RJ, últimas 24h, ordenado por data). Sem captcha, sem login para ler descrições, nenhuma candidatura clicada. Contagem de cartões principais antes de "Semelhantes": mecânico de manutenção 0, eletromecânico 0, soldador 0, caldeireiro 1 (EBSE Orçamentista, jk 3f53ecb8980353ba, dedup), técnico em química 0, desenhista industrial/AutoCAD 0, auxiliar de manutenção 1 (Serviços Gerais Casa Imperial, fora dos termos), auxiliar mecânico 0, ajudante de soldador 0, trainee manutenção 0, jovem aprendiz técnico 1 (nova, abaixo), auxiliar de produção industrial 3 (todas cozinha, fora dos termos). Cabeçalhos maiores que cartões principais em caldeireiro (2x1), técnico em química (1x0), auxiliar de manutenção (5x1), jovem aprendiz técnico (2x1) e auxiliar de produção industrial (4x3) — limitação registrada; filtro de distância da conta em 25 km (teste com 100 km no termo 1 manteve 0 principais).
+
+Critérios: função 0-30, experiência 0-20, local 0-15, salário 0-15, formação 0-10, risco negativo 0-10. Piso R$ 1.621,00. Região até o Centro do Rio.
+
+| jk | Vaga | Empresa | Local | Salário | Nota (F/E/L/S/Fo/R) | Classificação / motivo | CV | Candidatura |
+|----|------|---------|-------|---------|---------------------|------------------------|----|-------------|
+| f47b3d1dcbc5f1fd | Jovem Aprendiz de QSMS - Sem experiência - (Qualitech) | Caderno Nacional | Rio de Janeiro, RJ (sem bairro) | não informado (bolsa) | 64 (20/18/6/5/8/7) | Descartada — aprendiz QSMS administrativo (arquivamento de ASOs/documentos e planilhas de treinamentos/EPIs), sem vínculo direto com a manutenção industrial e bolsa não informada, apesar de não exigir experiência | — | Não candidatada |
+| a08f602df73b6482 | Troca de Óleo veículos leves - Técnico em Lubrificação- Lubrificador Automotivo | Trezenlub | Rua Aristides Caire 316, Méier, Rio de Janeiro, RJ | R$ 1.800 | 49 (16/6/10/8/5/4) | Descartada — troca de óleo automotiva leve com atendimento ao público, exige experiência em troca de óleo e morar próximo ao Méier; fora do foco de manutenção industrial | — | Não candidatada |
+| ea2d60d20e0bd4e4 | AUXILIAR DE PRODUÇÃO - Coelho Neto (Casbri) | Casbri | Coelho Neto, Rio de Janeiro, RJ | não informado | 57 (18/10/11/5/7/6) | Descartada — produção genérica sem vínculo com a formação técnica, exige experiência em produção e salário não informado; temporária, candidatura no site da empresa | — | Não candidatada |
+
+Detalhe das leituras completas (Indeed, 08:33–08:35, sem login, sem candidatura):
+- Jovem Aprendiz QSMS: organização/arquivamento de ASOs e documentos de QSMS (checklists, relatórios, certificados); atualização de planilhas de treinamentos, inspeções e EPIs; apoio a comunicados internos de segurança e meio ambiente. Sem experiência exigida; ensino médio completo ou cursando; Pacote Office. Estágio presencial, salário/bolsa não informados; candidatura pelo site da empresa.
+- Trezenlub: troca de óleo de motor/carros, limpeza e organização, indicação do lubrificante ideal e atendimento ao público. Exige experiência em troca de óleo (obrigatória, sem anos informados), conhecimento técnico em veículos leves/motor, trabalho em equipe e morar próximo ao Méier. R$ 1.800/mês + salubridade 25% e hora extra citados; segunda a sábado, horário do comércio; candidatura com o Indeed. Não apareceu como cartão principal nas buscas de 24h; localizada em busca dedicada sem filtro de data (alerta do Gmail 03:07).
+- Casbri: produção, organização, limpeza/conservação, conferir/apontar produção. Ensino médio completo; experiência em produção (sem anos/comprovação especificados); disponibilidade de horário e residir próximo. Tempo integral temporário com possibilidade de efetivação; salário não informado; candidatura no site da empresa. Pendência da checagem das 02:32 resolvida: não apareceu como cartão principal nas 24h, mas o anúncio existe (jk ea2d60d20e0bd4e4) em busca dedicada sem filtro de data — pontuado aqui.
+
+Vagas fora dos termos (não pontuadas): Auxiliar de Serviços Gerais — Campo Grande/Casa Imperial (jk 06efde1021d0b44d); Auxiliar de Cozinha — MecChelão Hamburgueria (jk 9c7368a281f1b976, R$ 1.621,00–1.621,50), Campo Grande/Casa Imperial (jk b5c1ca70dd8a4e7b) e Tijuca/Casa 7 (jk 5aa8e259c457dab4).
+
+Vagas fora da região (não pontuadas): nenhuma nova com local além do Centro apareceu como cartão principal nas buscas de 24h.
+
+Registros desta checagem:
+- Planilha Muse_Registro_Operacional (id 1iqhklGXUkbtbw9GmOoDSRKzFn6bvLxPifXrax8X7mF8): aba VAGAS com as 3 avaliadas (linhas 54-56, verificado por leitura de volta); aba EXECUÇÕES com a linha A01-20261206-0832.
+- Notion conectado (verificado 08:33); nenhuma tarefa nova criada (nenhuma vaga 80+, nenhuma mudança de etapa). Tarefa SILIMED segue "Em andamento", Etapa 1/3.
+- Telegram: nenhum aviso do item 7 nesta execução (sem vaga 80+ com candidatura, sem mudança de etapa) — nada espelhado, conforme a regra de só espelhar avisos do item 7.
+
+Candidaturas feitas em 2026-12-06: 0 (nesta checagem; 1 no total — SILIMED, enviada em 05/12).
+Total avaliadas: 55 (52 até 02:32 + 3 nesta checagem).
+Pendente: aguardar retorno do recrutador SILIMED.
+
+Registro manual em 2026-12-06 08:40 (decisão de Gabriel): Técnico de Segurança Eletrônica — Pro Master Manutenção e instalação, Rio de Janeiro, RJ (presencial), R$ 2.030 a R$ 3.500, CLT. Alerta urgente do Infojobs às 00:16 dizendo "perfil perfeito"; anúncio lido por completo: exige experiência prática em CFTV, interfonia condominial, automação de portões e controle de acesso, área de Elétrica/Eletrônica/Eletrotécnica — fora do perfil (Técnico em Química + qualificação em Mecânica de Manutenção). Infojobs está na fila depois do LinkedIn, com validação do Indeed até 12/12/2026. Descartada por Gabriel, sem candidatura. Planilha Muse_Registro_Operacional, aba VAGAS, linha 57 (verificado por leitura de volta).
+
+## Checagem 2026-12-06 14:32 (agendamento indeed-vagas-triagem-6h)
+
+Alertas lidos no Gmail (desde a checagem das 08:32): nenhum alerta novo do
+Indeed — o mais recente segue o de 2026-12-06 03:07 (id 1a249f6dba3f8ec9,
+Trezenlub, já processado às 08:32). Infojobs ignorado (fonte: só Indeed).
+
+Respostas de recrutadores: nenhuma nova desde 08:32. O e-mail da Sólides
+09:36 de 05/12 (id 1a246350f84c5a62) é a confirmação da candidatura já
+registrada. Nenhum convite para entrevista, aprovação ou reprovação até
+14:32. SILIMED segue em andamento, Etapa 1/3.
+
+Coleta no Indeed: navegador (browser-task:69b704e8, 14:33–14:34) enumerou
+os 12 termos (Rio de Janeiro, RJ, últimas 24h, ordenado por data). Sem
+captcha, sem login para ler os cartões, nenhuma candidatura clicada.
+Contagem cabeçalho × cartões principais: mecânico de manutenção 0×0,
+eletromecânico 0×0, soldador 0×0, caldeireiro 2×1, técnico em química 1×0
+(página "nenhum resultado"), desenhista industrial/AutoCAD 0×0, auxiliar
+de manutenção 5×1, auxiliar mecânico 0×0, ajudante de soldador 0×0,
+trainee manutenção 0×0, jovem aprendiz técnico 2×0 (página "nenhum
+resultado"), auxiliar de produção industrial 4×1.
+
+Nenhuma vaga nova em escopo. Os únicos 3 cartões principais já eram
+conhecidos e fora dos termos, sem releitura: EBSE Orçamentista de
+Serviços Offshore — Santíssimo (jk 3f53ecb8980353ba, nota 48 às 02:32),
+Casa Imperial Auxiliar de Serviços Gerais — Campo Grande (jk
+06efde1021d0b44d, fora dos termos), Casa 7 Auxiliar de Cozinha — Tijuca
+(jk 5aa8e259c457dab4, fora dos termos). Nenhuma vaga fora da região e
+nenhuma abaixo do piso entre os cartões principais.
+
+Limitação de cobertura (registrada, sem inventar conteúdo): cabeçalhos
+maiores que os cartões principais em caldeireiro (2×1), auxiliar de
+manutenção (5×1) e auxiliar de produção industrial (4×1); técnico em
+química e jovem aprendiz técnico exibiram "nenhum resultado" apesar de
+cabeçalho 1 e 2. Contagem apenas de cartões principais antes de
+"Semelhantes", ignorando patrocinados — mesmo critério das checagens
+anteriores. Cobertura parcial por essa divergência do Indeed.
+
+Registros desta checagem:
+- Planilha Muse_Registro_Operacional (id 1iqhklGXUkbtbw9GmOoDSRKzFn6bvLxPifXrax8X7mF8):
+  aba EXECUÇÕES com a linha A01-20261206-1432 (linha 11, verificado por
+  leitura de volta); aba VAGAS sem linhas novas (nenhuma vaga pontuada).
+- Notion "Automações Muse: Central" conectado; nenhuma tarefa nova
+  criada (nenhuma vaga 80+, nenhuma mudança de etapa, nenhuma decisão
+  ou incidente novo). Tarefa SILIMED segue "Em andamento", Etapa 1/3.
+- Telegram: nenhum aviso do item 7 nesta execução (sem vaga 80+ com
+  candidatura, sem mudança de etapa) — nada espelhado, conforme a regra
+  de só espelhar avisos do item 7.
+
+Candidaturas feitas em 2026-12-06: 0 (nesta checagem; 1 no total —
+SILIMED, enviada em 05/12).
+Total avaliadas: 55 pontuadas (sem novas nesta checagem) + 1 registro
+manual Infojobs (Pro Master, 08:40) = 56 linhas no ledger.
 Pendente: aguardar retorno do recrutador SILIMED.

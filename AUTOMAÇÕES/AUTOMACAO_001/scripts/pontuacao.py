@@ -32,21 +32,22 @@ TETOS = {
 CORTE_CANDIDATURA = 80
 FAIXA_REGISTRAR = 70
 
-# Valores esperados do ledger na data de corte 2026-12-05 20h04
-# (consolidação diária: 5 checagens — 04/12 20h32, 05/12 02h32,
-# 05/12 08h32, 05/12 14h32 e 05/12 18h37 — + 3 pré-monitoramento).
+# Valores esperados do ledger na data de corte 2026-12-06 20h04
+# (consolidação diária: 9 checagens — 04/12 20h32, 05/12 02h32,
+# 05/12 08h32, 05/12 14h32, 05/12 18h37, 05/12 20h32, 06/12 02h32,
+# 06/12 08h32 e 06/12 14h32 — + 3 pré-monitoramento).
 ESPERADO = {
-    "total_checagens": 44,
-    "por_checagem": [9, 5, 12, 17, 1],
+    "total_checagens": 52,
+    "por_checagem": [9, 5, 12, 17, 1, 2, 3, 3, 0],
     "notas_80_mais": 1,
     "notas_70_79": 8,
-    "descartadas": 35,
+    "descartadas": 43,
     "enviadas": 1,
     "respostas": 0,
     "pre_monitoramento": 3,
-    "distribuicao": {"80-89": 1, "70-79": 8, "60-69": 16,
-                     "50-59": 13, "40-49": 5, "30-39": 1},
-    "sem_jk_checagem_3": 7,
+    "distribuicao": {"80-89": 1, "70-79": 8, "60-69": 19,
+                     "50-59": 15, "40-49": 7, "30-39": 2},
+    "sem_jk_checagem_3": 5,
 }
 
 LEDGER = Path(__file__).resolve().parent.parent / "dados" / "vagas-avaliadas.md"
@@ -378,13 +379,14 @@ def verificar(checagens, pre, texto_ledger):
                     erros.append(f"classificação incoerente: {linha['vaga']}")
                 if esperado_cls == "descartada" and "Descartada" not in linha["classificacao"]:
                     erros.append(f"classificação incoerente: {linha['vaga']}")
-    # Respostas: o ledger afirma "nenhuma" nas 5 checagens.
+    # Respostas: o ledger afirma "nenhuma" em cada checagem.
     mencoes = texto_ledger.count("Respostas de recrutadores: nenhuma")
     if mencoes != len(checagens):
         erros.append(
             f"menções 'Respostas de recrutadores: nenhuma' = {mencoes}, "
             f"checagens = {len(checagens)}; respostas não verificáveis")
-    # Dedup: 7 linhas sem jk na checagem de 05/12 08h32.
+    # Dedup: 5 linhas sem jk na checagem de 05/12 08h32
+    # (2 jks capturados depois, em 05/12 20h32).
     dedup = verificar_dedup(checagens)
     sem_jk_c3 = sum(1 for l in checagens[2]["linhas"]
                     if l["jk"] == "sem jk capturado") if len(checagens) >= 3 else 0
