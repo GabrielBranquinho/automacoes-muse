@@ -1,5 +1,6 @@
 # Dicionário de dados — Automação 001
 ## Versão 1.0.0 — Fase 1, Diagnóstico, 2026-12-05
+## Atualização: análise contínua de 2026-12-05, 21h01 (subagente de análise)
 
 ## Entidades
 
@@ -65,8 +66,10 @@ existir na fonte; nunca inventar um valor para preencher o campo.
 
 ## Divergência conhecida do modelo atual (2026-12-05, VERIFICADO)
 
-- A aba VAGAS da planilha não tem colunas de jk, CV usado, motivo nem decisão. Os campos
-  `id_vaga`, `curriculo_usado`, `decisao` e `motivo` só existem no ledger. A planilha
-  sozinha não permite dedup nem reconstrução da decisão.
-- 7 das 12 linhas da checagem de 5/12 às 08h32 estão no ledger como "sem jk capturado".
-- Ver QUALIDADE_DOS_DADOS.md, divergências D2 e D3.
+- A aba VAGAS da planilha ganhou as colunas de jk (R), CV (S), motivo (T) e
+  decisão (U), preenchidas nas 49 linhas — a divergência registrada na versão
+  anterior foi resolvida em 5/12 (ver D2).
+- 5 linhas do ledger local (7 no ledger do GitHub) estão como "sem jk
+  capturado", todas da checagem de 08h32 — ver QUALIDADE_DOS_DADOS.md, D3.
+- O funil do dashboard gerado cobre só as 44 linhas das checagens; as 3
+  linhas pré-monitoramento ficam fora sem motivo registrado — ver D9.

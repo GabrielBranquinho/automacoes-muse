@@ -1,5 +1,6 @@
 # Metodologia — Automação 001
 ## Versão 1.0.0 — Fase 1, Diagnóstico, 2026-12-05
+## Atualização: análise contínua de 2026-12-05, 21h01 (subagente de análise)
 
 ## Regra de honestidade operacional
 
@@ -65,9 +66,9 @@ confiança alta, moderada ou baixa quando a afirmação depender de poucos casos
 - Instrumentação com OpenTelemetry e SLO formal (Google SRE): proposta do
   Perplexity, não instalada nem verificada nos conectores atuais.
 - Medição de tempo por etapa: proposta; hoje só existem durações aproximadas
-  na aba EXECUÇÕES.
-- GitHub Issues para acompanhamento de erros: proposta; hoje existem 0 Issues
-  no repositório e os erros vivem no ledger e em LIMITAÇÕES.md.
+  nas 3 primeiras checagens.
+- GitHub Issues para acompanhamento de erros: em uso desde 5/12 — 5 issues
+  criadas (#1–#5); 3 abertas (#1, #4, #5), 2 resolvidas (#2, #3).
 
 ## Privacidade
 

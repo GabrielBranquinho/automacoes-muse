@@ -1,21 +1,25 @@
 # Limitações analíticas — Automação 001
 ## Versão 1.0.0 — Fase 1, Diagnóstico, 2026-12-05
+## Atualização: análise contínua de 2026-12-05, 21h01 (subagente de análise)
 
 ## Erros classificados (issues)
 
-Decisão do responsável em 2026-12-05: issues vão para GitHub Issues. Em 2026-12-05 (v0.3.0) foram criadas Issues para E1 (aberta), E2 e E3 (resolvidas, com referência). Os 3 erros abaixo estão classificados aqui e nas Issues correspondentes.
+5 Issues criadas no GitHub em 2026-12-05. Abertas: #1, #4, #5. Resolvidas: #2, #3.
 
-### E1 — Cobertura incompleta (erro de cobertura, impacto alto)
-- Issue #1 (aberta).
+### E1 — Cobertura incompleta (erro de cobertura, impacto alto) — Issue #1, ABERTA
 - Data: 2026-12-05, checagem das 08h32.
 - Causa: em 4 buscas (eletromecânico, desenhista, trainee, auxiliar de produção
   industrial) a leitura de texto do Indeed mostrou só o detalhe da primeira vaga.
 - Impacto: os demais resultados dessas buscas não foram avaliados. Não é possível
   afirmar que não existe vaga 80+ oculta nesses lotes.
-- Estado: BLOQUEADO (pendente de verificação nas próximas checagens).
+- Estado: lacuna das 08h32 RESOLVIDA em 05/12 às 14h32 (12 termos enumerados por
+  completo, 84 cartões, 17 avaliadas). A Issue segue aberta porque o aceite
+  exige registrar o total de buscas por checagem — ainda não registrado — e
+  porque surgiu nova ressalva: na checagem de 20h32, em "soldador" o cabeçalho
+  indicava 2 vagas, mas só 1 cartão foi exibido; o 2º cartão segue pendente
+  de verificação na próxima checagem.
 
-### E2 — Login recusado (bloqueio externo, impacto médio)
-- Issue #2 (fechada como resolvida).
+### E2 — Login recusado (bloqueio externo, impacto médio) — Issue #2, RESOLVIDA
 - Data: 2026-12-04 e 2026-12-05.
 - Causa: login salvo da Sólides rejeitado ("usuário e/ou senha inválido(s)");
   login com Google também rejeitado. O responsável redefiniu a senha e o cofre
@@ -23,8 +27,7 @@ Decisão do responsável em 2026-12-05: issues vão para GitHub Issues. Em 2026-
 - Impacto: candidatura SILIMED atrasada; enviada em 5/12, 09h37, após o desbloqueio.
 - Estado: resolvido (VERIFICADO — envio confirmado).
 
-### E3 — Profiler obrigatório (bloqueio externo, impacto médio)
-- Issue #3 (fechada como resolvida).
+### E3 — Profiler obrigatório (bloqueio externo, impacto médio) — Issue #3, RESOLVIDA
 - Data: 2026-12-05.
 - Causa: a Sólides exige o questionário de perfil (Profiler) como etapa
   obrigatória; sem ele a candidatura não é salva.
@@ -33,51 +36,78 @@ Decisão do responsável em 2026-12-05: issues vão para GitHub Issues. Em 2026-
 - Estado: resolvido para a SILIMED (VERIFICADO — envio confirmado). O risco se
   repete em cada candidatura que passe por ATS com questionário obrigatório.
 
+### E4 — Capturar o jk em todas as linhas do ledger (erro de dados, impacto médio) — Issue #4, ABERTA
+- Data: 2026-12-05, checagem das 08h32 (7 das 12 linhas sem jk).
+- Causa: o jk do anúncio exato nem sempre foi capturado na coleta.
+- Impacto: sem jk, a dedup é por título + empresa + local (mais fraca) e a
+  unicidade por jk é NÃO VERIFICÁVEL (ver D3).
+- Estado: em andamento. Na checagem de 20h32, 2 jks foram capturados
+  (Caderno Nacional, MVM); restam 5 linhas sem jk, todas da checagem de
+  08h32 (Guerbet, Radix, Brava Energia, Ajudante Geral Cordovil, Atento
+  Madureira). Os 2 jks capturados estão no ledger local e na planilha;
+  entram no GitHub na próxima consolidação (D7).
+
+### E5 — Releitura completa de Flexpoli e Cladtek (erro de dados, impacto baixo) — Issue #5, ABERTA
+- Data: 2026-12-04 (notas preliminares 74 e 68, sem leitura completa).
+- Causa: a busca na web em 4/12 não retornou o anúncio exato da Flexpoli, e
+  a página de Analista de Desenho Industrial encontrada não nomeava a Cladtek.
+- Impacto: notas preliminares não confirmam candidatura; sem a leitura
+  completa, a nota final era desconhecida.
+- Estado: releituras CONCLUÍDAS em 05/12 às 14h35 (Flexpoli 74 → 75,
+  Cladtek 68 → 51), registradas no ledger e na planilha. A Issue segue
+  aberta porque o aceite exige o registro também no TESTES.md, que ainda
+  está congelado em 08h32 (ver D8). Fechar a #5 após atualizar o TESTES.md.
+
 ## Limitações analíticas
 
-- Amostra pequena: 26 linhas avaliadas, 1 envio, 0 respostas. Nada aqui sustenta
+- Amostra pequena: 47 linhas avaliadas, 1 envio, 0 respostas. Nada aqui sustenta
   taxa, previsão ou afirmação de causa.
-- Sem identificador único em 7 linhas (sem jk): a unicidade é NÃO VERIFICÁVEL.
+- Sem identificador único em 7 linhas do ledger do GitHub (5 no ledger local):
+  a unicidade por jk é NÃO VERIFICÁVEL.
 - Sem denominador de cobertura: o total de buscas por checagem não é registrado.
-- Sem medição de tempo por etapa: só durações aproximadas na aba EXECUÇÕES.
+- Sem medição de tempo por etapa: só durações aproximadas nas 3 primeiras
+  checagens; 14h32, 18h37 e 20h32 sem duração registrada.
 - Sem período "antes" para o comparativo por período: os termos de nível de
   entrada entraram antes da primeira checagem.
-- Corrigido em 2026-12-05 (v0.3.0): Notion desatualizado (D1); aba VAGAS sem
-  colunas de jk, CV, motivo e decisão (D2/D3 — colunas adicionadas; as 7 linhas
-  sem jk seguem sem prova de unicidade); aba EXECUÇÕES com versão "rascunho" (D4).
+- Funil do dashboard cobre só as 44 linhas das checagens; as 3 pré ficam fora
+  sem motivo registrado (D9).
+- Ledger e dashboard no GitHub (47) atrás do ledger local e da planilha (49):
+  lag de cadência, sincronização na próxima consolidação (D7).
 
 ## Backlog priorizado
 
 Ordem do Perplexity, adaptada: primeiro o que expõe dado ou resultado falso,
 depois o que falha na coleta, depois o resto.
 
-| Prioridade | Item | Tipo | Estado em 2026-12-05 |
+| Prioridade | Item | Tipo | Estado |
 |---|---|---|---|
-| P0 | Atualizar a tarefa SILIMED no Notion (D1) na consolidação diária de 5/12 às 20h04; se não for atualizada, abrir issue de registro | Correção de registro | Feito em 5/12 — tarefa Em andamento, enviada, Etapa 1/3, verificado |
-| P0 | Verificar se algum item bloqueado (nome completo, telefone, CPF, data de nascimento, endereço completo, currículos PDF) já foi cometido no histórico do GitHub, antes de qualquer plano de tornar o repositório público | Privacidade | Feito em parte em 5/12 — PROMPT.md continha o nome completo e foi corrigido no commit b47511a5; o histórico antigo ainda contém a versão anterior (remoção do histórico pendente de decisão) |
-| P1 | Capturar o jk em todas as linhas do ledger; sem jk, registrar "sem jk capturado" e não afirmar unicidade | Coleta | Em andamento — colunas criadas; 7 linhas antigas sem jk; capturar nas próximas checagens |
-| P1 | Registrar o total de buscas por checagem e quantas tiveram leitura completa, para calcular cobertura | Coleta | Pendente |
-| P1 | Adicionar colunas de jk, CV usado, motivo e decisão na aba VAGAS, ou registrar que a aba VAGAS não é a fonte de decisão (o ledger é) | Contrato de dados | Feito em 5/12 — colunas R:U preenchidas para as 29 linhas |
-| P1 | Criar `AUTOMAÇÕES/AUTOMACAO_001/DASHBOARD.md` com o protótipo de RESULTADOS.md, atualizado na consolidação diária | Dashboard | Feito em 5/12 (commit 9a599e7); em v0.3.0 o dashboard passa a ser gerado por `scripts/gerar_dashboard.py` |
-| P1 | Corrigir a versão "rascunho" na aba EXECUÇÕES para 1.0.0 (D4) | Registro | Feito em 5/12 — 3 linhas em 1.0.0, verificado |
-| P1 | Atualizar CATÁLOGO.md, DASHBOARD.md e CHANGELOG.md para a versão 0.3.0 com a criação da pasta ANALISE/ | Documentação | Feito em 5/12 (v0.3.0) |
-| P2 | Tabular os motivos de descarte por motivo (contagem exata) | Análise | Pendente |
-| P2 | Ler a descrição completa dos anúncios exatos de Flexpoli e Cladtek | Validação de nota | Pendente |
-| P2 | Decidir o destino das issues: GitHub Issues ou só LIMITAÇÕES.md e ANALISE/ | Decisão do responsável | Decidido em 5/12 — GitHub Issues; Issues criadas em v0.3.0 |
-| P3 | Medir tempo por checagem e por candidatura, por etapa, para só então avaliar tempo economizado | Medição | Decidido em 5/12 — medir já, desde agora; seção de tempos no DASHBOARD da 001 |
-| P3 | Repetir este plano de medição para cada automação futura, com pergunta, decisão, indicador e frequência próprios | Generalização | Pendente |
+| P0 | Atualizar a tarefa SILIMED no Notion (D1) na consolidação diária de 5/12 às 20h04 | Correção de registro | RESOLVIDO em 5/12, 20h04 |
+| P0 | Verificar se algum item bloqueado (nome completo, telefone, CPF, data de nascimento, endereço completo, currículos PDF) já foi cometido no histórico do GitHub, antes de qualquer plano de tornar o repositório público | Privacidade | PENDENTE — reescrita do histórico BLOQUEADA (sem credencial git verificada neste ambiente); comandos exatos entregues ao responsável para rodar no computador dele |
+| P1 | Capturar o jk em todas as linhas do ledger; sem jk, registrar "sem jk capturado" e não afirmar unicidade | Coleta | EM ANDAMENTO — Issue #4; restam 5 linhas |
+| P1 | Registrar o total de buscas por checagem e quantas tiveram leitura completa, para calcular cobertura | Coleta | PENDENTE — Issue #1 |
+| P1 | Adicionar colunas de jk, CV usado, motivo e decisão na aba VAGAS | Contrato de dados | RESOLVIDO — colunas R:U preenchidas nas 49 linhas |
+| P1 | Criar `AUTOMAÇÕES/AUTOMACAO_001/DASHBOARD.md` com o protótipo de RESULTADOS.md, atualizado na consolidação diária | Dashboard | RESOLVIDO — criado, gerado por script, atualizado para 20h04 |
+| P1 | Corrigir a versão "rascunho" na aba EXECUÇÕES para 1.0.0 (D4) | Registro | RESOLVIDO — 7 execuções com versão 1.0.0 |
+| P1 | Atualizar CATÁLOGO.md, DASHBOARD.md e CHANGELOG.md para a versão 0.4.0 com a criação da pasta ANALISE/ e da Automação 002 | Documentação | RESOLVIDO (0.4.0 em 5/12) — a linha de issues do DASHBOARD raiz foi corrigida nesta execução (D10) |
+| P1 | Atualizar a pasta ANALISE/ da 001 para a data de corte de 20h04 (D6) | Documentação | RESOLVIDO nesta execução (21h01) |
+| P1 | Sincronizar o ledger da checagem de 20h32 no GitHub com ESPERADO atualizado (D7) | Sincronização | PENDENTE — próxima consolidação (06/12, 20h04) |
+| P1 | Atualizar o TESTES.md com as checagens de 14h32, 18h37 e 20h32 e as releituras de Flexpoli/Cladtek (D8); fechar a Issue #5 | Registro | PENDENTE — próxima consolidação |
+| P2 | Tabular os motivos de descarte por motivo (contagem exata) | Análise | PENDENTE |
+| P2 | Ler a descrição completa dos anúncios exatos de Flexpoli e Cladtek | Validação de nota | RESOLVIDO em 5/12 às 14h35 (ledger e planilha); falta o TESTES.md (D8) |
+| P2 | Decidir o destino das issues: GitHub Issues ou só LIMITAÇÕES.md e ANALISE/ | Decisão do responsável | DECIDIDO NA PRÁTICA — 5 issues criadas no GitHub em 5/12; confirmação formal do responsável pendente |
+| P3 | Medir tempo por checagem e por candidatura, por etapa, para só então avaliar tempo economizado | Medição | PARCIAL — 3 checagens com duração aproximada; 32 min por candidatura (1 caso) |
+| P3 | Repetir este plano de medição para cada automação futura, com pergunta, decisão, indicador e frequência próprios | Generalização | EM ANDAMENTO — Automação 002 criada em 5/12; pasta ANALISE/ da 002 criada nesta execução |
 
-## Decisões do responsável (decididas em 2026-12-05, questionário)
+## Decisões pendentes do responsável
 
-1. Análises para a versão pública: todas as 5.
-2. Gráficos: todos, não importa por qual começa.
-3. Frequência do dashboard por automação: quando uma automação é criada, o Muse coloca no GitHub, no Notion e no Drive, e o subagente faz a análise e deixa os três completos.
-4. Issues: GitHub Issues.
-5. "Bem documentado" para tornar público: só quando tiver resultados de 1 mês.
-6. Medição de tempo: medir já, desde agora.
-7. Tarefa SILIMED no Notion: deixar como "Em andamento" até a resposta do recrutador.
-
-Decisões pendentes: nenhuma das 7 acima. Segue pendente a decisão sobre reescrever o histórico do GitHub para remover o nome completo do commit antigo (o arquivo atual já foi corrigido no commit b47511a5).
+1. Quais das 5 análises ficam para a versão pública?
+2. Quais gráficos ver primeiro: funil, linha temporal, dispersão preliminar × final ou barras por motivo?
+3. Frequência do dashboard por automação: diária (como a 001), semanal ou outra?
+4. Issues vão para GitHub Issues ou ficam só em LIMITAÇÕES.md e ANALISE/? — respondido na prática (GitHub Issues, 5 criadas em 5/12); confirmação formal pendente.
+5. O que conta como "bem documentado" para tornar o repositório público?
+6. A medição de tempo por checagem e por candidatura entra já na Fase 1 ou só na Fase 4?
+7. A tarefa SILIMED no Notion pode ser atualizada para "Concluída" (envio) ou
+   deve ficar "Em andamento" até a resposta do recrutador?
 
 ## Estrutura pronta para automações futuras
 
@@ -92,4 +122,5 @@ própria pasta `AUTOMAÇÕES/AUTOMACAO_NNN/ANALISE/`:
 - RESULTADOS.md — tabelas e protótipo de dashboard por automação
 - LIMITACOES_ANALITICAS.md — erros classificados, limitações, backlog, decisões
 
-Nenhuma automação futura foi criada nesta execução. Hoje só existe a 001.
+Automação 002 criada em 2026-12-05 (monitoramento de imóveis, v0.4.0);
+pasta ANALISE/ da 002 criada nesta execução (21h01), com os 7 arquivos.
