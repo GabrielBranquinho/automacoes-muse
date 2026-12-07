@@ -1,11 +1,12 @@
 # Limitações analíticas — Automação 002
 ## Versão 1.0.0 — Baseline, 2026-12-05
-## Atualização: análise contínua de 2026-12-05, 21h01 (subagente de análise)
+## Atualização: análise contínua de 2026-12-06, 21h01 (subagente de análise)
 
 ## Erros classificados (issues)
 
-Nenhuma Issue da Automação 002 aberta no GitHub até 2026-12-05, 21h01. As 5
-Issues existentes no repositório são da Automação 001. Os itens abaixo estão
+Nenhuma Issue da Automação 002 aberta no GitHub até 2026-12-06, 21h01
+(conferência das 5 issues do repositório: abertas #1, #4, #5 e fechadas
+#2, #3 — todas da Automação 001). Os itens abaixo estão
 classificados aqui; se algum virar recorrente ou acionável, vira Issue no
 GitHub (uma por problema, não por tentativa).
 

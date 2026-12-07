@@ -71,5 +71,5 @@ existir na fonte; nunca inventar um valor para preencher o campo.
   anterior foi resolvida em 5/12 (ver D2).
 - 5 linhas do ledger local (7 no ledger do GitHub) estão como "sem jk
   capturado", todas da checagem de 08h32 — ver QUALIDADE_DOS_DADOS.md, D3.
-- O funil do dashboard gerado cobre só as 44 linhas das checagens; as 3
+- O funil do dashboard gerado cobre só as linhas das checagens (52 no corte de 06/12, 20h04); as 3
   linhas pré-monitoramento ficam fora sem motivo registrado — ver D9.

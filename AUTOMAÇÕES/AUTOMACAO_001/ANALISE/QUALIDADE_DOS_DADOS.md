@@ -1,21 +1,21 @@
 # Qualidade dos dados — Automação 001
 ## Versão 1.0.0 — Fase 1, Diagnóstico, 2026-12-05
-## Verificação feita em 2026-12-05, 21h01, nas fontes listadas abaixo
-## Atualização: análise contínua de 2026-12-05, 21h01 (subagente de análise)
+## Verificação feita em 2026-12-06, 21h01–21h03, nas fontes listadas abaixo
+## Atualização: análise contínua de 2026-12-06, 21h01 (subagente de análise)
 
 ## Fontes verificadas
 
 | Fonte | O que foi lido | Resultado |
 |---|---|---|
-| Ledger local `vagas-avaliadas.md` | 6 tabelas de checagem + 3 linhas pré-monitoramento | 49 linhas avaliadas (9 + 5 + 12 + 17 + 1 + 2) |
-| Ledger no GitHub (HEAD a8081caf) | 5 tabelas de checagem + 3 linhas pré-monitoramento | 47 linhas (44 + 3 pré); checagem de 20h32 ainda não sincronizada (D7) |
-| Planilha Muse_Registro_Operacional, aba VAGAS | A1:U50 | 49 linhas (1 cabeçalho + 49 vagas); inclui as 3 pré-monitoramento (Savixx 55, Flexpoli 75, Cladtek 51) e as colunas jk (R), CV (S), motivo (T) e decisão (U) preenchidas nas 49 linhas |
-| Planilha, aba EXECUÇÕES | A1:F8 | 7 execuções (A01-20261204-2032, A01-20261205-0232, A01-20261205-0832, A01-20261205-1432, A01-20261205-1837, A01-20261205-2004, A01-20261205-2032); versão 1.0.0 em todas |
-| Gmail | Busca por SILIMED/Sólides/entrevista em 05/12 | Nenhuma resposta de recrutador até 21h10; último e-mail relevante é a confirmação da Sólides de 09h36; alerta Indeed 16h14 já processado às 18h37 |
-| GitHub, AUTOMACAO_001 | README, FUNCIONAMENTO, IMPLEMENTAÇÃO, PROMPT, TESTES, LIMITAÇÕES, DASHBOARD, ANALISE, dados, scripts | DASHBOARD.md atualizado para 20h04 (47 linhas); ANALISE/ congelada em 11h15 (26 linhas) — D6; TESTES.md congelado em 08h32 (26 linhas, 3 checagens) — D8 |
+| Ledger local `vagas-avaliadas.md` | 9 tabelas de checagem + 3 pré + 1 manual Infojobs | 56 linhas locais = 55 pontuadas (9+5+12+17+1+2+3+3+0) + 1 manual sem nota; checagem de 06/12 20h32 incluída (0 novas) |
+| Ledger no GitHub (HEAD 8d78f8cb, sync 06/12 20h04) | 9 tabelas de checagem + 3 pré + 1 manual | 55 pontuadas (52 + 3 pré); seção da checagem de 06/12 20h32 ainda não sincronizada (D14, lag esperado, 0 novas) |
+| Planilha Muse_Registro_Operacional, aba VAGAS | A1:U57 | 56 linhas de dados (55 pontuadas + 1 manual Infojobs sem nota, linha 57); inclui as 3 pré-monitoramento; 5 linhas sem jk na coluna R (conferido em 06/12, 21h03) |
+| Planilha, aba EXECUÇÕES | A1:F13 | 12 execuções (10 checagens até 06/12 20h32 + 2 consolidações 20h04); versão 1.0.0 em todas |
+| Gmail | Busca por SILIMED/Sólides/entrevista em 06/12, 21h03 | Nenhuma resposta de recrutador; último e-mail relevante é a confirmação da Sólides de 05/12, 09h36; alerta Indeed de 06/12, 16h20, já processado às 20h32 |
+| GitHub, AUTOMACAO_001 | README, FUNCIONAMENTO, IMPLEMENTAÇÃO, PROMPT, TESTES, LIMITAÇÕES, DASHBOARD, ANALISE, dados, scripts | DASHBOARD.md atualizado para 06/12, 20h04 (52 nas checagens + 3 pré); ANALISE/ atualizada nesta execução para o corte 06/12; TESTES.md segue congelado em 05/12, 08h32 (26 linhas, 3 checagens) — D8 |
 | GitHub, CATÁLOGO / DASHBOARD / CHANGELOG | Arquivos na branch main | CATÁLOGO: 001 e 002; CHANGELOG: 0.4.0 em 5/12; DASHBOARD do repositório: 2 automações, v0.4.0; linha de issues omite #4 e #5 — D10 |
 | GitHub Issues | Lista de issues abertas e fechadas | Abertas: #1 (E1), #4 (jk), #5 (Flexpoli/Cladtek). Fechadas: #2 (E2), #3 (E3) |
-| Notion "Automações Muse: Central" | Registro da consolidação de 5/12 às 20h04 | Linha da 001 atualizada para os números de 20h04; tarefa SILIMED correta (enviada, Etapa 1/3). Releitura direta do Notion não feita nesta execução — D1 dado como resolvido pelo registro da consolidação |
+| Notion "Automações Muse: Central" + base Automações | Leitura direta em 06/12, 21h03 (página Central e linhas da base Automações) | 001 e 002 "Implementada" v1.0.0; 001 última execução 2026-12-06, 002 em 2026-12-05. Nenhuma tarefa/decisão/incidente novo em 06/12 (checagens sem 80+, sem mudança de etapa) — Notion não atualizado nesta execução, pela regra dos três destinos |
 | Agendamentos | indeed-vagas-triagem-6h, automacao01-consolidacao-diaria, indeed-validacao-revisao-1-semana | Ativos/configurados; 6 checagens executadas (04/12 20h32, 05/12 02h32, 08h32, 14h32, 18h37 intermediária, 20h32) + 1 consolidação (20h04) |
 
 ## Inventário documentado vs verificado — Automação 001
@@ -27,7 +27,7 @@
 | Candidatura SILIMED enviada 5/12 | VERIFICADO | Ledger + planilha + confirmação Sólides "Candidatura efetuada com sucesso!" + Etapa 1/3 na área do candidato + Gmail 09h36 |
 | Consolidação diária às 20h | VERIFICADO | Executada 5/12 às 20h04 (EXECUÇÕES A01-20261205-2004); sync GitHub a8081caf; Actions run #5 verde |
 | Revisão de 1 semana em 12/12, 9h | CONFIGURADO | Agendamento runonce + evento na agenda |
-| Dashboard por automação (DASHBOARD.md na pasta 001) | VERIFICADO | Existe no GitHub, gerado por script, atualizado para 20h04 (47 linhas) |
+| Dashboard por automação (DASHBOARD.md na pasta 001) | VERIFICADO | Existe no GitHub, gerado por script, atualizado para 06/12, 20h04 (52 nas checagens + 3 pré = 55 pontuadas) |
 | GitHub Issues para erros | VERIFICADO | 5 issues criadas em 5/12 (#1–#5); 3 abertas, 2 resolvidas |
 | Pasta ANALISE/ por automação | VERIFICADO (001) / PARCIAL (002) | 001: 7 arquivos, atualizados nesta execução para 20h04. 002: só RESULTADOS.md — ver análise da 002 |
 | Medição de tempo por etapa | PARCIAL | Durações aproximadas só nas 3 primeiras checagens; 14h32, 18h37 e 20h32 sem duração registrada; candidatura SILIMED 32 min (1 caso) |
@@ -83,7 +83,7 @@
   20h04 (47 linhas), com seção "Após a data de corte" registrando a checagem
   de 20h32 (49 linhas, VERIFICADO no ledger local e na planilha).
 
-### D7 — Ledger e dashboard no GitHub atrás do ledger local e da planilha (PENDENTE, impacto baixo, lag esperado)
+### D7 — Ledger e dashboard no GitHub atrás do ledger local e da planilha (RESOLVIDO em 06/12, 20h04; ver D14 para o novo lag)
 - GitHub (HEAD a8081caf): 47 linhas, 7 sem jk. Ledger local e planilha: 49
   linhas (checagem de 20h32, +2 descartadas), 5 sem jk.
 - Causa: a sincronização com o GitHub acontece na consolidação diária
@@ -107,7 +107,7 @@
   14h32, 18h37 e 20h32 e as releituras de Flexpoli/Cladtek, e só então
   fechar a #5.
 
-### D9 — Funil e distribuição do dashboard cobrem só as 44 linhas das checagens (PENDENTE, impacto baixo)
+### D9 — Funil e distribuição do dashboard cobrem só as linhas das checagens (PENDENTE, impacto baixo; dashboard de 06/12 declara a população de 52 + 3 pré)
 - O `DASHBOARD.md` gerado apresenta funil e distribuição para as 44 linhas
   das 5 checagens (1/8/16/13/5/1). As 3 linhas pré-monitoramento (Flexpoli
   75, Savixx ~55, Cladtek 51) ficam fora do funil, sem motivo registrado,
@@ -122,6 +122,37 @@
   jk) e #5 (Flexpoli/Cladtek), abertas desde 5/12 às 15h34.
 - Corrigido nesta execução para listar #1, #4 e #5 abertas e #2 e #3
   resolvidas.
+
+### D11 — Histórico do GitHub (RESOLVIDO POR DECISÃO em 5/12, 21h28)
+- Decisão do responsável: manter o histórico como está; a reescrita não
+  será feita. A linha P0 correspondente em LIMITACOES_ANALITICAS.md foi
+  corrigida nesta execução. A regra continua valendo para conteúdo novo.
+
+### D12 — Ledger × planilha nos jks da checagem de 05/12, 20h32 (RESOLVIDO em 06/12, 20h04)
+- Na consolidação de 06/12, 20h04, as linhas 17–18 da aba VAGAS receberam
+  jk/link e as colunas K–R das linhas 51–56 foram corrigidas (verificado
+  por leitura de volta na aba EXECUÇÕES). Conferido em 06/12, 21h03:
+  planilha e ledger têm as mesmas 5 linhas sem jk.
+
+### D13 — Backup do ledger no Drive (RESOLVIDO para o corte de 06/12, 20h04)
+- Backup de 06/12 atualizado em 06/12, 20h18 (horário local), mesmo
+  tamanho do ledger sincronizado no GitHub. A checagem de 06/12, 20h32
+  entra no próximo backup (lag esperado, ver D14).
+
+### D14 — Seção da checagem de 06/12, 20h32 ainda não está no GitHub (PENDENTE, impacto baixo, lag esperado)
+- GitHub (HEAD 8d78f8cb): ledger até a checagem de 06/12, 14h32.
+  Ledger local e aba EXECUÇÕES incluem a checagem de 06/12, 20h32
+  (0 vagas novas pontuadas). Nenhum número de pontuadas muda; só o
+  total de checagens passa de 9 para 10.
+- Ação: sincronizar na consolidação de 07/12, 20h04, sem mudar o
+  ESPERADO de pontuadas (55).
+
+### D15 — População: 55 pontuadas × 56 linhas (ESCLARECIDO nesta execução)
+- A planilha e o ledger local têm 56 linhas de dados: 55 pontuadas com
+  nota + 1 registro manual Infojobs (Pro Master, 06/12) sem nota,
+  descartado por decisão do responsável e fora do escopo Indeed.
+- Toda contagem de notas usa 55 como denominador de pontuadas. A linha
+  manual não entra em distribuição, funil ou taxas.
 
 ## Dimensões de qualidade (resumo)
 

@@ -67,3 +67,9 @@
 - "Anúncio encontrado na verificação" não é "imóvel disponível para visita".
 - 8 achados dentro do teto não significam 8 imóveis disponíveis — disponibilidade não foi confirmada.
 - Faixas de preço da baseline não são previsão de preço futuro.
+
+## Re-verificação em 06/12, 21h01
+
+- Valores da baseline de 05/12 re-verificados sem nova coleta:
+  `validar_imoveis.py` exit 0 (109 achados); 63 links únicos em 109.
+- Nenhum valor mudou. Próxima medição: verificação semanal de 12/12.

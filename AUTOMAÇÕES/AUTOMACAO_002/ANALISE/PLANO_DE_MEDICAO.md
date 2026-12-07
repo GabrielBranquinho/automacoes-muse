@@ -51,3 +51,8 @@ semanal da 002 a outra automação.
 - Disponibilidade em tempo real: nenhum anunciante é contatado e nenhum
   imóvel é visitado; "ativo" significa "anúncio encontrado na verificação",
   não "disponível para visita".
+
+## Re-verificação em 06/12, 21h01
+
+- Sem nova coleta desde a baseline de 05/12; plano inalterado.
+  Próxima execução da medição: verificação semanal de 12/12/2026.

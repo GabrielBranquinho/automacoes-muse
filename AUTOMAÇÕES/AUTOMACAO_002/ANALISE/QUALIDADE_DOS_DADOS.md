@@ -1,14 +1,14 @@
 # Qualidade dos dados — Automação 002
 ## Versão 1.0.0 — Baseline, 2026-12-05
-## Verificação feita em 2026-12-05, 21h01, nas fontes listadas abaixo
-## Atualização: análise contínua de 2026-12-05, 21h01 (subagente de análise)
+## Verificação feita em 2026-12-05, 21h01; re-verificação em 2026-12-06, 21h01, nas fontes listadas abaixo
+## Atualização: análise contínua de 2026-12-06, 21h01 (subagente de análise)
 
 ## Fontes verificadas
 
 | Fonte | O que foi lido | Resultado |
 |---|---|---|
 | `dados/imoveis.md` (local, igual ao GitHub, commit 4a31419) | 109 linhas de achado + total declarado | 8 ALUGUEL + 35 APTO + 46 CASA + 20 TERRENO = 109; todos com preço e link (0 sem preço, 0 sem link, conferido por contagem nesta execução) |
-| `scripts/validar_imoveis.py` | Execução registrada em 05/12 | Exit 0 (109 achados: 8 + 35 + 46 + 20), conforme DASHBOARD.md da 002 |
+| `scripts/validar_imoveis.py` | Execução registrada em 05/12 e re-executada em 06/12 | Exit 0 nas duas (109 achados: 8 + 35 + 46 + 20), conforme DASHBOARD.md da 002 |
 | Relatórios de pesquisa (05/12/2026) | `research_notes/alugueis-ate-600-santa-cruz-rj-20261205-1816/report.md` e `research_notes/compra-apartamentos-casas-terrenos-santa-20261205-2105/report.md` | Fonte dos 109 achados; valores e faixas conferem com RESULTADOS.md e DASHBOARD.md da 002 |
 | GitHub, AUTOMACAO_002 | README, FUNCIONAMENTO, IMPLEMENTAÇÃO, PROMPT, TESTES, LIMITAÇÕES, DASHBOARD, dados, scripts, ANALISE | DASHBOARD.md e RESULTADOS.md atualizados para 05/12; ANALISE/ tinha só RESULTADOS.md — os outros 6 arquivos foram criados nesta execução |
 | Página Space (slug `alugueis-ate-r-600-santa-cruz-e-arredores`) | Registro da criação em 5/12 | 5 abas (aluguel + compra); atualização semanal aos sábados ~15h58; próxima atualização 12/12/2026 |
@@ -77,6 +77,16 @@ registro.
 | Atualidade | Baseline de 05/12/2026; 1ª atualização em 12/12/2026 | Baseline |
 | Rastreabilidade | Link em todo achado, mas parte dos links são páginas de busca, não anúncios individuais (D4) | Parcial |
 | Cobertura | Facebook Marketplace e QuintoAndar com acesso parcial; demais portais verificados | Parcial |
+
+## Re-verificação em 06/12, 21h01
+
+- `validar_imoveis.py --check` re-executado em 06/12: exit 0, 109
+  achados (8 + 35 + 46 + 20), preços, links e privacidade conferem.
+- Links únicos recontados: 63 em 109 (D4 inalterado).
+- Notion (base Automações, leitura direta em 06/12): 002
+  "Implementada" v1.0.0, última execução registrada 2026-12-05.
+  Nenhuma tarefa/decisão/incidente novo — Notion não atualizado,
+  pela regra dos três destinos. Sem nova coleta até 12/12.
 
 ## O que é NÃO VERIFICÁVEL hoje
 

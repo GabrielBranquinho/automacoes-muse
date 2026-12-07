@@ -1,6 +1,6 @@
 # Limitações analíticas — Automação 001
 ## Versão 1.0.0 — Fase 1, Diagnóstico, 2026-12-05
-## Atualização: análise contínua de 2026-12-05, 21h01 (subagente de análise)
+## Atualização: análise contínua de 2026-12-06, 21h01 (subagente de análise)
 
 ## Erros classificados (issues)
 
@@ -60,19 +60,19 @@
 
 ## Limitações analíticas
 
-- Amostra pequena: 47 linhas avaliadas, 1 envio, 0 respostas. Nada aqui sustenta
+- Amostra pequena: 55 linhas pontuadas, 1 envio, 0 respostas. Nada aqui sustenta
   taxa, previsão ou afirmação de causa.
-- Sem identificador único em 7 linhas do ledger do GitHub (5 no ledger local):
-  a unicidade por jk é NÃO VERIFICÁVEL.
+- Sem identificador único em 5 linhas (ledger local, planilha e GitHub
+  conferem): a unicidade por jk é NÃO VERIFICÁVEL.
 - Sem denominador de cobertura: o total de buscas por checagem não é registrado.
 - Sem medição de tempo por etapa: só durações aproximadas nas 3 primeiras
   checagens; 14h32, 18h37 e 20h32 sem duração registrada.
 - Sem período "antes" para o comparativo por período: os termos de nível de
   entrada entraram antes da primeira checagem.
-- Funil do dashboard cobre só as 44 linhas das checagens; as 3 pré ficam fora
-  sem motivo registrado (D9).
-- Ledger e dashboard no GitHub (47) atrás do ledger local e da planilha (49):
-  lag de cadência, sincronização na próxima consolidação (D7).
+- Funil do dashboard cobre só as 52 linhas das checagens; as 3 pré ficam fora
+  do funil, com a população declarada no cabeçalho (D9).
+- Seção da checagem de 06/12, 20h32 no ledger local/planilha atrás do
+  GitHub: lag de cadência, 0 novas pontuadas (D14).
 
 ## Backlog priorizado
 
@@ -82,7 +82,7 @@ depois o que falha na coleta, depois o resto.
 | Prioridade | Item | Tipo | Estado |
 |---|---|---|---|
 | P0 | Atualizar a tarefa SILIMED no Notion (D1) na consolidação diária de 5/12 às 20h04 | Correção de registro | RESOLVIDO em 5/12, 20h04 |
-| P0 | Verificar se algum item bloqueado (nome completo, telefone, CPF, data de nascimento, endereço completo, currículos PDF) já foi cometido no histórico do GitHub, antes de qualquer plano de tornar o repositório público | Privacidade | PENDENTE — reescrita do histórico BLOQUEADA (sem credencial git verificada neste ambiente); comandos exatos entregues ao responsável para rodar no computador dele |
+| P0 | Verificar se algum item bloqueado já foi cometido no histórico do GitHub, antes de qualquer plano de tornar o repositório público | Privacidade | RESOLVIDO POR DECISÃO — histórico mantido como está (decisão do responsável em 5/12, 21h28); a regra continua valendo para conteúdo novo |
 | P1 | Capturar o jk em todas as linhas do ledger; sem jk, registrar "sem jk capturado" e não afirmar unicidade | Coleta | EM ANDAMENTO — Issue #4; restam 5 linhas |
 | P1 | Registrar o total de buscas por checagem e quantas tiveram leitura completa, para calcular cobertura | Coleta | PENDENTE — Issue #1 |
 | P1 | Adicionar colunas de jk, CV usado, motivo e decisão na aba VAGAS | Contrato de dados | RESOLVIDO — colunas R:U preenchidas nas 49 linhas |
@@ -90,8 +90,8 @@ depois o que falha na coleta, depois o resto.
 | P1 | Corrigir a versão "rascunho" na aba EXECUÇÕES para 1.0.0 (D4) | Registro | RESOLVIDO — 7 execuções com versão 1.0.0 |
 | P1 | Atualizar CATÁLOGO.md, DASHBOARD.md e CHANGELOG.md para a versão 0.4.0 com a criação da pasta ANALISE/ e da Automação 002 | Documentação | RESOLVIDO (0.4.0 em 5/12) — a linha de issues do DASHBOARD raiz foi corrigida nesta execução (D10) |
 | P1 | Atualizar a pasta ANALISE/ da 001 para a data de corte de 20h04 (D6) | Documentação | RESOLVIDO nesta execução (21h01) |
-| P1 | Sincronizar o ledger da checagem de 20h32 no GitHub com ESPERADO atualizado (D7) | Sincronização | PENDENTE — próxima consolidação (06/12, 20h04) |
-| P1 | Atualizar o TESTES.md com as checagens de 14h32, 18h37 e 20h32 e as releituras de Flexpoli/Cladtek (D8); fechar a Issue #5 | Registro | PENDENTE — próxima consolidação |
+| P1 | Sincronizar o ledger da checagem de 20h32 no GitHub com ESPERADO atualizado (D7) | Sincronização | RESOLVIDO em 06/12, 20h04 (commit 8d78f8cb); novo lag da checagem de 06/12, 20h32 em D14 |
+| P1 | Atualizar o TESTES.md com as checagens posteriores a 05/12, 08h32 e as releituras de Flexpoli/Cladtek (D8); fechar a Issue #5 | Registro | PENDENTE — TESTES.md segue congelado em 05/12, 08h32 no GitHub; próxima consolidação (07/12, 20h04) |
 | P2 | Tabular os motivos de descarte por motivo (contagem exata) | Análise | PENDENTE |
 | P2 | Ler a descrição completa dos anúncios exatos de Flexpoli e Cladtek | Validação de nota | RESOLVIDO em 5/12 às 14h35 (ledger e planilha); falta o TESTES.md (D8) |
 | P2 | Decidir o destino das issues: GitHub Issues ou só LIMITAÇÕES.md e ANALISE/ | Decisão do responsável | DECIDIDO NA PRÁTICA — 5 issues criadas no GitHub em 5/12; confirmação formal do responsável pendente |

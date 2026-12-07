@@ -116,3 +116,14 @@ dados incompletos.
   vs 11,19% a.a.) — fontes divergem.
 - Segurança por bairro e qualidade de comércio/serviços além do citado
   nos relatórios — não avaliados.
+
+## Re-verificação da análise contínua — 2026-12-06, 21h01
+
+- Sem nova coleta desde a baseline de 05/12: a 1ª atualização semanal
+  está agendada para 12/12/2026 (sábado ~15h58).
+- `validar_imoveis.py` re-executado em 06/12: exit 0 — 109 achados
+  (8 ALUGUEL + 35 APTO + 46 CASA + 20 TERRENO), preços e links conferem.
+- Links únicos recontados em 06/12: 63 em 109 achados (D4 segue aberto;
+  dedup por link NÃO VERIFICÁVEL).
+- Nenhum número desta página mudou; disponibilidade segue não
+  confirmada por contato ou visita.
