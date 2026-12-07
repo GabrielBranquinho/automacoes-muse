@@ -32,21 +32,23 @@ TETOS = {
 CORTE_CANDIDATURA = 80
 FAIXA_REGISTRAR = 70
 
-# Valores esperados do ledger na data de corte 2026-12-06 20h04
-# (consolidação diária: 9 checagens — 04/12 20h32, 05/12 02h32,
+# Valores esperados do ledger na data de corte 2026-12-07 20h04
+# (consolidação diária: 13 checagens — 04/12 20h32, 05/12 02h32,
 # 05/12 08h32, 05/12 14h32, 05/12 18h37, 05/12 20h32, 06/12 02h32,
-# 06/12 08h32 e 06/12 14h32 — + 3 pré-monitoramento).
+# 06/12 08h32, 06/12 14h32, 06/12 20h32, 07/12 02h32, 07/12 08h32
+# e 07/12 14h32 — + 3 pré-monitoramento; contagens só das checagens,
+# pré-monitoramento separado em "pre_monitoramento").
 ESPERADO = {
-    "total_checagens": 52,
-    "por_checagem": [9, 5, 12, 17, 1, 2, 3, 3, 0],
+    "total_checagens": 62,
+    "por_checagem": [9, 5, 12, 17, 1, 2, 3, 3, 0, 0, 1, 0, 9],
     "notas_80_mais": 1,
     "notas_70_79": 8,
-    "descartadas": 43,
+    "descartadas": 53,
     "enviadas": 1,
     "respostas": 0,
     "pre_monitoramento": 3,
-    "distribuicao": {"80-89": 1, "70-79": 8, "60-69": 19,
-                     "50-59": 15, "40-49": 7, "30-39": 2},
+    "distribuicao": {"80-89": 1, "70-79": 8, "60-69": 20,
+                     "50-59": 18, "40-49": 11, "30-39": 3, "20-29": 1},
     "sem_jk_checagem_3": 5,
 }
 
@@ -218,7 +220,8 @@ def estatisticas(checagens, pre):
     """Calcula os números do dashboard a partir das linhas parseadas."""
     todas = [l for c in checagens for l in c["linhas"]]
     dist = {f: 0 for f in
-            ["80-89", "70-79", "60-69", "50-59", "40-49", "30-39"]}
+            ["80-89", "70-79", "60-69", "50-59", "40-49", "30-39",
+             "20-29"]}
     for linha in todas:
         dist[faixa(linha["nota"])] += 1
     por_checagem = []

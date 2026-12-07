@@ -5,7 +5,7 @@
 - Versão: 1.0.0 — criado em 2026-12-05, por decisão do Gabriel ("Sim, criar agora")
 - Data de corte: 2026-12-06, 20h04
 - Fontes: ledger `vagas-avaliadas.md`, planilha Muse_Registro_Operacional (abas VAGAS e EXECUÇÕES), Notion "Automações Muse: Central", GitHub (TESTES.md e pasta ANALISE/)
-- População: linhas avaliadas nas 9 checagens do monitoramento (04/12 20h32, 05/12 02h32, 05/12 08h32, 05/12 14h32, 05/12 18h37, 05/12 20h32, 06/12 02h32, 06/12 08h32, 06/12 14h32). Total do ledger: 55 linhas (52 nas checagens + 3 pré-monitoramento, com leitura completa nas 3 linhas).
+- População: linhas avaliadas nas 9 checagens do monitoramento (04/12 20h32, 05/12 02h32, 05/12 08h32, 05/12 14h32, 05/12 18h37, 05/12 20h32, 06/12 02h32, 06/12 08h32, 06/12 14h32). Total do ledger: 65 linhas (62 nas checagens + 3 pré-monitoramento, com leitura completa nas 3 linhas).
 - Atualização: na consolidação diária da 001 (20h), somente quando houver mudança. Próxima atualização prevista: 2026-12-07, 20h04.
 - Detalhes e metodologia: `ANALISE/RESULTADOS.md`, `ANALISE/METRICAS.md`, `ANALISE/METODOLOGIA.md`, `ANALISE/QUALIDADE_DOS_DADOS.md`, `ANALISE/LIMITACOES_ANALITICAS.md`.
 
@@ -22,11 +22,11 @@
 
 | Indicador | Valor | Estado |
 |---|---|---|
-| Avaliadas (9 checagens) | 52 linhas (9 + 5 + 12 + 17 + 1 + 2 + 3 + 3 + 0) | VERIFICADO |
+| Avaliadas (9 checagens) | 62 linhas (9 + 5 + 12 + 17 + 1 + 2 + 3 + 3 + 0 + 0 + 1 + 0 + 9) | VERIFICADO |
 | Vagas únicas | NÃO VERIFICÁVEL (5 linhas sem jk; 1 duplicata contada 2 vezes) | NÃO VERIFICÁVEL |
 | Notas 80+ | 1 (SILIMED, 83) | VERIFICADO |
 | Notas 70–79 | 8 | VERIFICADO |
-| Descartadas abaixo de 70 | 43 | VERIFICADO |
+| Descartadas abaixo de 70 | 53 | VERIFICADO |
 | Candidaturas enviadas | 1 (SILIMED, 05/12, Sólides 962940, Etapa 1/3) | VERIFICADO |
 | Respostas de recrutadores | 0 | VERIFICADO |
 | Entrevistas | 0 | VERIFICADO |
@@ -40,7 +40,7 @@ Semana de validação, 04–06/12/2026 (parcial, 3 dias). Funil em contagens, n�
 
 | Etapa | Contagem | Fonte |
 |---|---|---|
-| Avaliadas com descrição completa | 52 linhas | Ledger, 9 checagens |
+| Avaliadas com descrição completa | 62 linhas | Ledger, 9 checagens |
 | Notas 80+ | 1 | Ledger |
 | Candidaturas enviadas | 1 | Ledger + confirmação Sólides |
 | Respostas de recrutadores | 0 | Gmail, até 06/12 20h04 |
@@ -65,7 +65,11 @@ Decisão que apoia: se o volume de 80+ é suficiente ou se precisa expandir a fo
 | 2026-12-06 02h32 | 3 | 0 | 0 | 3 | 0 |
 | 2026-12-06 08h32 | 3 | 0 | 0 | 3 | 0 |
 | 2026-12-06 14h32 | 0 | 0 | 0 | 0 | 0 |
-| **Total (9 checagens)** | **52** | **1** | **8** | **43** | **0** |
+| 2026-12-06 20h32 | 0 | 0 | 0 | 0 | 0 |
+| 2026-12-07 02h32 | 1 | 0 | 0 | 1 | 0 |
+| 2026-12-07 08h32 | 0 | 0 | 0 | 0 | 0 |
+| 2026-12-07 14h32 | 9 | 0 | 0 | 9 | 0 |
+| **Total (13 checagens)** | **62** | **1** | **8** | **53** | **0** |
 
 Candidatura enviada fora das checagens: SILIMED, 2026-12-05, 09h05–09h37, pelo navegador (Sólides 962940), Etapa 1/3. Total de envios até a data de corte: 1.
 
@@ -75,16 +79,17 @@ Gráfico sugerido: linha por dia com duas séries — avaliadas e 80+. Com 3 dia
 
 ## 3. Distribuição das notas finais
 
-Contagem conferida nota por nota no ledger. Soma: 1 + 8 + 19 + 15 + 7 + 2 = 52.
+Contagem conferida nota por nota no ledger. Soma: 1 + 8 + 20 + 18 + 11 + 3 + 1 = 62.
 
 | Faixa de nota | Quantidade |
 |---|---|
 | 80–89 | 1 |
 | 70–79 | 8 |
-| 60–69 | 19 |
-| 50–59 | 15 |
-| 40–49 | 7 |
-| 30–39 | 2 |
+| 60–69 | 20 |
+| 50–59 | 18 |
+| 40–49 | 11 |
+| 30–39 | 3 |
+| 20–29 | 1 |
 
 ![Distribuição das notas](IMAGENS/distribuicao-notas.svg)
 
@@ -129,7 +134,7 @@ Com 1 envio, não calcular taxas por dimensão. Apresentar contagens.
 | B (Mecânico) | 4 (IB NDT Mecânico 72; Atento 71; Estagiário Técnico 3corações 71; Auxiliar de Manutenção Revitalis 72) | 0 |
 | C (Soldador) | 3 (IB NDT Soldador 70; Ternium Soldador 62; soldador industrial Multidiesel 63) | 0 |
 | D (Caldeireiro) | 1 (IB NDT Caldeireiro 70) | 0 |
-| Sem CV indicado | 43 | 0 |
+| Sem CV indicado | 53 | 0 |
 
 ### Por região (contagens)
 
@@ -139,15 +144,15 @@ Com 1 envio, não calcular taxas por dimensão. Apresentar contagens.
 | Vigário Geral, RJ | 2 (SILIMED) | 1 |
 | Madureira, RJ | 1 (Atento) | 0 |
 | Cordovil, RJ | 1 (Ajudante Geral) | 0 |
-| Demais localidades no Rio de Janeiro | 44 | 0 |
+| Demais localidades no Rio de Janeiro | 54 | 0 |
 
 ### Por faixa salarial (contagens)
 
 | Salário | Avaliadas | 80+ |
 |---|---|---|
-| Não informado (literal) | 18 | 0 |
+| Não informado (literal) | 25 | 0 |
 | Só na entrevista ou "a combinar" | 5 | 0 |
-| Informado (inclui 3 no piso de R$ 1.621,00) | 29 | 1 (SILIMED, R$ 1.950) |
+| Informado (inclui 4 no piso de R$ 1.621,00) | 32 | 1 (SILIMED, R$ 1.950) |
 
 Gráfico sugerido: barras por CV e por região, com taxa de 80+ — somente quando houver amostra suficiente. Hoje, usar estas tabelas.
 

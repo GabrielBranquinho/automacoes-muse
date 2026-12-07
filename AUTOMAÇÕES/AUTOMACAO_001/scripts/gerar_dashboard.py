@@ -67,7 +67,7 @@ def tabela_temporal(stats):
 
 
 def tabela_distribuicao(stats):
-    ordem = ["80-89", "70-79", "60-69", "50-59", "40-49", "30-39"]
+    ordem = ["80-89", "70-79", "60-69", "50-59", "40-49", "30-39", "20-29"]
     return "\n".join(
         f"| {faixa.replace('-', '–')} | {stats['distribuicao'][faixa]} |"
         for faixa in ordem)
@@ -85,7 +85,7 @@ def tabela_70_79(stats):
 def contexto(stats):
     checagens_soma = " + ".join(str(c["total"]) for c in stats["por_checagem"])
     soma_dist = " + ".join(str(stats["distribuicao"][f]) for f in
-                           ["80-89", "70-79", "60-69", "50-59", "40-49", "30-39"])
+                           ["80-89", "70-79", "60-69", "50-59", "40-49", "30-39", "20-29"])
     if len(stats["linhas_80"]) == 1:
         l80 = stats["linhas_80"][0]
         vaga80 = f"{empresa_curta(l80['empresa'])}, {l80['nota']}"

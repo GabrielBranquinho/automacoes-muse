@@ -74,7 +74,7 @@ def _area_grafico():
 
 def grafico_distribuicao(stats):
     """Barras por faixa de nota."""
-    ordem = ["80-89", "70-79", "60-69", "50-59", "40-49", "30-39"]
+    ordem = ["80-89", "70-79", "60-69", "50-59", "40-49", "30-39", "20-29"]
     valores = [stats["distribuicao"][f] for f in ordem]
     x0, y0, largura, altura = _area_grafico()
     maximo = max(valores)

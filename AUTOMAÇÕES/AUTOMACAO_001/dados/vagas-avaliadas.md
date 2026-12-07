@@ -507,3 +507,169 @@ SILIMED, enviada em 05/12).
 Total avaliadas: 55 pontuadas (sem novas nesta checagem) + 1 registro
 manual Infojobs (Pro Master, 08:40) = 56 linhas no ledger.
 Pendente: aguardar retorno do recrutador SILIMED.
+
+## Checagem 2026-12-06 20:32 (agendamento indeed-vagas-triagem-6h)
+
+Alertas lidos no Gmail (desde a checagem das 14:32):
+- 2026-12-06 16:20 — "Auxiliar de Controle de Qualidade em SILIMED ... Mais 21 vagas de auxiliar de produção" (id 1a24ccd27a39c14d): 22 vagas listadas; todas já avaliadas, fora dos termos ou fora da região (SILIMED já enviada; SKAFE, Calebito Bangu, CAPEANS, MVM dedups; Knauf Queimados fora da região; demais fora dos termos). Duas sem jk recuperável no alerta e não reabertas aqui: Embalador — Mercado Valqueire (Caderno Nacional) e Operador Jovem Aprendiz (Solabia) — ver pendência abaixo.
+
+Respostas de recrutadores: nenhuma nova desde 14:32. O e-mail da Sólides 09:36 de 05/12 (id 1a246350f84c5a62) é a confirmação da candidatura já registrada. Nenhum convite para entrevista, aprovação ou reprovação até 20:32. SILIMED segue em andamento, Etapa 1/3.
+
+Coleta no Indeed: navegador (browser-task:2186ad54-f982-5776-bd7b-e3bda5ac6fab, 20:33–20:34 -03) enumerou os 12 termos (Rio de Janeiro, RJ, últimas 24h, ordenado por data). Sem captcha, sem bloqueio de login, nenhuma busca falhou, nenhuma candidatura clicada. Contagem cabeçalho × cartões principais: mecânico de manutenção 0×0, eletromecânico 0×0, soldador 0×0, caldeireiro 2×0 ("nenhum resultado"), técnico em química 1×0 ("nenhum resultado"), desenhista industrial/AutoCAD 0×0, auxiliar de manutenção 5×1, auxiliar mecânico 0×0, ajudante de soldador 0×0, trainee manutenção 0×0, jovem aprendiz técnico 2×0 ("nenhum resultado"), auxiliar de produção industrial 4×2.
+
+Nenhuma vaga nova em escopo. Os únicos 3 cartões principais já eram conhecidos e fora dos termos, sem releitura: Casa Imperial Auxiliar de Serviços Gerais — Campo Grande (jk 06efde1021d0b44d), Casa Imperial Auxiliar de Cozinha — Campo Grande (jk b5c1ca70dd8a4e7b) e Casa 7 Auxiliar de Cozinha — Tijuca (jk 5aa8e259c457dab4). O navegador os reportou como "novos" por não constarem da lista de pontuadas, mas os três jks já constavam nas checagens das 20:32 de 05/12 e 08:32/14:32 de 06/12 como fora dos termos — dedup confirmado, não pontuados de novo.
+
+Pendência: Embalador (Caderno Nacional) e Operador Jovem Aprendiz (Solabia), do alerta das 16:20, não apareceram como cartões principais em nenhuma das 12 buscas de 24h nem em buscas direcionadas de 24h (Embalador: cabeçalho 1×0 "nenhum resultado"; Solabia: 0×0). Sem jk recuperável; não pontuados, sem inventar conteúdo. Verificar na próxima checagem se reaparecerem.
+
+Limitação de cobertura (registrada): cabeçalhos maiores que cartões principais em caldeireiro (2×0), técnico em química (1×0), auxiliar de manutenção (5×1), jovem aprendiz técnico (2×0) e auxiliar de produção industrial (4×2). Contagem apenas de cartões principais antes de "Semelhantes" — mesmo critério das checagens anteriores. Cobertura parcial por essa divergência do Indeed.
+
+Registros desta checagem:
+- Planilha Muse_Registro_Operacional (id 1iqhklGXUkbtbw9GmOoDSRKzFn6bvLxPifXrax8X7mF8): aba EXECUÇÕES com a linha A01-20261206-2032 (linha 13, verificado por leitura de volta); aba VAGAS sem linhas novas (nenhuma vaga pontuada).
+- Notion conectado (verificado 20:34); nenhuma tarefa nova criada (nenhuma vaga 80+, nenhuma mudança de etapa, nenhuma decisão ou incidente novo). Tarefa SILIMED segue "Em andamento", Etapa 1/3.
+- Telegram: nenhum aviso do item 7 nesta execução (sem vaga 80+ com candidatura, sem mudança de etapa) — nada espelhado, conforme a regra de só espelhar avisos do item 7.
+
+Candidaturas feitas em 2026-12-06: 0 (nesta checagem; 1 no total — SILIMED, enviada em 05/12).
+Total avaliadas: 55 pontuadas (sem novas nesta checagem) + 1 registro manual Infojobs (Pro Master, 08:40) = 56 linhas no ledger.
+Pendente: aguardar retorno do recrutador SILIMED; verificar Embalador Caderno Nacional e Operador Jovem Aprendiz Solabia se reaparecerem.
+
+## Checagem 2026-12-07 02:32 (agendamento indeed-vagas-triagem-6h)
+
+Alertas lidos no Gmail (desde a checagem das 20:32 de 06/12): nenhum alerta
+novo do Indeed — o mais recente segue o de 2026-12-06 16:20 (id
+1a24ccd27a39c14d, já processado às 20:32). Infojobs ignorado (fonte: só
+Indeed).
+
+Respostas de recrutadores: nenhuma nova. Busca no Gmail por Sólides/SILIMED/
+entrevista/candidatura desde 06/12 retornou só o alerta do Indeed já lido.
+Nenhum convite para entrevista, aprovação ou reprovação até 02:32. SILIMED
+segue em andamento, Etapa 1/3.
+
+Coleta no Indeed: navegador (browser-task:83143d6e, 02:33–02:34 -03)
+enumerou os 12 termos (Rio de Janeiro, RJ, últimas 24h, ordenado por data,
+br.indeed.com após redirecionamento). Sem captcha, sem login, nenhuma
+candidatura clicada. Contagem cabeçalho × cartões principais: mecânico de
+manutenção 0×0, eletromecânico 0×0, soldador 0×0, caldeireiro 2×0 ("nenhum
+resultado"), técnico em química 1×0 ("nenhum resultado"), desenhista
+industrial/AutoCAD 0×0, auxiliar de manutenção 5×1, auxiliar mecânico 0×0,
+ajudante de soldador 0×0, trainee manutenção 0×0, jovem aprendiz técnico
+2×0 ("nenhum resultado"), auxiliar de produção industrial 4×3.
+
+Nenhuma vaga nova em escopo nos 12 termos. Os únicos 4 cartões principais já
+eram conhecidos e fora dos termos, sem releitura: Casa Imperial Auxiliar de
+Serviços Gerais — Campo Grande (jk 06efde1021d0b44d), Casa Imperial Auxiliar
+de Cozinha — Campo Grande (jk b5c1ca70dd8a4e7b), Casa 7 Auxiliar de Cozinha
+— Tijuca (jk 5aa8e259c457dab4) e MecChelão Auxiliar de Cozinha (jk
+9c7368a281f1b976, R$ 1.621,00–1.621,50). Nenhum dos 50 jks pontuados
+reapareceu como cartão principal.
+
+Critérios: função 0-30, experiência 0-20, local 0-15, salário 0-15,
+formação 0-10, risco negativo 0-10. Piso R$ 1.621,00. Região até o Centro do Rio.
+
+| jk | Vaga | Empresa | Local | Salário | Nota (F/E/L/S/Fo/R) | Classificação / motivo | CV | Candidatura |
+|----|------|---------|-------|---------|---------------------|------------------------|----|-------------|
+| 817cfa3f97d7d911 | Operador Jovem Aprendiz | Solabia Biotecnológica Ltda | Rio de Janeiro, RJ (sem bairro) | não informado | 60 (18/18/6/5/7/6) | Descartada — embalagem genérica sem vínculo com a formação técnica/manutenção industrial e salário não informado, apesar de não exigir experiência | — | Não candidatada |
+
+Detalhe da leitura completa (Indeed, 02:33–02:34, busca direcionada, sem
+login, sem candidatura): Jovem Aprendiz no setor de Embalagem — apoio à
+embalagem, identificação, separação, organização e conferência de produtos/
+materiais, limpeza e organização do ambiente, seguindo procedimentos de
+qualidade e segurança. Requisitos: estar cursando ou ter concluído o Ensino
+Médio; idade compatível com o programa Jovem Aprendiz; disponibilidade
+segunda a sexta, 07h–13h; interesse em aprender atividades de produção.
+Tipo: Aprendiz. Salário não informado. Candidatura pelo Indeed ("Candidatar-se
+com o Indeed", não clicado). Pendência da checagem das 20:32 de 06/12
+resolvida: anúncio localizado e pontuado.
+
+Pendência mantida: Embalador — Caderno Nacional (alerta de 06/12 16:20) NÃO
+localizado em nenhuma busca atual (Embalador Caderno Nacional sem filtro e
+com 7 dias: "nenhum resultado"; Embalador no Rio: 3 vagas de outras empresas;
+Caderno Nacional no Rio: página 1 sem Embalador). Sem jk recuperável; não
+pontuado, sem inventar conteúdo. Verificar na próxima checagem se reaparecer.
+
+Limitação de cobertura (registrada): cabeçalhos maiores que cartões
+principais em caldeireiro (2×0), técnico em química (1×0), auxiliar de
+manutenção (5×1), jovem aprendiz técnico (2×0) e auxiliar de produção
+industrial (4×3). Contagem apenas de cartões principais antes de
+"Semelhantes" — mesmo critério das checagens anteriores. Cobertura parcial
+por essa divergência do Indeed.
+
+Registros desta checagem:
+- Planilha Muse_Registro_Operacional (id 1iqhklGXUkbtbw9GmOoDSRKzFn6bvLxPifXrax8X7mF8):
+  aba VAGAS com a 1 avaliada (linha 58, verificado por leitura de volta); aba
+  EXECUÇÕES com a linha A01-20261207-0232 (linha 14, verificado por leitura
+  de volta).
+- Notion "Automações Muse: Central" conectado (verificado 02:33); nenhuma
+  tarefa nova criada (nenhuma vaga 80+, nenhuma mudança de etapa, nenhuma
+  decisão ou incidente novo). Tarefa SILIMED segue "Em andamento", Etapa 1/3.
+- Telegram: nenhum aviso do item 7 nesta execução (sem vaga 80+ com
+  candidatura, sem mudança de etapa) — nada espelhado, conforme a regra de
+  só espelhar avisos do item 7.
+
+Candidaturas feitas em 2026-12-07: 0 (nesta checagem; 1 no total — SILIMED,
+enviada em 05/12).
+Total avaliadas: 56 pontuadas (55 até 02:32 de 06/12 + 1 Solabia) + 1 registro
+manual Infojobs (Pro Master, 08:40 de 06/12) = 57 linhas no ledger.
+Pendente: aguardar retorno do recrutador SILIMED; verificar Embalador
+Caderno Nacional se reaparecer.
+
+## Checagem 2026-12-07 08:32 (agendamento indeed-vagas-triagem-6h)
+
+Alertas lidos no Gmail (desde a checagem das 02:32):
+- 2026-12-07 03:05 — "Desenhista Técnico na empresa VEXER INDUSTRIA E COMÉRCIO LTDA" (id 1a24f1bc7214f1e9): R$ 2.300–2.700/mês, Curitiba, PR — fora da região (além do Centro do Rio). Descartada sem pontuar, conforme a regra de região. O preview pede formação técnica/tecnológica e experiência prática em desenho técnico e modelagem 3D, mas o local já exclui a vaga do escopo.
+
+Respostas de recrutadores: nenhuma nova. Busca no Gmail por Sólides/SILIMED/entrevista/candidatura desde 06/12 retornou só o alerta do Indeed já lido (16:20 de 06/12). Nenhum convite para entrevista, aprovação ou reprovação até 08:32. SILIMED segue em andamento, Etapa 1/3.
+
+Coleta no Indeed: navegador (browser-task:f65b481f, 08:33–08:47 -03) nos 12 termos (Rio de Janeiro, RJ, ordenado por data). Sem captcha, sem login, nenhuma candidatura clicada. Método em duas passadas: (1) primeira passada com a URL literal pedida — nessa versão brasileira o parâmetro foi ignorado como filtro de data e a lista foi a primeira página ordenada por data, sem recorte de 24h; esses cartões NÃO foram usados para pontuar vagas novas (fora do recorte de 24h da checagem); (2) passada corrigida com o filtro "Últimas 24 horas" clicado pela interface (selo "Data do anúncio 1" ativo em todos os termos, 08:43–08:47): 0 cartões principais em todos os 12 termos — mecânico de manutenção 0×0, eletromecânico 0×0, soldador 0×0, caldeireiro 0×0, técnico em química 0×0, desenhista industrial/AutoCAD 0×0, auxiliar de manutenção 0×0, auxiliar mecânico 0×0, ajudante de soldador 0×0, trainee manutenção 0×0, jovem aprendiz técnico 0×0, auxiliar de produção industrial 0×0.
+
+Nenhuma vaga nova em escopo nas últimas 24h; nenhuma vaga pontuada nesta checagem.
+
+Recuperação de jk de vagas já avaliadas (da primeira passada, sem reavaliar): Mecânico de Manutenção — Atento Brasil, Madureira (nota 71, linha 19 da planilha, antes "sem jk capturado") agora com jk 4aca94b814dde29f; Ajudante Geral (Temporário) - Metalúrgica — Cordovil (nota 79, linha 22, antes "sem jk capturado") agora com jk 03ea3d3bf1e04a81. Planilha atualizada nas colunas Q/R dessas duas linhas e verificada por leitura de volta. Restam 3 vagas avaliadas sem jk capturado (Guerbet Especialista de Qualidade, Radix Projetista de Elétrica e Instrumentação, Brava Energia Especialista de Engenharia Elétrica).
+
+Pendência mantida: Embalador — Caderno Nacional (alerta de 06/12 16:20) NÃO localizado: busca exata "Embalador Caderno Nacional" no Rio sem filtro e com 7 dias retornou "nenhum resultado"; "Embalador" no Rio retornou 2 vagas de outras empresas; "Caderno Nacional" no Rio (página 1, 15 cartões) sem nenhum título Embalador. Sem jk recuperável; não pontuado, sem inventar conteúdo. Verificar na próxima checagem se reaparecer.
+
+Limitação de cobertura (registrada): o filtro de 24h aplicado pela interface retornou 0 em todos os termos nesta checagem; a primeira passada sem recorte efetivo de data não foi usada para pontuar, por estar fora do recorte de 24h — postagens mais antigas em escopo que apareceram só nessa passada seguem sem pontuação até reaparecerem no recorte de 24h ou em alerta.
+
+Registros desta checagem:
+- Planilha Muse_Registro_Operacional (id 1iqhklGXUkbtbw9GmOoDSRKzFn6bvLxPifXrax8X7mF8): aba EXECUÇÕES com a linha A01-20261207-0832 (linha 15, verificado por leitura de volta); aba VAGAS sem linhas novas, com jk/link corrigidos nas linhas 19 e 22 (verificado por leitura de volta).
+- Notion "Automações Muse: Central" conectado (verificado 08:33); nenhuma tarefa nova criada (nenhuma vaga 80+, nenhuma mudança de etapa, nenhuma decisão ou incidente novo). Tarefa SILIMED segue "Em andamento", Etapa 1/3.
+- Telegram: nenhum aviso do item 7 nesta execução (sem vaga 80+ com candidatura, sem mudança de etapa) — nada espelhado, conforme a regra de só espelhar avisos do item 7.
+
+Candidaturas feitas em 2026-12-07: 0 (nesta checagem; 1 no total — SILIMED, enviada em 05/12).
+Total avaliadas: 56 pontuadas (sem novas nesta checagem) + 1 registro manual Infojobs (Pro Master, 08:40 de 06/12) = 57 linhas no ledger.
+Pendente: aguardar retorno do recrutador SILIMED; verificar Embalador Caderno Nacional se reaparecer.
+
+## Checagem 2026-12-07 14:32 (agendamento indeed-vagas-triagem-6h)
+
+Alertas lidos no Gmail (desde a checagem das 08:32):
+- Nenhum alerta novo do Indeed. Busca em 07/12 retornou só o alerta já processado das 03:05 — "Desenhista Técnico na empresa VEXER INDUSTRIA E COMÉRCIO LTDA" (id 1a24f1bc7214f1e9), Curitiba, PR, fora da região.
+
+Respostas de recrutadores: nenhuma nova. Busca por SILIMED/Sólides/entrevista/candidatura desde 06/12 retornou só o alerta do Indeed de 06/12 16:20 (id 1a24ccd27a39c14d), já conhecido. Nenhum convite para entrevista, aprovação ou reprovação até 14:32. SILIMED segue em andamento, Etapa 1/3.
+
+Coleta no Indeed: navegador (browser-task:ce68565b, 14:33–14:35 -03) nos 12 termos (Rio de Janeiro, RJ, últimas 24h, ordenado por data). Sem captcha, sem login, nenhuma candidatura clicada. Contagem cabeçalho × cartões principais: mecânico de manutenção 3×2, eletromecânico 2×1, soldador 0×0, caldeireiro 0×0, técnico em química 4×3, desenhista industrial 0×0, AutoCAD 1×1, auxiliar de manutenção 14×6, auxiliar mecânico 0×0, ajudante de soldador 0×0, trainee manutenção 0×0, jovem aprendiz técnico 0×0, auxiliar de produção industrial 2×0 (página "nenhum resultado"). 9 vagas novas únicas em escopo, lidas na íntegra; repetições entre termos deduplicadas por jk.
+
+Critérios: função 0-30, experiência 0-20, local 0-15, salário 0-15, formação 0-10, risco negativo 0-10. Piso R$ 1.621,00. Região até o Centro do Rio.
+
+| jk | Vaga | Empresa | Local | Salário | Nota (F/E/L/S/Fo/R) | Classificação / motivo | CV | Candidatura |
+|----|------|---------|-------|---------|---------------------|------------------------|----|-------------|
+| 81d9cb087cb043f3 | Mecânico de Refrigeração – Climatização e Linha Branca | Gelar Refrigeração | Rio de Janeiro, RJ | R$ 2.200 (página; cartão R$ 0,01–0,02) | 52 (18/6/8/10/6/4) | Descartada — exige experiência comprovada em refrigeração/linha branca, CNH B e ferramentas próprias | — | Não candidatada |
+| 6d6ace5954aeba7a | Mecânico de Refrigeração e Ar Condicionado | Gelar Refrigeração | Rio de Janeiro, RJ | não informado | 47 (18/6/8/5/6/4) | Descartada — exige experiência em refrigeração/ar-condicionado, CNH B e ferramentas próprias, salário não informado | — | Não candidatada |
+| dc89b05d2639ee38 | TECNICO DE REFRIGERAÇÃO | Tecmall Engenharia | Rio de Janeiro, RJ | não informado | 53 (20/8/8/5/7/5) | Descartada — exige experiência comprovada em refrigeração/climatização e salário não informado | — | Não candidatada |
+| c7289f8c4e9102a8 | ENGENHEIRO DE PLANEJAMENTO - RIO DE JANEIRO/RJ | SANDECH TECNOLOGIA E SERVIÇOS LTDA | Rio de Janeiro, RJ | não informado | 28 (8/2/8/5/2/3) | Descartada — exige graduação em Engenharia, Primavera P6/MS Project e experiência em planejamento de obras | — | Não candidatada |
+| 9f8db672c035f744 | ENGENHEIRO DE INSTRUMENTAÇÃO - RIO DE JANEIRO/RJ | SANDECH TECNOLOGIA E SERVIÇOS LTDA | Rio de Janeiro, RJ | não informado | 30 (10/2/8/5/2/3) | Descartada — exige graduação em Engenharia, CREA ativo e experiência em instrumentação | — | Não candidatada |
+| 8435bef8ca0b89dc | Auxiliar de Orçamento - Sem experiência | Caderno Nacional | Rio de Janeiro, RJ | não informado | 44 (16/6/8/5/4/5) | Descartada — exige Arquitetura e Urbanismo e experiência comprovada em orçamento de obras com AutoCAD intermediário/avançado | — | Não candidatada |
+| 4e407a6d35c71012 | ASG - Auxiliar de Serviços Gerais - R$2.500,00 | Grupo Tragga | Humaitá, Rio de Janeiro, RJ | R$ 1.689 (cartão) | 44 (12/10/2/8/6/6) | Descartada — Humaitá além do Centro na leitura estrita; limpeza genérica, exige 6 meses como ASG | — | Não candidatada |
+| c27ed7216c4f33c7 | Auxiliar de Serviços Gerais - Sem experiência - (Clube de Regatas Guanabara) | Caderno Nacional | Rio de Janeiro, RJ | R$ 1.621 | 55 (10/18/8/6/6/7) | Descartada — serviços gerais genérico sem vínculo técnico, no piso exato | — | Não candidatada |
+| ca8ce495418ccbc1 | Auxiliar de Serviços Gerais - Sem experiência | Caderno Nacional | Rio de Janeiro, RJ | não informado | 42 (10/8/8/5/6/5) | Descartada — serviços gerais genérico, exige experiência no cargo, salário não informado | — | Não candidatada |
+
+Vagas fora da região (não pontuadas): Assistente de loja — ANTONIO E ERIKA TRANSPORTES (jk 6efd3240cfafdf7e, Duque de Caxias, R$ 2.005,13); Auxiliar de Serviços Gerais (Staffin) — Caderno Nacional (jk 16d85ef46a0071f3, Niterói, R$ 1.645,50). Descrições não abertas.
+
+Limitação de cobertura (registrada): cabeçalhos maiores que os cartões principais em mecânico de manutenção (3×2), eletromecânico (2×1), técnico em química (4×3), auxiliar de manutenção (14×6) e auxiliar de produção industrial (2×0, página "nenhum resultado"). Contagem apenas de cartões principais antes de "Semelhantes", ignorando patrocinados — mesmo critério das checagens anteriores. Cobertura parcial por essa divergência do Indeed.
+
+Registros desta checagem:
+- Planilha Muse_Registro_Operacional (id 1iqhklGXUkbtbw9GmOoDSRKzFn6bvLxPifXrax8X7mF8): aba VAGAS linhas 59–67 com as 9 vagas (verificado por leitura de volta); aba EXECUÇÕES linha A01-20261207-1432 (linha 16, verificado por leitura de volta).
+- Notion "Automações Muse: Central" conectado (verificado 14:33); nenhuma tarefa nova criada (nenhuma vaga 80+, nenhuma mudança de etapa, nenhuma decisão ou incidente novo). Tarefa SILIMED segue "Em andamento", Etapa 1/3.
+- Telegram: nenhum aviso do item 7 nesta execução (sem vaga 80+ com candidatura, sem mudança de etapa) — nada espelhado, conforme a regra de só espelhar avisos do item 7.
+
+Candidaturas feitas em 2026-12-07: 0 (nesta checagem; 1 no total — SILIMED, enviada em 05/12).
+Total avaliadas: 65 pontuadas (56 + 9 novas) + 1 registro manual Infojobs (Pro Master, 08:40 de 06/12) = 66 linhas no ledger.
+Pendente: aguardar retorno do recrutador SILIMED; verificar Embalador Caderno Nacional se reaparecer (não apareceu nesta coleta).
