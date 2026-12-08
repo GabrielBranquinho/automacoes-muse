@@ -673,3 +673,162 @@ Registros desta checagem:
 Candidaturas feitas em 2026-12-07: 0 (nesta checagem; 1 no total — SILIMED, enviada em 05/12).
 Total avaliadas: 65 pontuadas (56 + 9 novas) + 1 registro manual Infojobs (Pro Master, 08:40 de 06/12) = 66 linhas no ledger.
 Pendente: aguardar retorno do recrutador SILIMED; verificar Embalador Caderno Nacional se reaparecer (não apareceu nesta coleta).
+
+## Checagem 2026-12-07 20:32 (agendamento indeed-vagas-triagem-6h)
+
+Alertas lidos no Gmail (desde a checagem das 14:32):
+- 2026-12-07 18:42 — "AJUDANTE INDUSTRIAL - Centro - Sem experiência (Oliveira Alpinismo) em Jobbol. Mais 21 vagas de auxiliar de produção em Rio de Janeiro, RJ" (id 1a25274fe84fcbfa): Rio de Janeiro (Centro), recém publicada no alerta. Vaga exata NÃO localizada no Indeed: 4 buscas (título exato+empresa; título sem aspas; empresa sozinha; título sem empresa) retornaram "nenhum resultado"/outras vagas, nenhuma da Oliveira Alpinismo. Sem jk recuperável; não pontuada, sem inventar conteúdo, nenhuma vaga parecida usada como substituta. Pendência: verificar na próxima checagem se reaparecer — "a verificar — link não lido".
+
+Respostas de recrutadores: nenhuma nova. Busca no Gmail por SILIMED/Sólides/entrevista/candidatura desde 06/12 retornou só o alerta do Indeed de 06/12 16:20 (id 1a24ccd27a39c14d), já conhecido. Nenhum convite para entrevista, aprovação ou reprovação até 20:32. SILIMED segue em andamento, Etapa 1/3 (tarefa no Notion "Candidatar SILIMED — Auxiliar de Controle de Qualidade (nota 83) — enviada, Etapa 1/3" inalterada, verificada por busca).
+
+Coleta no Indeed: navegador (browser-task:47456d77, 20:33–20:38 -03) nos 13 termos (Rio de Janeiro, RJ, últimas 24h pela interface, ordenado por data). Sem captcha, sem login, nenhuma candidatura clicada. Contagem título × cartões principais: mecânico de manutenção 4×2, eletromecânico 4×1, soldador 3×0, caldeireiro 1×0, técnico em química 7×1, desenhista industrial 0×0, AutoCAD 1×1, auxiliar de manutenção (sem número no título)×7, auxiliar mecânico 0×0, ajudante de soldador 0×0, trainee manutenção 0×0, jovem aprendiz técnico 1×0, auxiliar de produção industrial 2×0. 11 vagas únicas lidas na íntegra; 5 novas pontuadas; 4 jk já avaliados reapareceram e 1 repostagem por título+empresa.
+
+Critérios: função 0-30, experiência 0-20, local 0-15, salário 0-15, formação 0-10, risco negativo 0-10. Piso R$ 1.621,00. Região até o Centro do Rio.
+
+| jk | Vaga | Empresa | Local | Salário | Nota (F/E/L/S/Fo/R) | Classificação / motivo | CV | Candidatura |
+|----|------|---------|-------|---------|---------------------|------------------------|----|-------------|
+| 6e385bba1e48fb66 | Technician II | Aggreko | Rio de Janeiro, RJ | não informado | 49 (20/6/8/5/6/4) | Descartada — exige experiência elétrica/hidráulica/mecânica e em manutenção preventiva/diagnóstico, anúncio em inglês e salário não informado | — | Não candidatada |
+| b3b5bb85ebdb2db2 | Auxiliar de Manutenção Predial CNH-B | TEC LAR ASSISTENCIA ELET. E HID LTDA ME | Rio de Janeiro, RJ | R$ 1.621,00 – R$ 2.719,39 | 50 (18/6/8/9/6/3) | Descartada — manutenção predial genérica e exige CNH-B, que não consta no currículo; faixa começa no piso | — | Não candidatada |
+| 85be3c661bde9d0c | AUXILIAR DE SERVIÇOS GERAIS (Saenz) | Jobbol | Zona Norte, Rio de Janeiro, RJ | não informado | 54 (10/18/8/5/6/7) | Descartada — serviços gerais genérico (limpeza), sem vínculo técnico, salário a combinar não informado, apesar de não exigir experiência | — | Não candidatada |
+| 08144e26f4c75e4f | AUXILIAR DE SERVIÇOS GERAIS - Copacabana (South & Co.) | Jobbol | Copacabana, Rio de Janeiro, RJ | não informado | 48 (10/18/2/5/6/7) | Descartada — Copacabana além do Centro na leitura estrita; limpeza genérica, salário não informado, apesar de não exigir experiência | — | Não candidatada |
+| aefa091dd6cf1f15 | Bio Ritmo \| Auxiliar de Manutenção I Flamengo | Grupo Smart Fit | Flamengo, Rio de Janeiro, RJ | não informado | 61 (22/16/6/5/6/6) | Descartada — manutenção predial de academia genérica (pequenos reparos/zeladoria), Flamengo além do Centro na leitura estrita e salário não informado, apesar de não exigir experiência | — | Não candidatada |
+
+Vagas fora da região (não pontuadas): OFICIAL JARDINAGEM — SODEXO VAGAS OPERACIONAIS (jk b564e3c5362488e6, Belford Roxo, RJ, salário não informado).
+
+Reaparecimentos já avaliados (não repontuados):
+- jk 81d9cb087cb043f3 (Gelar Refrigeração, nota 52 às 14:32) — duplicata exata também no termo auxiliar de manutenção.
+- jk 6d6ace5954aeba7a — DIVERGÊNCIA: avaliado às 14:32 como Gelar Refrigeração, salário não informado (nota 47); nesta coleta a página apareceu como Esquiar Climatização, R$ 1.739–2.500/mês. jk idêntico, avaliação anterior mantida sem repontuar; divergência registrada para conferência na próxima leitura.
+- jk 9f8db672c035f744 (SANDECH Eng. Instrumentação, nota 30).
+- jk 8435bef8ca0b89dc (Caderno Nacional Aux. Orçamento, nota 44) — agora com salário R$ 1.500/mês no cartão/página, abaixo do piso de R$ 1.621,00; avaliação anterior mantida.
+- jk 5c85d70a07d1ff09 (ASG Caderno Nacional) — mesmo título+empresa+local de ca8ce495418ccbc1 (nota 42 às 14:32), repostagem com jk novo; não repontuada.
+
+Limitação de cobertura (registrada): cabeçalhos maiores que os cartões principais em mecânico de manutenção (4×2), eletromecânico (4×1), técnico em química (7×1), soldador (3×0), caldeireiro (1×0), jovem aprendiz técnico (1×0) e auxiliar de produção industrial (2×0). Contagem apenas de cartões principais antes de "Semelhantes", ignorando patrocinados — mesmo critério das checagens anteriores. Cobertura parcial por essa divergência do Indeed.
+
+Registros desta checagem:
+- Planilha Muse_Registro_Operacional (id 1iqhklGXUkbtbw9GmOoDSRKzFn6bvLxPifXrax8X7mF8): aba VAGAS linhas 68–72 com as 5 vagas (verificado por leitura de volta); aba EXECUÇÕES linha A01-20261207-2032 (linha 17, verificado por leitura de volta).
+- Notion "Automações Muse: Central" conectado (verificado 20:33); busca SILIMED confirmou a tarefa "enviada, Etapa 1/3" inalterada; nenhuma tarefa nova criada (nenhuma vaga 80+, nenhuma mudança de etapa, nenhuma decisão ou incidente novo).
+- Telegram: nenhum aviso do item 7 nesta execução (sem vaga 80+ com candidatura, sem mudança de etapa) — nada espelhado, conforme a regra de só espelhar avisos do item 7.
+
+Candidaturas feitas em 2026-12-07: 0 (nesta checagem; 1 no total — SILIMED, enviada em 05/12).
+Total avaliadas: 70 pontuadas (65 até 14:32 de 07/12 + 5 novas) + 1 registro manual Infojobs (Pro Master, 08:40 de 06/12) = 71 linhas no ledger.
+Pendente: aguardar retorno do recrutador SILIMED; verificar Ajudante Industrial Oliveira Alpinismo (alerta de 07/12 18:42) e Embalador Caderno Nacional se reaparecerem; conferir a divergência do jk 6d6ace5954aeba7a.
+
+## Checagem 2026-12-08 02:32 (agendamento indeed-vagas-triagem-6h)
+
+Alertas lidos no Gmail (desde a checagem das 20:32 de 07/12): nenhum alerta novo do Indeed — o mais recente segue o de 2026-12-07 18:42 (id 1a25274fe84fcbfa, Ajudante Industrial Oliveira Alpinismo, já processado às 20:32). Infojobs ignorado (fonte: só Indeed).
+
+Respostas de recrutadores: nenhuma nova. Busca no Gmail por SILIMED/Sólides/entrevista/candidatura desde 06/12 retornou só o alerta do Indeed de 06/12 16:20 (id 1a24ccd27a39c14d), já conhecido. Nenhum convite para entrevista, aprovação ou reprovação até 02:32. SILIMED segue em andamento, Etapa 1/3.
+
+Coleta no Indeed: navegador (browser-task:1b7056f3, 02:33–02:36 -03) nos 12 termos (Rio de Janeiro, RJ, últimas 24h pela interface, ordenado por data, primeira página). Sem captcha, sem login, nenhuma candidatura clicada. Contagem cabeçalho × cartões principais: mecânico de manutenção 18×10, eletromecânico 6×0 ("nenhum resultado"), soldador 3×0 ("nenhum resultado"), caldeireiro 1×0 ("nenhum resultado"), técnico em química 12×3, desenhista industrial 0×0, AutoCAD 2×1, auxiliar de manutenção ×14 (sem número no cabeçalho), auxiliar mecânico 6×2, ajudante de soldador 3×0 ("nenhum resultado"), trainee manutenção 18×5, jovem aprendiz técnico 12×1, auxiliar de produção industrial ×10 (sem número no cabeçalho). 7 vagas novas únicas em escopo, lidas na íntegra; repetições entre termos deduplicadas por jk.
+
+Critérios: função 0-30, experiência 0-20, local 0-15, salário 0-15, formação 0-10, risco negativo 0-10. Piso R$ 1.621,00. Região até o Centro do Rio.
+
+| jk | Vaga | Empresa | Local | Salário | Nota (F/E/L/S/Fo/R) | Classificação / motivo | CV | Candidatura |
+|----|------|---------|-------|---------|---------------------|------------------------|----|-------------|
+| c3b476f4be6e43b5 | TORNEIRO MECÂNICO | Jobbol (Bangu (Oilequip)) | Bangu, Rio de Janeiro, RJ | não informado | 58 (20/8/12/5/7/6) | Descartada — usinagem/torneiro com experiência necessária, fora do foco de manutenção industrial e salário não informado | B | Não candidatada |
+| 2b64c52ffda7ea7e | MANDRILADOR | Jobbol (Bangu (Oilequip)) | Bangu, Rio de Janeiro, RJ | não informado | 56 (18/8/12/5/7/6) | Descartada — mandrilagem com experiência necessária, fora do foco de manutenção industrial e salário não informado | B | Não candidatada |
+| 31d3b02d8862fedd | Artífice Civil | Manserv | Rio de Janeiro, RJ | não informado | 50 (16/10/8/5/5/6) | Descartada — manutenção predial/civil genérica com vivência exigida e salário não informado | — | Não candidatada |
+| a37d70c4e405049a | Auxiliar de Construção e Reparo de Gás | Concrejato Engenharia | Rio de Janeiro, RJ | não informado | 50 (18/7/8/5/6/6) | Descartada — construção/reparo de gás exige curso profissionalizante ou experiência comprovada na área e salário não informado | — | Não candidatada |
+| e25e41eebc7bbde0 | Lubrificador / Lavador de Veículos Diesel | PORTENGE | Rio de Janeiro, RJ | a partir de R$ 2.971,19 | 56 (16/7/8/13/6/6) | Descartada — lubrificação/lavagem automotiva diesel com experiência necessária, fora do foco de manutenção industrial | — | Não candidatada |
+| 10331c397f518311 | ESTAGIÁRIO NA ÁREA DE ENGENHARIA MECÂNICA - Bangu - Sem experiência | Jobbol (Oilequip) | Bangu, Rio de Janeiro, RJ | R$ 1.800 (Estágio) | 67 (22/16/12/7/3/7) | Descartada — estágio exige ensino superior em andamento; Gabriel ainda não iniciou Engenharia Mecânica | — | Não candidatada |
+| b06960ad609376f0 | AUXILIAR DE PRODUÇÃO NA ÁREA ALIMENTÍCIA - Rio das Pedras - Sem experiência | Jobbol (Varejo das Carnes) | Rio das Pedras, Rio de Janeiro, RJ | não informado | 61 (16/16/11/5/6/7) | Descartada — produção alimentícia genérica sem vínculo com a formação técnica e salário não informado, apesar de não exigir experiência | — | Não candidatada |
+
+Vagas fora da região (não pontuadas): MECÂNICO — Locar Guindastes (jk ca3595fd48c8b955, Duque de Caxias); ENGENHEIRO QUÍMICO — Moot (jk 9f6ed1ee925a1b5e, Duque de Caxias); AUX SERV GERAIS e AJUDANTE GERAL — Locar (jks 79abac69ba7ab394, 8b15506e6dadd205, Duque de Caxias); AUX COZINHA — Cereja Do Mato (jk 74c8409282c70080, Niterói); AUXILIAR ADMINISTRATIVO FINANCEIRO — Drogarias Superação (jk 8e7d01ff62e883d2, Rio Bonito no título).
+
+Vagas fora dos termos (não pontuadas): ENFERMEIRO UTI NEONATAL — SPDM (jk 480e23ea9e3159c4); ENGENHEIRO QUÍMICO — Moot/Centro (jk 9ddf224f201b3f7b); Planejador (Engenharia) — Jeronimo da Veiga (jk f752d5d6102d26fc); ASG e Auxiliar de Cozinha — Mercearia 1928 (jks f3ebeee4225c5762, e97627bbecd34e40); Auxiliar de Vendas — MPA (jk 3a3ba78da32e42f9); Estagiário ACIUM Carioca Shopping (jk 4f988364b0156560, R$ 800); Ajudante de Padeiro — MPA (jk b2b81baefd825de3); Supervisor de Corte e Passador de Roupa — Azzas (jks 6f659fa1ad279af4, a636de2b3e0a3809); Auxiliar de Cozinha — Barra Shopping (jk 953dd45931b8ee80); Auxiliar de Restaurante — Caderno Nacional (jk ce72b9114be54f26).
+
+Reaparecimentos já avaliados (não repontuados): jk 81d9cb087cb043f3 (Gelar, nota 52), jk 9f8db672c035f744 (SANDECH, nota 30), jk aefa091dd6cf1f15 (Smart Fit Flamengo, nota 61), jk 85be3c661bde9d0c (Saenz ASG, nota 54), jk 5c85d70a07d1ff09 (Caderno Nacional ASG, repostagem da nota 42), jk b564e3c5362488e6 (Sodexo Belford Roxo, fora da região). Divergência do jk 6d6ace5954aeba7a mantida: nesta coleta segue como Mecânico de Refrigeração e Ar Condicionado — Esquiar Climatização, R$ 1.739–2.500 (avaliação anterior de nota 47 como Gelar mantida sem repontuar).
+
+Pendências mantidas: Ajudante Industrial — Oliveira Alpinismo (alerta de 07/12 18:42) NÃO localizado de novo (buscas com/sem aspas e só empresa: "nenhum resultado"); Embalador — Caderno Nacional NÃO localizado de novo. Sem jk recuperável; não pontuados, sem inventar conteúdo.
+
+Limitação de cobertura (registrada): cabeçalhos maiores que os cartões principais em mecânico de manutenção (18×10), técnico em química (12×3), auxiliar mecânico (6×2) e trainee manutenção (18×5); eletromecânico (6×0), soldador (3×0), caldeireiro (1×0) e ajudante de soldador (3×0) com "nenhum resultado" apesar do cabeçalho; auxiliar de manutenção e auxiliar de produção industrial sem número visível no cabeçalho. Só a primeira página de cada termo foi coletada. Contagem apenas de cartões principais antes de "Semelhantes", ignorando patrocinados — mesmo critério das checagens anteriores. Cobertura parcial por essa divergência do Indeed.
+
+Registros desta checagem:
+- Planilha Muse_Registro_Operacional (id 1iqhklGXUkbtbw9GmOoDSRKzFn6bvLxPifXrax8X7mF8): aba VAGAS linhas 73–79 com as 7 vagas (verificado por leitura de volta); aba EXECUÇÕES linha A01-20261208-0232 (linha 18, verificado por leitura de volta).
+- Notion: nenhuma tarefa nova criada (nenhuma vaga 80+, nenhuma mudança de etapa, nenhuma decisão ou incidente novo). Tarefa SILIMED segue "Em andamento", Etapa 1/3.
+- Telegram: nenhum aviso do item 7 nesta execução (sem vaga 80+ com candidatura, sem mudança de etapa) — nada espelhado, conforme a regra de só espelhar avisos do item 7.
+
+Candidaturas feitas em 2026-12-08: 0 (nesta checagem; 1 no total — SILIMED, enviada em 05/12).
+Total avaliadas: 77 pontuadas (70 até 20:32 de 07/12 + 7 novas) + 1 registro manual Infojobs (Pro Master, 08:40 de 06/12) = 78 linhas no ledger.
+Pendente: aguardar retorno do recrutador SILIMED; verificar Ajudante Industrial Oliveira Alpinismo e Embalador Caderno Nacional se reaparecerem; conferir a divergência do jk 6d6ace5954aeba7a.
+
+## Checagem 2026-12-08 08:32 (agendamento indeed-vagas-triagem-6h)
+
+Alertas lidos no Gmail (desde a checagem das 02:32): nenhum alerta novo do Indeed — o mais recente segue o de 2026-12-07 18:42 (id 1a25274fe84fcbfa, Ajudante Industrial Oliveira Alpinismo, já processado às 20:32). Infojobs ignorado (fonte: só Indeed).
+
+Respostas de recrutadores: nenhuma nova. Busca no Gmail por SILIMED/Sólides/entrevista/candidatura desde 06/12 retornou só o alerta do Indeed de 06/12 16:20 (id 1a24ccd27a39c14d), já conhecido. Nenhum convite para entrevista, aprovação ou reprovação até 08:32. SILIMED segue em andamento, Etapa 1/3.
+
+Coleta no Indeed: navegador (browser-task:c630d261, 08:33–08:36 -03) nos 13 termos (Rio de Janeiro, RJ, últimas 24h pela interface, ordenado por data, primeira página). Sem captcha, sem login para ler, nenhuma candidatura clicada. Contagem cabeçalho × cartões principais: mecânico de manutenção 21×7, eletromecânico 7×0 ("nenhum resultado"), soldador 4×1, caldeireiro 1×0, técnico em química 12×3, desenhista industrial 0×0, AutoCAD 3×2, auxiliar de manutenção ×7 (sem número no título), auxiliar mecânico 8×2, ajudante de soldador 4×1, trainee manutenção 20×4, jovem aprendiz técnico 13×1, auxiliar de produção industrial ×10 (sem número no título). 5 vagas novas pontuadas com leitura completa; repetições entre termos deduplicadas por jk.
+
+Critérios: função 0-30, experiência 0-20, local 0-15, salário 0-15, formação 0-10, risco negativo 0-10. Piso R$ 1.621,00. Região até o Centro do Rio.
+
+| jk | Vaga | Empresa | Local | Salário | Nota (F/E/L/S/Fo/R) | Classificação / motivo | CV | Candidatura |
+|----|------|---------|-------|---------|---------------------|------------------------|----|-------------|
+| 5eaeecdf94c5bac8 | Preparador de Veículos - Diversos benefícios - (Toyota Riozen) | Caderno Nacional | Rio de Janeiro, RJ (sem bairro) | não informado | 45 (12/12/6/5/5/5) | Descartada — preparação estética de veículos (lavagem, higienização, polimento/cristalização) fora do foco de manutenção industrial e salário não informado | — | Não candidatada |
+| e5cd8d7de8de47d4 | Ajudante de Solda - Diversos benefícios | Caderno Nacional | Rio de Janeiro, RJ (sem bairro) | R$ 1.681 | 55 (22/6/6/8/7/6) | Descartada — exige 1 ano de experiência no cargo como ajudante de solda, acima da vivência atual em soldagem (treinamento, sem experiência profissional comprovada) | C | Não candidatada |
+| 0e31ea134ed8c885 | Designer Grafico Jr \| Decorações alto padrão | Technology Ecc | Barra da Tijuca, Rio de Janeiro, RJ | R$ 3.000–R$ 4.000 (PJ no cartão) | 37 (8/4/8/10/3/4) | Descartada — design gráfico em modelo PJ com exigência de Pacote Adobe e experiência em redes sociais, fora do perfil técnico/industrial | — | Não candidatada |
+| 93d3d8ecf3f3459d | Técnico Residente Jr | Selbetti | Rio de Janeiro, RJ (sem bairro) | não informado | 51 (18/10/6/5/6/6) | Descartada — descrição genérica de técnico residente/suporte sem requisitos detalhados nem salário informado; alinhamento com manutenção industrial não confirmado | — | Não candidatada |
+| f22e835051aeffa8 | Embalador - Diversos benefícios - (Mercado Valqueire) | Caderno Nacional | Rio de Janeiro, RJ (sem bairro) | não informado | 45 (14/8/6/5/6/6) | Descartada — embalagem genérica sem vínculo com a formação técnica, exige experiência no cargo e salário não informado. Pendência do alerta de 06/12 resolvida | — | Não candidatada |
+
+Detalhe das leituras completas (Indeed, 08:33–08:36, sem login, sem candidatura):
+- Preparador de Veículos: conferir veículos novos/seminovos e preparar para entrega (lavagem completa, higienização interna, polimento e cristalização); diferenciais PDI, lavagem técnica e polimento; tempo integral; salário não informado; candidatura no site da empresa.
+- Ajudante de Solda: atividades pertinentes ao cargo; expediente 08h–18h; experiência de 1 ano no cargo; CLT; ensino fundamental; vale-refeição R$ 20/dia; candidatura no site da empresa.
+- Designer Gráfico Jr: criação de materiais para redes sociais/campanhas de decoração alto padrão; triagem pergunta aceite de R$ 4.000 PJ + auxílio e domínio do Pacote Adobe (Photoshop, Illustrator, InDesign); candidatura pelo Indeed.
+- Técnico Residente Jr (Selbetti): atuação como técnico residente júnior (suporte/manutenção no cliente), sem requisitos detalhados transcritos na coleta e sem salário; candidatura pelo Indeed. Pontuado com cautela pela descrição insuficiente.
+- Embalador (Mercado Valqueire): atribuições pertinentes ao cargo; horário a combinar; exige experiência no cargo; CLT; refeição no local e prêmio de presença; salário não informado; candidatura no site da empresa. Pendência mantida desde 06/12 resolvida.
+
+Vagas fora da região (não pontuadas): MECÂNICO — Locar (jk ca3595fd48c8b955, Duque de Caxias); ENGENHEIRO QUÍMICO — Moot (jk 9f6ed1ee925a1b5e, Duque de Caxias); AJUDANTE GERAL — Locar (jk 8b15506e6dadd205, Duque de Caxias); OFICIAL DE JARDINAGEM — SODEXO (jk b564e3c5362488e6, Belford Roxo, reaparecimento); AUXILIAR ADMINISTRATIVO FINANCEIRO — Drogarias Superação (jk 8e7d01ff62e883d2, Rio Bonito no título); AUX COZINHA — Cereja (jk 74c8409282c70080, Niterói).
+
+Reaparecimentos já avaliados (não repontuados): jk c3b476f4be6e43b5 (Torneiro Oilequip, nota 58), jk 2b64c52ffda7ea7e (Mandrilador Oilequip, nota 56), jk 81d9cb087cb043f3 (Gelar Refrigeração, nota 52), jk 9f8db672c035f744 (SANDECH, nota 30), jk 10331c397f518311 (Estagiário Eng. Mecânica Oilequip, nota 67), jk 85be3c661bde9d0c (Saenz ASG, nota 54), jk b06960ad609376f0 (Aux. Produção Alimentícia Rio das Pedras, nota 61) e jk 5c85d70a07d1ff09 (ASG Caderno Nacional, repostagem da nota 42). Divergência do jk 6d6ace5954aeba7a CONFIRMADA nesta coleta: anúncio atual é Mecânico de Refrigeração e Ar Condicionado — Esquiar Climatização, R$ 1.739–2.500/mês (avaliação anterior de nota 47 como Gelar mantida sem repontuar, por dedup).
+
+Vagas já listadas como fora dos termos na checagem das 02:32 e reaparecidas com descrição aberta nesta coleta, mantidas sem pontuação (não são novidades): Enfermeiro UTI Neonatal SPDM (jk 480e23ea9e3159c4), Engenheiro Químico Moot/Centro (jk 9ddf224f201b3f7b), Planejador Jeronimo (jk f752d5d6102d26fc), Auxiliar de Vendas MPA (jk 3a3ba78da32e42f9), Ajudante de Padeiro MPA (jk b2b81baefd825de3), Supervisor de Corte Azzas (jk 6f659fa1ad279af4), Passador de Roupa Azzas (jk a636de2b3e0a3809), Auxiliar de Cozinha Barra Shopping (jk 953dd45931b8ee80) e Auxiliar de Restaurante Caderno Nacional (jk ce72b9114be54f26).
+
+Pendência mantida: Ajudante Industrial — Oliveira Alpinismo (alerta de 07/12 18:42) NÃO localizado de novo (buscas dedicadas sem filtro de 24h por título+empresa, só empresa e só "Alpinismo": "nenhum resultado"). Sem jk recuperável; não pontuado, sem inventar conteúdo.
+
+Limitação de cobertura (registrada): cabeçalhos maiores que os cartões principais em mecânico de manutenção (21×7), técnico em química (12×3), auxiliar mecânico (8×2), trainee manutenção (20×4) e jovem aprendiz técnico (13×1); eletromecânico (7×0), caldeireiro (1×0) com "nenhum resultado" apesar do cabeçalho; auxiliar de manutenção e auxiliar de produção industrial sem número visível no título. Só a primeira página de cada termo foi coletada. Contagem apenas de cartões principais antes de "Semelhantes", ignorando patrocinados — mesmo critério das checagens anteriores. Cobertura parcial por essa divergência do Indeed.
+
+Registros desta checagem:
+- Planilha Muse_Registro_Operacional (id 1iqhklGXUkbtbw9GmOoDSRKzFn6bvLxPifXrax8X7mF8): aba VAGAS linhas 80–84 com as 5 vagas (verificado por leitura de volta); aba EXECUÇÕES linha A01-20261208-0832 (linha 19, verificado por leitura de volta).
+- Notion: nenhuma tarefa nova criada (nenhuma vaga 80+, nenhuma mudança de etapa, nenhuma decisão ou incidente novo). Tarefa SILIMED segue "Em andamento", Etapa 1/3.
+- Telegram: nenhum aviso do item 7 nesta execução (sem vaga 80+ com candidatura, sem mudança de etapa) — nada espelhado, conforme a regra de só espelhar avisos do item 7.
+
+Candidaturas feitas em 2026-12-08: 0 (nesta checagem; 1 no total — SILIMED, enviada em 05/12).
+Total avaliadas: 82 pontuadas (77 até 02:32 + 5 novas) + 1 registro manual Infojobs (Pro Master, 08:40 de 06/12) = 83 linhas no ledger.
+Pendente: aguardar retorno do recrutador SILIMED; verificar Ajudante Industrial Oliveira Alpinismo se reaparecer.
+
+## Checagem 2026-12-08 14:32 (agendamento indeed-vagas-triagem-6h)
+
+Alertas lidos no Gmail (desde a checagem das 08:32): nenhum alerta novo do Indeed — o mais recente segue o de 2026-12-07 18:42 (id 1a25274fe84fcbfa, Ajudante Industrial Oliveira Alpinismo, já processado às 20:32 de 07/12). Infojobs ignorado (fonte: só Indeed).
+
+Respostas de recrutadores: nenhuma nova. Busca no Gmail por SILIMED/Sólides/entrevista/candidatura desde 06/12 retornou só o alerta do Indeed de 06/12 16:20 (id 1a24ccd27a39c14d), já conhecido. Nenhum convite para entrevista, aprovação ou reprovação até 14:32. SILIMED segue em andamento, Etapa 1/3.
+
+Coleta no Indeed: navegador (browser-task:ce0ecaa1, 14:33–14:36 -03) nos 13 termos (Rio de Janeiro, RJ, últimas 24h pela interface, ordenado por data, primeira página). Sem captcha, sem login para ler, nenhuma candidatura clicada na coleta. Contagem cabeçalho × cartões principais: mecânico de manutenção 21×4, eletromecânico 9×2, soldador 5×2, caldeireiro 1×0 ("nenhum resultado"), técnico em química 12×2, desenhista industrial 0×0 ("nenhum resultado"), AutoCAD 3×1, auxiliar de manutenção ×10 (sem número no título), auxiliar mecânico 8×2, ajudante de soldador 6×3, trainee manutenção 21×2, jovem aprendiz técnico 18×2, auxiliar de produção industrial ×13 (sem número no título). 1 vaga nova em escopo, lida na íntegra e pontuada; candidatura enviada (abaixo).
+
+Critérios: função 0-30, experiência 0-20, local 0-15, salário 0-15, formação 0-10, risco negativo 0-10. Piso R$ 1.621,00. Região até o Centro do Rio.
+
+| jk | Vaga | Empresa | Local | Salário | Nota (F/E/L/S/Fo/R) | Classificação / motivo | CV | Candidatura |
+|----|------|---------|-------|---------|---------------------|------------------------|----|-------------|
+| 147d0455b006a45c | Ajudante de Soldador | AGR RH | Cordovil, Rio de Janeiro, RJ | R$ 1.887,60 | 81 (26/18/10/11/9/7) | 80+ — metalúrgica em Cordovil, sem experiência exigida, conhecimentos básicos de soldagem desejáveis e curso profissionalizante como diferencial; temporária com possibilidade de efetivação | C | ENVIADA em 2026-12-08 pelo Indeed ("Sua inscrição foi enviada", sem protocolo exibido), CV C anexado |
+
+Detalhe da leitura completa (Indeed, 14:33–14:36, sem login, sem candidatura na coleta): metalúrgica próxima à estação de trem de Cordovil, 5 vagas, CLT temporário com possibilidade de efetivação; auxiliar em manutenção, reparo e montagem, organizar peças, manusear ferramentas, auxiliar na soldagem e interpretar especificações; ensino fundamental completo; "Não é necessária experiência profissional na área"; conhecimentos básicos de soldagem e noções de manutenção desejáveis; curso profissionalizante em soldagem e MIG/MAG, eletrodo revestido ou TIG como diferenciais; segunda a sexta 06h30–16h18; benefícios café da manhã, vale-transporte, seguro de vida, gratificação de R$ 150 por assiduidade/pontualidade, sem VR. Perguntas de seleção: bairro de residência e curso/experiência na área.
+
+Candidatura (navegador, 14:36–16:34 -03): enviada somente para esta vaga, pelo Indeed, com login salvo ativo, sem captcha. CV C (CV_C_Soldador_12_li6j.pdf) anexado e selecionado na revisão. Respostas verdadeiras: reside em Santa Cruz, RJ; possui curso profissionalizante/aperfeiçoamento em soldagem (E6013/E7018 e oxicorte) com vivência de treinamento, sem experiência profissional comprovada como ajudante de soldador. Confirmação exibida: "Sua inscrição foi enviada" / "Você receberá uma confirmação no e-mail ..." — sem número de protocolo nem data/hora na página. Nenhuma outra candidatura feita.
+
+Vagas fora da região (não pontuadas): Eletromecânico III — SEMOG GROUP (jk cc1443c048f68a72, Niterói, R$ 1.900–4.100); Eletricista Júnior — ThemoFlow (jk 4cd39c928df41ae2, Niterói, R$ 2.000–2.800); ENGENHEIRO QUÍMICO Moot (jk 9f6ed1ee925a1b5e, Duque de Caxias); Auxiliar de cozinha D.O.C. Bakery (jk b0842c216fb09090, Leblon); OFICIAL JARDINAGEM — SODEXO (jk b564e3c5362488e6, Belford Roxo); Assistente de loja (jk 6efd3240cfafdf7e, Duque de Caxias, R$ 2.005,13); Auxiliar Serviços Gerais Staffin (jk 16d85ef46a0071f3, Niterói, R$ 1.645,50); AUXILIAR DE COZINHA — Cereja (jk 74c8409282c70080, Niterói).
+
+Vagas fora dos termos (não pontuadas): auxiliar de cozinha DUCADU (jk 32c53c6f3e881b75), AUXILIAR DE VENDAS Jobbol (jk 3a3ba78da32e42f9, R$ 1.630), AJUDANTE DE COZINHA Brewteco (jk d228d5384a30d591), ATENTO ESCALADA atendimento (jk 03a0bc096962993e, R$ 1.800), e no termo auxiliar de produção industrial todos de cozinha/padeiro/restaurante: Auxiliar de cozinha 12x36 CASSAROTTI (jk ad5909a601884e66, R$ 1.851,90, Caju no painel, função de cozinha), Cozinheiro Jr (jk 570b063ed88254cc), Auxiliar de Padeiro (jk d1a07f8c868f6a46, R$ 1.621), Auxiliar de Cozinha Camarada Camarão (jk b1df70ca8fb13297, R$ 1.621), Auxiliar de Cozinha Temporário (jk f24326cef6eafba4, R$ 1.621), AJUDANTE PADEIRO (jk b2b81baefd825de3, R$ 2.000), AZZAS Passador (jk a636de2b3e0a3809), Auxiliar cozinha TRACK & FIELD (jk não exposto, link pagead), Auxiliar de Restaurante Caderno Nacional (jk ce72b9114be54f26, R$ 1.717,20).
+
+Reaparecimentos já avaliados (não repontuados): jk 2b64c52ffda7ea7e (Mandrilador, nota 56), jk 81d9cb087cb043f3 (Gelar, nota 52), jk 6d6ace5954aeba7a (Esquiar Climatização, R$ 1.739–2.500; avaliação anterior de nota 47 como Gelar mantida), jk e5cd8d7de8de47d4 (Ajudante de Solda Caderno Nacional, nota 55), jk 9f8db672c035f744 (SANDECH, nota 30), jk 8435bef8ca0b89dc (Aux. Orçamento, nota 44), jk 5c85d70a07d1ff09 (ASG Caderno Nacional, repostagem da nota 42).
+
+Pendências mantidas: Ajudante Industrial — Oliveira Alpinismo NÃO localizado de novo (buscas dedicadas com/sem local: "nenhum resultado"); Embalador — Caderno Nacional NÃO localizado no Rio (só vagas em Vinhedo/SP e outras cidades fora do escopo). Sem jk recuperável; não pontuados, sem inventar conteúdo.
+
+Limitação de cobertura (registrada): cabeçalhos maiores que os cartões principais em mecânico de manutenção (21×4), eletromecânico (9×2), soldador (5×2), técnico em química (12×2), AutoCAD (3×1), auxiliar mecânico (8×2), ajudante de soldador (6×3), trainee manutenção (21×2) e jovem aprendiz técnico (18×2); caldeireiro (1×0) e desenhista industrial (0×0) com "nenhum resultado"; auxiliar de manutenção e auxiliar de produção industrial sem número visível no título. Só a primeira página de cada termo foi coletada. Contagem apenas de cartões principais antes de "Semelhantes", ignorando patrocinados — mesmo critério das checagens anteriores. Cobertura parcial por essa divergência do Indeed.
+
+Registros desta checagem:
+- Planilha Muse_Registro_Operacional (id 1iqhklGXUkbtbw9GmOoDSRKzFn6bvLxPifXrax8X7mF8): aba VAGAS linha 85 com a vaga (verificado por leitura de volta); aba EXECUÇÕES linha A01-20261208-1432 (linha 20, verificado por leitura de volta).
+- Notion: tarefa criada em Tarefas — "Candidatar AGR RH — Ajudante de Soldador (nota 81) — enviada, aguardando retorno", Status "Em andamento". Tarefa SILIMED segue "Em andamento", Etapa 1/3.
+- Telegram: aviso de vaga 80+ com candidatura espelhado via Zapier (Telegram Send Message, bot @Zapiertelegrambot) — confirmado pelo Zapier (message_id 5, chat privado do Gabriel, 2026-12-08T19:35:56Z).
+
+Candidaturas feitas em 2026-12-08: 1 (AGR RH Ajudante de Soldador, nota 81, CV C; total 2 — SILIMED em 05/12 + AGR RH).
+Total avaliadas: 83 pontuadas (82 até 08:32 + 1 nova) + 1 registro manual Infojobs (Pro Master, 08:40 de 06/12) = 84 linhas no ledger.
+Pendente: aguardar retorno dos recrutadores SILIMED e AGR RH; verificar Oliveira Alpinismo se reaparecer.
