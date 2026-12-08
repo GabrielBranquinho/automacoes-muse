@@ -1,6 +1,6 @@
 # Dicionário de dados — Automação 001
 ## Versão 1.0.0 — Fase 1, Diagnóstico, 2026-12-05
-## Atualização: análise contínua de 2026-12-05, 21h01 (subagente de análise)
+## Atualização: análise contínua de 2026-12-07, 21h01 (subagente de análise)
 
 ## Entidades
 
@@ -64,12 +64,15 @@ existir na fonte; nunca inventar um valor para preencher o campo.
 - Campo não previsto nesta lista: bloqueio até o responsável esclarecer.
 - Senhas, tokens, cookies e credenciais: nunca entram em arquivo, em nenhum destino.
 
-## Divergência conhecida do modelo atual (2026-12-05, VERIFICADO)
+## Divergência conhecida do modelo atual (2026-12-07, VERIFICADO)
 
-- A aba VAGAS da planilha ganhou as colunas de jk (R), CV (S), motivo (T) e
-  decisão (U), preenchidas nas 49 linhas — a divergência registrada na versão
-  anterior foi resolvida em 5/12 (ver D2).
-- 5 linhas do ledger local (7 no ledger do GitHub) estão como "sem jk
-  capturado", todas da checagem de 08h32 — ver QUALIDADE_DOS_DADOS.md, D3.
-- O funil do dashboard gerado cobre só as linhas das checagens (52 no corte de 06/12, 20h04); as 3
-  linhas pré-monitoramento ficam fora sem motivo registrado — ver D9.
+- A aba VAGAS da planilha tem as colunas de jk (R), CV (S), motivo (T) e
+  decisão (U) preenchidas nas 71 linhas de dados locais (70 pontuadas +
+  1 manual sem nota) — ver D2/D15 em QUALIDADE_DOS_DADOS.md.
+- 5 linhas do ledger/GitHub estão como "sem jk capturado" (todas da
+  checagem de 05/12, 08h32); a planilha mostra 3 pontuadas sem jk —
+  divergência de jk em 2 linhas a reconciliar (D19). Unicidade por jk
+  segue NÃO VERIFICÁVEL.
+- O funil do dashboard gerado cobre só as linhas das checagens (62 no
+  corte de 07/12, 20h04); as 3 linhas pré-monitoramento ficam fora do
+  funil, com a população declarada no cabeçalho — ver D9.

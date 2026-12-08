@@ -12,6 +12,6 @@ Painel de acompanhamento do projeto. Sem dados, os campos registram "sem dados" 
 - Quantidade de atualizações: 3
 - Última manutenção: 2026-12-05 (v0.4.0 — Automação 002, monitoramento de imóveis em Santa Cruz)
 - Versão do repositório: 0.4.0
-- Issues abertas no GitHub: 3 abertas (#1 E1 cobertura, #4 capturar jk, #5 Flexpoli/Cladtek); 2 resolvidas (#2 E2 login, #3 E3 Profiler). Verificação: 2026-12-06, 21h01.
+- Issues abertas no GitHub: 3 abertas (#1 E1 cobertura, #4 capturar jk, #5 Flexpoli/Cladtek); 2 resolvidas (#2 E2 login, #3 E3 Profiler). Verificação: 2026-12-07, 21h01.
 
-Última atualização do painel: 2026-12-06. Automação 001 sincronizada no GitHub em 06/12, 20h04 (52 avaliadas em 9 checagens + 3 pré = 55 pontuadas); Automação 002 sem nova coleta até 12/12.
+Última atualização do painel: 2026-12-07. Automação 001 sincronizada no GitHub em 07/12, 20h04 (62 avaliadas em 13 checagens + 3 pré = 65 pontuadas); Automação 002 re-verificada em 07/12 sem nova coleta (109 achados), atualização semanal em 12/12.
