@@ -44,16 +44,16 @@ FAIXA_REGISTRAR = 70
 # jk aefa091dd6cf1f15, cujo título contém "|"), que antes quebrava
 # o parse e derrubava a nota dessa linha.
 ESPERADO = {
-    "total_checagens": 80,
-    "por_checagem": [9, 5, 12, 17, 1, 2, 3, 3, 0, 0, 1, 0, 9, 5, 7, 5, 1],
+    "total_checagens": 110,
+    "por_checagem": [9, 5, 12, 17, 1, 2, 3, 3, 0, 0, 1, 0, 9, 5, 7, 5, 1, 30],
     "notas_80_mais": 2,
-    "notas_70_79": 8,
-    "descartadas": 70,
+    "notas_70_79": 9,
+    "descartadas": 99,
     "enviadas": 2,
     "respostas": 0,
     "pre_monitoramento": 3,
-    "distribuicao": {"80-89": 2, "70-79": 8, "60-69": 23,
-                     "50-59": 27, "40-49": 15, "30-39": 4, "20-29": 1},
+    "distribuicao": {"80-89": 2, "70-79": 9, "60-69": 34,
+                     "50-59": 43, "40-49": 16, "30-39": 5, "20-29": 1},
     "sem_jk_checagem_3": 5,
 }
 

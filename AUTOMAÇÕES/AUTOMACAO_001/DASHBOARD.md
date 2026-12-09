@@ -3,9 +3,9 @@
 
 - Automação: AUTOMACAO_001
 - Versão: 1.0.0 — criado em 2026-12-05, por decisão do Gabriel ("Sim, criar agora")
-- Data de corte: 2026-12-08, 20h04
+- Data de corte: 2026-12-08, 21h03 (consolidação de recuperação; inclui a checagem das 20h32)
 - Fontes: ledger `vagas-avaliadas.md`, planilha Muse_Registro_Operacional (abas VAGAS e EXECUÇÕES), Notion "Automações Muse: Central", GitHub (TESTES.md e pasta ANALISE/)
-- População: linhas avaliadas nas 17 checagens do monitoramento (04/12 20h32, 05/12 02h32, 05/12 08h32, 05/12 14h32, 05/12 18h37, 05/12 20h32, 06/12 02h32, 06/12 08h32, 06/12 14h32, 06/12 20h32, 07/12 02h32, 07/12 08h32, 07/12 14h32, 07/12 20h32, 08/12 02h32, 08/12 08h32 e 08/12 14h32). Total do ledger: 83 linhas (80 nas checagens + 3 pré-monitoramento, com leitura completa nas 3 linhas).
+- População: linhas avaliadas nas 18 checagens do monitoramento (04/12 20h32, 05/12 02h32, 05/12 08h32, 05/12 14h32, 05/12 18h37, 05/12 20h32, 06/12 02h32, 06/12 08h32, 06/12 14h32, 06/12 20h32, 07/12 02h32, 07/12 08h32, 07/12 14h32, 07/12 20h32, 08/12 02h32, 08/12 08h32, 08/12 14h32 e 08/12 20h32). Total do ledger: 113 linhas (110 nas checagens + 3 pré-monitoramento, com leitura completa nas 3 linhas).
 - Atualização: na consolidação diária da 001 (20h), somente quando houver mudança. Próxima atualização prevista: 2026-12-09, 20h04.
 - Detalhes e metodologia: `ANALISE/RESULTADOS.md`, `ANALISE/METRICAS.md`, `ANALISE/METODOLOGIA.md`, `ANALISE/QUALIDADE_DOS_DADOS.md`, `ANALISE/LIMITACOES_ANALITICAS.md`.
 
@@ -13,7 +13,7 @@
 
 - Todo número traz data de corte, fonte e população. Sem isso, não vai para a versão pública.
 - Estados: PROPOSTO, CONFIGURADO, EXECUTADO, VERIFICADO, BLOQUEADO, NÃO VERIFICÁVEL.
-- "80 avaliadas" significa 80 linhas avaliadas nas checagens. "80 vagas únicas" é NÃO VERIFICÁVEL (ver D3 em QUALIDADE_DOS_DADOS.md).
+- "110 avaliadas" significa 110 linhas avaliadas nas checagens. "110 vagas únicas" é NÃO VERIFICÁVEL (ver D3 em QUALIDADE_DOS_DADOS.md).
 - Nota 83 não é 83% de chance de aprovação. A nota mede aderência ao perfil, não probabilidade.
 - Ausência de resposta do recrutador não é rejeição. A SILIMED está em Etapa 1/3, aguardando retorno.
 - Nenhuma taxa, previsão ou economia de tempo com estes números: 2 envios não sustentam taxa.
@@ -22,11 +22,11 @@
 
 | Indicador | Valor | Estado |
 |---|---|---|
-| Avaliadas (17 checagens) | 80 linhas (9 + 5 + 12 + 17 + 1 + 2 + 3 + 3 + 0 + 0 + 1 + 0 + 9 + 5 + 7 + 5 + 1) | VERIFICADO |
+| Avaliadas (18 checagens) | 110 linhas (9 + 5 + 12 + 17 + 1 + 2 + 3 + 3 + 0 + 0 + 1 + 0 + 9 + 5 + 7 + 5 + 1 + 30) | VERIFICADO |
 | Vagas únicas | NÃO VERIFICÁVEL (5 linhas sem jk; 1 duplicata contada 2 vezes) | NÃO VERIFICÁVEL |
 | Notas 80+ | 2 (SILIMED, 83; AGR RH, 81) | VERIFICADO |
-| Notas 70–79 | 8 | VERIFICADO |
-| Descartadas abaixo de 70 | 70 | VERIFICADO |
+| Notas 70–79 | 9 | VERIFICADO |
+| Descartadas abaixo de 70 | 99 | VERIFICADO |
 | Candidaturas enviadas | 2 (SILIMED, 05/12, Sólides 962940, Etapa 1/3; AGR RH Ajudante de Soldador, 08/12, Indeed, CV C, aguardando retorno) | VERIFICADO |
 | Respostas de recrutadores | 0 | VERIFICADO |
 | Entrevistas | 0 | VERIFICADO |
@@ -34,16 +34,16 @@
 | Cobertura | Lacuna das 08h32 resolvida em 05/12 14h32 (12 termos enumerados por completo, 84 cartões); checagens seguintes com limitação registrada (cabeçalhos do Indeed maiores que os cartões principais exibidos); percentual NÃO VERIFICÁVEL (denominador não registrado) | VERIFICADO |
 | Validação | 1 semana, até 12/12/2026; revisão 12/12, 9h | CONFIGURADO |
 
-## 1. Funil por semana — 17 checagens
+## 1. Funil por semana — 18 checagens
 
 Semana de validação, 04–08/12/2026 (parcial, 5 dias). Funil em contagens, não em taxas.
 
 | Etapa | Contagem | Fonte |
 |---|---|---|
-| Avaliadas com descrição completa | 80 linhas | Ledger, 17 checagens |
+| Avaliadas com descrição completa | 110 linhas | Ledger, 18 checagens |
 | Notas 80+ | 2 | Ledger |
 | Candidaturas enviadas | 2 | Ledger + confirmações Sólides (SILIMED) e Indeed (AGR RH) |
-| Respostas de recrutadores | 0 | Gmail, até 08/12 20h04 |
+| Respostas de recrutadores | 0 | Gmail, até 08/12 21h03 |
 | Entrevistas (convite com data e hora) | 0 | Gmail |
 
 ![Funil](IMAGENS/funil.svg)
@@ -73,7 +73,8 @@ Decisão que apoia: se o volume de 80+ é suficiente ou se precisa expandir a fo
 | 2026-12-08 02h32 | 7 | 0 | 0 | 7 | 0 |
 | 2026-12-08 08h32 | 5 | 0 | 0 | 5 | 0 |
 | 2026-12-08 14h32 | 1 | 1 (AGR RH, 81) | 0 | 0 | 1 |
-| **Total (17 checagens)** | **80** | **2** | **8** | **70** | **1** |
+| 2026-12-08 20h32 | 30 | 0 | 1 | 29 | 0 |
+| **Total (18 checagens)** | **110** | **2** | **9** | **99** | **1** |
 
 Candidaturas enviadas: SILIMED, 2026-12-05, 09h05–09h37, pelo navegador (Sólides 962940), Etapa 1/3; AGR RH Ajudante de Soldador (nota 81), 2026-12-08, pelo Indeed (CV C), aguardando retorno. Total de envios até a data de corte: 2.
 
@@ -83,21 +84,21 @@ Gráfico sugerido: linha por dia com duas séries — avaliadas e 80+. Com 5 dia
 
 ## 3. Distribuição das notas finais
 
-Contagem conferida nota por nota no ledger. Soma: 2 + 8 + 23 + 27 + 15 + 4 + 1 = 80.
+Contagem conferida nota por nota no ledger. Soma: 2 + 9 + 34 + 43 + 16 + 5 + 1 = 110.
 
 | Faixa de nota | Quantidade |
 |---|---|
 | 80–89 | 2 |
-| 70–79 | 8 |
-| 60–69 | 23 |
-| 50–59 | 27 |
-| 40–49 | 15 |
-| 30–39 | 4 |
+| 70–79 | 9 |
+| 60–69 | 34 |
+| 50–59 | 43 |
+| 40–49 | 16 |
+| 30–39 | 5 |
 | 20–29 | 1 |
 
 ![Distribuição das notas](IMAGENS/distribuicao-notas.svg)
 
-Gráfico sugerido: histograma / barras por faixa. Com 80 linhas, esta tabela já basta para a versão pública.
+Gráfico sugerido: histograma / barras por faixa. Com 110 linhas, esta tabela já basta para a versão pública.
 
 ### Qualidade da pontuação — preliminar × final
 
@@ -123,6 +124,7 @@ Gráfico sugerido: dispersão preliminar × final, com a linha do corte 80. Com 
 | ESTAGIARIO TECNICO | 3corações | Rio de Janeiro, RJ (sem bairro) | 71 | B |
 | Auxiliar de Manutenção | Revitalis Barra | Barra da Tijuca, RJ | 72 | B |
 | AJUDANTE GERAL - Barros Filho | Jobbol | Barros Filho, RJ | 72 | — |
+| Auxiliar de Laboratório | AMEP | Taquara, RJ | 71 | A |
 
 Ajudante Geral, nota 79, está a 1 ponto do corte de 80. Sem experiência exigida, metalúrgica com manutenção preventiva, temporário com possibilidade de efetivação.
 
@@ -134,11 +136,11 @@ Com 2 envios, não calcular taxas por dimensão. Apresentar contagens.
 
 | CV | Avaliadas com CV indicado | 80+ |
 |---|---|---|
-| A (Técnico em Química) | 1 (SILIMED) | 1 |
-| B (Mecânico) | 6 (IB NDT Mecânico 72; Atento 71; Estagiário Técnico 3corações 71; Auxiliar de Manutenção Revitalis 72) | 0 |
-| C (Soldador) | 5 (IB NDT Soldador 70; Ternium Soldador 62; soldador industrial Multidiesel 63) | 1 |
+| A (Técnico em Química) | 5 (SILIMED) | 1 |
+| B (Mecânico) | 12 (IB NDT Mecânico 72; Atento 71; Estagiário Técnico 3corações 71; Auxiliar de Manutenção Revitalis 72) | 0 |
+| C (Soldador) | 7 (IB NDT Soldador 70; Ternium Soldador 62; soldador industrial Multidiesel 63) | 1 |
 | D (Caldeireiro) | 1 (IB NDT Caldeireiro 70) | 0 |
-| Sem CV indicado | 67 | 0 |
+| Sem CV indicado | 85 | 0 |
 
 ### Por região (contagens)
 
@@ -148,21 +150,21 @@ Com 2 envios, não calcular taxas por dimensão. Apresentar contagens.
 | Vigário Geral, RJ | 2 (SILIMED) | 1 |
 | Madureira, RJ | 1 (Atento) | 0 |
 | Cordovil, RJ | 2 (Ajudante Geral) | 1 |
-| Demais localidades no Rio de Janeiro | 71 | 0 |
+| Demais localidades no Rio de Janeiro | 101 | 0 |
 
 ### Por faixa salarial (contagens)
 
 | Salário | Avaliadas | 80+ |
 |---|---|---|
-| Não informado (literal) | 37 | 0 |
+| Não informado (literal) | 45 | 0 |
 | Só na entrevista ou "a combinar" | 5 | 0 |
-| Informado (inclui 4 no piso de R$ 1.621,00) | 38 | 2 |
+| Informado (inclui 4 no piso de R$ 1.621,00) | 60 | 2 |
 
 Gráfico sugerido: barras por CV e por região, com taxa de 80+ — somente quando houver amostra suficiente. Hoje, usar estas tabelas.
 
 Decisão que apoia: focar num tipo de vaga ou manter a busca ampla. Com estes números, ainda não há base para focar.
 
-## 6. Motivos de descarte — 70 descartadas
+## 6. Motivos de descarte — 99 descartadas
 
 Contagem exata por motivo: ainda não tabulada (backlog B2 em LIMITACOES_ANALITICAS.md). Não publicar contagem por motivo até a tabulação.
 
@@ -205,9 +207,10 @@ Decisão do Gabriel em 2026-12-05: a medição de tempo entra já, desde agora �
 | Tempo por checagem — 08/12 02h32 | ≈4 min (navegador 02:33–02:36) | PARCIAL (aproximação do registro na aba EXECUÇÕES, não medição por etapa) |
 | Tempo por checagem — 08/12 08h32 | ≈3 min (navegador 08:33–08:36) | PARCIAL (aproximação do registro na aba EXECUÇÕES, não medição por etapa) |
 | Tempo por checagem — 08/12 14h32 | ≈2h (coleta + candidatura, navegador 14:33–16:34) | PARCIAL (aba EXECUÇÕES, não medição por etapa) |
+| Tempo por checagem — 08/12 20h32 | ≈14 min | PARCIAL (aproximação do registro na aba EXECUÇÕES, não medição por etapa) |
 | Tempo do navegador para candidatar — SILIMED | 32 min (09h05–09h37, 05/12), 1 caso | VERIFICADO (1 caso) |
 | Tempo da candidatura — AGR RH Ajudante de Soldador | ≈2h de coleta + envio (14h36–16:34, 08/12), 1 caso | PARCIAL (aba EXECUÇÕES; o Indeed exibiu apenas "Sua inscrição foi enviada", sem protocolo) |
-| Tempo da candidatura até a resposta do recrutador | Ainda não medido — 0 respostas até 08/12 20h04; candidaturas SILIMED (05/12) e AGR RH (08/12) aguardando retorno | NÃO VERIFICÁVEL (pendente) |
+| Tempo da candidatura até a resposta do recrutador | Ainda não medido — 0 respostas até 08/12 21h03; candidaturas SILIMED (05/12) e AGR RH (08/12) aguardando retorno | NÃO VERIFICÁVEL (pendente) |
 | Tempo economizado | NÃO ESTIMADO — sem referência manual comparável medida | NÃO VERIFICÁVEL |
 
 Regra: 32 minutos de navegador não equivalem a 32 minutos de trabalho humano economizado. Sem referência manual medida, não afirmar economia.
@@ -215,8 +218,8 @@ Regra: 32 minutos de navegador não equivalem a 32 minutos de trabalho humano ec
 ## 9. Divergências que afetam este dashboard
 
 - D1 (média) — Notion desatualizado: CORRIGIDO em 2026-12-05 — a tarefa SILIMED foi atualizada para Status "Em andamento", enviada, Etapa 1/3, verificado por leitura de volta.
-- D2 (baixa) — Pré-monitoramento só no ledger: CORRIGIDO em 2026-12-05 — as 3 linhas foram registradas na aba VAGAS (linhas 28–30), marcadas como pré-monitoramento. "80 avaliadas" = 17 checagens; total do ledger = 83 (80 + 3 pré-monitoramento). O registro manual Infojobs de 06/12 (Pro Master, sem nota) está na planilha, fora da contagem de avaliadas pontuadas. Em 2026-12-05 as linhas 28–30 foram realinhadas (a coluna L, Risco, estava ausente e o jk estava na coluna errada); jk agora na coluna R, verificado por leitura de volta.
-- D3 (alta) — Unicidade não comprovável: 5 de 12 linhas de 05/12 08h32 sem jk (2 jks capturados depois, em 05/12 20h32: Mecânico/Alinhador 51ade3aeb6a43018 e Montador MVM 6792d081914cc318); a aba VAGAS tem as colunas de jk, CV, motivo e decisão (R:U) desde 2026-12-05, e as linhas 28–30 (pré-monitoramento) foram realinhadas em 2026-12-05 com o jk na coluna R; as 5 linhas sem jk seguem registradas como "sem jk capturado"; duplicata El Misti/V&D contada 2 vezes. Vagas únicas entre 74 e 79 nas checagens, sem prova.
+- D2 (baixa) — Pré-monitoramento só no ledger: CORRIGIDO em 2026-12-05 — as 3 linhas foram registradas na aba VAGAS (linhas 28–30), marcadas como pré-monitoramento. "110 avaliadas" = 18 checagens; total do ledger = 113 (110 + 3 pré-monitoramento). O registro manual Infojobs de 06/12 (Pro Master, sem nota) está na planilha, fora da contagem de avaliadas pontuadas. Em 2026-12-05 as linhas 28–30 foram realinhadas (a coluna L, Risco, estava ausente e o jk estava na coluna errada); jk agora na coluna R, verificado por leitura de volta.
+- D3 (alta) — Unicidade não comprovável: 5 de 12 linhas de 05/12 08h32 sem jk (2 jks capturados depois, em 05/12 20h32: Mecânico/Alinhador 51ade3aeb6a43018 e Montador MVM 6792d081914cc318); a aba VAGAS tem as colunas de jk, CV, motivo e decisão (R:U) desde 2026-12-05, e as linhas 28–30 (pré-monitoramento) foram realinhadas em 2026-12-05 com o jk na coluna R; as 5 linhas sem jk seguem registradas como "sem jk capturado"; duplicata El Misti/V&D contada 2 vezes. Unicidade segue sem prova (D3).
 - D4 (baixa) — Aba EXECUÇÕES com versão "rascunho": CORRIGIDO em 2026-12-05 — versão nas 3 execuções corrigida para 1.0.0, verificado por leitura de volta.
 
 Detalhes em `ANALISE/QUALIDADE_DOS_DADOS.md`.
@@ -241,4 +244,4 @@ Detalhes em `ANALISE/QUALIDADE_DOS_DADOS.md`.
 - Atualizar na consolidação diária da 001 (20h), somente quando houver mudança de número, etapa ou erro.
 - Fonte canônica: ledger + planilha como registro de execução; GitHub como documentação; Notion como gestão; Drive como arquivo. Se divergir, o ledger vence.
 - Cada atualização traz nova data de corte e registra a mudança no CHANGELOG.md.
-- Análises públicas: todas as 17 checagens (volume e funil, qualidade da pontuação, comparativo por período, comparativo por dimensão, erros e confiabilidade). Gráficos: todos, não importa por qual começa — com poucos dados, preferir tabela.
+- Análises públicas: todas as 18 checagens (volume e funil, qualidade da pontuação, comparativo por período, comparativo por dimensão, erros e confiabilidade). Gráficos: todos, não importa por qual começa — com poucos dados, preferir tabela.
