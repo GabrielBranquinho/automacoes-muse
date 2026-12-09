@@ -1,7 +1,7 @@
 # Resultados — Automação 001
 ## Versão 1.0.0 — Fase 1, Diagnóstico, 2026-12-05
-## Data de corte: 2026-12-07, 20h04. Fontes: ledger, aba VAGAS, aba EXECUÇÕES, TESTES.md, Gmail, Notion, Drive
-## Atualização: análise contínua de 2026-12-07, 21h01 (subagente de análise)
+## Data de corte: 2026-12-08, 20h04. Fontes: ledger, aba VAGAS, aba EXECUÇÕES, TESTES.md, Gmail, Notion, Drive
+## Atualização: análise contínua de 2026-12-08, 21h01 (subagente de análise)
 
 ## Funil por checagem
 
@@ -20,36 +20,46 @@
 | 2026-12-07 02:32 | 1 | 0 | 0 | 1 | 0 | 0 |
 | 2026-12-07 08:32 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 2026-12-07 14:32 | 9 | 0 | 0 | 9 | 0 | 0 |
-| **Total (13 checagens)** | **62** | **1** | **8** | **53** | **0 nas checagens** | **0** |
+| 2026-12-07 20:32 | 5 | 0 | 0 | 5 | 0 | 0 |
+| 2026-12-08 02:32 | 7 | 0 | 0 | 7 | 0 | 0 |
+| 2026-12-08 08:32 | 5 | 0 | 0 | 5 | 0 | 0 |
+| 2026-12-08 14:32 | 1 | 1 (AGR RH, 81) | 0 | 0 | 1 | 0 |
+| **Total (17 checagens)** | **80** | **2** | **8** | **70** | **1 na checagem de 08/12** | **0** |
 
-Candidatura enviada fora das checagens: SILIMED, 2026-12-05, 09h05–09h37, pelo
-navegador (Sólides 962940), Etapa 1/3. Total de envios até a data de corte: 1.
+Candidaturas enviadas: SILIMED (Auxiliar de Controle de Qualidade, nota 83,
+CV A), avaliada na checagem de 04/12 e enviada fora do ciclo de checagem, em 2026-12-05, 09h05–09h37, pelo navegador
+(Sólides 962940), Etapa 1/3; e AGR RH (Ajudante de Soldador, Cordovil,
+nota 81, CV C), na checagem de 08/12, 14h32, enviada pelo Indeed
+("Sua inscrição foi enviada", sem protocolo exibido; confirmação no
+Gmail em 08/12, 16h34:50), aguardando retorno. Total de envios até a
+data de corte: 2.
 
 Pré-monitoramento (3 linhas, com leitura completa, fora das checagens):
 Savixx Eletromecânico ~55 (descartada), Flexpoli Mecânico 75 (70–79),
 Cladtek Analista de Desenho 51 (descartada). Total do ledger na data de
-corte: 65 linhas pontuadas (62 nas checagens + 3 pré-monitoramento), mais 1 registro manual Infojobs sem nota (Pro Master, 06/12 08h40, fora do escopo Indeed) = 66 linhas no ledger do GitHub. No ledger local e na planilha, a checagem pós-corte de 07/12, 20h32 soma +5 pontuadas: 70 pontuadas + 1 manual = 71 linhas (ver seção de sincronização).
+corte: 83 linhas pontuadas (80 nas checagens + 3 pré-monitoramento), mais 1 registro manual Infojobs sem nota (Pro Master, 06/12 08h40, fora do escopo Indeed) = 84 linhas no ledger do GitHub. No ledger local e na planilha, a checagem pós-corte de 08/12, 20h32 soma +30 pontuadas: 113 pontuadas + 1 manual = 114 linhas (ver seção de sincronização).
 
-## Distribuição das notas finais (65 linhas pontuadas)
+## Distribuição das notas finais (83 linhas pontuadas)
 
 | Faixa | Quantidade |
 |---|---|
-| 80–89 | 1 |
+| 80–89 | 2 |
 | 70–79 | 9 |
-| 60–69 | 20 |
-| 50–59 | 20 |
-| 40–49 | 11 |
-| 30–39 | 3 |
+| 60–69 | 23 |
+| 50–59 | 29 |
+| 40–49 | 15 |
+| 30–39 | 4 |
 | 20–29 | 1 |
 
-Soma: 1 + 9 + 20 + 20 + 11 + 3 + 1 = 65. Contagem conferida pelo script
-`scripts/pontuacao.py --check` no ledger do GitHub (exit 0, 07/12) e nota
-por nota na aba VAGAS em 07/12, 21h03 (70 pontuadas locais, incluindo a
-checagem pós-corte de 20h32). Só nas 13 checagens (62 linhas), a
-distribuição é 1/8/20/18/11/3/1 — a diferença são as 3 linhas
-pré-monitoramento (1 em 70–79, 2 em 50–59). O funil do `DASHBOARD.md`
-gerado cobre só as 62 linhas das checagens e declara essa população; as
-3 pré ficam fora do funil (ver QUALIDADE_DOS_DADOS.md, D9).
+Soma: 2 + 9 + 23 + 29 + 15 + 4 + 1 = 83. Contagem conferida pelo script
+`scripts/pontuacao.py --check` no ledger do GitHub (exit 0, 08/12: 80 nas
+checagens, distribuição 2/8/23/27/15/4/1) e nota por nota na aba VAGAS
+em 08/12, 21h03 (113 pontuadas locais, incluindo a checagem pós-corte
+de 20h32). A diferença entre as 83 do corte e as 80 das checagens são
+as 3 linhas pré-monitoramento (1 em 70–79, 2 em 50–59). O funil do
+`DASHBOARD.md` gerado cobre só as 80 linhas das checagens e declara
+essa população; as 3 pré ficam fora do funil (ver
+QUALIDADE_DOS_DADOS.md, D9).
 
 ## Vagas 70–79 (9, só registrar, sem candidatura)
 
@@ -81,7 +91,7 @@ a nota preliminar não decide candidatura: sem a descrição completa, ela
 teria sido enviada com 82. O registro no `TESTES.md` ainda está pendente —
 ver QUALIDADE_DOS_DADOS.md, D8; por isso a Issue #5 segue aberta.
 
-## Motivos de descarte (55 descartadas, de 65 linhas pontuadas)
+## Motivos de descarte (72 descartadas, de 83 linhas pontuadas)
 
 Motivo mais citado: exigência de experiência comprovada acima da experiência
 atual (CAPEANS 2 anos, MVM 5 anos, Ternium Soldador 6G/NR13, Savixx CCM e
@@ -92,66 +102,71 @@ item B2.
 
 - Automação criada: 2026-12-04. Primeira checagem: 2026-12-04, 20h32.
 - Candidatura SILIMED enviada: 2026-12-05, 09h37.
-- Resposta do recrutador: PENDENTE (não zero). Gmail verificado em
-  2026-12-07, 21h02: nenhuma resposta de recrutador; último e-mail
-  relevante é a confirmação da Sólides de 05/12, 09h36; SILIMED segue
-  em Etapa 1/3 (ledger e planilha até a checagem de 07/12, 20h32).
-- Tempo desde o envio (05/12, 09h37) até 07/12, 21h02: cerca de 59h25
-  sem resposta. Tempo desde a criação (04/12/2026, sem hora registrada
-  nas fontes): PENDENTE, sem cálculo em horas — não inventar a hora.
+- Candidatura AGR RH enviada: 2026-12-08, pelo Indeed (navegador
+  14h36–16h34; confirmação no Gmail às 16h34:50), CV C, nota 81.
+- Resposta do recrutador: PENDENTE (não zero) para as duas candidaturas.
+  Gmail verificado em 2026-12-08, 21h03: nenhuma resposta de recrutador;
+  SILIMED segue em Etapa 1/3 e AGR RH aguarda retorno (ledger e planilha
+  até a checagem de 08/12, 20h32).
+- Tempo desde o envio SILIMED (05/12, 09h37) até 08/12, 21h03: cerca de
+  83h26 sem resposta. Desde o envio AGR RH (08/12, 16h34:50) até
+  08/12, 21h03: cerca de 4h28 sem resposta. Tempo desde a criação
+  (04/12/2026, sem hora registrada nas fontes): PENDENTE, sem cálculo
+  em horas — não inventar a hora.
 - Entrevista: PENDENTE. Contratação: PENDENTE.
 - Na contratação, fechar a análise com o tempo total desde a criação
   (04/12/2026) até a contratação; só então a automação é pausada.
 
-## Sincronização de 07/12 e checagem pós-corte de 20h32
+## Sincronização de 08/12 e checagem pós-corte de 20h32
 
-- Consolidação de 07/12, 20h04 (VERIFICADO): sync no GitHub (commit
-  02d766b) com ledger, ESPERADO e dashboard — 62 avaliadas em 13
-  checagens + 3 pré = 65 pontuadas; dashboard da 001 regenerado com
-  corte 07/12, 20h04. O D14 de 06/12 está resolvido por este sync.
-  Backup do ledger de 07/12 no Drive NÃO localizado nesta execução
-  (último backup: 06/12, 20h18) — ver QUALIDADE_DOS_DADOS.md, D17.
-- Checagem de 07/12, 20h32, pós-corte (VERIFICADO no ledger local e na
+- Consolidação de 08/12, 20h04 (VERIFICADO): sync no GitHub (commit
+  a45720f6) com ledger, ESPERADO e dashboard — 80 avaliadas em 17
+  checagens + 3 pré = 83 pontuadas; dashboard da 001 regenerado com
+  corte 08/12, 20h04. O D18 (checagem de 07/12, 20h32 fora do GitHub)
+  está resolvido por este sync. Backup do ledger no Drive NÃO
+  localizado para 07/12 nem 08/12 nesta execução (último backup:
+  06/12, 20h18; a consolidação de 08/12 registrou "Drive sem upload")
+  — ver QUALIDADE_DOS_DADOS.md, D17.
+- Checagem de 08/12, 20h32, pós-corte (VERIFICADO no ledger local e na
   aba VAGAS/EXECUÇÕES; seção ainda não sincronizada no GitHub — lag
-  esperado, entra na consolidação de 08/12, 20h04): 5 vagas novas
-  pontuadas, todas descartadas abaixo de 70 — Aggreko Technician II
-  49, TEC LAR Aux. Manutenção Predial CNH-B 50, ASG Saenz (Jobbol,
-  Zona Norte) 54, ASG Copacabana (Jobbol) 48, Aux. Manutenção Flamengo
-  (Smart Fit) 61. Nenhuma 70–79 ou 80+; nenhuma candidatura. Alerta
-  Indeed das 18h42 (Ajudante Industrial — Oliveira Alpinismo, Centro)
-  sem vaga exata localizada e sem jk: não pontuada, pendência
-  registrada no ledger. Nenhuma resposta de recrutador; SILIMED segue
-  Etapa 1/3. Totais locais pós-corte: 70 pontuadas + 1 manual = 71
-  linhas; distribuição local 1/9/21/22/13/4 (80+/70–79/60–69/50–59/
-  40–49/<40).
+  esperado, entra na consolidação de 09/12, 20h04): 30 vagas novas
+  pontuadas com leitura completa — 1 em 70–79 (Auxiliar de
+  Laboratório, AMEP, 71, só registrar), 29 descartadas abaixo de 70,
+  nenhuma 80+; nenhuma candidatura. Alertas Indeed das 15h07 (Técnico
+  de Fibra Óptica, Ilha, fora do escopo) e 16h15 (AGR RH, já
+  candidatada; pendência Oliveira Alpinismo localizada e pontuada
+  nesta checagem) já processados. Nenhuma resposta de recrutador;
+  SILIMED segue Etapa 1/3 e AGR RH aguarda retorno. Totais locais
+  pós-corte: 113 pontuadas + 1 manual = 114 linhas; distribuição
+  local 2/10/34/45/16/5/1 (80–89/70–79/60–69/50–59/40–49/30–39/20–29).
 - Registro manual Infojobs (Pro Master, 06/12, 08h40): sem nota,
   descartada por decisão do responsável, fora do escopo Indeed — não
   entra na distribuição acima.
 
 ## Protótipo de dashboard por automação (sem números inventados)
 
-Snapshot da Automação 001 na data de corte, 2026-12-07, 20h04. O arquivo
+Snapshot da Automação 001 na data de corte, 2026-12-08, 20h04. O arquivo
 `AUTOMAÇÕES/AUTOMACAO_001/DASHBOARD.md` existe no GitHub e é gerado a
 partir do ledger por `scripts/gerar_dashboard.py`, atualizado na
 consolidação diária.
 
 | Indicador | Valor | Estado |
 |---|---|---|
-| Avaliadas (13 checagens) | 62 linhas | VERIFICADO |
-| Total pontuado | 65 linhas (62 + 3 pré-monitoramento) | VERIFICADO |
-| Vagas únicas | 64 (65 linhas − 1 duplicata El Misti/V&D) | VERIFICADO (por descrição; por jk, NÃO VERIFICÁVEL — 5 linhas sem jk no ledger/GitHub; planilha mostra 3 — ver D19) |
-| Notas 80+ | 1 | VERIFICADO |
+| Avaliadas (17 checagens) | 80 linhas | VERIFICADO |
+| Total pontuado | 83 linhas (80 + 3 pré-monitoramento) | VERIFICADO |
+| Vagas únicas | 82 (83 linhas − 1 duplicata El Misti/V&D) | VERIFICADO (por descrição; por jk, NÃO VERIFICÁVEL — 5 linhas sem jk no texto do ledger/GitHub; planilha mostra 3 — ver D19) |
+| Notas 80+ | 2 (SILIMED 83; AGR RH 81) | VERIFICADO |
 | Notas 70–79 | 9 | VERIFICADO |
-| Candidaturas enviadas | 1 (SILIMED, Etapa 1/3) | VERIFICADO |
-| Respostas de recrutadores | 0 (Gmail até 07/12, 21h02) | VERIFICADO |
+| Candidaturas enviadas | 2 (SILIMED, Etapa 1/3; AGR RH, aguardando retorno) | VERIFICADO |
+| Respostas de recrutadores | 0 (Gmail até 08/12, 21h03) | VERIFICADO |
 | Entrevistas | 0 | VERIFICADO |
 | Issues abertas | 3 (#1 E1, #4 jk, #5 Flexpoli/Cladtek); #2 e #3 resolvidas | VERIFICADO |
-| Cobertura | Lacuna das 08h32 resolvida em 05/12 14h32 (12 termos enumerados por completo, 84 cartões); checagens seguintes com limitação registrada (cabeçalhos do Indeed maiores que os cartões principais); percentual NÃO VERIFICÁVEL (denominador não registrado) | PARCIAL |
+| Cobertura | Lacuna das 08h32 resolvida em 05/12 14h32 (12 termos enumerados por completo, 84 cartões); checagens seguintes com limitação registrada (cabeçalhos do Indeed maiores que os cartões principais, inclusive em 08/12, 14h32); percentual NÃO VERIFICÁVEL (denominador não registrado) | PARCIAL |
 | Validação | 1 semana, até 12/12/2026; revisão 12/12, 9h | CONFIGURADO |
 
 ## O que não afirmar com estes números
 
-- Nenhuma taxa de conversão (1 envio não sustenta taxa).
+- Nenhuma taxa de conversão (2 envios não sustentam taxa).
 - Nenhuma previsão de volume de 80+ ou de resposta (sem série).
 - Nenhuma economia de tempo (sem referência manual).
 - Nenhuma causa para variação de volume entre checagens (sem período de comparação).
