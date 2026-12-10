@@ -32,28 +32,33 @@ TETOS = {
 CORTE_CANDIDATURA = 80
 FAIXA_REGISTRAR = 70
 
-# Valores esperados do ledger na data de corte 2026-12-08 20h04
-# (consolidação diária: 17 checagens — 04/12 20h32, 05/12 02h32,
+# Valores esperados do ledger na data de corte 2026-12-09 20h04
+# (consolidação diária: 21 checagens — 04/12 20h32, 05/12 02h32,
 # 05/12 08h32, 05/12 14h32, 05/12 18h37, 05/12 20h32, 06/12 02h32,
 # 06/12 08h32, 06/12 14h32, 06/12 20h32, 07/12 02h32, 07/12 08h32,
-# 07/12 14h32, 07/12 20h32, 08/12 02h32, 08/12 08h32 e 08/12 14h32
+# 07/12 14h32, 07/12 20h32, 08/12 02h32, 08/12 08h32, 08/12 14h32,
+# 08/12 20h32, 09/12 02h32, 09/12 08h32 e 09/12 14h32
 # — + 3 pré-monitoramento; contagens só das checagens,
 # pré-monitoramento separado em "pre_monitoramento").
 # Correção de causa raiz em 2026-12-08: o split de células da tabela
 # passou a respeitar o escape "\|" do markdown (linha Smart Fit,
 # jk aefa091dd6cf1f15, cujo título contém "|"), que antes quebrava
 # o parse e derrubava a nota dessa linha.
+# Respostas (2026-12-09): a AGR RH enviou mensagem em 09/12 15:03:55
+# (entre a checagem das 14h32 e a consolidação das 20h04); registrada
+# na seção de consolidação do ledger como "Resposta de recrutador:".
 ESPERADO = {
-    "total_checagens": 110,
-    "por_checagem": [9, 5, 12, 17, 1, 2, 3, 3, 0, 0, 1, 0, 9, 5, 7, 5, 1, 30],
+    "total_checagens": 122,
+    "por_checagem": [9, 5, 12, 17, 1, 2, 3, 3, 0, 0, 1, 0, 9, 5, 7, 5, 1, 30,
+                     3, 3, 6],
     "notas_80_mais": 2,
     "notas_70_79": 9,
-    "descartadas": 99,
+    "descartadas": 111,
     "enviadas": 2,
-    "respostas": 0,
+    "respostas": 1,
     "pre_monitoramento": 3,
-    "distribuicao": {"80-89": 2, "70-79": 9, "60-69": 34,
-                     "50-59": 43, "40-49": 16, "30-39": 5, "20-29": 1},
+    "distribuicao": {"80-89": 2, "70-79": 9, "60-69": 37,
+                     "50-59": 49, "40-49": 18, "30-39": 6, "20-29": 1},
     "sem_jk_checagem_3": 5,
 }
 
@@ -395,6 +400,13 @@ def verificar(checagens, pre, texto_ledger):
         erros.append(
             f"menções 'Respostas de recrutadores: nenhuma' = {mencoes}, "
             f"checagens = {len(checagens)}; respostas não verificáveis")
+    # Respostas registradas entre checagens (seção de consolidação):
+    # cada linha "Resposta de recrutador:" é uma resposta verificada
+    # no Gmail. "Respostas de recrutadores:" (plural, das checagens)
+    # não casa com o marcador singular.
+    n_respostas = texto_ledger.count("Resposta de recrutador:")
+    confere("respostas", n_respostas, ESPERADO["respostas"])
+    stats["respostas"] = n_respostas
     # Dedup: 5 linhas sem jk na checagem de 05/12 08h32
     # (2 jks capturados depois, em 05/12 20h32).
     dedup = verificar_dedup(checagens)
