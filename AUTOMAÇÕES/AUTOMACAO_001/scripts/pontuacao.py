@@ -223,8 +223,14 @@ def parse_ledger(caminho=LEDGER):
 
 
 def faixa(nota):
-    """Faixa de nota para a distribuição, ex. 83 -> '80-89'."""
-    base = min(nota, 99) // 10 * 10
+    """Faixa de nota para a distribuição, ex. 83 -> '80-89'.
+
+    A faixa do topo é '90-100': a nota máxima (100) pertence à própria
+    faixa, e não a um rótulo '90-99' que a excluiria.
+    """
+    if nota >= 90:
+        return "90-100"
+    base = nota // 10 * 10
     return f"{base}-{base + 9}"
 
 
