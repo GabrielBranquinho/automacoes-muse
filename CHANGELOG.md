@@ -2,6 +2,23 @@
 
 Histórico de alterações do projeto, em ordem cronológica inversa. Versionamento semântico: MAJOR (mudança incompatível), MINOR (nova funcionalidade), PATCH (correção).
 
+## [Não lançado] — 0.4.0 em desenvolvimento (sem tag/release)
+
+A versão 0.4.0 está registrada nos documentos desde 2026-12-05, mas **não foi lançada**: não há tag `v0.4.0` nem release correspondente, e por decisão de 10/12/2026 nenhuma release será criada nesta fase. Os registros históricos abaixo foram mantidos.
+
+### Fase D — 2026-12-10
+
+- `CONTRIBUTING.md` alinhado à regra vigente de autorização (autonomia total desde 05/12/2026, exceção: pasta MINHA VIDA do Drive), removendo a contradição com o `README.md`.
+- README raiz ganhou a seção "Verificar em 5 minutos" com os comandos `--check` reais dos scripts e o aviso de que coleta de vagas e candidatura são agênticas e externas ao repositório.
+- CI `.github/workflows/validate.yml` ampliada: cobre também a Automação 002 (`validar_imoveis.py --check`), `gerar_graficos.py --check` e os testes unittest da 001. A execução no GitHub Actions não foi afirmada sem evidência verificável pelas ferramentas disponíveis.
+- Testes unittest (somente biblioteca padrão) adicionados em `AUTOMAÇÕES/AUTOMACAO_001/scripts/test_pontuacao.py`, com execução registrada em `AUTOMAÇÕES/AUTOMACAO_001/TESTES.md`.
+- Caminhos locais absolutos removidos de documentos e do cabeçalho de dados, substituídos por caminhos relativos do repositório ou pela indicação de fonte externa não versionada.
+
+### Notas de correção (sem apagar o registro histórico)
+
+- O registro de 0.3.0 abaixo descreve o workflow como "versão simplificada, sem a etapa de verificação de existência dos arquivos obrigatórios". Correção: o arquivo `.github/workflows/validate.yml` presente no repositório **tem** essa etapa (verificação dos arquivos obrigatórios da 001); o `ÍNDICE.md` foi corrigido no mesmo sentido em 10/12/2026.
+- O comentário de cabeçalho do workflow citava números antigos do ledger ("44 avaliadas em 5 checagens"); foi corrigido em 10/12/2026 para não fixar contagens que envelhecem — os valores vigentes são os de `ESPERADO` em `pontuacao.py`.
+
 ## [0.4.0] — 2026-12-05
 
 ### Adicionado
@@ -26,7 +43,7 @@ Histórico de alterações do projeto, em ordem cronológica inversa. Versioname
 
 - Código real e executável da Automação 001 em `AUTOMAÇÕES/AUTOMACAO_001/scripts/`: pontuação 0–100 com os critérios da ficha, dedup por jk, leitura do ledger e geração do `DASHBOARD.md` a partir dos dados (`gerar_dashboard.py`), e gráficos em SVG (`gerar_graficos.py`). Testado de verdade; ver `TESTES.md`.
 - Configuração da Automação 001 em `config.yaml` (fonte, região, piso, corte, currículos) e `requirements.txt` (só biblioteca padrão Python 3.12).
-- Workflow de validação em `.github/workflows/validate.yml`: valida os arquivos .md da 001 e roda os scripts em modo verificação. Criado no repositório em 2026-12-05 (commit c1cbbf4, via GitHub web, após a integração do GitHub recusar a criação por erro 403). Versão simplificada, sem a etapa de verificação de existência dos arquivos obrigatórios; o arquivo preparado com essa etapa segue em `~/workspace/automacoes-muse-fix/.github/workflows/validate.yml`. Documentado em `AUTOMAÇÕES/AUTOMACAO_001/IMPLEMENTAÇÃO.md`.
+- Workflow de validação em `.github/workflows/validate.yml`: valida os arquivos .md da 001 e roda os scripts em modo verificação. Criado no repositório em 2026-12-05 (commit c1cbbf4, via GitHub web, após a integração do GitHub recusar a criação por erro 403). Versão simplificada, sem a etapa de verificação de existência dos arquivos obrigatórios; o arquivo preparado com essa etapa era mantido fora do repositório (caminho local removido em 10/12/2026; ver nota de correção acima). Documentado em `AUTOMAÇÕES/AUTOMACAO_001/IMPLEMENTAÇÃO.md`.
 - Gráficos reais em `AUTOMAÇÕES/AUTOMACAO_001/IMAGENS/`: distribuição de notas, funil e linha temporal, gerados a partir do ledger.
 - Pasta `ANALISE/` da Automação 001 (Fase 1 Diagnóstico) e `DASHBOARD.md` por automação.
 - Issues no GitHub para os erros E1, E2 e E3 e para o backlog P1.
