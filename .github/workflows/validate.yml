@@ -1,31 +1,37 @@
-# Validação da Automação 001 — triagem de vagas (Indeed)
+# Validação das Automações 001 e 002
 #
-# Em push e pull request que toquem a pasta da Automação 001, verifica
-# que os arquivos obrigatórios existem e roda as verificações locais
-# (stdlib Python 3.12, sem dependências externas).
+# Em push e pull request que toquem as pastas das Automações 001/002
+# (ou este workflow), verifica que os arquivos obrigatórios existem e
+# roda as verificações locais (stdlib Python 3.12, sem dependências).
 #
 # O que é validado:
-# - existência dos .md da 001, do config.yaml, do requirements.txt,
-#   do ledger em dados/vagas-avaliadas.md e dos 3 scripts;
-# - scripts/pontuacao.py --check: o ledger confere com os valores
-#   esperados (44 avaliadas em 5 checagens, 1 nota 80+, 8 notas 70-79,
-#   0 respostas, distribuição 1/8/16/13/5/1) e a soma dos componentes
-#   de cada vaga bate com a nota registrada;
-# - scripts/gerar_dashboard.py --check: o dashboard regenerado a
-#   partir do ledger é idêntico ao DASHBOARD.md commitado.
+# - existência dos arquivos obrigatórios da 001 e da 002;
+# - 001: scripts/pontuacao.py --check (ledger confere com os valores
+#   vigentes de ESPERADO em pontuacao.py e a soma dos componentes de
+#   cada vaga bate com a nota registrada);
+# - 001: scripts/gerar_dashboard.py --check (dashboard regenerado a
+#   partir do ledger é idêntico ao DASHBOARD.md commitado);
+# - 001: scripts/gerar_graficos.py --check (valores dos gráficos);
+# - 001: testes unittest em scripts/test_pontuacao.py;
+# - 002: scripts/validar_imoveis.py --check (contagens, preço, link).
 #
 # Não há integração com API do Indeed, do Gmail ou de qualquer outro
 # serviço neste workflow: ele valida apenas os arquivos do repositório.
+# A coleta de vagas e a candidatura são agênticas e externas ao repo.
 
-name: Validar Automação 001
+name: Validar Automações 001 e 002
 
 on:
   push:
     paths:
       - "AUTOMAÇÕES/AUTOMACAO_001/**"
+      - "AUTOMAÇÕES/AUTOMACAO_002/**"
+      - ".github/workflows/validate.yml"
   pull_request:
     paths:
+      - "AUTOMAÇÕES/AUTOMACAO_002/**"
       - "AUTOMAÇÕES/AUTOMACAO_001/**"
+      - ".github/workflows/validate.yml"
 
 jobs:
   validate:
@@ -58,8 +64,29 @@ jobs:
           test -f "AUTOMAÇÕES/AUTOMACAO_001/IMAGENS/linha-temporal.svg"
           echo "Todos os arquivos obrigatórios existem."
 
-      - name: Verificar pontuação e dashboard
+      - name: Verificar arquivos obrigatórios da 002
+        run: |
+          test -f "AUTOMAÇÕES/AUTOMACAO_002/README.md"
+          test -f "AUTOMAÇÕES/AUTOMACAO_002/TESTES.md"
+          test -f "AUTOMAÇÕES/AUTOMACAO_002/DASHBOARD.md"
+          test -f "AUTOMAÇÕES/AUTOMACAO_002/config.yaml"
+          test -f "AUTOMAÇÕES/AUTOMACAO_002/requirements.txt"
+          test -f "AUTOMAÇÕES/AUTOMACAO_002/dados/imoveis.md"
+          test -f "AUTOMAÇÕES/AUTOMACAO_002/scripts/validar_imoveis.py"
+          echo "Todos os arquivos obrigatórios da 002 existem."
+
+      - name: Verificar pontuação, dashboard e gráficos da 001
         working-directory: "AUTOMAÇÕES/AUTOMACAO_001"
         run: |
           python3 scripts/pontuacao.py --check
           python3 scripts/gerar_dashboard.py --check
+          python3 scripts/gerar_graficos.py --check
+
+      - name: Testes unittest da 001
+        run: |
+          python3 -m unittest discover -s "AUTOMAÇÕES/AUTOMACAO_001/scripts" -p "test_*.py" -v
+
+      - name: Verificar dados da 002
+        working-directory: "AUTOMAÇÕES/AUTOMACAO_002"
+        run: |
+          python3 scripts/validar_imoveis.py --check
