@@ -130,6 +130,22 @@ item B2.
 - Na contratação, fechar a análise com o tempo total desde a criação
   (04/12/2026) até a contratação; só então a automação é pausada.
 
+## Linha do tempo — entrevista AGR RH (registro de 10/12/2026)
+
+- Automação 001 criada em 04/12/2026 (hora não documentada; tempos em
+  dias corridos).
+- Candidatura AGR RH, Ajudante de Soldador, Cordovil, nota 81, CV C,
+  Indeed em 08/12/2026 às 16h34.
+- Resposta do recrutador em 09/12/2026 às 15h03 (~22h29 após envio);
+  convite informado pelo candidato na noite de 09/12. Tempo desde
+  criação: 5 dias corridos.
+- Entrevista 10/12/2026 às 09h00; atraso na rota, aviso do próprio
+  candidato pelo Indeed antes das 09h00 prevendo chegada ~10h00, RH
+  respondeu "ok", entrevista realizada. Tempo desde criação: 6 dias
+  corridos.
+- Relato de 10/12 às 14h53: entrevista ótima, saiu-se bem, aguardando
+  resposta; sem aprovação/contratação presumida.
+
 ## Sincronização de 09/12 e checagem pós-corte de 20h32
 
 - Consolidação de 09/12, 20h04 (VERIFICADO no ledger local e na
