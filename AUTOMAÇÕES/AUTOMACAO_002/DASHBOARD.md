@@ -1,8 +1,8 @@
 # Dashboard — Automação 002 — Monitoramento de imóveis (Santa Cruz)
 
 Snapshot com os números da pesquisa inicial. Data de corte: 05/12/2026.
-Fontes: relatórios de pesquisa de 05/12/2026 (aluguel e compra) em
-`~/workspace/research_notes/`. Preços são preços anunciados, não preços de
+Fontes: relatórios de pesquisa de 05/12/2026 (aluguel e compra),
+fontes externas ao repositório, não versionadas. Preços são preços anunciados, não preços de
 fechamento. Disponibilidade não foi confirmada por contato com anunciante
 nem por visita.
 

@@ -10,8 +10,8 @@
 
 ## Passo a passo
 
-1. **Pesquisa inicial de aluguel (2026-12-05).** Pesquisa profunda de aluguéis até R$ 600/mês de custo total em Santa Cruz e arredores: 8 achados dentro do teto (kitnets/casas simples fora de condomínio de prédio, sobretudo em Sepetiba e Cosmos) e o menor total de apartamento em condomínio em Santa Cruz, R$ 684 (Estrada dos Palmares). Relatório em `~/workspace/research_notes/alugueis-ate-600-santa-cruz-rj-20261205-1816/report.md`.
-2. **Pesquisa inicial de compra (2026-12-05).** Pesquisa profunda de imóveis à venda sem teto de preço: 35 apartamentos, 46 casas e 20 terrenos registrados na página, com faixas por bairro, financiamento (MCMV Faixas 1–4, Caixa SBPE) e custos de fechamento (~4%–6%, ITBI 3%). Relatório em `~/workspace/research_notes/compra-apartamentos-casas-terrenos-santa-20261205-2105/report.md`.
+1. **Pesquisa inicial de aluguel (2026-12-05).** Pesquisa profunda de aluguéis até R$ 600/mês de custo total em Santa Cruz e arredores: 8 achados dentro do teto (kitnets/casas simples fora de condomínio de prédio, sobretudo em Sepetiba e Cosmos) e o menor total de apartamento em condomínio em Santa Cruz, R$ 684 (Estrada dos Palmares). Relatório de pesquisa externo ao repositório, não versionado.
+2. **Pesquisa inicial de compra (2026-12-05).** Pesquisa profunda de imóveis à venda sem teto de preço: 35 apartamentos, 46 casas e 20 terrenos registrados na página, com faixas por bairro, financiamento (MCMV Faixas 1–4, Caixa SBPE) e custos de fechamento (~4%–6%, ITBI 3%). Relatório de pesquisa externo ao repositório, não versionado.
 3. **Página Space (2026-12-05).** Página criada com slug `alugueis-ate-r-600-santa-cruz-e-arredores` e 5 abas (Aluguel, Comprar apartamento, Comprar casa, Comprar terreno, Financiamento e custos), com filtros de preço e de proximidade.
 4. **Aprovação e agendamento (2026-12-05).** Automação aprovada pelo responsável; agendamento semanal `alugueis-atualizacao-semanal` criado (sábado ~15h58).
 5. **Documentação neste repositório (2026-12-05).** Esta pasta, mais a linha no `CATÁLOGO.md`, o painel em `DASHBOARD.md` e a versão 0.4.0 no `CHANGELOG.md`.

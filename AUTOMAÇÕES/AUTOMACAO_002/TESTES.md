@@ -26,7 +26,7 @@ saídas reais:
 
 ```
 $ python3 scripts/validar_imoveis.py --check
-Arquivo: /home/hatch/workspace/automacoes-muse-002/AUTOMACAO_002/dados/imoveis.md
+Arquivo: AUTOMAÇÕES/AUTOMACAO_002/dados/imoveis.md
   ALUGUEL: 8 (esperado 8)
   APTO: 35 (esperado 35)
   CASA: 46 (esperado 46)
@@ -37,7 +37,7 @@ OK: dados/imoveis.md confere — contagens, preços, links e privacidade.
 
 ```
 $ python3 scripts/validar_imoveis.py
-Arquivo: /home/hatch/workspace/automacoes-muse-002/AUTOMACAO_002/dados/imoveis.md
+Arquivo: AUTOMAÇÕES/AUTOMACAO_002/dados/imoveis.md
   ALUGUEL: 8 (esperado 8)
   APTO: 35 (esperado 35)
   CASA: 46 (esperado 46)

@@ -44,7 +44,7 @@ confiança alta, moderada ou baixa quando a afirmação depender de poucos casos
 ## Fonte canônica
 
 - Registro de execução: `dados/imoveis.md` (109 achados na baseline) e os
-  relatórios de pesquisa em `~/workspace/research_notes/` (aluguel e compra,
+  relatórios de pesquisa externos ao repositório, não versionados (aluguel e compra,
   05/12/2026).
 - Apresentação: a página Space (slug `alugueis-ate-r-600-santa-cruz-e-arredores`,
   5 abas) — espelha os achados, com filtros de preço e de proximidade.

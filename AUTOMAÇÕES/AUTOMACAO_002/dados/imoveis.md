@@ -3,8 +3,8 @@
 Registro dos achados da pesquisa inicial de 05/12/2026. Todos os valores e
 links vêm dos dois relatórios de pesquisa:
 
-- Aluguel: `~/workspace/research_notes/alugueis-ate-600-santa-cruz-rj-20261205-1816/report.md`
-- Compra: `~/workspace/research_notes/compra-apartamentos-casas-terrenos-santa-20261205-2105/report.md`
+- Aluguel: relatório de pesquisa de 05/12/2026 (fonte externa ao repositório, não versionada)
+- Compra: relatório de pesquisa de 05/12/2026 (fonte externa ao repositório, não versionada)
 
 Data de corte: 05/12/2026. Preços são preços anunciados, não preços de
 fechamento. Disponibilidade não foi confirmada por contato com anunciante
