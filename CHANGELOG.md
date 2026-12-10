@@ -10,14 +10,14 @@ A versão 0.4.0 está registrada nos documentos desde 2026-12-05, mas **não foi
 
 - `CONTRIBUTING.md` alinhado à regra vigente de autorização (autonomia total desde 05/12/2026, exceção: pasta MINHA VIDA do Drive), removendo a contradição com o `README.md`.
 - README raiz ganhou a seção "Verificar em 5 minutos" com os comandos `--check` reais dos scripts e o aviso de que coleta de vagas e candidatura são agênticas e externas ao repositório.
-- CI `.github/workflows/validate.yml` ampliada: cobre também a Automação 002 (`validar_imoveis.py --check`), `gerar_graficos.py --check` e os testes unittest da 001. A execução no GitHub Actions não foi afirmada sem evidência verificável pelas ferramentas disponíveis.
+- CI `.github/workflows/validate.yml`: a ampliação para cobrir também a Automação 002 (`validar_imoveis.py --check`), `gerar_graficos.py --check` e os testes unittest da 001 foi preparada e validada localmente, mas **não foi aplicada**: a escrita foi recusada com erro 403 da integração do GitHub (sem permissão para workflows). O workflow vigente continua cobrindo somente a 001 (`pontuacao.py --check` e `gerar_dashboard.py --check`), e o comentário de cabeçalho desatualizado permanece até a escrita ser possível. A execução no GitHub Actions não foi afirmada sem evidência verificável pelas ferramentas disponíveis.
 - Testes unittest (somente biblioteca padrão) adicionados em `AUTOMAÇÕES/AUTOMACAO_001/scripts/test_pontuacao.py`, com execução registrada em `AUTOMAÇÕES/AUTOMACAO_001/TESTES.md`.
 - Caminhos locais absolutos removidos de documentos e do cabeçalho de dados, substituídos por caminhos relativos do repositório ou pela indicação de fonte externa não versionada.
 
 ### Notas de correção (sem apagar o registro histórico)
 
 - O registro de 0.3.0 abaixo descreve o workflow como "versão simplificada, sem a etapa de verificação de existência dos arquivos obrigatórios". Correção: o arquivo `.github/workflows/validate.yml` presente no repositório **tem** essa etapa (verificação dos arquivos obrigatórios da 001); o `ÍNDICE.md` foi corrigido no mesmo sentido em 10/12/2026.
-- O comentário de cabeçalho do workflow citava números antigos do ledger ("44 avaliadas em 5 checagens"); foi corrigido em 10/12/2026 para não fixar contagens que envelhecem — os valores vigentes são os de `ESPERADO` em `pontuacao.py`.
+- O comentário de cabeçalho do workflow cita números antigos do ledger ("44 avaliadas em 5 checagens"). A correção foi preparada em 10/12/2026 (não fixar contagens que envelhecem; os valores vigentes são os de `ESPERADO` em `pontuacao.py`), mas não pôde ser aplicada pelo erro 403 descrito acima — o comentário desatualizado segue no arquivo.
 
 ## [0.4.0] — 2026-12-05
 

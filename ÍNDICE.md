@@ -9,7 +9,7 @@
 - [AUTOMAÇÕES/](AUTOMAÇÕES/) — documentação individual de cada automação.
 - [AUTOMAÇÕES/AUTOMACAO_001/scripts/](AUTOMAÇÕES/AUTOMACAO_001/scripts/) — código executável da Automação 001 (pontuação, dashboard, gráficos).
 - [AUTOMAÇÕES/AUTOMACAO_001/config.yaml](AUTOMAÇÕES/AUTOMACAO_001/config.yaml) — configuração da Automação 001.
-- [.github/workflows/validate.yml](.github/workflows/validate.yml) — workflow de validação (ativo desde 2026-12-05, commit c1cbbf4; **com** etapa de verificação de existência dos arquivos obrigatórios; ampliado em 10/12/2026 para cobrir também a Automação 002, `gerar_graficos.py --check` e os testes unittest da 001).
+- [.github/workflows/validate.yml](.github/workflows/validate.yml) — workflow de validação (ativo desde 2026-12-05, commit c1cbbf4; **com** etapa de verificação de existência dos arquivos obrigatórios; ampliação para a Automação 002, `gerar_graficos.py --check` e unittest preparada em 10/12/2026, mas não aplicada — escrita recusada com erro 403 da integração; vigente cobre só a 001).
 - [AUTOMAÇÕES/AUTOMACAO_002/](AUTOMAÇÕES/AUTOMACAO_002/) — documentação da Automação 002 (monitoramento de imóveis em Santa Cruz).
 - [AUTOMAÇÕES/AUTOMACAO_002/scripts/](AUTOMAÇÕES/AUTOMACAO_002/scripts/) — código executável da Automação 002 (validação dos dados de imóveis).
 - [AUTOMAÇÕES/AUTOMACAO_002/config.yaml](AUTOMAÇÕES/AUTOMACAO_002/config.yaml) — configuração da Automação 002.
