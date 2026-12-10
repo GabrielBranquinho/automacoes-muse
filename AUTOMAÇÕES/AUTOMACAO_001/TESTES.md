@@ -59,7 +59,7 @@ saídas reais:
 $ python3 scripts/pontuacao.py --check
 AVISO dedup: par(es) com conteúdo idêntico e jk diferente (duplicata contada 2 vezes): ['El Misti Hostels / V&D Servicos de marketing e turismo ltda']
 AVISO dedup: 7 linha(s) sem jk — unicidade NÃO VERIFICÁVEL (D3).
-Ledger: /home/hatch/workspace/automacoes-muse-fix/AUTOMAÇÕES/AUTOMACAO_001/dados/vagas-avaliadas.md
+Ledger: AUTOMAÇÕES/AUTOMACAO_001/dados/vagas-avaliadas.md
 Checagens: 3 (9, 5, 12)
 Total nas checagens: 26
 Pré-monitoramento: 3 linhas
@@ -80,7 +80,7 @@ Modo --check: nada foi escrito.
 ```
 $ python3 scripts/gerar_dashboard.py
 OK: dashboard confere — 26 avaliadas, 1 nota(s) 80+, 5 nota(s) 70-79, 1 enviada(s), 0 resposta(s).
-Escrito: /home/hatch/workspace/automacoes-muse-fix/AUTOMAÇÕES/AUTOMACAO_001/DASHBOARD.md (12158 caracteres)
+Escrito: AUTOMAÇÕES/AUTOMACAO_001/DASHBOARD.md (12158 caracteres)
 ```
 
 ```
@@ -104,3 +104,73 @@ Verificações após a regeneração:
 ## Atualização do template — 2026-12-05 (v0.3.0)
 
 Após a criação das Issues #1–#5, o template em `scripts/gerar_dashboard.py` foi atualizado: linha de Issues no snapshot, seção 7, referências aos gráficos em `IMAGENS/` e divergências D1, D2 e D4 marcadas como corrigidas. O script recusou escrever enquanto o gerado diferia do commitado (regra de segurança) e, após conferir que a única diferença era o texto do template, o dashboard foi regenerado com os números verificados: `gerar_dashboard.py --check` passa (26 avaliadas, 1 nota 80+, 5 notas 70–79, 1 enviada, 0 respostas; DASHBOARD.md com 12.372 caracteres).
+
+## Execução datada — 2026-12-10 (Fase D)
+
+Comandos executados de verdade em cópia local segura dos arquivos do
+repositório (commit base `1362735`, branch `main`), Python 3.12.3,
+somente biblioteca padrão. Os modos `--check` não escrevem arquivos;
+nenhum dado operacional foi alterado. Caminhos nas saídas resumidos
+para a forma relativa do repositório.
+
+```
+$ python3 AUTOMAÇÕES/AUTOMACAO_001/scripts/pontuacao.py --check
+AVISO dedup: par(es) com conteúdo idêntico e jk diferente (duplicata contada 2 vezes): ['El Misti Hostels / V&D Servicos de marketing e turismo ltda']
+AVISO dedup: 5 linha(s) sem jk — unicidade NÃO VERIFICÁVEL (D3).
+Checagens: 21 (9, 5, 12, 17, 1, 2, 3, 3, 0, 0, 1, 0, 9, 5, 7, 5, 1, 30, 3, 3, 6)
+Total nas checagens: 122
+Pré-monitoramento: 3 linhas
+Notas 80+: 2 | 70-79: 9 | descartadas: 111
+Enviadas: 2 | Respostas: 1 | Entrevistas: 0
+Distribuição: 80-89:2, 70-79:9, 60-69:37, 50-59:49, 40-49:18, 30-39:6, 20-29:1
+OK: ledger confere com os valores esperados.
+exit=0
+```
+
+```
+$ python3 AUTOMAÇÕES/AUTOMACAO_001/scripts/gerar_dashboard.py --check
+OK: dashboard confere — 122 avaliadas, 2 nota(s) 80+, 9 nota(s) 70-79, 2 enviada(s), 1 resposta(s).
+Modo --check: nada foi escrito.
+exit=0
+
+$ python3 AUTOMAÇÕES/AUTOMACAO_001/scripts/gerar_graficos.py --check
+Distribuição: {'80-89': 2, '70-79': 9, '60-69': 37, '50-59': 49, '40-49': 18, '30-39': 6, '20-29': 1}
+Funil: 122 avaliadas -> 2 nota(s) 80+ -> 2 enviada(s) -> 1 resposta(s) -> 0 entrevista(s)
+Modo --check: nada foi escrito.
+exit=0
+
+$ python3 AUTOMAÇÕES/AUTOMACAO_002/scripts/validar_imoveis.py --check
+  ALUGUEL: 8 (esperado 8)
+  APTO: 35 (esperado 35)
+  CASA: 46 (esperado 46)
+  TERRENO: 20 (esperado 20)
+Total de achados: 109 (esperado 109)
+OK: dados/imoveis.md confere — contagens, preços, links e privacidade.
+exit=0
+```
+
+Testes unitários adicionados em `scripts/test_pontuacao.py` (unittest,
+somente biblioteca padrão; cobrem pontuação/tetos, classificação pelo
+corte, faixa, chave de dedup com jk e fallback, e `parse_ledger` com
+ledger sintético, incluindo escape `\|` e nota preliminar — não leem
+nem escrevem o ledger real):
+
+```
+$ python3 -m unittest discover -s "AUTOMAÇÕES/AUTOMACAO_001/scripts" -p "test_*.py" -v
+Ran 12 tests in 0.003s
+OK
+exit=0
+```
+
+(Tempo de execução varia entre execuções; o resultado registrado é
+12 testes, OK, exit 0.)
+
+### Pendência documentada — `ESPERADO` hardcoded
+
+Os valores esperados do ledger estão fixos no código
+(`ESPERADO` em `scripts/pontuacao.py`, atualizado a cada consolidação).
+Refatorar isso agora **não** foi feito de propósito: o baseline da
+validação da Automação 001 está congelado até a revisão de
+12/12/2026, e trocar o instrumento de medição antes quebraria a
+comparação antes/depois. Reavaliar a refatoração somente após essa
+revisão.

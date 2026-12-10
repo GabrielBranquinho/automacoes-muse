@@ -65,12 +65,15 @@ Saídas reais da execução de 2026-12-05: ver "Teste automatizado — 2026-12-0
 ## Workflow de validação
 
 `.github/workflows/validate.yml` (na raiz do repositório) roda em push e
-pull request que toquem `AUTOMAÇÕES/AUTOMACAO_001/**`, no Python 3.12:
+pull request que toquem `AUTOMAÇÕES/AUTOMACAO_001/**`,
+`AUTOMAÇÕES/AUTOMACAO_002/**` ou o próprio workflow, no Python 3.12
+(ampliado em 10/12/2026 para a 002, `gerar_graficos.py --check` e os
+testes unittest da 001):
 
-> Estado em 2026-12-05: o arquivo **está no repositório** desde 2026-12-05 (commit `c1cbbf4`, criado pelo GitHub web, após a integração do GitHub ter recusado a criação por erro 403). Atenção: o workflow commitado é uma **versão simplificada** — sem a etapa de verificação de existência dos arquivos obrigatórios e com paths de push mais amplos — e não o arquivo preparado em `~/workspace/automacoes-muse-fix/.github/workflows/validate.yml`. A tag `v0.3.0` foi publicada antes desse commit e não o inclui; decisão pendente sobre mover a tag ou criar v0.3.1.
+> Estado em 2026-12-05: o arquivo **está no repositório** desde 2026-12-05 (commit `c1cbbf4`, criado pelo GitHub web, após a integração do GitHub ter recusado a criação por erro 403). Correção de 10/12/2026: o workflow presente no repositório **tem** a etapa de verificação de existência dos arquivos obrigatórios (a descrição anterior de "versão simplificada, sem essa etapa" estava incorreta; caminho local do arquivo preparado removido). A tag `v0.3.0` foi publicada antes desse commit e não o inclui.
 
 1. Verifica que os arquivos obrigatórios da 001 existem (os 6 `.md`, `config.yaml`, `requirements.txt`, `dados/vagas-avaliadas.md`, os 3 scripts e os 3 SVGs).
-2. Roda `python3 scripts/pontuacao.py --check` e `python3 scripts/gerar_dashboard.py --check` a partir de `AUTOMAÇÕES/AUTOMACAO_001/`.
+2. Roda `python3 scripts/pontuacao.py --check`, `python3 scripts/gerar_dashboard.py --check`, `python3 scripts/gerar_graficos.py --check` e os testes unittest da 001; e `python3 scripts/validar_imoveis.py --check` a partir de `AUTOMAÇÕES/AUTOMACAO_002/`, após verificar os arquivos obrigatórios da 002.
 
 O workflow valida apenas os arquivos do repositório. Não há integração
 com API do Indeed, do Gmail ou de qualquer outro serviço nele.
