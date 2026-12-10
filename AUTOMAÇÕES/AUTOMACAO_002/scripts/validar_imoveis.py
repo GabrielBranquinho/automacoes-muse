@@ -35,7 +35,7 @@ BLOQUEADOS = [
 
 # Padrões de telefone e CPF (formato brasileiro).
 PADROES_BLOQUEADOS = [
-    re.compile(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b"),  # CPF 000.000.000-00
+    re.compile(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b"),  # CPF (formato com pontos e hífen)
     re.compile(r"\(?\d{2}\)?\s?9\d{4}[- ]?\d{4}\b"),  # celular (21) 9XXXX-XXXX
 ]
 
@@ -97,9 +97,9 @@ def validar(caminho: Path) -> int:
     for padrao in PADROES_BLOQUEADOS:
         achado = padrao.search(texto_sem_urls)
         if achado:
+            # Não imprimir o valor encontrado: só o padrão que casou.
             erros.append(
-                f"valor bloqueado presente no arquivo (padrão {padrao.pattern!r}): "
-                f"{achado.group(0)!r}"
+                f"valor bloqueado presente no arquivo (padrão {padrao.pattern!r})"
             )
 
     total = sum(contagens.values())
