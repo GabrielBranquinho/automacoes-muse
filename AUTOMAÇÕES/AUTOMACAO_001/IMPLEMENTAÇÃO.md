@@ -42,6 +42,7 @@
 - `scripts/pontuacao.py` — pontuação, classificação, dedup e verificação do ledger (`--check`).
 - `scripts/gerar_dashboard.py` — regenera `DASHBOARD.md` a partir do ledger (`--check` só verifica).
 - `scripts/gerar_graficos.py` — gera os 3 SVGs em `IMAGENS/` a partir do ledger.
+- `scripts/test_pontuacao.py` — testes unittest das funções puras e do parser de `pontuacao.py` (ledger sintético; não lê o ledger real).
 
 ## Código e execução local
 
@@ -56,8 +57,8 @@ python3 scripts/gerar_dashboard.py      # regenera DASHBOARD.md a partir do ledg
 python3 scripts/gerar_graficos.py       # gera os 3 SVGs em IMAGENS/
 ```
 
-- `pontuacao.py` lê `dados/vagas-avaliadas.md`, conta as linhas das 3 seções "Checagem" (26 = 9 + 5 + 12; o pré-monitoramento conta separadamente, 3 linhas), verifica que a soma dos 6 componentes de cada vaga bate com a nota registrada, classifica (80+ candidatar, 70–79 registrar, abaixo de 70 descartada) e faz o dedup por jk, com fallback título + empresa + local. Detecta o par duplicado El Misti / V&D (conteúdo idêntico, jk diferente) e avisa que 7 linhas sem jk tornam a unicidade NÃO VERIFICÁVEL (D3).
-- `gerar_dashboard.py` recalcula os números a partir do ledger e regenera `DASHBOARD.md` a partir de um template embutido que preserva as seções e o texto do dashboard atual, substituindo apenas os valores calculados. Os tempos medidos (seção 8) são constantes verificadas, não recalculadas. Se qualquer número divergir dos valores esperados (26, 1, 5, 0 respostas, distribuição 1/5/10/7/2/1), o script para e reporta a divergência em vez de publicar número errado.
+- `pontuacao.py` lê `dados/vagas-avaliadas.md`, conta as linhas das seções "Checagem" (o pré-monitoramento conta separadamente) e confere os totais contra os valores vigentes de `ESPERADO` no próprio script — os números em tempo presente são os da saída de `--check` e do `DASHBOARD.md` gerado, com data de corte (corte de 2026-12-09, 20h04: 122 avaliadas em 21 checagens, 3 de pré-monitoramento, 2 notas 80+, 9 entre 70–79, 111 descartadas, 2 enviadas, 1 resposta). Verifica que a soma dos 6 componentes de cada vaga bate com a nota registrada, classifica (80+ candidatar, 70–79 registrar, abaixo de 70 descartada) e faz o dedup por jk, com fallback título + empresa + local. Detecta o par duplicado El Misti / V&D (conteúdo idêntico, jk diferente) e avisa que as 5 linhas sem jk no texto do ledger tornam a unicidade NÃO VERIFICÁVEL (D3) — 2 dessas linhas tiveram o jk recuperado depois (2026-12-07 08h32: Atento Brasil e Ajudante Geral Cordovil), de modo que o efetivo documentado sem jk é 3.
+- `gerar_dashboard.py` recalcula os números a partir do ledger e regenera `DASHBOARD.md` a partir de um template embutido que preserva as seções e o texto do dashboard atual, substituindo apenas os valores calculados. Os tempos medidos (seção 8) são constantes verificadas, não recalculadas. Se qualquer número divergir dos valores esperados vigentes (`ESPERADO` em `pontuacao.py`), o script para e reporta a divergência em vez de publicar número errado.
 - `gerar_graficos.py` gera `IMAGENS/distribuicao-notas.svg`, `IMAGENS/funil.svg` e `IMAGENS/linha-temporal.svg` como SVG puro, com valores só do ledger.
 
 Saídas reais da execução de 2026-12-05: ver "Teste automatizado — 2026-12-05" em `TESTES.md`.
@@ -65,17 +66,27 @@ Saídas reais da execução de 2026-12-05: ver "Teste automatizado — 2026-12-0
 ## Workflow de validação
 
 `.github/workflows/validate.yml` (na raiz do repositório) roda em push e
-pull request que toquem `AUTOMAÇÕES/AUTOMACAO_001/**`, no Python 3.12.
-A ampliação preparada em 10/12/2026 (paths da 002, `gerar_graficos.py
---check`, testes unittest da 001 e `validar_imoveis.py --check`) **não
-foi aplicada**: a escrita foi recusada com erro 403 da integração do
-GitHub, sem permissão para workflows. Até isso ser resolvido, a CI
-vigente é a descrita abaixo:
+pull request que toquem `AUTOMAÇÕES/AUTOMACAO_001/**`,
+`AUTOMAÇÕES/AUTOMACAO_002/**` ou o próprio workflow, no Python 3.12.
+Histórico: criado em 2026-12-05 (commit `c1cbbf4`, via GitHub web, após
+a integração do GitHub ter recusado a criação por erro 403), já com a
+etapa de verificação de existência dos arquivos obrigatórios da 001 —
+a descrição anterior de "versão simplificada, sem essa etapa" estava
+incorreta. A ampliação para a 002 foi preparada em 10/12/2026, recusada
+na primeira tentativa com erro 403 da integração (sem permissão para
+workflows) e **aplicada em 10/12/2026** (commit `b7b00fd`, "ci: ampliar
+validação para 001 e 002"). A tag `v0.3.0` foi publicada antes do commit
+do workflow original e não o inclui.
 
-> Estado em 2026-12-05: o arquivo **está no repositório** desde 2026-12-05 (commit `c1cbbf4`, criado pelo GitHub web, após a integração do GitHub ter recusado a criação por erro 403). Correção de 10/12/2026: o workflow presente no repositório **tem** a etapa de verificação de existência dos arquivos obrigatórios (a descrição anterior de "versão simplificada, sem essa etapa" estava incorreta; caminho local do arquivo preparado removido). A tag `v0.3.0` foi publicada antes desse commit e não o inclui.
+Etapas do workflow vigente (conferidas no arquivo em 10/12/2026):
 
-1. Verifica que os arquivos obrigatórios da 001 existem (os 6 `.md`, `config.yaml`, `requirements.txt`, `dados/vagas-avaliadas.md`, os 3 scripts e os 3 SVGs).
-2. Roda `python3 scripts/pontuacao.py --check` e `python3 scripts/gerar_dashboard.py --check` a partir de `AUTOMAÇÕES/AUTOMACAO_001/`.
+1. Verifica que os arquivos obrigatórios da 001 existem (os 6 `.md`, `config.yaml`, `requirements.txt`, `dados/vagas-avaliadas.md`, os 3 scripts e os 3 SVGs) e os da 002 (`README.md`, `TESTES.md`, `DASHBOARD.md`, `config.yaml`, `requirements.txt`, `dados/imoveis.md`, `scripts/validar_imoveis.py`).
+2. Roda `python3 scripts/pontuacao.py --check`, `python3 scripts/gerar_dashboard.py --check` e `python3 scripts/gerar_graficos.py --check` a partir de `AUTOMAÇÕES/AUTOMACAO_001/`.
+3. Roda os testes unittest da 001 (`python3 -m unittest discover -s "AUTOMAÇÕES/AUTOMACAO_001/scripts" -p "test_*.py" -v`).
+4. Roda `python3 scripts/validar_imoveis.py --check` a partir de `AUTOMAÇÕES/AUTOMACAO_002/`.
+
+A execução no GitHub Actions não foi afirmada sem evidência verificável
+pelas ferramentas disponíveis nesta rodada.
 
 O workflow valida apenas os arquivos do repositório. Não há integração
 com API do Indeed, do Gmail ou de qualquer outro serviço nele.
