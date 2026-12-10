@@ -1,6 +1,6 @@
 # Limitações analíticas — Automação 001
 ## Versão 1.0.0 — Fase 1, Diagnóstico, 2026-12-05
-## Atualização: análise contínua de 2026-12-08, 21h01 (subagente de análise)
+## Atualização: análise contínua de 2026-12-09, 21h01 (subagente de análise)
 
 ## Erros classificados (issues)
 
@@ -15,9 +15,10 @@
 - Estado: lacuna das 08h32 RESOLVIDA em 05/12 às 14h32 (12 termos enumerados por
   completo, 84 cartões, 17 avaliadas). A Issue segue aberta porque o aceite
   exige registrar o total de buscas por checagem — ainda não registrado — e
-  porque surgiu nova ressalva: na checagem de 20h32, em "soldador" o cabeçalho
-  indicava 2 vagas, mas só 1 cartão foi exibido; o 2º cartão segue pendente
-  de verificação na próxima checagem.
+  porque a ressalva persiste: nas checagens de 09/12 (02h32, 08h32, 14h32 e
+  20h32) o cabeçalho do Indeed veio sem número visível nos 13 termos e só a
+  primeira página de cada termo foi coletada (limitação registrada em cada
+  checagem). Percentual de cobertura segue NÃO VERIFICÁVEL.
 
 ### E2 — Login recusado (bloqueio externo, impacto médio) — Issue #2, RESOLVIDA
 - Data: 2026-12-04 e 2026-12-05.
@@ -62,8 +63,8 @@
 
 ## Limitações analíticas
 
-- Amostra pequena: 83 linhas pontuadas no corte, 2 envios, 0 respostas.
-  Nada aqui sustenta taxa, previsão ou afirmação de causa.
+- Amostra pequena: 125 linhas pontuadas no corte, 2 envios, 1 resposta
+  (conteúdo não verificado). Nada aqui sustenta taxa, previsão ou afirmação de causa.
 - Sem identificador único em 3 linhas nas duas fontes (texto do ledger
   ainda mostra 5 — D19): a unicidade por jk é NÃO VERIFICÁVEL.
 - Sem denominador de cobertura: o total de buscas por checagem não é registrado.
@@ -72,11 +73,12 @@
   2 casos (SILIMED 32 min; AGR RH ≈118 min de navegador).
 - Sem período "antes" para o comparativo por período: os termos de nível de
   entrada entraram antes da primeira checagem.
-- Funil do dashboard cobre só as 80 linhas das checagens; as 3 pré ficam fora
+- Funil do dashboard cobre só as 122 linhas das checagens do corte; as 3 pré ficam fora
   do funil, com a população declarada no cabeçalho (D9).
-- Seção da checagem de 08/12, 20h32 no ledger local/planilha atrás do
-  GitHub: lag de cadência, +30 pontuadas (D21).
-- Backup do ledger de 07/12 e 08/12 no Drive não localizado (D17).
+- Checagem pós-corte de 09/12, 20h32 só na planilha: lag de cadência, +9 pontuadas (D22);
+  sync da consolidação de 09/12 ao GitHub pousou às 21h24 (commit b333a7b7, D23 resolvido).
+- Conteúdo da mensagem da AGR RH (09/12, 15h03:55) NÃO VERIFICÁVEL pelo e-mail:
+  etapa, entrevista e teor só na conta Indeed.
 
 ## Backlog priorizado
 
@@ -95,11 +97,12 @@ depois o que falha na coleta, depois o resto.
 | P1 | Atualizar CATÁLOGO.md, DASHBOARD.md e CHANGELOG.md para a versão 0.4.0 com a criação da pasta ANALISE/ e da Automação 002 | Documentação | RESOLVIDO (0.4.0 em 5/12) — a linha de issues do DASHBOARD raiz foi corrigida nesta execução (D10) |
 | P1 | Atualizar a pasta ANALISE/ da 001 para a data de corte de 20h04 (D6) | Documentação | RESOLVIDO nesta execução (21h01) |
 | P1 | Sincronizar o ledger da checagem de 20h32 no GitHub com ESPERADO atualizado (D7) | Sincronização | RESOLVIDO em 06/12, 20h04 (commit 8d78f8cb); novo lag da checagem de 06/12, 20h32 em D14 |
-| P1 | Atualizar o TESTES.md com as checagens posteriores a 05/12, 08h32 e as releituras de Flexpoli/Cladtek (D8); fechar a Issue #5 | Registro | PENDENTE — TESTES.md segue congelado em 05/12, 08h32 no GitHub (conferido em 08/12); próxima consolidação (09/12, 20h04) |
+| P1 | Atualizar o TESTES.md com as checagens posteriores a 05/12, 08h32 e as releituras de Flexpoli/Cladtek (D8); fechar a Issue #5 | Registro | PENDENTE — TESTES.md segue congelado em 05/12, 08h32 (conferido em 09/12); próxima consolidação (10/12, 20h04) |
+| P1 | Sincronizar no GitHub a checagem pós-corte de 09/12, 20h32 (+9), com ESPERADO atualizado (D22); registrar as linhas das consolidações de 07/12 e 09/12 na aba EXECUÇÕES (D20) | Sincronização | PARCIAL — consolidação de 09/12 sincronizada às 21h24 (commit b333a7b7, D23 resolvido); falta a checagem de 20h32 (D22), na consolidação de 10/12, 20h04 |
 | P2 | Tabular os motivos de descarte por motivo (contagem exata) | Análise | PENDENTE |
 | P2 | Ler a descrição completa dos anúncios exatos de Flexpoli e Cladtek | Validação de nota | RESOLVIDO em 5/12 às 14h35 (ledger e planilha); falta o TESTES.md (D8) |
 | P2 | Decidir o destino das issues: GitHub Issues ou só LIMITAÇÕES.md e ANALISE/ | Decisão do responsável | DECIDIDO NA PRÁTICA — 5 issues criadas no GitHub em 5/12; confirmação formal do responsável pendente |
-| P3 | Medir tempo por checagem e por candidatura, por etapa, para só então avaliar tempo economizado | Medição | PARCIAL — durações aproximadas nas checagens recentes (aba EXECUÇÕES); candidaturas medidas: SILIMED 32 min, AGR RH ≈118 min (2 casos) |
+| P3 | Medir tempo por checagem e por candidatura, por etapa, para só então avaliar tempo economizado | Medição | PARCIAL — durações aproximadas nas checagens recentes (aba EXECUÇÕES; 09/12: ≈5, ≈7, ≈7 e ≈8 min); candidaturas medidas: SILIMED 32 min, AGR RH ≈118 min (2 casos); tempo até a 1ª resposta medido (AGR RH ≈22h29 após o envio) |
 | P3 | Repetir este plano de medição para cada automação futura, com pergunta, decisão, indicador e frequência próprios | Generalização | EM ANDAMENTO — Automação 002 criada em 5/12; pasta ANALISE/ da 002 criada nesta execução |
 
 ## Decisões pendentes do responsável

@@ -147,3 +147,13 @@ dados incompletos.
   conferem com os esperados.
 - Nenhum número desta página mudou; disponibilidade segue não
   confirmada por contato ou visita (D4 dos links segue como em 06/12).
+
+## Re-verificação da análise contínua — 2026-12-09, 21h01
+
+- Sem nova coleta desde a baseline de 05/12 (ritmo semanal, sábado):
+  a 1ª atualização semanal está agendada para 12/12/2026 (~15h58).
+- `validar_imoveis.py --check` re-executado em 09/12: exit 0 — 109
+  achados (8 ALUGUEL + 35 APTO + 46 CASA + 20 TERRENO), preços e links
+  conferem com os esperados.
+- Nenhum número desta página mudou; disponibilidade segue não
+  confirmada por contato ou visita (D4 dos links segue como em 06/12).
