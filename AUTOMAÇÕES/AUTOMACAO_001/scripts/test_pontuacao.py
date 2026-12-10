@@ -48,7 +48,15 @@ class TestClassificarEFaixa(unittest.TestCase):
     def test_faixa(self):
         self.assertEqual(pontuacao.faixa(83), "80-89")
         self.assertEqual(pontuacao.faixa(70), "70-79")
-        self.assertEqual(pontuacao.faixa(100), "90-99")
+        self.assertEqual(pontuacao.faixa(69), "60-69")
+        self.assertEqual(pontuacao.faixa(89), "80-89")
+
+    def test_faixa_topo_inclui_nota_maxima(self):
+        # Correção de 10/12/2026: faixa(100) retornava "90-99", rótulo
+        # que exclui a própria nota máxima.
+        self.assertEqual(pontuacao.faixa(90), "90-100")
+        self.assertEqual(pontuacao.faixa(99), "90-100")
+        self.assertEqual(pontuacao.faixa(100), "90-100")
 
 
 class TestChaveDedup(unittest.TestCase):
