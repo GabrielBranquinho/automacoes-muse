@@ -1,38 +1,38 @@
 # Qualidade dos dados — Automação 001
 ## Versão 1.0.0 — Fase 1, Diagnóstico, 2026-12-05
-## Verificação feita em 2026-12-09, 21h01–21h03, nas fontes listadas abaixo
-## Atualização: análise contínua de 2026-12-09, 21h01 (subagente de análise)
+## Verificação feita em 2026-12-10, 21h01–21h05, nas fontes listadas abaixo
+## Atualização: análise contínua de 2026-12-10, 21h01 (subagente de análise)
 
 ## Fontes verificadas
 
 | Fonte | O que foi lido | Resultado |
 |---|---|---|
-| Ledger local `vagas-avaliadas.md` | 21 tabelas de checagem + 3 pré + 1 manual Infojobs | 126 linhas locais no corte = 125 pontuadas (9+5+12+17+1+2+3+3+0+0+1+0+9+5+7+5+1+30+3+3+6) + 1 manual sem nota; `pontuacao.py --check` exit 0 em 09/12 (Enviadas 2, Respostas 1, Entrevistas 0; 5 linhas sem jk no texto) |
-| Ledger no GitHub (HEAD 76dbcae, análise de 08/12, sobre 2d55b606, sync de recuperação de 08/12 21h03) | 18 tabelas de checagem + 3 pré + 1 manual | 113 pontuadas (110 + 3 pré); consolidação de 09/12, 20h04 (122 em 21 checagens) sincronizada às 21h24 (commit b333a7b7, D23) |
-| Planilha Muse_Registro_Operacional, aba VAGAS | A1:U136 | 135 linhas de dados (134 com nota + 1 manual Infojobs sem nota); inclui as 3 pré-monitoramento e a checagem pós-corte de 09/12, 20h32 (+9); distribuição 2/11/41/55/18/6/1; 3 pontuadas com "sem jk capturado" literal na coluna R (conferido em 09/12, 21h03 — ver D19); 2 ENVIADA (SILIMED Etapa 1/3; AGR RH) |
-| Planilha, aba EXECUÇÕES | A1:H27 | 26 execuções (22 checagens até 09/12 20h32 + consolidações de 05/12, 06/12 e 08/12, 20h04 + recuperação de 08/12, 21h03); versão 1.0.0; linhas das consolidações de 07/12, 20h04 e de 09/12, 20h04 ausentes (ver D20) |
-| Gmail | Busca por AGR RH/SILIMED/Sólides/entrevista/candidatura após 08/12, em 09/12, 21h03 | 1ª resposta de recrutador: AGR RH em 09/12, 15h03:55 ("Nova mensagem de AGR RH - Ajudante de Soldador"; corpo é só notificação do Indeed — conteúdo NÃO VERIFICÁVEL pelo e-mail); SILIMED sem resposta; alertas de 09/12 (18h23 HSJ, 18h44 Litografia Valença) processados na checagem de 20h32 |
-| GitHub, AUTOMACAO_001 | README, FUNCIONAMENTO, IMPLEMENTAÇÃO, PROMPT, TESTES, LIMITAÇÕES, DASHBOARD, ANALISE, dados, scripts | DASHBOARD.md local regenerado para 09/12, 20h04 (122 nas checagens + 3 pré), sync ao GitHub pendente (D23); ANALISE/ atualizada nesta execução para o corte 09/12; TESTES.md segue congelado em 05/12, 08h32 (26 linhas, 3 checagens) — D8 |
+| Ledger local `vagas-avaliadas.md` | 26 tabelas de checagem + 3 pré + 1 manual Infojobs | 168 linhas no ledger operacional local = 167 pontuadas (25 checagens do corte: 9+5+12+17+1+2+3+3+0+0+1+0+9+5+7+5+1+30+3+3+6+9+10+3+8=152, +9 da checagem de 09/12, 20h32 já incluída no corte, +3 pré, +12 pós-corte de 10/12, 20h32) + 1 manual sem nota; clone local de trabalho segue no corte de 09/12 (122 nas checagens) com ESPERADO congelado — `pontuacao.py --check` exit 0 nesse corte (Enviadas 2, Respostas 1, Entrevistas 0) e diverge do corte de 10/12 até a revisão de 12/12 (D25) |
+| Ledger no GitHub (HEAD 957b3e3e, 10/12, 15h31 -03; commits da Fase D de 10/12 em outros arquivos) | 21 tabelas de checagem + 3 pré + 1 manual (corte de 09/12, 20h04) | 125 pontuadas (122 + 3 pré); sync da consolidação de 10/12 SEGURADO pelo baseline congelado (D25) — GitHub defasado do ledger local por decisão, não por perda |
+| Planilha Muse_Registro_Operacional, aba VAGAS | A1:U169 | 168 linhas de dados (167 com nota + 1 manual Infojobs sem nota); inclui as 3 pré-monitoramento e a checagem pós-corte de 10/12, 20h32 (+12); distribuição 2/13/44/70/28/9/1; 3 pontuadas com "sem jk capturado" literal na coluna R (Guerbet, Radix, Brava Energia) e 8 da checagem de 10/12, 14h32 com a coluna R vazia (ver D19); 2 ENVIADA (SILIMED Etapa 1/3; AGR RH) |
+| Planilha, aba EXECUÇÕES | A1:H33 | 32 execuções (checagens até 10/12, 20h32 + consolidações de 05/12, 06/12, 08/12, 09/12 e 10/12, 20h04 + recuperação de 08/12, 21h03), versão 1.0.0; linha da consolidação de 07/12, 20h04 segue ausente (ver D20, parcial) |
+| Gmail | Busca por AGR RH/SILIMED/Sólides/entrevista/candidatura após 08/12, em 10/12, 21h03 | AGR RH: 2 mensagens de recrutador (09/12, 15h03:55 e 10/12, 09h01:11; corpos só com notificação do Indeed — conteúdo/etapa NÃO VERIFICÁVEIS); SILIMED sem resposta após a confirmação de 05/12; busca por "entrevista" desde 08/12 retornou só a confirmação de inscrição AGR RH (nenhum convite no Gmail) |
+| GitHub, AUTOMACAO_001 | README, FUNCIONAMENTO, IMPLEMENTAÇÃO, PROMPT, TESTES, LIMITAÇÕES, DASHBOARD, ANALISE, dados, scripts | DASHBOARD.md no GitHub segue no corte de 09/12, 20h04 (122 nas checagens + 3 pré) porque o sync do ledger está segurando (D25); TESTES.md recebeu a seção Fase D em 10/12 (testes unittest, ESPERADO hardcoded), mas as tabelas operacionais seguem em 05/12, 08h32 (D8); ANALISE/ atualizada nesta execução para o corte 10/12 |
 | GitHub, CATÁLOGO / DASHBOARD / CHANGELOG | Arquivos na branch main | CATÁLOGO: 001 e 002; CHANGELOG: 0.4.0 em 5/12; DASHBOARD do repositório: 2 automações, v0.4.0; linha de issues lista #1, #4 e #5 abertas e #2 e #3 resolvidas (D10 resolvido em 05/12) |
-| GitHub Issues | Lista de issues abertas e fechadas | Abertas: #1 (E1), #4 (jk), #5 (Flexpoli/Cladtek). Fechadas: #2 (E2), #3 (E3). Conferido em 09/12, 21h01 |
-| Notion "Automações Muse: Central" + base Automações | Leitura direta em 09/12, 21h03 (página da 001 na base Automações) | Às 21h03 a página seguia no corte de 08/12, 21h03 (110/113, 0 respostas, última execução 2026-12-08) — a consolidação de 09/12 não a atualizou até a leitura. Atualizada NESTA execução para o corte de 09/12, 20h04 (125 pontuadas, 1ª resposta AGR RH), com leitura de volta OK (D24). Tarefa AGR RH segue na base pela triagem |
-| Drive (pasta Automações Muse / 05_BACKUPS) | Busca por backups do ledger em 09/12, 21h03 | Backup de 08/12 localizado (08/12, 21h08, 119.543 bytes); backup de 09/12 enviado NESTA execução (`vagas-avaliadas-2026-12-09-2004.md`, corte da consolidação das 20h04) — D17 resolvido. Pasta MINHA VIDA não acessada |
+| GitHub Issues | Lista de issues abertas e fechadas | Abertas: #1 (E1), #4 (jk), #5 (Flexpoli/Cladtek). Fechadas: #2 (E2), #3 (E3). Conferido em 10/12, 21h01 — sem mudança |
+| Notion "Automações Muse: Central" + base Automações | Leitura direta em 10/12, 21h03 (página da 001 na base Automações) | Às 21h03 a página seguia no corte de 09/12, 20h04 (125 pontuadas, 1 resposta, última execução 2026-12-09); ATUALIZADA nesta execução para o corte de 10/12, 20h04 (155 pontuadas no corte, 167 pós-corte na planilha, 2ª mensagem AGR RH e entrevista informada com resultado pendente; última execução 2026-12-10), verificado por leitura de volta |
+| Drive (pasta Automações Muse / 05_BACKUPS) | Busca por backups do ledger em 10/12, 21h04 | Último backup anterior: 09/12, 21h03 (148.821 bytes); backup de 10/12 enviado NESTA execução (`vagas-avaliadas-2026-12-10-2004.md`, ledger do corte das 20h04, 198.991 bytes, verificado por leitura de volta). Pasta MINHA VIDA não acessada |
 | Agendamentos | indeed-vagas-triagem-6h, automacao01-consolidacao-diaria, indeed-validacao-revisao-1-semana, alugueis-atualizacao-semanal, central-monitoramento-refresh, subagente-analise-continua, auditoria-diaria-analise, auditores-modo-sombra | Ativos/configurados (conferidos em 09/12, 21h03, via cron.list); 22 checagens executadas até 09/12 20h32 (planilha) + consolidações diárias 20h04 |
 
 ## Inventário documentado vs verificado — Automação 001
 
 | Item documentado | Estado | Evidência |
 |---|---|---|
-| Monitoramento a cada 6h | VERIFICADO | 22 checagens registradas na aba EXECUÇÕES até 09/12 20h32 (21 no ledger local do corte; 18 sincronizadas no GitHub) |
+| Monitoramento a cada 6h | VERIFICADO | 26 checagens no ledger operacional local até 10/12, 20h32 (25 no corte de 10/12, 20h04; 21 sincronizadas no GitHub pelo baseline congelado) |
 | Auto-candidatura só nota 80+, máx. 3/dia | VERIFICADO | 2 enviadas (SILIMED 83; AGR RH 81); nenhuma 80+ deixada de enviar até o corte |
 | Candidatura SILIMED enviada 5/12 | VERIFICADO | Ledger + planilha + confirmação Sólides "Candidatura efetuada com sucesso!" + Etapa 1/3 na área do candidato + Gmail 09h36 |
 | Candidatura AGR RH enviada 8/12 | VERIFICADO | Ledger + planilha + confirmação Indeed "Sua inscrição foi enviada" + Gmail 08/12, 16h34:50; aviso Telegram via Zapier confirmado no ledger (08/12, 19h35:56Z) |
-| Resposta do recrutador AGR RH (09/12) | VERIFICADO (existência) / NÃO VERIFICÁVEL (conteúdo) | Gmail 09/12, 15h03:55 ("Nova mensagem de AGR RH - Ajudante de Soldador", verificado direto em 09/12, 21h03) + registro na consolidação de 09/12, 20h04 e na checagem de 20h32; corpo do e-mail é só notificação — teor, etapa e entrevista só na conta Indeed |
-| Consolidação diária às 20h | VERIFICADO | Executada em 05/12 a 09/12 às 20h04; syncs GitHub a8081caf, 8d78f8cb, 02d766b, a45720f6, recuperação 2d55b606 (08/12, 21h03) e b333a7b7 (09/12, 21h24; D23) |
+| Resposta do recrutador AGR RH (09/12 e 10/12) | VERIFICADO (existência) / NÃO VERIFICÁVEL (conteúdo) | Gmail 09/12, 15h03:55 e 10/12, 09h01:11 ("Nova mensagem de AGR RH - Ajudante de Soldador", verificado direto em 10/12, 21h03) + registros nas consolidações de 09/12 e 10/12 |
+| Consolidação diária às 20h | VERIFICADO | Executada em 05/12 a 10/12 às 20h04; syncs GitHub a8081caf, 8d78f8cb, 02d766b, a45720f6, recuperação 2d55b606 (08/12, 21h03) e b333a7b7 (09/12, 21h24; D23); consolidação de 10/12 com sync segurando pelo baseline congelado (D25) |
 | Revisão de 1 semana em 12/12, 9h | CONFIGURADO | Agendamento runonce + evento na agenda |
-| Dashboard por automação (DASHBOARD.md na pasta 001) | VERIFICADO | Gerado por script, regenerado para 09/12, 20h04 (122 nas checagens + 3 pré = 125 pontuadas) e sincronizado às 21h24 (commit b333a7b7) |
+| Dashboard por automação (DASHBOARD.md na pasta 001) | VERIFICADO | Gerado por script; no GitHub segue no corte de 09/12, 20h04 (122 nas checagens + 3 pré = 125 pontuadas) porque o sync está segurando (D25); template local corrigido (célula "Vagas únicas") aguarda a revisão de 12/12 |
 | GitHub Issues para erros | VERIFICADO | 5 issues criadas em 5/12 (#1–#5); 3 abertas, 2 resolvidas |
-| Pasta ANALISE/ por automação | VERIFICADO (001 e 002) | 001: 6 arquivos atualizados nesta execução para o corte 09/12 (METODOLOGIA.md inalterada). 002: RESULTADOS.md re-verificado em 09/12 sem nova coleta — ver análise da 002 |
+| Pasta ANALISE/ por automação | VERIFICADO (001 e 002) | 001: 6 arquivos atualizados nesta execução para o corte 10/12 (METODOLOGIA.md inalterada). 002: RESULTADOS.md re-verificado em 10/12 sem nova coleta — ver análise da 002 |
 | Medição de tempo por etapa | PARCIAL | Durações aproximadas registradas nas checagens recentes na aba EXECUÇÕES; candidaturas medidas: SILIMED 32 min e AGR RH ≈118 min de navegador (2 casos) |
 | OpenTelemetry / SLO formal | PROPOSTO | Arquitetura do Perplexity, não verificada nos conectores |
 
@@ -49,20 +49,21 @@
 
 ### D2 — Pré-monitoramento só existe no ledger (RESOLVIDO em 5/12)
 - Em 11h15, a aba VAGAS tinha 26 linhas e não incluía as 3 pré-monitoramento.
-- Resolvido: a aba VAGAS tem hoje 135 linhas de dados (A1:U136), incluindo
+- Resolvido: a aba VAGAS tem hoje 168 linhas de dados (A1:U169), incluindo
   Savixx (55), Flexpoli (75) e Cladtek (51), com as colunas jk (R), CV (S),
   motivo (T) e decisão (U) preenchidas. Verificado por leitura da planilha
-  nesta execução (09/12, 21h03).
+  nesta execução (10/12, 21h03).
 
 ### D3 — Unicidade (ATUALIZADO, impacto médio)
-- No ledger local (125 pontuadas, corte 09/12, 20h04): 5 linhas como
+- No ledger local (155 pontuadas, corte 10/12, 20h04): 5 linhas como
   "sem jk capturado" no texto, todas da checagem de 05/12, 08h32 (script
-  `pontuacao.py --check`, 09/12). A planilha mostra 3 pontuadas sem jk — ver D19.
-- Uma duplicata de anúncio foi contada 2 vezes: El Misti Hostels e V&D
-  Serviços (mesma descrição, empresas diferentes no anúncio, notas 60).
-  O ledger sinaliza a duplicata, mas as duas linhas entram na contagem.
-- Conclusão: afirmar "125 linhas pontuadas" é VERIFICADO. Afirmar "125 vagas
-  únicas" é FALSO (são 124 por descrição, descontando a duplicata).
+  `pontuacao.py --check`). A planilha mostra 3 pontuadas sem jk literais
+  (+8 colunas R vazias de 10/12, 14h32) — ver D19.
+- Duplicatas de anúncio contadas 2 vezes: El Misti Hostels e V&D
+  Serviços (mesma descrição, notas 60) e GOMES/MotoChefe (conteúdo
+  idêntico, jk diferente). O ledger sinaliza, mas as linhas entram na contagem.
+- Conclusão: afirmar "155 linhas pontuadas" é VERIFICADO. Afirmar "155 vagas
+  únicas" é FALSO (são 153 por descrição, descontando os 2 pares).
   Afirmar unicidade por jk é NÃO VERIFICÁVEL (5 linhas sem jk no texto
   do ledger). Issue #4 segue aberta.
 
@@ -96,7 +97,7 @@
   sempre juntos. Não é erro — é lag de cadência, registrado para não virar
   divergência silenciosa.
 
-### D8 — TESTES.md congelado em 08h32 (PENDENTE, impacto médio)
+### D8 — TESTES.md: tabelas operacionais congeladas em 08h32 de 05/12 (PENDENTE, impacto médio; atualizado parcialmente em 10/12)
 - O `TESTES.md` no GitHub está na data de corte de 08h32: 26 avaliadas, 3
   checagens, Flexpoli e Cladtek listados como "sem leitura completa" e em
   "Pendente de teste".
@@ -105,20 +106,25 @@
 - Consequência: a Issue #5 não pode ser fechada — o aceite dela exige o
   registro da nota final no ledger, na planilha e no TESTES.md. Dois dos
   três estão feitos; falta o TESTES.md.
-- Ação: na próxima consolidação (10/12, 20h04), acrescentar ao TESTES.md
+- Ação: na próxima consolidação, acrescentar ao TESTES.md
   as checagens posteriores a 05/12, 08h32 e as releituras de
-  Flexpoli/Cladtek, e só então fechar a #5. Conferido em 09/12, 21h03:
-  TESTES.md segue congelado (mtime de 05/12; as consolidações de 08/12 e
-  de 09/12 não o atualizaram).
+  Flexpoli/Cladtek, e só então fechar a #5.
+- Atualização 10/12 (VERIFICADO no GitHub): a Fase D de 10/12 acrescentou
+  ao TESTES.md a seção de testes automatizados (unittest, 12 testes) e a
+  pendência documentada do ESPERADO hardcoded, mas as tabelas operacionais
+  seguem no corte de 05/12, 08h32 ("Respostas de recrutadores: nenhuma
+  encontrada até 05/12, 08h32"; Flexpoli/Cladtek ainda em "Pendente de
+  teste"). A #5 segue aberta; o registro operacional continua pendente.
 
-### D9 — Funil e distribuição do dashboard cobrem só as linhas das checagens (PENDENTE, impacto baixo; dashboard local de 09/12 declara a população de 122 + 3 pré)
-- O `DASHBOARD.md` gerado apresenta funil e distribuição para as 122 linhas
-  das 21 checagens (2/9/37/49/18/6/1). As 3 linhas pré-monitoramento
+### D9 — Funil e distribuição do dashboard cobrem só as linhas das checagens (PENDENTE, impacto baixo; corte de 10/12: 152 + 3 pré)
+- O `DASHBOARD.md` gerado apresenta funil e distribuição para as linhas
+  das checagens (no corte de 10/12, 152 linhas: 2/12/43/63/23/8/1; no
+  GitHub, ainda o corte de 09/12, 122 linhas, pelo sync segurando — D25). As 3 linhas pré-monitoramento
   (Flexpoli 75, Savixx ~55, Cladtek 51) ficam fora do funil, com a
   população declarada no cabeçalho do dashboard.
 - Ação: registrar o escopo (checagens vs pré-monitoramento) ou incluir
   as 3 linhas numa próxima regeneração. Nesta execução, o RESULTADOS.md
-  apresenta as duas distribuições (125 e 122 linhas).
+  apresenta as duas distribuições (155 e 152 linhas no corte).
 
 ### D10 — DASHBOARD.md do repositório omite as Issues #4 e #5 (RESOLVIDO nesta execução, 21h01)
 - A linha de issues do `DASHBOARD.md` raiz dizia apenas "E1 cobertura
@@ -147,13 +153,17 @@
 - Sincronizada no commit 02d766b (ledger com 62 avaliadas em 13
   checagens + 3 pré = 65 pontuadas, ESPERADO e dashboard atualizados).
 
-### D17 — Backup do ledger no Drive (RESOLVIDO nesta execução, 09/12)
+### D17 — Backup do ledger no Drive (RESOLVIDO em 09/12; backup de 10/12 enviado nesta execução)
 - Backup de 08/12 localizado em 09/12, 21h03 (08/12, 21h08, 119.543 bytes,
   pasta 05_BACKUPS) — a recuperação de 08/12, 21h03 o enviou. O backup de
   09/12 não existia às 21h03; enviado NESTA execução
   (`vagas-avaliadas-2026-12-09-2004.md`, ledger do corte das 20h04, na
   pasta 05_BACKUPS, verificado pelo retorno da API). Nada foi perdido em
   nenhum momento (ledger local, planilha e GitHub).
+- Atualização 10/12: backup de 09/12 localizado (09/12, 21h03, 148.821
+  bytes); backup de 10/12 enviado NESTA execução
+  (`vagas-avaliadas-2026-12-10-2004.md`, ledger do corte das 20h04, na
+  pasta 05_BACKUPS, verificado por leitura de volta).
 - Ação: manter o backup no checklist da consolidação diária.
 
 ### D18 — Seção da checagem de 07/12, 20h32 ainda não está no GitHub (RESOLVIDO em 08/12, 20h04)
@@ -171,27 +181,41 @@
   não atualizados nas linhas do ledger. A consolidação de 09/12, 20h04
   registrou 3 pontuadas sem jk + 1 manual — a divergência é de texto do
   ledger, não de contagem de linhas.
+- Atualização 10/12 (VERIFICADO na planilha e no ledger local): 3
+  pontuadas com "sem jk capturado" literal na coluna R (Guerbet 53,
+  Radix 59, Brava Energia 37) e 8 linhas da checagem de 10/12, 14h32
+  com a coluna R vazia cujos jks constam no texto do ledger
+  operacional (planilha: 144 jk únicos no corte, 156 com jk no
+  pós-corte; 12 linhas sem jk na coluna R no corte). O texto do
+  ledger segue com 5 linhas sem jk (script), efetivo pontuado sem
+  jk = 3. Avisos de dedup: 2 pares de conteúdo idêntico com jk
+  diferente contados 2 vezes (El Misti/V&D; GOMES/MotoChefe).
 - Conclusão: unicidade por jk segue NÃO VERIFICÁVEL; reconciliar o
-  texto das 2 linhas do ledger na consolidação de 10/12, 20h04.
-  Nenhum jk foi inventado nesta execução.
+  texto das linhas do ledger e preencher a coluna R das 8 linhas de
+  10/12, 14h32 na próxima consolidação. Nenhum jk foi inventado
+  nesta execução.
 
-### D20 — Linhas das consolidações de 07/12 e de 09/12 ausentes na aba EXECUÇÕES (PENDENTE, impacto baixo)
+### D20 — Linha da consolidação de 07/12 segue ausente na aba EXECUÇÕES (PARCIAL, impacto baixo)
 - A aba EXECUÇÕES tem 26 registros em 09/12, 21h03 (22 checagens até
   09/12 20h32 + consolidações de 05/12, 06/12 e 08/12, 20h04 +
   recuperação de 08/12, 21h03). A consolidação de 07/12, 20h04
   sincronizou o GitHub (commit 02d766b) e a de 09/12, 20h04 executou
   (ledger local e dashboard regenerados), mas as duas linhas seguem não
   localizadas na aba nesta leitura.
-- Ação: registrar/verificar na consolidação de 10/12, 20h04.
+- Atualização 10/12 (VERIFICADO): a aba EXECUÇÕES tem 32 registros; a
+  linha da consolidação de 09/12, 20h04 (A01-20261209-2004) agora está
+  presente, assim como a de 10/12, 20h04. Segue ausente apenas a de
+  07/12, 20h04.
+- Ação: registrar/verificar a linha de 07/12 na próxima consolidação.
 
-### D15 — População: 125 pontuadas × 126 linhas no corte (134 × 135 na planilha pós-corte) (ESCLARECIDO)
-- O ledger local no corte de 09/12, 20h04 tem 126 linhas de dados: 125
+### D15 — População: 155 pontuadas × 156 linhas no corte (167 × 168 na planilha pós-corte) (ESCLARECIDO)
+- O ledger local no corte de 10/12, 20h04 tem 156 linhas de dados: 155
   pontuadas com nota + 1 registro manual Infojobs (Pro Master, 06/12)
   sem nota, descartado por decisão do responsável e fora do escopo
-  Indeed. Planilha pós-corte de 09/12, 20h32: 134 pontuadas + 1 manual
-  = 135 linhas.
-- Toda contagem de notas do corte usa 125 como denominador de pontuadas
-  (134 na planilha pós-corte). A linha manual não entra em distribuição,
+  Indeed. Planilha pós-corte de 10/12, 20h32: 167 pontuadas + 1 manual
+  = 168 linhas.
+- Toda contagem de notas do corte usa 155 como denominador de pontuadas
+  (167 na planilha pós-corte). A linha manual não entra em distribuição,
   funil ou taxas.
 
 ### D21 — Seção da checagem de 08/12, 20h32 ainda não está no GitHub (RESOLVIDO em 08/12, 21h03)
@@ -199,7 +223,7 @@
   com 110 avaliadas em 18 checagens) e incluída no corte de 09/12
   (122 em 21 checagens no ledger local).
 
-### D22 — Checagem de 09/12, 20h32 só na planilha (PENDENTE, impacto baixo, lag esperado)
+### D22 — Checagem de 09/12, 20h32 só na planilha (RESOLVIDO em 10/12, 20h04)
 - A checagem de 09/12, 20h32 (+9 pontuadas: 1 em 70–79 — Soldador
   Temporário AGR RH, Cordovil, 73, só registrar; 8 descartadas; nenhuma
   candidatura; resposta da AGR RH de 15h03:55 registrada) está nas abas
@@ -208,6 +232,9 @@
   na consolidação das 20h04) nem no GitHub.
 - Ação: sincronizar na consolidação de 10/12, 20h04, com ESPERADO
   atualizado (125 → 134 pontuadas).
+- Atualização 10/12: RESOLVIDO no ledger local e na planilha — a
+  checagem entrou no corte de 10/12 (152 nas checagens). No GitHub,
+  segue pendente pelo sync segurando do baseline (D25), sem perda.
 
 ### D23 — Sync da consolidação de 09/12 ao GitHub (RESOLVIDO em 09/12, 21h24, após a leitura das 21h03)
 - Às 21h03, o GitHub seguia no HEAD 76dbcae (análise de 08/12; ledger
@@ -230,17 +257,42 @@
   a 1ª resposta registrada sem afirmar conteúdo/etapa; verificado por
   leitura de volta do Notion.
 
+### D25 — Sync da consolidação de 10/12 segurando pelo baseline congelado (ESPERADO, impacto baixo)
+- A consolidação de 10/12, 20h04 executou a reconciliação (152 nas
+  checagens + 3 pré = 155 pontuadas) mas o sync ao GitHub foi segurando
+  de propósito: o `pontuacao.py --check` diverge do ESPERADO congelado
+  (152 contra 122; 70–79: 12 contra 9; descartadas: 138 contra 111) e
+  forçar a passagem quebraria a comparação antes/depois da validação
+  de 1 semana. Não é erro de contagem nem perda: ledger local, planilha
+  e backup no Drive estão no corte de 10/12; o GitHub segue no corte de
+  09/12 (com os commits da Fase D de 10/12 em outros arquivos).
+- Ação: na revisão de 12/12, atualizar o ESPERADO e sincronizar ledger,
+  dashboard e correções de texto prontas (template "Vagas únicas" e
+  nota do CHANGELOG). HEAD em 10/12, 21h01: 957b3e3e.
+
+### D26 — Entrevista AGR RH de 10/12, 09:00 sem convite verificado no Gmail (PENDENTE de verificação formal, impacto baixo)
+- A entrevista em 10/12, às 09:00, foi informada pelo responsável ao
+  agente principal e registrada no ledger/planilha com essa ressalva.
+  Nesta análise, a busca no Gmail por "entrevista" desde 08/12 retornou
+  só a confirmação de inscrição da AGR RH (08/12, 16h34:50); a 2ª
+  mensagem da AGR RH (10/12, 09h01:11) é só notificação do Indeed.
+- Conclusão: ocorrência EXECUTADA informada pelo responsável;
+  convite, etapa formal e resultado NÃO VERIFICÁVEIS pelo Gmail —
+  seguem "mensagem recebida, conteúdo só na conta Indeed" até
+  confirmação na conta. Resultado PENDENTE (não zero). Nenhuma
+  afirmação de aprovação/reprovação a partir do e-mail.
+
 ## Dimensões de qualidade (resumo)
 
 | Dimensão | Avaliação | Nota |
 |---|---|---|
-| Completude | Ledger e planilha completos para as 21 checagens do corte e as 3 pré (+9 pós-corte só na planilha); ressalvas de cobertura registradas nas checagens de 09/12 | Boa, com pendência |
-| Unicidade | Dedup por jk onde há jk; 5 linhas sem jk no texto do ledger, 3 na planilha (D19); 1 duplicata contada 2 vezes (El Misti/V&D) | Parcial |
+| Completude | Ledger e planilha completos para as 25 checagens do corte e as 3 pré (+12 pós-corte de 10/12, 20h32, no ledger operacional e na planilha); ressalvas de cobertura registradas nas checagens de 10/12 | Boa, com pendência |
+| Unicidade | Dedup por jk onde há jk; 5 linhas sem jk no texto do ledger (efetivo pontuado sem jk = 3), planilha com 3 literais + 8 colunas R vazias de 10/12, 14h32 (D19); 2 pares de conteúdo idêntico contados 2 vezes (El Misti/V&D; GOMES/MotoChefe) | Parcial |
 | Validade | Notas conferem entre ledger e planilha; 3 pares preliminar × final; TESTES.md desatualizado (D8) | Boa, com pendência |
-| Consistência | Ledger local = planilha no corte (126 linhas); planilha +9 pós-corte (D22); GitHub = 126 linhas no corte de 09/12 após sync das 21h24 (D23 resolvido); Notion atualizada por esta análise para 09/12 (D24) | Parcial |
-| Atualidade | Última checagem 09/12 20h32 (planilha); Gmail verificado 09/12, 21h03 com a 1ª resposta (AGR RH); GitHub sincronizado até 09/12, 20h04 (sync às 21h24) | Boa |
+| Consistência | Ledger local = planilha no corte (156 linhas); planilha +12 pós-corte (lag esperado); GitHub = 125 pontuadas no corte de 09/12 com sync de 10/12 segurando pelo baseline (D25); Notion atualizada por esta análise para 10/12 | Parcial |
+| Atualidade | Última checagem 10/12, 20h32 (ledger operacional e planilha); Gmail verificado 10/12, 21h03 com a 2ª mensagem (AGR RH); GitHub no corte de 09/12 por decisão do baseline (D25) | Boa |
 | Rastreabilidade | jk e links nas linhas com jk; 3 linhas sem identificador em ambas as fontes | Parcial |
-| Cobertura | Lacuna das 08h32 resolvida em 14h32 (84 cartões); em 09/12, cabeçalhos sem número visível nos 13 termos e só a 1ª página coletada (ressalva registrada); total de buscas por checagem não registrado | Não mensurável em percentual |
+| Cobertura | Lacuna das 08h32 resolvida em 14h32 (84 cartões); em 10/12, cabeçalhos sem número visível em parte dos 13 termos e só a 1ª página coletada (ressalva registrada); total de buscas por checagem não registrado | Não mensurável em percentual |
 
 ## O que é NÃO VERIFICÁVEL hoje
 
@@ -249,7 +301,9 @@
 - Tempo economizado (sem referência manual).
 - Qualquer taxa de conversão ou previsão (amostra de 2 envios).
 - Causa de qualquer mudança de volume (não há período "antes" medido).
-- Conteúdo, etapa e eventual convite da mensagem da AGR RH de 09/12, 15h03:55
-  (o e-mail é só notificação do Indeed; teor só na conta Indeed).
-- Entrevista e contratação (pendentes, não zero); resposta da SILIMED
-  (pendente, não zero).
+- Conteúdo, etapa e eventual teor das mensagens da AGR RH de 09/12, 15h03:55
+  e de 10/12, 09h01:11 (os e-mails são só notificações do Indeed; teor só
+  na conta Indeed).
+- Convite formal, etapa e resultado da entrevista informada de 10/12,
+  09:00 (sem verificação no Gmail — D26); contratação (pendente, não
+  zero); resposta da SILIMED (pendente, não zero).

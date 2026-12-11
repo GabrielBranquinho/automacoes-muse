@@ -1,6 +1,6 @@
 # Dicionário de dados — Automação 001
 ## Versão 1.0.0 — Fase 1, Diagnóstico, 2026-12-05
-## Atualização: análise contínua de 2026-12-09, 21h01 (subagente de análise)
+## Atualização: análise contínua de 2026-12-10, 21h01 (subagente de análise)
 
 ## Entidades
 
@@ -64,18 +64,23 @@ existir na fonte; nunca inventar um valor para preencher o campo.
 - Campo não previsto nesta lista: bloqueio até o responsável esclarecer.
 - Senhas, tokens, cookies e credenciais: nunca entram em arquivo, em nenhum destino.
 
-## Divergência conhecida do modelo atual (2026-12-09, VERIFICADO)
+## Divergência conhecida do modelo atual (2026-12-10, VERIFICADO)
 
 - A aba VAGAS da planilha tem as colunas de jk (R), CV (S), motivo (T) e
-  decisão (U) preenchidas nas 135 linhas de dados (134 pontuadas +
-  1 manual sem nota; leitura de 09/12, 21h03, inclui a checagem
+  decisão (U) preenchidas nas 168 linhas de dados (167 pontuadas +
+  1 manual sem nota; leitura de 10/12, 21h03, inclui a checagem
   pós-corte de 20h32) — ver D2/D15 em QUALIDADE_DOS_DADOS.md.
 - 5 linhas do texto do ledger estão como "sem jk capturado"
   (todas da checagem de 05/12, 08h32; o script `pontuacao.py --check`
-  reporta 5 em 09/12); a planilha mostra 3 pontuadas sem
-  jk (2 jks recuperados só na planilha em 07/12) — divergência de texto
-  em 2 linhas a reconciliar (D19). Unicidade por jk segue NÃO
-  VERIFICÁVEL.
-- O funil do dashboard gerado cobre só as linhas das checagens (122 no
-  corte local de 09/12, 20h04); as 3 linhas pré-monitoramento ficam fora do
-  funil, com a população declarada no cabeçalho — ver D9.
+  reporta 5); na planilha, 3 pontuadas com "sem jk capturado" literal
+  na coluna R (Guerbet, Radix, Brava Energia) e 8 linhas da checagem
+  de 10/12, 14h32 com a coluna R vazia (jks constam no texto do
+  ledger operacional) — divergência de texto a reconciliar (D19).
+  Unicidade por jk segue NÃO VERIFICÁVEL. Avisos de dedup do script:
+  pares com conteúdo idêntico e jk diferente contados 2 vezes
+  (El Misti/V&D e GOMES/MotoChefe).
+- O funil do dashboard gerado cobre só as linhas das checagens (152 no
+  corte local de 10/12, 20h04); as 3 linhas pré-monitoramento ficam fora do
+  funil, com a população declarada no cabeçalho — ver D9. No GitHub, o
+  dashboard segue no corte de 09/12 porque o sync do ledger está
+  segurando pelo baseline congelado (D25).
