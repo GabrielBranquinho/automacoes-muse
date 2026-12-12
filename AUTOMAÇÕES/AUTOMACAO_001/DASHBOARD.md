@@ -23,7 +23,7 @@
 | Indicador | Valor | Estado |
 |---|---|---|
 | Avaliadas (21 checagens) | 122 linhas (9 + 5 + 12 + 17 + 1 + 2 + 3 + 3 + 0 + 0 + 1 + 0 + 9 + 5 + 7 + 5 + 1 + 30 + 3 + 3 + 6) | VERIFICADO |
-| Vagas únicas | NÃO VERIFICÁVEL (5 linhas sem jk; 1 duplicata contada 2 vezes) | NÃO VERIFICÁVEL |
+| Vagas únicas | NÃO VERIFICÁVEL (5 linhas com "sem jk capturado" no texto do ledger; 2 com jk recuperado em 07/12/2026 — Atento Brasil, nota 71, e Ajudante Geral Cordovil, nota 79; efetivo pontuado sem jk = 3 — Guerbet, Radix e Brava Energia; +1 registro manual sem jk — Pro Master; 1 duplicata contada 2 vezes; unicidade não comprovável — D3) | NÃO VERIFICÁVEL |
 | Notas 80+ | 2 (SILIMED, 83; AGR RH, 81) | VERIFICADO |
 | Notas 70–79 | 9 | VERIFICADO |
 | Descartadas abaixo de 70 | 111 | VERIFICADO |
@@ -225,7 +225,7 @@ Regra: 32 minutos de navegador não equivalem a 32 minutos de trabalho humano ec
 
 - D1 (média) — Notion desatualizado: CORRIGIDO em 2026-12-05 — a tarefa SILIMED foi atualizada para Status "Em andamento", enviada, Etapa 1/3, verificado por leitura de volta.
 - D2 (baixa) — Pré-monitoramento só no ledger: CORRIGIDO em 2026-12-05 — as 3 linhas foram registradas na aba VAGAS (linhas 28–30), marcadas como pré-monitoramento. "122 avaliadas" = 21 checagens; total do ledger = 125 (122 + 3 pré-monitoramento). O registro manual Infojobs de 06/12 (Pro Master, sem nota) está na planilha, fora da contagem de avaliadas pontuadas. Em 2026-12-05 as linhas 28–30 foram realinhadas (a coluna L, Risco, estava ausente e o jk estava na coluna errada); jk agora na coluna R, verificado por leitura de volta.
-- D3 (alta) — Unicidade não comprovável: 5 de 12 linhas de 05/12 08h32 sem jk (2 jks capturados depois, em 05/12 20h32: Mecânico/Alinhador 51ade3aeb6a43018 e Montador MVM 6792d081914cc318); a aba VAGAS tem as colunas de jk, CV, motivo e decisão (R:U) desde 2026-12-05, e as linhas 28–30 (pré-monitoramento) foram realinhadas em 2026-12-05 com o jk na coluna R; as 5 linhas sem jk seguem registradas como "sem jk capturado"; duplicata El Misti/V&D contada 2 vezes. Unicidade segue sem prova (D3).
+- D3 (alta) — Unicidade não comprovável: 5 linhas pontuadas de 05/12 08h32 seguem com "sem jk capturado" no texto do ledger; dessas, 2 tiveram o jk recuperado em 07/12/2026 (Atento Brasil, nota 71, e Ajudante Geral Cordovil, nota 79), restando efetivo pontuado sem jk = 3 (Guerbet, Radix e Brava Energia); há ainda +1 registro manual sem jk (Pro Master, Infojobs, sem nota, fora das pontuadas). Os jks de Mecânico/Alinhador (51ade3aeb6a43018) e Montador MVM (6792d081914cc318), observados em 05/12 20h32, não fazem parte dessas 5 linhas. A aba VAGAS tem as colunas de jk, CV, motivo e decisão (R:U) desde 2026-12-05, e as linhas 28–30 (pré-monitoramento) foram realinhadas em 2026-12-05 com o jk na coluna R; duplicata El Misti/V&D contada 2 vezes. Unicidade segue sem prova (D3).
 - D4 (baixa) — Aba EXECUÇÕES com versão "rascunho": CORRIGIDO em 2026-12-05 — versão nas 3 execuções corrigida para 1.0.0, verificado por leitura de volta.
 
 Detalhes em `ANALISE/QUALIDADE_DOS_DADOS.md`.
