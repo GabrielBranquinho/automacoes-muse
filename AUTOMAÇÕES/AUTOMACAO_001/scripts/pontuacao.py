@@ -32,33 +32,44 @@ TETOS = {
 CORTE_CANDIDATURA = 80
 FAIXA_REGISTRAR = 70
 
-# Valores esperados do ledger na data de corte 2026-12-09 20h04
-# (consolidação diária: 21 checagens — 04/12 20h32, 05/12 02h32,
-# 05/12 08h32, 05/12 14h32, 05/12 18h37, 05/12 20h32, 06/12 02h32,
-# 06/12 08h32, 06/12 14h32, 06/12 20h32, 07/12 02h32, 07/12 08h32,
-# 07/12 14h32, 07/12 20h32, 08/12 02h32, 08/12 08h32, 08/12 14h32,
-# 08/12 20h32, 09/12 02h32, 09/12 08h32 e 09/12 14h32
-# — + 3 pré-monitoramento; contagens só das checagens,
+# Valores esperados do ledger sincronizado até a checagem de
+# 2026-12-12 08h32 (32 checagens, de 04/12 20h32 a 12/12 08h32;
+# + 3 pré-monitoramento; contagens só das checagens,
 # pré-monitoramento separado em "pre_monitoramento").
+# Histórico: o snapshot anterior era o da consolidação de
+# 2026-12-09 20h04 (21 checagens, 122 nas checagens), congelado
+# durante a validação. A revisão de 12/12/2026 aprovou o fim do
+# baseline congelado e liberou o sync do ledger; este ESPERADO é a
+# consequência desse sync, derivado executando este script sobre o
+# ledger sincronizado e conferido contra os totais registrados no
+# próprio ledger (190 pontuadas = 187 nas checagens + 3 pré;
+# 80+ = 2; 70-79 = 19 nas checagens + 1 pré = 20; descartadas =
+# 166 + 2 pré = 168; candidaturas = 4).
 # Correção de causa raiz em 2026-12-08: o split de células da tabela
 # passou a respeitar o escape "\|" do markdown (linha Smart Fit,
 # jk aefa091dd6cf1f15, cujo título contém "|"), que antes quebrava
 # o parse e derrubava a nota dessa linha.
-# Respostas (2026-12-09): a AGR RH enviou mensagem em 09/12 15:03:55
-# (entre a checagem das 14h32 e a consolidação das 20h04); registrada
-# na seção de consolidação do ledger como "Resposta de recrutador:".
+# Candidaturas (4): SILIMED (05/12, fora das checagens), AGR RH
+# (08/12, na checagem das 14h32), Caderno Nacional (11/12 15:19,
+# célula "Candidatada em ...") e FLEXPOLI Mecânico (11/12 15:26,
+# vaga pré-monitoramento, registrada em prosa no ledger).
+# Respostas (2): mensagens da AGR RH registradas nas consolidações
+# do ledger — 09/12 15:03:55 e 10/12 09:01:11. Os e-mails são só
+# notificações do Indeed; conteúdo, etapa e a entrevista de 10/12
+# (informada por Gabriel, sem convite no Gmail) NÃO são verificáveis
+# pelo script — ver aviso em verificar().
 ESPERADO = {
-    "total_checagens": 122,
+    "total_checagens": 187,
     "por_checagem": [9, 5, 12, 17, 1, 2, 3, 3, 0, 0, 1, 0, 9, 5, 7, 5, 1, 30,
-                     3, 3, 6],
+                     3, 3, 6, 9, 10, 3, 8, 12, 10, 0, 5, 5, 2, 1],
     "notas_80_mais": 2,
-    "notas_70_79": 9,
-    "descartadas": 111,
-    "enviadas": 2,
-    "respostas": 1,
+    "notas_70_79": 19,
+    "descartadas": 166,
+    "enviadas": 4,
+    "respostas": 2,
     "pre_monitoramento": 3,
-    "distribuicao": {"80-89": 2, "70-79": 9, "60-69": 37,
-                     "50-59": 49, "40-49": 18, "30-39": 6, "20-29": 1},
+    "distribuicao": {"80-89": 2, "70-79": 19, "60-69": 47,
+                     "50-59": 75, "40-49": 30, "30-39": 13, "20-29": 1},
     "sem_jk_checagem_3": 5,
 }
 
@@ -173,9 +184,12 @@ def parse_ledger(caminho=LEDGER):
         # "Candidaturas feitas em 2026-12-04: 0" — enviadas DURANTE a
         # checagem (a SILIMED foi enviada fora das checagens, pelo
         # navegador, e por isso conta 0 aqui e 1 no total de envios).
+        # A partir de 11/12 20h32 o ledger usa o formato equivalente
+        # "Candidaturas nesta checagem: 0 (total 4 — ...)".
         if secao_atual[0] == "checagem":
             m_feitas = re.match(
-                r"Candidaturas feitas em \d{4}-\d{2}-\d{2}: (\d+)", linha.strip())
+                r"Candidaturas (?:feitas em \d{4}-\d{2}-\d{2}|nesta checagem)"
+                r": (\d+)", linha.strip())
             if m_feitas:
                 checagens[-1]["candidaturas_feitas"] = int(m_feitas.group(1))
         if not linha.startswith("|"):
@@ -254,8 +268,8 @@ def estatisticas(checagens, pre):
             "enviadas": c.get("candidaturas_feitas", 0) or 0,
             "vagas_80": [l for l in linhas if l["nota"] >= 80],
         })
-    # Respostas de recrutadores: o ledger registra "nenhuma" por checagem.
-    # Qualquer menção diferente disso é divergência (não dá para inferir).
+    # Respostas/entrevistas são preenchidas em verificar(), a partir
+    # dos registros em prosa do ledger (consolidações).
     # Agrupamentos da seção 5 do dashboard (contagens, não taxas).
     cv_n = {"A": 0, "B": 0, "C": 0, "D": 0, "sem": 0}
     cv_80 = {"A": 0, "B": 0, "C": 0, "D": 0, "sem": 0}
@@ -297,7 +311,13 @@ def estatisticas(checagens, pre):
         "n80": sum(1 for l in todas if l["nota"] >= 80),
         "n70": sum(1 for l in todas if 70 <= l["nota"] < 80),
         "descartadas": sum(1 for l in todas if l["nota"] < 70),
-        "enviadas": sum(1 for l in todas if "ENVIADA" in l["candidatura"]),
+        # Marcadores de envio na coluna Candidatura: "ENVIADA em ..."
+        # (SILIMED, AGR RH) e "Candidatada em ..." (Caderno Nacional).
+        # A candidatura FLEXPOLI (vaga pré-monitoramento, sem coluna
+        # Candidatura) está só em prosa e é somada em verificar().
+        "enviadas": sum(1 for l in todas
+                        if "ENVIADA" in l["candidatura"]
+                        or "Candidatada em" in l["candidatura"]),
         "respostas": 0,
         "entrevistas": 0,
         "distribuicao": dist,
@@ -372,14 +392,26 @@ def verificar(checagens, pre, texto_ledger):
     confere("notas 80+", stats["n80"], ESPERADO["notas_80_mais"])
     confere("notas 70-79", stats["n70"], ESPERADO["notas_70_79"])
     confere("descartadas", stats["descartadas"], ESPERADO["descartadas"])
+    # Enviadas: marcadores nas tabelas (estatisticas) + candidaturas
+    # registradas só em prosa fora de tabela (FLEXPOLI, vaga
+    # pré-monitoramento sem coluna Candidatura: "Candidatura enviada
+    # pelo Indeed ...", 11/12 15:26). Linhas de tabela ficam fora
+    # para não contar a confirmação citada dentro da célula SILIMED.
+    enviadas_prosa = sum(
+        1 for linha in texto_ledger.splitlines()
+        if not linha.startswith("|")
+        and re.search(r"(?<![\w])Candidatura enviada\b", linha))
+    stats["enviadas"] += enviadas_prosa
     confere("enviadas", stats["enviadas"], ESPERADO["enviadas"])
     confere("pré-monitoramento", stats["pre_monitoramento"],
             ESPERADO["pre_monitoramento"])
-    # Cada checagem registra "Candidaturas feitas em ...: N".
+    # Cada checagem registra as candidaturas feitas nela
+    # ("Candidaturas feitas em ...: N" ou, desde 11/12 20h32,
+    # "Candidaturas nesta checagem: N").
     for c in checagens:
         if c.get("candidaturas_feitas") is None:
-            erros.append(f"checagem {c['rotulo']}: linha 'Candidaturas "
-                         f"feitas em ...' não encontrada no ledger")
+            erros.append(f"checagem {c['rotulo']}: linha de candidaturas "
+                         f"da checagem não encontrada no ledger")
     confere("distribuição", stats["distribuicao"],
             ESPERADO["distribuicao"])
     # Soma dos componentes tem que bater com a nota registrada.
@@ -400,19 +432,51 @@ def verificar(checagens, pre, texto_ledger):
                     erros.append(f"classificação incoerente: {linha['vaga']}")
                 if esperado_cls == "descartada" and "Descartada" not in linha["classificacao"]:
                     erros.append(f"classificação incoerente: {linha['vaga']}")
-    # Respostas: o ledger afirma "nenhuma" em cada checagem.
-    mencoes = texto_ledger.count("Respostas de recrutadores: nenhuma")
-    if mencoes != len(checagens):
-        erros.append(
-            f"menções 'Respostas de recrutadores: nenhuma' = {mencoes}, "
-            f"checagens = {len(checagens)}; respostas não verificáveis")
-    # Respostas registradas entre checagens (seção de consolidação):
-    # cada linha "Resposta de recrutador:" é uma resposta verificada
-    # no Gmail. "Respostas de recrutadores:" (plural, das checagens)
-    # não casa com o marcador singular.
-    n_respostas = texto_ledger.count("Resposta de recrutador:")
-    confere("respostas", n_respostas, ESPERADO["respostas"])
-    stats["respostas"] = n_respostas
+    # Respostas: cada checagem declara o estado das respostas, mas
+    # nem sempre na forma padrão "Respostas de recrutadores:
+    # nenhuma" (28 das 32). As demais formas registradas são
+    # "Respostas de recrutadores: 1 nova" (10/12 14h32),
+    # "Respostas de recrutadores: AGR RH respondeu" (09/12 20h32) e
+    # "nenhuma resposta de recrutador" em prosa (12/12 02h32 e
+    # 08h32). Checagem sem nenhuma declaração reconhecida é
+    # divergência; a quebra por forma é aviso declarado, porque a
+    # contagem de respostas em si vem das consolidações (abaixo),
+    # não dessas menções.
+    formas = {"nenhuma (padrão)": 0, "nova/respondeu": 0,
+              "nenhuma (prosa)": 0}
+    secoes = re.split(r"^## Checagem ", texto_ledger, flags=re.M)[1:]
+    for secao in secoes:
+        rotulo = secao.splitlines()[0][:16].replace(":", "h")
+        # Corta na próxima seção "## " (consolidação) e normaliza
+        # espaços: nas checagens de 12/12 a frase quebra em duas
+        # linhas ("nenhuma resposta\nde recrutador").
+        secao = _normalizar(re.split(r"^## ", secao, flags=re.M)[0])
+        if "respostas de recrutadores: nenhuma" in secao:
+            formas["nenhuma (padrão)"] += 1
+        elif re.search(r"respostas de recrutadores: (\d+ nova|[^.]*respondeu)",
+                       secao):
+            formas["nova/respondeu"] += 1
+        elif "nenhuma resposta de recrutador" in secao:
+            formas["nenhuma (prosa)"] += 1
+        else:
+            erros.append(f"checagem {rotulo}: declaração de respostas "
+                         f"de recrutadores não encontrada no ledger")
+    print(f"AVISO respostas: declarações por checagem = {formas} "
+          f"({sum(formas.values())} de {len(checagens)} checagens); "
+          f"conteúdo/etapa das mensagens NÃO verificáveis pelo "
+          f"script (e-mails são só notificações do Indeed).")
+    # Respostas contadas: mensagens de recrutador registradas nas
+    # consolidações, identificadas pelo carimbo de data/hora nas
+    # linhas "Resposta(s) de recrutador:" — carimbos distintos, para
+    # a mesma mensagem citada em duas consolidações contar uma vez
+    # (AGR RH: 2026-12-09 15:03:55 e 2026-12-10 09:01:11).
+    carimbos = set()
+    for linha in texto_ledger.splitlines():
+        if re.search(r"Respostas? de recrutador:", linha):
+            carimbos.update(re.findall(
+                r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}", linha))
+    confere("respostas", len(carimbos), ESPERADO["respostas"])
+    stats["respostas"] = len(carimbos)
     # Dedup: 5 linhas sem jk na checagem de 05/12 08h32
     # (2 jks capturados depois, em 05/12 20h32).
     dedup = verificar_dedup(checagens)

@@ -3,8 +3,10 @@
 
 Cobrem apenas funções puras e o parser com ledger sintético em arquivo
 temporário: pontuação/tetos, classificação pelo corte, faixa, chave de
-dedup (jk e fallback) e parse_ledger (incl. escape "\\|" e nota
-preliminar). Não leem nem escrevem o ledger real.
+dedup (jk e fallback), parse_ledger (incl. escape "\\|", nota
+preliminar e os dois formatos da linha de candidaturas da checagem) e
+os marcadores de candidatura enviada em estatisticas. Não leem nem
+escrevem o ledger real.
 
 Uso, a partir da raiz do repositório:
   python3 -m unittest discover -s "AUTOMAÇÕES/AUTOMACAO_001/scripts" -p "test_*.py" -v
@@ -128,6 +130,31 @@ class TestParseLedger(unittest.TestCase):
         self.assertEqual(linha["nota"], 83)
         self.assertEqual(linha["componentes"], (27, 17, 10, 11, 9, 9))
         self.assertEqual(pontuacao.pontuar(*linha["componentes"]), 83)
+
+    def test_formato_novo_candidaturas_nesta_checagem(self):
+        # Formato usado no ledger a partir de 11/12/2026 20h32.
+        ledger = """# Ledger sintético
+
+## Checagem 2026-12-11 20:32
+
+Respostas de recrutadores: nenhuma nova.
+Candidaturas nesta checagem: 0 (total 4 — A, B, C, D).
+
+| jk | Vaga | Empresa | Local | Salário | Nota | Classificação | CV | Candidatura |
+|---|---|---|---|---|---|---|---|---|
+| jk9 | Auxiliar | Empresa C | Rio de Janeiro, RJ | R$ 1.851,90 | 74 (25/18/6/10/8/7) | 70-79 registrar | B | Candidatada em 11/12/2026 15:19 |
+| jk8 | Soldador | Empresa D | Cordovil, RJ | R$ 1.887,60 | 81 (26/18/10/11/9/7) | 80+ candidatar | C | ENVIADA em 2026-12-08 via Indeed |
+"""
+        with tempfile.NamedTemporaryFile(
+                "w", suffix=".md", encoding="utf-8", delete=False) as f:
+            f.write(ledger)
+            caminho = f.name
+        self.addCleanup(lambda: Path(caminho).unlink(missing_ok=True))
+        checagens, pre = pontuacao.parse_ledger(caminho)
+        self.assertEqual(checagens[0]["candidaturas_feitas"], 0)
+        # "Candidatada em" e "ENVIADA" contam como enviadas nas tabelas.
+        stats = pontuacao.estatisticas(checagens, pre)
+        self.assertEqual(stats["enviadas"], 2)
 
     def test_verificar_dedup_sem_jk(self):
         checagens, _ = self._parse()
