@@ -827,7 +827,7 @@ Limitação de cobertura (registrada): cabeçalhos maiores que os cartões princ
 Registros desta checagem:
 - Planilha Muse_Registro_Operacional (id 1iqhklGXUkbtbw9GmOoDSRKzFn6bvLxPifXrax8X7mF8): aba VAGAS linha 85 com a vaga (verificado por leitura de volta); aba EXECUÇÕES linha A01-20261208-1432 (linha 20, verificado por leitura de volta).
 - Notion: tarefa criada em Tarefas — "Candidatar AGR RH — Ajudante de Soldador (nota 81) — enviada, aguardando retorno", Status "Em andamento". Tarefa SILIMED segue "Em andamento", Etapa 1/3.
-- Telegram: aviso de vaga 80+ com candidatura espelhado via Zapier (Telegram Send Message, bot @Zapiertelegrambot) — confirmado pelo Zapier (message_id 5, chat privado do Gabriel, 2026-12-08T19:35:56Z).
+- Telegram: aviso de vaga 80+ com candidatura espelhado via Zapier (Telegram Send Message, bot @Zapiertelegrambot) — confirmado pelo Zapier (chat privado do Gabriel, 2026-12-08T19:35:56Z).
 
 Candidaturas feitas em 2026-12-08: 1 (AGR RH Ajudante de Soldador, nota 81, CV C; total 2 — SILIMED em 05/12 + AGR RH).
 Total avaliadas: 83 pontuadas (82 até 08:32 + 1 nova) + 1 registro manual Infojobs (Pro Master, 08:40 de 06/12) = 84 linhas no ledger.
@@ -1040,3 +1040,609 @@ Reconciliação ledger × planilha Muse_Registro_Operacional (id 1iqhklGXUkbtbw9
 Tempos desde a criação da automação (2026-12-04):
 - SILIMED: enviada em 05/12 09:05–09:37 (Sólides 962940); sem resposta do recrutador até 09/12 20h04 — pendente.
 - AGR RH: enviada em 08/12 14:36–16:34 (confirmação Indeed 08/12 16:34:50); mensagem do recrutador em 09/12 15:03:55 — cerca de 22h29 após a confirmação de envio.
+
+## Checagem 2026-12-09 20:32 (agendamento indeed-vagas-triagem-6h)
+
+Alertas lidos no Gmail (desde a checagem das 14:32):
+- 2026-12-09 18:44 — "Auxiliar de Produção em Litografia Valença Ltda. Mais 20 vagas de auxiliar de produção" (id 1a25cc39a7406f11): 21 vagas listadas. Lead Litografia Valença já avaliado (jk 5eb310643c887220, nota 64, Engenho de Dentro). Demais: Embalador Caderno Nacional (Valqueire), Ajudante de Caminhão KROMASA Ramos R$ 1.735,58, Auxiliar de Câmara Fria Chef bob, Auxiliar de Produção Temporário AGR RH Ilha do Governador, Auxiliar de Produção Aeroporto Galeão AgrRH, pré-preparo Galeão — fora dos termos ou fora da região; Estagiário em Nutrição LLINEA R$ 600–671,05 — abaixo do piso; pintor industrial Multidiesel (jk d5e6421777748524, nota 56, já avaliado); Analista Administrativo AJD-JLL (jk 356637b5c397ca70, já registrado); demais cozinha/padaria/ASG fora dos termos. Nenhuma pontuada.
+- 2026-12-09 18:23 — match do Indeed "Auxiliar de Oficina - Lapidação na empresa HSJ COMERCIAL S.A." (id 1a25cb076ffb0034): anúncio exato lido (jk 2c24316b0e8bf789) — fabricação de joias/lapidação de pedras em Ipanema, RJ (Zona Sul, além do Centro na leitura estrita), salário não informado. Fora da região e fora do foco; não pontuada.
+
+Respostas de recrutadores: AGR RH respondeu — e-mail "Nova mensagem de AGR RH - Ajudante de Soldador" recebido em 2026-12-09 15:03:55 -03 (id 1a25bf9f15031fc5, ~22h29 após a confirmação de envio de 08/12 16:34:50). O corpo do e-mail é só a notificação do Indeed ("Acesse sua conta para visualizar e responder à mensagem"); o conteúdo só é visível na conta Indeed de Gabriel — etapa, entrevista, aprovação ou reprovação NÃO verificáveis a partir do e-mail. SILIMED: nenhuma resposta nova (busca SILIMED/Sólides/entrevista desde 08/12 retornou só alertas e a confirmação AGR RH); segue Etapa 1/3, pendente. Nenhuma entrevista com data/hora verificada até 20:32.
+
+Coleta no Indeed: navegador (browser-task:8f66208d, fase 1 20:33–20:37 e fase 2 de leituras completas 20:38–20:40 -03) nos 13 termos (Rio de Janeiro, RJ, últimas 24h pela interface, ordenado por data, primeira página). Sem captcha, sem login, nenhuma candidatura clicada. Contagem de cartões principais antes de "Semelhantes" (cabeçalho sem número visível em todos os termos): mecânico de manutenção 15, eletromecânico 15, soldador 2, caldeireiro 0 ("nenhum resultado"), técnico em química 4, desenhista industrial 1, AutoCAD 5, auxiliar de manutenção 15, auxiliar mecânico 15, ajudante de soldador 3, trainee manutenção 15, jovem aprendiz técnico 15, auxiliar de produção industrial 15 (120 ocorrências com repetições). 9 vagas novas em escopo lidas na íntegra e pontuadas; repetições deduplicadas por jk contra o ledger integral.
+
+Critérios: função 0-30, experiência 0-20, local 0-15, salário 0-15, formação 0-10, risco negativo 0-10. Piso R$ 1.621,00. Região até o Centro do Rio.
+
+| jk | Vaga | Empresa | Local | Salário | Nota (F/E/L/S/Fo/R) | Classificação / motivo | CV | Candidatura |
+|----|------|---------|-------|---------|---------------------|------------------------|----|-------------|
+| 7a03964d0d0281f9 | Soldador (Temporário) | AGR RH | Cordovil, Rio de Janeiro, RJ | R$ 2.649,70 | 73 (27/10/10/13/6/7) | 70-79 — só registrar; exige experiência com solda MIG/MAG (anos não especificados) e teste prático em Cordovil; experiência documentada de Gabriel é eletrodo E6013/E7018 e oxicorte | C | Não candidatada |
+| b4306721112af1af | Ajudante de Pintura | AGR RH | Cordovil, Rio de Janeiro, RJ | R$ 1.887,60 | 69 (17/18/10/11/6/7) | Descartada — ajudante de pintura temporário sem experiência exigida, função genérica sem vínculo direto com soldagem/caldeiraria | — | Não candidatada |
+| 6392e2f1b29bf16f | AUXILIAR DE INSTALAÇÃO - Campo Grande - Sem experiência (Grupo Kriativa) | Jobbol (Grupo Kriativa) | Campo Grande, Rio de Janeiro, RJ | R$ 1.621 | 67 (16/18/12/8/6/7) | Descartada — auxiliar de instalação genérico sem experiência exigida, no piso exato, sem vínculo direto com a formação técnica | — | Não candidatada |
+| 20bd92e5cea9c8f1 | Inspetor de Qualidade | Art latex | Rio de Janeiro, RJ (sem bairro) | não informado | 61 (20/16/6/5/7/7) | Descartada — inspeção/qualidade genérica com experiência apenas diferencial, salário não informado e local sem bairro; turno noturno 6x1 | — | Não candidatada |
+| 15d532281a1a264c | Eletricista Motorista Comercial - Centro do rio | Parceria Serviços Temporários | Centro, Rio de Janeiro, RJ | R$ 1.777–2.541 | 61 (18/8/14/9/7/5) | Descartada — exige experiência como eletricista motorista e CNH B obrigatória; função fora da manutenção industrial | B | Não candidatada |
+| 9885ccab38795202 | Operador de calandra | Planeta Transfer | Rio de Janeiro, RJ (sem bairro) | R$ 1.953 | 57 (22/8/6/10/5/6) | Descartada — exige experiência operacional com calandras; formação não mencionada e local sem bairro | — | Não candidatada |
+| e201b55dcff435e1 | AUXILIAR TÉCNICO (Ns Medical) | Jobbol | Rio de Janeiro, RJ (sem bairro) | não informado | 52 (20/7/6/5/8/6) | Descartada — exige técnico completo e experiência prévia como auxiliar/técnico de manutenção ou instrumentação; salário não informado | — | Não candidatada |
+| f2c29185db8d719c | Mecânico a diesel | bfc transportes e logistica | Rio de Janeiro, RJ (sem bairro) | R$ 2.500–3.500 | 51 (16/6/6/12/6/5) | Descartada — exige mínimo de 1 ano em mecânica a diesel de veículos pesados/caminhões, fora do foco de manutenção industrial | — | Não candidatada |
+| d675c1b6b5be6e9f | TÉCNICO DE REFRIGERAÇÃO E CLIMATIZAÇÃO | Marrone | Rio de Janeiro, RJ (sem bairro) | R$ 1.800–2.200 | 50 (18/6/6/10/6/4) | Descartada — exige experiência em refrigeração/climatização, fora do foco industrial; local sem bairro | — | Não candidatada |
+
+Detalhe das leituras completas (Indeed, fase 2 20:38–20:40, sem login, sem candidatura):
+- Soldador Temporário AGR RH: solda MIG/MAG (anos não especificados), Ensino Fundamental completo, diferenciais ISO 9000 e solda elétrica, teste prático em Cordovil, 1ª etapa na AGR RH no Centro; temporário 44h seg–sáb. É vaga distinta do Ajudante de Soldador AGR RH já candidatado (jk 147d0455b006a45c, nota 81): aqui o cargo é soldador pleno com MIG/MAG, processo que não consta da experiência documentada de Gabriel.
+- Ajudante de Pintura AGR RH: sem experiência necessária (pintura/servente de obras/curso de pintura apenas diferenciais), Ensino Fundamental completo, temporário seg–sex, 1ª etapa no Centro.
+- Inspetor Art latex: Ensino Médio completo, experiência em inspeção/qualidade apenas diferencial, escala 6x1 noturno; bairro e salário não informados na página.
+- Operador de calandra: experiência operacional com calandras (anos não especificados; grande porte como diferencial), formação não mencionada.
+- Ns Medical: técnico completo, experiência necessária (anos não especificados) como Auxiliar Técnico/Assistente Técnico/Técnico de Manutenção ou Instrumentação; candidatura no site da empresa.
+- Kriativa: Ensino Médio completo, sem experiência, seg–sex 8h30–18h18, Campo Grande no título; candidatura no site da empresa.
+- Mecânico a diesel (bfc transportes): mínimo de 1 ano em diesel pesados/caminhões, Ensino Médio completo. Ressalva: o cartão da fase 1 indicava Jobbol a R$ 2.500; o anúncio efetivamente aberto foi o da bfc transportes (R$ 2.500–3.500) — pontuado o anúncio aberto, sem afirmar que é o mesmo do cartão.
+- Eletricista Motorista Centro (Parceria Serviços Temporários): experiência na função, CNH B obrigatória, Ensino Médio completo, residir no RJ. Ressalva idêntica: o cartão da fase 1 indicava Jobbol a R$ 2.000; pontuado o anúncio aberto pelo jk.
+- Técnico de Refrigeração Marrone: experiência em refrigeração/climatização (anos não especificados), formação não mencionada. Ressalva idêntica (cartão Jobbol R$ 1.800).
+
+Não localizados na fase 2 (sem leitura completa, sem pontuação — verificar na próxima checagem se reaparecerem): Aprendiz (Técnico em Mecânica) — Jobbol (jk do cartão abriu Programa Jovem Aprendiz TIM); Assistente de Manutenção — JESBAN, R$ 1.760 (jk tentado abriu outro anúncio); cluster MotoChefe Brasil - GOMES (Mecânico de Manutenção II, MECANICO DE EMPILHADEIRAS, Mecânico AUTOMOBILISTICO x2, Auxiliar Mecânica, Supervisor de Manutenção GOMES VEÍCULOS) — cartões só, sem leitura completa; os anúncios abertos por jk divergente (Mills Mecânico de Manutenção II; Armac MECANICO DE EMPILHADEIRAS) não são os do cartão e não foram pontuados. Limitação de jk: na fase 1 o mesmo jk apareceu com títulos/empresas diferentes entre termos (rotação de cartões do Indeed) — a dedup desta checagem usou o jk do anúncio aberto na fase 2 para as pontuadas e o cruzamento com o ledger integral.
+
+Vagas fora da região (não pontuadas): HSJ Auxiliar de Oficina - Lapidação (jk 2c24316b0e8bf789, Ipanema, Zona Sul — além do Centro na leitura estrita; joias/lapidação fora do foco); reaparecimentos já registrados: Operador Pmluz Duque de Caxias (876b7099bd436465), Auxiliar de Manutenção Niterói (49808b921fe09e04 / 9480718733426301), Técnico em Automação Júnior ik3 Barra da Tijuca (328e2c23b162dfd1), Auxiliar de Manutenção AGR RH Botafogo (6eb39b3416d9e8a0).
+
+Abaixo do piso (não pontuadas): Jovem Aprendiz Administrativo/Auxiliar Administrativo CIEE (jk novos eb107b82dcdaafb3, eb8662a762305070, a104f51b02c01b16, 65740b24863e2907, 0e482863803772d9, 17b521b74b6cd367 — R$ 817,80); Aprendiz Técnico em Enfermagem CIEE (jk 9309884d78423238, R$ 1.100, também fora dos termos); cartões Oficial de Manutenção JESBAN/Araujo a R$ 1.518 (jk da fase 1 não confiável nesta coleta; títulos já avaliados com outros salários — sem pontuação nova); reaparecimentos já registrados: UNINASSAU (52e511ff468e0026, R$ 619,99), PD7 (e71162b424ebf78a, R$ 761), Gaia Arquitetura (44d350b236d12fc5, R$ 1.100–1.200), Verde Brasilis Engenharia Civil (81cab1153cc382e6, R$ 1.000–1.200, Ilha do Governador).
+
+Vagas fora dos termos (não pontuadas, jk novo nesta checagem): Projetista Sênior ATO (Tubulação) — Worley (jk 41f489400e2d30e2, sênior, sem leitura completa); Engenheiro Eletricista — Seriella Productions, Vargem Grande (jk 1ab12daa66bea4e8 na fase 1, exige graduação em Engenharia Elétrica); Auxiliar de Atendimento Logístico — Stone (jk 6c86330357d652de, R$ 1.900–2.100); AJUDANTE GERAL DE GALPÃO LOGÍSTICO — Jobbol (jk 0ef26889c0714dbb, R$ 1.700); Costureira Pilotista — CapTalentos (jk 1f98c3f26e5b4968, R$ 2.232,17); Auxiliar Administrativo — Smartform Confecção (jk 5f4de053c9a3f862, R$ 1.800–2.100). Demais cartões fora dos termos já registrados (cozinha/padeiro, jovens aprendizes administrativos/de enfermagem, estoquista ATF, auxiliares administrativos).
+
+Reaparecimentos já avaliados (não repontuados): ELETRICISTA MOTORISTA COMERCIAL I Parceria RH (4cfd5fe033d929a6, nota 56), Técnico de Manutenção Refritecom (47e0ea1e9d32916d, 55), Oficial de Manutenção Araujo Abreu (ce2626bc7668af7f, 55), Técnico em Edificações JESBAN (cc25e4562fe68324, 51), Armco Staco (928c1ec2f01023b3, 49), SPDM Técnico de Laboratório (b6cabfa37c48a9ad, 63), AMEP Auxiliar de Laboratório (c3bdf69bf3a40bc5, 71), AGR RH Ajudante de Soldador (147d0455b006a45c, 81, candidatura enviada), Presto Ajudante de Mecânico de Refrigeração (3df777f20e2102ca, 52), TOP SERVICE Eletromecânico (daff3b0e130ff668, 57), Ohana Mecânico de Caminhão (0ad8e79dabcfaa98, 59), TOP SERVICE Ajudante de Mecânico de Refrigeração (bc642e5f32424039, 56).
+
+Limitação de cobertura (registrada): cabeçalho sem número visível em todos os 13 termos — sem comparação cabeçalho × cartões; só a primeira página de cada termo foi coletada; jk dos cartões da fase 1 com divergências de título/empresa entre termos (rotação do Indeed), resolvidas pela leitura do anúncio aberto na fase 2 para as pontuadas; 3 anúncios em escopo da fase 1 não relocalizados na fase 2 (Aprendiz Técnico em Mecânica Jobbol, Assistente de Manutenção JESBAN, cluster MotoChefe) — pendentes de verificação. Contagem apenas de cartões principais antes de "Semelhantes", ignorando patrocinados — mesmo critério das checagens anteriores.
+
+Registros desta checagem:
+- Planilha Muse_Registro_Operacional (id 1iqhklGXUkbtbw9GmOoDSRKzFn6bvLxPifXrax8X7mF8): aba VAGAS linhas 128–136 com as 9 vagas; aba EXECUÇÕES linha A01-20261209-2032 (verificado por leitura de volta).
+- Notion: verificado nesta execução; tarefa AGR RH atualizada com a resposta do recrutador de 09/12 15:03 (conteúdo apenas na conta Indeed); SILIMED inalterada (Etapa 1/3); nenhuma tarefa nova criada (nenhuma vaga 80+).
+- Telegram: nenhum aviso do item 7/8 nesta execução — sem vaga 80+ com candidatura e sem mudança de etapa/aprovação/entrevista verificável (a mensagem AGR RH não traz etapa nem data de entrevista no e-mail) — nada espelhado, conforme a regra de só espelhar esses eventos.
+
+Candidaturas feitas em 2026-12-09: 0 (nesta checagem; total 2 — SILIMED em 05/12 + AGR RH em 08/12).
+Total avaliadas: 134 pontuadas (125 até 14:32 + 9 novas) + 1 registro manual Infojobs (Pro Master, 08:40 de 06/12) = 135 linhas no ledger.
+Pendente: aguardar retorno dos recrutadores SILIMED (Etapa 1/3) e AGR RH (mensagem recebida 09/12 15:03, conteúdo só na conta Indeed — verificar etapa na conta); verificar Aprendiz Técnico em Mecânica Jobbol, Assistente de Manutenção JESBAN e cluster MotoChefe se reaparecerem.
+
+## Checagem 2026-12-10 02:32 (agendamento indeed-vagas-triagem-6h)
+
+Alertas lidos no Gmail (desde a checagem das 20:32 de 09/12): nenhum alerta novo do Indeed — busca `from:indeed.com after:2026/12/09` retornou só os já processados (Litografia Valença 18:44, id 1a25cc39a7406f11; match HSJ 18:23, id 1a25cb076ffb0034; AGR RH 15:03:55, id 1a25bf9f15031fc5).
+
+Respostas de recrutadores: nenhuma nova no Gmail. Busca por SILIMED/Sólides/AGR RH/entrevista/candidatura desde 08/12 retornou só alertas e a confirmação AGR RH já registradas. SILIMED segue em andamento, Etapa 1/3, sem resposta. AGR RH: Gabriel informou ao agente principal que foi chamado para entrevista em 10/12/2026 às 09h00 pelo Indeed (não responder por lá; falta abonada pelo coordenador) — convite não verificado no Gmail nesta checagem; etapa formal segue "mensagem recebida 09/12 15:03, conteúdo só na conta Indeed" até confirmação na conta.
+
+Coleta no Indeed: navegador (browser-task:8a92b02c, 02:33–02:38 -03) nos 13 termos (Rio de Janeiro, RJ, últimas 24h pela interface, ordenado por data, primeira página). Sem captcha, sem login, nenhuma candidatura clicada. Contagem de cartões principais antes de "Semelhantes": mecânico de manutenção 15, eletromecânico 15, soldador 2, caldeireiro 0 ("nenhum resultado"), técnico em química 6, desenhista industrial 1, AutoCAD 6, auxiliar de manutenção 15, auxiliar mecânico 15, ajudante de soldador 5, trainee manutenção 15, jovem aprendiz técnico 15, auxiliar de produção industrial 15 (125 cartões com repetições). 10 vagas novas em escopo lidas na íntegra e pontuadas; repetições deduplicadas por jk contra o ledger integral.
+
+Critérios: função 0-30, experiência 0-20, local 0-15, salário 0-15, formação 0-10, risco negativo 0-10. Piso R$ 1.621,00. Região até o Centro do Rio.
+
+| jk | Vaga | Empresa | Local | Salário | Nota (F/E/L/S/Fo/R) | Classificação / motivo | CV | Candidatura |
+|----|------|---------|-------|---------|---------------------|------------------------|----|-------------|
+| 6642ea9aecca88d1 | Auxiliar de Mecânica | MotoChefe Brasil - GOMES | Campo Grande, Rio de Janeiro, RJ | não informado | 58 (16/13/12/5/6/6) | Descartada — mecânica automotiva fora do foco industrial; experiência desejada e salário não informado, apesar de não exigir habilitação | B | Não candidatada |
+| 0965c2d49a8469e6 | Técnico de Manutenção | Rios D'Or II (Rede D'Or) | Rio de Janeiro, RJ (sem bairro) | não informado | 45 (18/8/6/5/3/5) | Descartada — exige Eletrotécnico/Especialização em Elétrica e registro no CFT, que Gabriel não possui; salário não informado | B | Não candidatada |
+| 74d5fafe6e6e215f | Mecânico AUTOMOBILISTICO | MotoChefe Brasil - GOMES | Campo Grande, Rio de Janeiro, RJ | não informado | 54 (16/10/12/5/6/5) | Descartada — mecânica automotiva fora do foco industrial; exige CNH e experiência desejada; salário não informado | B | Não candidatada |
+| 50026919923e7e95 | Supervisor (a) de Manutenção | RIALE HOTÉIS | Rio de Janeiro, RJ (sem bairro) | não informado | 38 (12/6/6/5/5/4) | Descartada — supervisão hoteleira com requisitos não explicitados e salário não informado; alinhamento não confirmado | B | Não candidatada |
+| 7095eba353ca7324 | Auxiliar de Mecânica | GOMES COMERCIO E CONSULTORIA LTDA | Campo Grande, Rio de Janeiro, RJ | não informado | 58 (16/13/12/5/6/6) | Descartada — idêntica à MotoChefe (jk 6642ea9aecca88d1) com razão social distinta; automotiva fora do foco, salário não informado | B | Não candidatada |
+| 3eb6d31a53bd328a | Mecânico AUTOMOBILISTICO | GOMES COMERCIO E CONSULTORIA LTDA | Campo Grande, Rio de Janeiro, RJ | não informado | 54 (16/10/12/5/6/5) | Descartada — idêntica à MotoChefe (jk 74d5fafe6e6e215f); automotiva fora do foco, exige CNH, salário não informado | B | Não candidatada |
+| e72b651392835722 | Mecânico de Manutenção II ( Rio de Janeiro/RJ) | Trabalhe na Mills | Rio de Janeiro, RJ (sem bairro) | não informado | 50 (24/5/6/5/6/4) | Descartada — exige experiência consolidada em máquinas pesadas e CNH B; salário não informado e local sem bairro | B | Não candidatada |
+| 37e2356592207096 | Manipulador de Laboratório | AMEP ASSISTENCIA MEDICA ESPECIALIZADA | Taquara, Rio de Janeiro, RJ | R$ 2.047,99 | 71 (22/15/12/8/7/7) | 70-79 — só registrar; manipulação farmacêutica alinhada parcialmente ao técnico em Química, sem experiência exigida | A | Não candidatada |
+| 75242bd9da75d0d0 | TÉCNICO DE ENGENHARIA CLÍNICA JÚNIOR (Ns Medical) | Jobbol | Rio de Janeiro, RJ (sem bairro) | não informado | 47 (18/7/6/5/6/5) | Descartada — exige técnico completo e experiência necessária em equipamentos médicos; salário não informado | B | Não candidatada |
+| 3fcea4d188dbfc3e | Operador de Producao II | Haleon | Rio de Janeiro, RJ (sem bairro) | não informado | 51 (20/8/6/5/6/6) | Descartada — exige técnico completo em Mecânica/Elétrica e experiência prévia industrial; salário não informado | B | Não candidatada |
+
+Detalhe das leituras completas (Indeed, 02:33–02:38, sem login, sem candidatura): cluster MotoChefe/GOMES (4 anúncios, Campo Grande) — experiência desejada com mecânicos/auxiliares de auto, sem experiência em mobilidade elétrica; mecânicos exigem CNH, auxiliares dispensam habilitação; salário não informado; candidatura no site da empresa. Pendência do cluster MotoChefe (chequecagem de 09/12 20:32) resolvida. Rios D'Or: escala 12x36 diurna, eletricidade predial/distribuição/comando, automação geral, noções de hidráulica e ar-condicionado, experiência hospitalar preferível. Mills: diagnóstico mecânico/hidráulico/elétrico, motores diesel e sistemas hidráulicos de máquinas pesadas, leitura de manuais. AMEP Manipulador: ensino médio completo, técnico ou experiência em manipulação farmacêutica desejáveis, POPs e boas práticas, 5x2 09h00–18h24. Haleon: operação de máquinas e ajustes mecânicos, SAP/MES/BPF diferenciais, qualquer turno. Ns Medical Júnior: manutenção preventiva/corretiva de equipamentos médicos, inspeções e testes.
+
+Abaixo do piso (não pontuadas): JOVEM APRENDIZ NA ÁREA DE TI - Centro (MultiCrédito) (jk 73b33fbeddb5a28e, R$ 1.429); reaparecimentos já registrados: UNINASSAU R$ 619,99, Cartório R$ 1.302,26, Alfa Letras R$ 650, Renapsi SJM R$ 761,55, CARDEAL limpeza Caju R$ 925,96, Drogaria Venancio Niterói R$ 761,60, Gaia Arquitetura R$ 1.100–1.200, Verde Brasilis Eng. Civil R$ 1.000–1.200 (Ilha do Governador).
+
+Vagas fora da região (não pontuadas, jk novo nesta checagem): ENFERMEIRO(A) INFUSIONAL BOTAFOGO Leve Saúde (jk 6508808601c6e6b4, Botafogo); Consultor Técnico I SENAI CETIQT (jk c96f88b8e3806ace, Barra da Tijuca na descrição); Analista de Processos SENAI CETIQT (jk 7fa5fa730f476dc1, Barra da Tijuca); Supervisor de Frota TALENTOS (jk 152e1f098cef64ad, fora dos termos — frota/transporte); Operador de Empilhadeira Unilider (jk b295e8b7fca44016, logística); Analista Estrutural & Facilities Seriella (jk b6e21391ed22b507, Vargem Grande); Zelador Cara de Tigre (jk 832467a3b0770a1a, zeladoria). Demais reaparecimentos fora da região já registrados (Duque de Caxias, Niterói, Barra, Botafogo, Ilha do Governador, Vargem Grande).
+
+Vagas fora dos termos (não pontuadas, jk novo nesta checagem): PROFISSIONAL - VENDEDOR TÉCNICO EXTERNO METTA (jk 46fb4b007aaaa3e8, vendas); Assistente de Loja Barra Shopping (jk 57d3f6241b46d517) e Shopping Nova América (jk 9762667af2b162e7) Centauro; AUXILIAR ADMINISTRATIVO DE PEÇAS ITAVEMA FIAT Campo Grande (jk f41a7bd9f7bfa1db); auxiliar de serviços gerais Plataforma Seleção RH Barra (jk fe07bb3be9811163); SERVIÇOS GERAIS GRUPO RÁSCAL (jk e1dae7064bd5474b); Jovem Aprendiz Auxiliar Administrativo KPMG (jk 14100982910faf46); Programa Jovem Aprendiz Loja Centro Rio Branco TIM (jk 8df2aff2b37e2469); Vigilante Reserva Técnica Grupo Protege (jk 17b521b74b6cd367).
+
+Reaparecimentos já avaliados (não repontuados): jks e201b55dcff435e1 (52), d675c1b6b5be6e9f (50), f2c29185db8d719c (51), 47e0ea1e9d32916d (55), a09aaf3f3838c0eb (54), 3df777f20e2102ca (52), daff3b0e130ff668 (57), 7a03964d0d0281f9 (73), 147d0455b006a45c (81, candidatura enviada), b4306721112af1af (69), ce2626bc7668af7f (55), d8a38f770befe632 (60), 6392e2f1b29bf16f (67), 9885ccab38795202 (57), 20bd92e5cea9c8f1 (61), 928c1ec2f01023b3 (49), bc642e5f32424039 (56), 0ad8e79dabcfaa98 (59) e, já registrados como fora dos termos sem pontuação, 41f489400e2d30e2 (Worley), 1f98c3f26e5b4968 (Costureira), cc25e4562fe68324 (JESBAN Edificações), 876b7099bd436465 (Pmluz), 9e90978bc1c52b91 (Telemática), cf2dc8c39e147048 (Consigaz), 328e2c23b162dfd1 (Ik3), 9480718733426301 (TOP SERVICE Niterói), 6eb39b3416d9e8a0 (AGR RH Botafogo), 49808b921fe09e04 (Multiserviços Niterói), 275462766a4a7cd4 (Sushiman), d228d5384a30d591 (Brewteco), 15d532281a1a264c e 4cfd5fe033d929a6 (Eletricistas Motoristas), 6c86330357d652de (Stone Niterói), 0ef26889c0714dbb (DS Importação Duque de Caxias), e277b43c14d4047a (galeria gourmet), c6a28dcf4fecd19f (ATF), 5f4de053c9a3f862 (Smartform).
+
+Pendências mantidas: Aprendiz (Técnico em Mecânica) — Jobbol e Assistente de Manutenção — JESBAN (R$ 1.760), não localizados de novo nas buscas de 24h; sem jk recuperável, não pontuados — verificar na próxima checagem se reaparecerem. Cluster MotoChefe/GOMES resolvido nesta checagem (4 anúncios pontuados).
+
+Limitação de cobertura (registrada): cabeçalho sem número visível nos termos — sem comparação cabeçalho × cartões; só a primeira página de cada termo foi coletada. Contagem apenas de cartões principais antes de "Semelhantes", ignorando patrocinados — mesmo critério das checagens anteriores.
+
+Registros desta checagem:
+- Planilha Muse_Registro_Operacional (id 1iqhklGXUkbtbw9GmOoDSRKzFn6bvLxPifXrax8X7mF8): aba VAGAS linhas 137–146 com as 10 vagas (verificado por leitura de volta); aba EXECUÇÕES linha A01-20261210-0232 (linha 29, verificado por leitura de volta).
+- Notion: nenhuma tarefa nova criada (nenhuma vaga 80+, nenhuma mudança de etapa verificada no Gmail, nenhuma decisão ou incidente novo). Tarefas SILIMED e AGR RH sem mudança verificável nesta execução.
+- Telegram: nenhum aviso do item 7/8 nesta execução — sem vaga 80+ com candidatura e sem mudança de etapa/aprovação/entrevista verificável no Gmail (a entrevista AGR RH de 10/12 09:00 foi informada por Gabriel ao agente principal, não por e-mail) — nada espelhado, conforme a regra de só espelhar esses eventos.
+
+Candidaturas feitas em 2026-12-10: 0 (nesta checagem; total 2 — SILIMED em 05/12 + AGR RH em 08/12).
+Total avaliadas: 144 pontuadas (134 até 20:32 de 09/12 + 10 novas) + 1 registro manual Infojobs (Pro Master, 08:40 de 06/12) = 145 linhas no ledger.
+Pendente: aguardar retorno SILIMED (Etapa 1/3) e resultado da entrevista AGR RH de 10/12 09:00 (informada por Gabriel; verificar etapa na conta Indeed); verificar Aprendiz Técnico em Mecânica Jobbol e Assistente de Manutenção JESBAN se reaparecerem.
+
+## Checagem 2026-12-10 08:32 (agendamento indeed-vagas-triagem-6h)
+
+Alertas lidos no Gmail (desde a checagem das 02:32): nenhum alerta novo do Indeed — busca `from:indeed.com after:2026/12/10` retornou "No messages found". Busca por SILIMED/Sólides/AGR RH/entrevista/candidatura desde 09/12 retornou só o já registrado (AGR RH 09/12 15:03:55, id 1a25bf9f15031fc5; alerta Litografia Valença 09/12 18:44, id 1a25cc39a7406f11).
+
+Respostas de recrutadores: nenhuma nova no Gmail. SILIMED segue em andamento, Etapa 1/3, sem resposta. AGR RH: entrevista hoje 10/12 às 09:00 informada por Gabriel ao agente principal (sem convite no Gmail nesta checagem; etapa formal segue "mensagem recebida 09/12 15:03, conteúdo só na conta Indeed" até confirmação na conta).
+
+Coleta no Indeed: navegador (browser-task:1990fa33, 08:33–08:41 -03) nos 13 termos (Rio de Janeiro, RJ, últimas 24h pela interface, ordenado por data, primeira página). Sem captcha, sem login, nenhuma candidatura clicada; jk confirmado na URL do anúncio aberto, sem divergência cartão × anúncio. Contagem de cartões principais antes de "Semelhantes": mecânico de manutenção 15 (título 19), eletromecânico 11, soldador 1, caldeireiro 0 ("nenhum resultado"), técnico em química 7, desenhista industrial 1, AutoCAD 4, auxiliar de manutenção 15 (3 páginas), auxiliar mecânico 11, ajudante de soldador 2, trainee manutenção 14, jovem aprendiz técnico 15 (título 16), auxiliar de produção industrial 15 (título 21) — 111 cartões com repetições. 3 vagas novas em escopo lidas na íntegra e pontuadas; repetições deduplicadas por jk contra o ledger integral.
+
+Critérios: função 0-30, experiência 0-20, local 0-15, salário 0-15, formação 0-10, risco negativo 0-10. Piso R$ 1.621,00. Região até o Centro do Rio.
+
+| jk | Vaga | Empresa | Local | Salário | Nota (F/E/L/S/Fo/R) | Classificação / motivo | CV | Candidatura |
+|----|------|---------|-------|---------|---------------------|------------------------|----|-------------|
+| 5ee0a2efe575fbe5 | Oficial de Manutenção | JESBAN SERVIÇOS DE CONSTRUÇÕES LTDA | Rio de Janeiro, RJ (sem bairro) | R$ 3.400–3.600/mês (corpo: R$ 3.236,15) | 57 (20/6/6/13/7/5) | Descartada — exige experiência comprovada em manutenção predial e NR35 válida; salário diverge entre cabeçalho e corpo; local sem bairro | — | Não candidatada |
+| 03898b11aad2e1c7 | Auxiliar de Laboratório (Farmácia de Manipulação) | Farmácia de manipulação Pharmes | Tijuca, Rio de Janeiro, RJ | R$ 1.730/mês | 72 (24/14/11/8/8/7) | 70-79 — só registrar; manipulação farmacêutica alinhada ao técnico em Química, sem experiência exigida (apenas diferencial); salário próximo ao piso | A | Não candidatada |
+| 98e8be5aa1725853 | Analista de Laboratório I | Grupo Fleury | Del Castilho, Rio de Janeiro, RJ | não informado | 54 (20/10/11/5/3/5) | Descartada — exige graduação em Biologia/Biomedicina/Farmácia e experiência desejada em análises clínicas; salário não informado | — | Não candidatada |
+
+Detalhe das leituras completas (Indeed, 08:33–08:41, sem login, sem candidatura):
+- Oficial JESBAN: Ensino Fundamental completo (Médio desejável); experiência comprovada em manutenção predial (anos não especificados); NR35 válida e NR06; conhecimentos básicos de civil/elétrica/hidráulica. Cabeçalho R$ 3.400–3.600, corpo R$ 3.236,15.
+- Pharmes: Ensino Médio completo; curso técnico ou graduação em Farmácia/Química correlatas; manipulação apenas diferencial; pesagem, manipulação/encapsulação, apoio ao farmacêutico; Tijuca.
+- Fleury: graduação em Biologia/Biomedicina/Farmácia; experiência desejada em Análises Clínicas (Júnior/Trainee); escala 12x36 noturna ter/qui/sáb 19h–7h; salário a combinar/não informado; Del Castilho.
+
+Abaixo do piso (não pontuadas): Jovem Aprendiz — Grupo Seven (jk 3fa5e73eaac96c9e, R$ 761,55); reaparecimentos já registrados: Jovem Aprendiz TI MultiCrédito R$ 1.429 (73b33fbeddb5a28e), Alfa Letras R$ 650 (eb107b82dcdaafb3), Renapsi SJM R$ 761,55 (eb8662a762305070), Cumim Zona Sul R$ 1.142,20 (a104f51b02c01b16), CARDEAL Caju R$ 925,96 (65740b24863e2907), Drogaria Venancio Niterói R$ 761,60 (0e482863803772d9), UNINASSAU R$ 619,99 (52e511ff468e0026), Cartório R$ 1.302,26 (9309884d78423238), Gaia R$ 1.100–1.200 (44d350b236d12fc5).
+
+Vagas fora da região (não pontuadas, jk novo nesta checagem): AUXILIAR DE SERVIÇOS GERAL — AJOB TALENTS, Barra da Tijuca R$ 1.800 (jk 86a9002140df033f, também fora dos termos); Auxiliar de Cozinha AVENT RH Itaipu/Niterói R$ 2.000 (jk 3bc1f758937e3793); Cozinheiro LLINEA Niterói (jk b3e6f295a2af6659), Auxiliar de Cozinha LLINEA Niterói (jk e7ee71b88e99b76c), Meio Oficial de Cozinha LLINEA Niterói (jk 4c225f88e4745305); Operador de Produção Recapagem GRUPO MINAS VERDE Duque de Caxias (jk e87d6bc5d8ecc113), Coletador de Pneus Minas Verde Duque de Caxias (jk 2de146a02ff97cee); Aprendiz Administrativo BRF Duque de Caxias (jk 1e275c47f08d5759); Jovem Aprendiz Multicenter Itaipu Niterói (jk 57a91f16da62fac8).
+
+Vagas fora dos termos (não pontuadas, jk novo nesta checagem): Auxiliar de Serviços Gerais SERVI PROMO RJ R$ 1.850 (jk a34fa61fba43014b, exige experiência comprovada em serviços gerais); Auxiliar de Serviços Gerais Noturno GRUPO TRIGO Barra (jk 79347fdb68f1d7cf); Orientador Social Caderno Nacional RJ R$ 2.100 (jk d53152d9b7a4623a, socioeducativo, fora do foco).
+
+Reaparecimentos já avaliados (não repontuados): MotoChefe/GOMES 6642ea9aecca88d1 (58), 74d5fafe6e6e215f (54), 7095eba353ca7324 (58), 3eb6d31a53bd328a (54); Rios D'Or 0965c2d49a8469e6 (45); Ns Medical e201b55dcff435e1 (52) e 75242bd9da75d0d0 (47); Marrone d675c1b6b5be6e9f (50); Eletricista Motorista Centro 15d532281a1a264c (61) e 4cfd5fe033d929a6 (56); bfc diesel f2c29185db8d719c (51); Mills e72b651392835722 (50); RIALE 50026919923e7e95 (38); Refritecom 47e0ea1e9d32916d (55); Presto 3df777f20e2102ca (52); AGR RH Soldador Temporário 7a03964d0d0281f9 (73) e Ajudante de Pintura b4306721112af1af (69); AMEP 37e2356592207096 (71); Haleon 3fcea4d188dbfc3e (51); Kriativa 6392e2f1b29bf16f (67); calandra 9885ccab38795202 (57); Inspetor Art latex 20bd92e5cea9c8f1 (61); Araujo ce2626bc7668af7f (55); e, já registrados como fora dos termos/região sem pontuação, 152e1f098cef64ad (Supervisor de Frota TALENTOS), b295e8b7fca44016 (Unilider), 1ab12daa66bea4e8 (Seriella Vargem Grande), a09aaf3f3838c0eb (ATR), 6508808601c6e6b4 (Leve Saúde Botafogo), c96f88b8e3806ace e 7fa5fa730f476dc1 (SENAI CETIQT Barra), 41f489400e2d30e2 (Worley), 46fb4b007aaaa3e8 (METTA), cc25e4562fe68324 (JESBAN Edificações), fe07bb3be9811163 (Plataforma Barra), e1dae7064bd5474b (RÁSCAL Leblon), 57d3f6241b46d517 e 9762667af2b162e7 (Centauro), f41a7bd9f7bfa1db (Itavema), 6c86330357d652de (Stone Niterói), b6e21391ed22b507 (Seriella Facilities), 832467a3b0770a1a (Cara de Tigre Nova Iguaçu), 49808b921fe09e04 (Multiserviços Niterói), 14100982910faf46 (KPMG), 8df2aff2b37e2469 (TIM), 17b521b74b6cd367 (Protege), 1f98c3f26e5b4968 (Costureira), 5f4de053c9a3f862 (Smartform).
+
+Pendências mantidas: Aprendiz (Técnico em Mecânica) — Jobbol e Assistente de Manutenção — JESBAN (R$ 1.760), não localizados de novo nas buscas de 24h; sem jk recuperável, não pontuados — verificar na próxima checagem se reaparecerem.
+
+Limitação de cobertura (registrada): cabeçalhos maiores que os cartões principais em mecânico de manutenção (19×15), jovem aprendiz técnico (16×15) e auxiliar de produção industrial (21×15); auxiliar de manutenção com 3 páginas no título, coletada só a primeira; sem comparação cabeçalho × cartões nos demais termos. Contagem apenas de cartões principais antes de "Semelhantes", ignorando patrocinados — mesmo critério das checagens anteriores.
+
+Registros desta checagem:
+- Planilha Muse_Registro_Operacional (id 1iqhklGXUkbtbw9GmOoDSRKzFn6bvLxPifXrax8X7mF8): aba VAGAS linhas 147–149 com as 3 vagas (verificado por leitura de volta); aba EXECUÇÕES linha A01-20261210-0832 (linha 30, verificado por leitura de volta).
+- Notion: nenhuma tarefa nova criada (nenhuma vaga 80+, nenhuma mudança de etapa verificada no Gmail, nenhuma decisão ou incidente novo). Tarefas SILIMED e AGR RH sem mudança verificável nesta execução.
+- Telegram: nenhum aviso do item 7/8 nesta execução — sem vaga 80+ com candidatura e sem mudança de etapa/aprovação/entrevista verificável no Gmail (a entrevista AGR RH de hoje 09:00 foi informada por Gabriel ao agente principal, não por e-mail) — nada espelhado, conforme a regra de só espelhar esses eventos.
+
+Candidaturas feitas em 2026-12-10: 0 (nesta checagem; total 2 — SILIMED em 05/12 + AGR RH em 08/12).
+Total avaliadas: 147 pontuadas (144 até 02:32 + 3 novas) + 1 registro manual Infojobs (Pro Master, 08:40 de 06/12) = 148 linhas no ledger.
+Pendente: aguardar retorno SILIMED (Etapa 1/3) e resultado da entrevista AGR RH de hoje 09:00 (informada por Gabriel; verificar etapa na conta Indeed); verificar Aprendiz Técnico em Mecânica Jobbol e Assistente de Manutenção JESBAN se reaparecerem.
+
+## Checagem 2026-12-10 14:32 (agendamento indeed-vagas-triagem-6h)
+
+Alertas lidos no Gmail (desde a checagem das 08:32): nenhum alerta novo de vaga do Indeed — busca `from:indeed.com after:2026/12/10` retornou só 1 e-mail: nova mensagem da AGR RH hoje 09:01:11 -03 (id 1a25fd43002f7f36, "Nova mensagem de AGR RH - Ajudante de Soldador"), lido na íntegra: é só a notificação; o conteúdo só é visível na conta Indeed, sem etapa/entrevista/aprovação no e-mail. Busca por SILIMED/Sólides/AGR RH/entrevista/candidatura desde 09/12 retornou só esse e-mail e os já registrados (AGR RH 09/12 15:03:55 id 1a25bf9f15031fc5; alerta Litografia Valença 09/12 18:44 id 1a25cc39a7406f11). Infojobs ignorado (fonte: só Indeed).
+
+Respostas de recrutadores: 1 nova — AGR RH, mensagem recebida 10/12 09:01 (conteúdo só na conta Indeed; etapa formal segue "mensagem recebida, conteúdo só na conta" até confirmação na conta). A entrevista de hoje 10/12 às 09:00 foi informada por Gabriel ao agente principal (sem convite verificado no Gmail). SILIMED segue em andamento, Etapa 1/3, sem resposta.
+
+Coleta no Indeed: navegador (browser-task:db944221, 14:33–14:39 -03) nos 13 termos (Rio de Janeiro, RJ, últimas 24h pela interface, ordenado por data, primeira página). Sem captcha, sem login, nenhuma candidatura clicada; jk confirmado na URL do anúncio aberto, sem divergência cartão × anúncio nas leituras. Contagem cabeçalho × cartões principais: mecânico de manutenção 24×15, eletromecânico 11×11, soldador 1×1, caldeireiro 0×0 ("nenhum resultado"), técnico em química 7×7, desenhista industrial 1×1, AutoCAD 5×5, auxiliar de manutenção (sem número)×15, auxiliar mecânico 13×13, ajudante de soldador 3×3, trainee manutenção 16×15, jovem aprendiz técnico 17×15, auxiliar de produção industrial (sem número)×15 — 116 cartões com repetições. 27 leituras completas; 8 vagas novas em escopo pontuadas (dedup por jk contra o ledger integral); nenhuma 70+.
+
+Critérios: função 0-30, experiência 0-20, local 0-15, salário 0-15, formação 0-10, risco negativo 0-10. Piso R$ 1.621,00. Região até o Centro do Rio.
+
+| jk | Vaga | Empresa | Local | Salário | Nota (F/E/L/S/Fo/R) | Classificação / motivo | CV | Candidatura |
+|----|------|---------|-------|---------|---------------------|------------------------|----|-------------|
+| ea0baa5beedd9714 | MECÂNICO DIESEL | Jobbol (Real Expresso) | Rio de Janeiro, RJ (sem bairro) | não informado (faixa na entrevista) | 48 (20/6/6/5/6/5) | Descartada — mecânica diesel automotiva pesada fora do foco industrial; exige experiência em mecânica diesel e salário só na entrevista; candidatura no site da empresa | B | Não candidatada |
+| 2749f17f2019488a | Técnico de Manutenção de Bicicletas Elétricas, Scooters e E-mobility | DK | Bangu, Rio de Janeiro, RJ | R$ 1.621,00–2.500,00 | 56 (18/7/12/8/6/5) | Descartada — manutenção de bicicletas/scooters elétricas fora do foco industrial; exige experiência prática com bicicletas/motos/VE; contrato ambíguo (autônomo/PJ e CLT no anúncio) | B | Não candidatada |
+| 825fe3659a394489 | montador industrial | Armco Tecnologia em Aço | Honório Gurgel, Rio de Janeiro, RJ | R$ 2.000,00–2.580,00 | 67 (24/8/11/11/7/6) | Descartada — montagem industrial alinhada, mas exige experiência em montagem industrial/estruturas metálicas; a 3 pontos do corte de 70 | D | Não candidatada |
+| f55b918a3b37ef4a | Coordenador(a) de Segurança e Meio Ambiente | ICONIC | Rio de Janeiro, RJ (sem bairro) | não informado | 34 (14/3/6/5/2/4) | Descartada — exige superior em Engenharia Química/Ambiental/Segurança + pós em Segurança do Trabalho e experiência de coordenação | — | Não candidatada |
+| 75ab335d3a3fee10 | Auxiliar Comercial - Engenharia Civil | JOG | Bonsucesso, Rio de Janeiro, RJ | R$ 2.515,40 (corpo: R$ 2.712,15) | 47 (12/5/11/11/3/5) | Descartada — exige superior em Engenharia Civil (em andamento/concluída) e Revit; salário diverge entre cabeçalho e corpo | — | Não candidatada |
+| 9f4fe9ec737f488f | ajudante de montagem | BRF | Rio de Janeiro, RJ (sem bairro) | R$ 2.215,00 | 66 (20/16/6/11/6/7) | Descartada — apoio genérico de montagem/produção sem vínculo direto com a formação técnica e local sem bairro, apesar de não exigir experiência | — | Não candidatada |
+| 77cc893ea96f210e | Auxiliar de Produção - Sem experiência | Caderno Nacional | Rio de Janeiro, RJ (sem bairro) | não informado | 55 (16/17/6/5/5/6) | Descartada — produção genérica sem vínculo com a formação técnica, salário não informado e local sem bairro | — | Não candidatada |
+| 41f489400e2d30e2 | Projetista Sênior ATO (Tubulação) | Worley | Rio de Janeiro, RJ (sem bairro) | não informado | 41 (18/3/6/5/5/4) | Descartada — sênior em tubulação 3D/AutoCAD 3D, acima da experiência atual (AutoCAD 2D); salário não informado. Registrada em 09/12 como fora dos termos sem leitura completa; pontuada agora com a leitura integral | — | Não candidatada |
+
+Detalhe das leituras completas (Indeed, 14:33–14:39, sem login, sem candidatura):
+- Mecânico Diesel Real Expresso: manutenção preventiva/corretiva diesel (freio, suspensão, transmissão, motor), diagnóstico e troca de peças; experiência necessária em mecânica diesel; ensino fundamental incompleto; salário só na entrevista; candidatura no site da empresa.
+- DK Bicicletas: diagnóstico/reparo de motores, baterias e controladores de bicicletas/scooters elétricas, freios e suspensão; experiência prática com bicicletas/motos/veículos elétricos, elétrica básica-intermediária, multímetro e soldagem básica; Bangu.
+- Armco montador: montagem de estruturas metálicas, fixação, alinhamento e leitura de desenho/medidas; experiência em montagem industrial exigida (anos não especificados); Honório Gurgel.
+- ICONIC Coordenador: gestão de segurança/meio ambiente industrial (PGR, treinamentos, auditorias, licenças); superior + pós em Segurança do Trabalho + experiência de coordenação.
+- JOG: orçamentos, desenhos e planilhas de engenharia civil; superior em Engenharia Civil e AutoCAD/Revit; Bonsucesso no corpo; salário divergente.
+- BRF ajudante de montagem: montagem industrial, apoio à produção, carga/descarga e organização; ensino médio, sem experiência exigida destacada; sem bairro.
+- Caderno Nacional Aux. Produção: linha de produção, separação, embalagem e abastecimento; sem experiência; salário não informado; sem bairro.
+- Worley Sênior ATO: modelagem 3D de tubulação, isométricos e compatibilização; experiência sênior e AutoCAD 3D/software de modelagem; híbrido; candidatura no site da empresa/Indeed conforme o anúncio.
+
+Abaixo do piso (não pontuadas, jk novo nesta checagem): Jovem Aprendiz — CERCRED (jk 558e48dbe0823856, R$ 761,55); Auxiliar de Serviços Gerais - Sem experiência — Caderno Nacional (jk c4b49626472aaaa5, R$ 1.416,60, também fora dos termos); reaparecimentos já registrados: Gaia Estagiário Arquitetura R$ 1.100–1.200 (44d350b236d12fc5), CSN R$ 761,55 (19dad67f670ea6c9), ABRASCHER São Conrado R$ 761,55 (06bdac595a8b21e5), Grupo Seven R$ 761,55 (3fa5e73eaac96c9e), Orientador Social Caderno Nacional R$ 761,55 (d53152d9b7a4623a), Dress to Niterói R$ 761,55 (57a91f16da62fac8), BRF Duque de Caxias R$ 761,55 (1e275c47f08d5759), TI MultiCrédito R$ 1.429 (73b33fbeddb5a28e), Cumim Zona Sul R$ 1.000+ (a104f51b02c01b16), CARDEAL Caju R$ 925,96 (65740b24863e2907), Drogaria Venancio Niterói R$ 761,60 (0e482863803772d9), UNINASSAU R$ 619,99 (52e511ff468e0026).
+
+Vagas fora da região (não pontuadas, jk novo nesta checagem): AUX MANUT — Jobbol, São João de Meriti, R$ 1.897,43 (jk b048c19ffb8ad528); MOTORISTA — Ello Serviços, Duque de Caxias, R$ 2.131 (jk cc2c9e8afef1246d, também fora dos termos). Divergência registrada: Consultor Técnico I (c96f88b8e3806ace) e Analista de Processos (7fa5fa730f476dc1) — SENAI CETIQT exibem "Rio de Janeiro, RJ" no cartão, mas o corpo indica Barra da Tijuca; classificados fora da região (já registrados assim em 10/12 02:32). Demais reaparecimentos fora da região já registrados (Seriella Vargem Grande, Dolce Copacabana, VF Duque de Caxias, Unios Vargem Pequena, AJOB/Plataforma Barra, Stone Niterói, Blopes Niterói, Seriella Facilities Vargem Grande, cozinha/confeitaria Niterói e Duque de Caxias, Minas Verde Duque de Caxias).
+
+Vagas fora dos termos (não pontuadas, jk novo nesta checagem): Auxiliar de Serviços Gerais — ALLIANCE (jk 649f58794fc8b386); Auxiliar de Jardinagem — GRUPO PFA, Bonsucesso (jk ab0bb84364b7b849); AUXILIAR DE ALMOXARIFADO — Rio Sul, Santa Cruz (jk 86235b53edcedd20; Santa Cruz é região aceita, título fora dos termos); SERVENTE DE OBRA (jk 88e6805c4cbe2693). Demais reaparecimentos já registrados como fora dos termos (Supervisor de Frota TALENTOS, Unilider Empilhadeira, Eletricistas Motoristas Parceria, Enfermeiro Leve Saúde, METTA Vendedor, Auxiliares de Serviços Gerais, Itavema, Zelador Cara de Tigre, AGR RH Ajudante de Pintura, KPMG, Protege, TIM, Ns Medical Auxiliar Técnico e201b55dcff435e1 já pontuado com nota 52).
+
+Reaparecimentos já avaliados (não repontuados): Rede D'Or Rios D'Or II 0965c2d49a8469e6 (45); MotoChefe/GOMES 6642ea9aecca88d1 (58), 74d5fafe6e6e215f (54), 7095eba353ca7324 (58), 3eb6d31a53bd328a (54); RIALE 50026919923e7e95 (38); bfc diesel f2c29185db8d719c (51); Refrigeração Refritecom 47e0ea1e9d32916d (55); Presto 3df777f20e2102ca (52); AGR RH Soldador Temporário 7a03964d0d0281f9 (73); Pharmes 03898b11aad2e1c7 (72); AMEP 37e2356592207096 (71); JESBAN Edificações cc25e4562fe68324 (51) e Oficial 5ee0a2efe575fbe5 (57); Mills e72b651392835722 (50); Ns Medical Júnior 75242bd9da75d0d0 (47); Araujo ce2626bc7668af7f (55); Haleon 3fcea4d188dbfc3e (51); calandra Planeta 9885ccab38795202 (57); Eletricistas Motoristas 15d532281a1a264c (61) e 4cfd5fe033d929a6 (56).
+
+Pendências mantidas: Aprendiz (Técnico em Mecânica) — Jobbol e Assistente de Manutenção — JESBAN (R$ 1.760), não localizados de novo nas buscas de 24h; sem jk recuperável, não pontuados — verificar na próxima checagem se reaparecerem.
+
+Limitação de cobertura (registrada): cabeçalhos maiores que os cartões principais em mecânico de manutenção (24×15), trainee manutenção (16×15) e jovem aprendiz técnico (17×15); auxiliar de manutenção e auxiliar de produção industrial sem número visível no título, coletada só a primeira página; contagem apenas de cartões principais antes de "Semelhantes", ignorando patrocinados — mesmo critério das checagens anteriores.
+
+Registros desta checagem:
+- Planilha Muse_Registro_Operacional (id 1iqhklGXUkbtbw9GmOoDSRKzFn6bvLxPifXrax8X7mF8): aba VAGAS linhas 150–157 com as 8 vagas (verificado por leitura de volta); aba EXECUÇÕES linha A01-20261210-1432 (linha 31, verificado por leitura de volta).
+- Notion: tarefa AGR RH atualizada com a nova mensagem de 10/12 09:01 (conteúdo só na conta Indeed); SILIMED inalterada (Etapa 1/3); nenhuma tarefa nova criada (nenhuma vaga 80+).
+- Telegram: nenhum aviso do item 7/8 nesta execução — sem vaga 80+ com candidatura e sem mudança de etapa/aprovação/entrevista verificável no e-mail (a mensagem AGR RH de 10/12 09:01 não traz etapa nem conteúdo no e-mail; a entrevista de hoje foi informada por Gabriel ao agente principal, não por e-mail) — nada espelhado, conforme a regra de só espelhar esses eventos.
+
+Candidaturas feitas em 2026-12-10: 0 (nesta checagem; total 2 — SILIMED em 05/12 + AGR RH em 08/12).
+Total avaliadas: 155 pontuadas (147 até 08:32 + 8 novas) + 1 registro manual Infojobs (Pro Master, 08:40 de 06/12) = 156 linhas no ledger.
+Pendente: aguardar retorno SILIMED (Etapa 1/3) e resultado da entrevista AGR RH de hoje 09:00 + conteúdo da nova mensagem de 10/12 09:01 (verificar etapa na conta Indeed); verificar Aprendiz Técnico em Mecânica Jobbol e Assistente de Manutenção JESBAN se reaparecerem.
+
+## Consolidação diária 2026-12-10 20h04 (agendamento automacao01-consolidacao-diaria)
+
+Reconciliação ledger × planilha Muse_Registro_Operacional (id 1iqhklGXUkbtbw9GmOoDSRKzFn6bvLxPifXrax8X7mF8), verificada nesta execução:
+- Avaliadas: 152 nas checagens (9, 5, 12, 17, 1, 2, 3, 3, 0, 0, 1, 0, 9, 5, 7, 5, 1, 30, 3, 3, 6, 9, 10, 3, 8 — 25 checagens) + 3 pré-monitoramento = 155 pontuadas; + 1 registro manual Infojobs (Pro Master, sem nota) = 156 linhas na aba VAGAS (conferido: 156 linhas de dados).
+- Notas 80+: 2 (SILIMED 83; AGR RH 81). Notas 70-79: 12 nas checagens (13 com o pré-monitoramento FLEXPOLI 75). Descartadas abaixo de 70: 138 nas checagens (140 com as 2 pré descartadas). Distribuição (checagens): {80-89: 2, 70-79: 12, 60-69: 43, 50-59: 63, 40-49: 23, 30-39: 8, 20-29: 1}.
+- Enviadas: 2. Respostas de recrutador: AGR RH — mensagens recebidas em 2026-12-09 15:03:55 -03 (id 1a25bf9f15031fc5) e 2026-12-10 09:01:11 -03 (id 1a25fd43002f7f36); os corpos são só notificações do Indeed ("Acesse sua conta para visualizar e responder à mensagem") — conteúdo, etapa, aprovação ou reprovação NÃO verificáveis a partir do e-mail. A entrevista de 10/12 às 09:00 foi informada por Gabriel ao agente principal (sem convite verificado no Gmail); etapa formal segue "mensagem recebida, conteúdo só na conta Indeed" até confirmação na conta. SILIMED: sem resposta do recrutador até 10/12 20h04 (Etapa 1/3, pendente — não zero). Entrevistas com data e hora verificadas no Gmail: nenhuma.
+- jk: planilha com 144 jk únicos capturados (coluna R) e 12 linhas sem jk na coluna R (3 legadas: Guerbet, Radix, Brava Energia; 1 manual Pro Master; 8 da checagem de 10/12 14:32 cujos jks constam no texto deste ledger — Real Expresso, DK, Armco, ICONIC, JOG, BRF, Caderno Nacional Aux. Produção, Worley). Texto do ledger: 5 linhas sem jk (contagem do script), 2 recuperadas em 07/12, efetivo pontuado sem jk = 3 — unicidade NÃO verificável (D3). Avisos de dedup do script: El Misti/V&D e GOMES/MotoChefe (conteúdo idêntico, jk diferente) contados 2 vezes.
+- Alertas novos do Indeed em 10/12 18:22–18:23 (Auxiliar de Embalagem Caderno Nacional, id 1a261d69dc0e61da; match soldador industrial Grupo Multidiesel, id 1a261d674a9683aa), posteriores à checagem das 14:32 — serão processados na checagem das 20:32; não pontuados nesta consolidação.
+
+Tempos desde a criação da automação (2026-12-04):
+- SILIMED: enviada em 05/12 09:05–09:37 (Sólides 962940); sem resposta do recrutador até 10/12 20h04 — pendente.
+- AGR RH: enviada em 08/12 14:36–16:34 (confirmação Indeed 08/12 16:34:50); 1ª mensagem do recrutador em 09/12 15:03:55 (~22h29 após a confirmação); 2ª mensagem em 10/12 09:01:11.
+
+Resíduos documentais (item 8 da consolidação):
+- (a) Template de `scripts/gerar_dashboard.py` (AUTOMACAO_001): célula "Vagas únicas" do Snapshot corrigida para "5 linhas sem jk no texto do ledger; 2 recuperadas em 07/12 — efetivo pontuado sem jk = 3; 1 duplicata contada 2 vezes"; DASHBOARD.md regenerado com o script (nunca à mão), em cópia local de trabalho. ESPERADO e contagens do baseline NÃO alterados (congelados até a revisão de 12/12/2026).
+- (b) Nota de correção datada preparada para a linha 27 do CHANGELOG (o comentário desatualizado do workflow não segue mais no arquivo — workflow atual ampliado no commit b7b00fd, verificado por leitura do arquivo nesta execução), preservando o histórico.
+- Sync ao GitHub SEGURADO: `pontuacao.py --check` diverge do ESPERADO congelado (obtido 152 nas checagens vs esperado 122; 70-79: 12 vs 9; descartadas: 138 vs 111; menções "Respostas de recrutadores: nenhuma" = 23 para 25 checagens) — divergência esperada pelo congelamento do baseline, sem forçar a passagem, conforme o item 8. As duas correções de texto ficam prontas localmente para subir após a revisão de 12/12/2026, quando o ESPERADO for atualizado. Nenhuma outra edição no repositório nesta rodada.
+
+## Checagem 2026-12-10 20:32 (agendamento indeed-vagas-triagem-6h)
+
+Alertas lidos no Gmail (desde a checagem das 14:32): 2 alertas novos do Indeed, ambos de 10/12 18:22–18:23, lidos na íntegra:
+- 18:23:04 — "Auxiliar de Embalagem - Sem experiência em Caderno Nacional" (id 1a261d69dc0e61da): anúncio exato lido no Indeed (jk 08c95da339983fd6) e pontuado abaixo (nota 68).
+- 18:22:52 — match "soldador industrial na empresa Grupo Multidiesel" (id 1a261d674a9683aa): dedup — jk f34c2dceac0ce88e, já pontuado com nota 63 em 05/12 14:32; não repontuado.
+Busca SILIMED/Sólides/AGR RH/entrevista/candidatura desde 10/12 retornou só a mensagem AGR RH de 09:01 já registrada (id 1a25fd43002f7f36). Infojobs ignorado (fonte: só Indeed).
+
+Respostas de recrutadores: nenhuma nova desde 14:32. SILIMED segue em andamento, Etapa 1/3, sem resposta do recrutador. AGR RH: mensagens de 09/12 15:03:55 e 10/12 09:01:11 (só notificação por e-mail, conteúdo só na conta Indeed; entrevista de 10/12 09:00 informada por Gabriel ao agente principal, sem convite verificado no Gmail); etapa formal segue "mensagem recebida, conteúdo só na conta Indeed".
+
+Coleta no Indeed: navegador (browser-task:7ad4abcb, 20:33–20:38 -03) nos 13 termos (Rio de Janeiro, RJ, últimas 24h pela interface, ordenado por data, primeira página). Sem captcha, sem login, nenhuma candidatura clicada; jk confirmado na URL do anúncio aberto. Contagem cabeçalho × cartões principais: mecânico de manutenção (sem número)×15, eletromecânico 16×15, soldador 1×1, caldeireiro 1×1, técnico em química 10×10, desenhista industrial 1×1, AutoCAD 6×6, auxiliar de manutenção (sem número)×15, auxiliar mecânico 19×15, ajudante de soldador 2×2, trainee manutenção 23×15, jovem aprendiz técnico (sem número)×15, auxiliar de produção industrial (sem número)×15. 12 vagas novas em escopo pontuadas com leitura completa (dedup por jk contra o ledger integral); nenhuma 70+.
+
+Critérios: função 0-30, experiência 0-20, local 0-15, salário 0-15, formação 0-10, risco negativo 0-10. Piso R$ 1.621,00. Região até o Centro do Rio.
+
+| jk | Vaga | Empresa | Local | Salário | Nota (F/E/L/S/Fo/R) | Classificação / motivo | CV | Candidatura |
+|----|------|---------|-------|---------|---------------------|------------------------|----|-------------|
+| 245ac34ce3898909 | AUXILIAR DE MANUTENÇÃO (Abler) | Jobbol (Abler) | Rio de Janeiro, RJ (sem bairro) | não informado (faixa na entrevista) | 54 (20/10/6/5/7/6) | Descartada — manutenção preventiva/corretiva em máquinas/equipamentos/instalações elétricas, mas exige experiência/atuação anterior na função, salário só na entrevista e local sem bairro | B | Não candidatada |
+| 1aefb46643540f0e | MECÂNICO DIESEL | MULTT-RIO AUTOS | Vigário Geral, Rio de Janeiro, RJ | R$ 1.877,16–3.000,00 | 58 (18/8/10/11/6/5) | Descartada — mecânica diesel automotiva pesada fora do foco de manutenção industrial; pede experiência em mecânica diesel, sem formação detalhada | B | Não candidatada |
+| 6e73253e4c65d902 | Meio Oficial de Bombeiro Hidráulico | CETEST RIO LTDA | Zona Norte do Rio de Janeiro, RJ (sem bairro) | R$ 2.018,14 | 57 (16/7/12/11/5/6) | Descartada — reparos/montagem hidráulica predial; exige experiência como Bombeiro Hidráulico, fora do foco industrial | — | Não candidatada |
+| eadb495f8ddab7cd | Oficial de Manutenção | CETEST RIO LTDA | Rio de Janeiro, RJ (sem bairro) | R$ 2.556,40 | 57 (18/9/6/12/6/6) | Descartada — manutenção predial/oficial genérica, pede experiência na função e local sem bairro | B | Não candidatada |
+| b654315ddea67946 | Auxiliar de Manutenção | Fundação Bradesco | Rio de Janeiro, RJ (sem bairro) | não informado | 52 (18/10/6/5/7/6) | Descartada — manutenção predial (elétrica/hidráulica/civil), pede vivência em manutenção predial, salário não informado e local sem bairro | B | Não candidatada |
+| de2cadac34cc93a8 | Técnico de Manutenção Pleno | ELEVADORES VILLARTA | Rio de Janeiro, RJ (sem bairro) | não informado | 42 (16/5/6/5/6/4) | Descartada — manutenção de elevadores em nível pleno, pede técnico/experiência em elevadores e salário não informado | — | Não candidatada |
+| 3006e1d66a1f3a30 | ANALISTA DE LABORATÓRIO | Unimed Ferj | Rio de Janeiro, RJ (sem bairro) | não informado | 40 (20/3/6/5/2/4) | Descartada — laboratório clínico; exige graduação em Farmácia/Biomedicina/Biologia, 2 a 3 anos de experiência em laboratório e registro no conselho | A | Não candidatada |
+| 5eff2a6950dd17c1 | Consultor Técnico Júnior | Selbetti | Rio de Janeiro, RJ (sem bairro) | não informado | 45 (14/8/6/5/7/5) | Descartada — manutenção de equipamentos de TI em campo, pede experiência técnica em TI e CNH B; fora do foco industrial | — | Não candidatada |
+| 0ff121ad4e2404e7 | Menor Aprendiz | Banco Bradesco | Rio de Janeiro, RJ (sem bairro) | não informado | 49 (12/16/6/5/5/5) | Descartada — aprendizagem administrativa/bancária para 16 a 17 anos; Gabriel tem 20 anos, além de função sem vínculo com a formação técnica | — | Não candidatada |
+| 3e40a3de5cb63d78 | Auxiliar Técnico Segurança do Trabalho | Concrejato | Rio de Janeiro, RJ (sem bairro) | não informado | 45 (16/10/6/5/3/5) | Descartada — apoio técnico em segurança do trabalho, área de SST sem vínculo com a formação de Gabriel e salário não informado | — | Não candidatada |
+| 08c95da339983fd6 | Auxiliar de Embalagem - Sem experiência | Caderno Nacional | Rio de Janeiro, RJ (residir em Sepetiba ou região próxima) | a combinar (não informado) | 68 (18/17/15/5/6/7) | Descartada — embalagem/produção genérica sem vínculo com a formação técnica, descrição mínima e salário não informado, apesar de aceitar sem experiência e residir em Sepetiba; a 2 pontos do corte de 70 | — | Não candidatada |
+| 363f8a36f7ec4c71 | Arquiteto | PVAX | Rio de Janeiro, RJ (sem bairro) | não informado | 35 (14/4/6/5/2/4) | Descartada — projetos de arquitetura; exige superior em Arquitetura com CAU ativo e experiência comprovada em projetos | — | Não candidatada |
+
+Detalhe das leituras completas (Indeed, 20:33–20:38, sem login, sem candidatura):
+- Abler/Jobbol: manutenção preventiva/corretiva em máquinas, equipamentos e instalações elétricas; EM completo; "necessário experiência" e atuação anterior como Técnico/Mecânico/Eletricista/Auxiliar de Manutenção; salário só na entrevista; candidatura no site da empresa.
+- MULTT-RIO: mecânica diesel/veículos pesados em Vigário Geral; experiência em mecânica diesel pedida, sem anos nem formação detalhada.
+- CETEST (ambas): Meio Oficial de Bombeiro Hidráulico — reparos/montagem hidráulica predial, EF completo, experiência como bombeiro hidráulico obrigatória; Oficial de Manutenção — manutenção predial, experiência na função pedida.
+- Fundação Bradesco: manutenção predial elétrica/hidráulica/civil; EM completo, vivência em manutenção predial, desejável cursos técnicos e NR-10/NR-35.
+- Villarta: manutenção de elevadores, nível pleno, técnico/experiência em elevadores.
+- Unimed Ferj: laboratório clínico/qualidade; graduação em Farmácia/Biomedicina/Biologia, 2–3 anos em laboratório, registro ativo no conselho, BPL/controle de qualidade.
+- Selbetti: manutenção de equipamentos de TI em campo; EM completo ou cursando técnico, experiência técnica em TI, CNH B ativa.
+- Bradesco Menor Aprendiz: aprendizagem administrativa/bancária, 16–17 anos, EM completo ou em andamento, jornada 4h/dia; candidatura no site da empresa.
+- Concrejato: apoio técnico em SST e obrigações acessórias; salário não informado.
+- Caderno Nacional Embalagem: texto integral curto — "Auxiliar de Embalagem - Atividades pertinentes ao cargo. Escala 5x2. Aceita candidatos com ou sem experiência. Residir em Sepetiba ou em região próxima. Tipo de contrato CLT. Salário a combinar."; candidatura no site da empresa.
+- PVAX: projetos de arquitetura; superior em Arquitetura com CAU ativo, experiência comprovada em projetos, domínio de AutoCAD.
+
+Abaixo do piso (não pontuadas, jk novo nesta checagem): Jovem Aprendiz — Conac, Rio de Janeiro, R$ 1.142,33 (jk cfb793ce552b0993); auxiliar de serviços gerais limpeza — Grupo Rocie, a partir de R$ 1.500 (jk de501b53e86320bb, também fora dos termos). Reaparecimentos já registrados abaixo do piso: Estágio Engenharia Mecânica Niterói R$ 1.100 (5225fa1232cafc13), Gaia Estagiário Arquitetura R$ 1.100–1.200 (44d350b236d12fc5), CERCRED R$ 761,55 (558e48dbe0823856), CSN R$ 761,55 (19dad67f670ea6c9), Grupo Seven R$ 761,55 (3fa5e73eaac96c9e), A.BRASCHER São Conrado R$ 590–730 (06bdac595a8b21e5), Padaria Santa Marta Ipanema R$ 1.142 (477522301b3971e7).
+
+Vagas fora da região (não pontuadas, jk novo nesta checagem): MECÂNICO DE MÁQUINAS DE LINHA PET e MECÂNICO DE INJEÇÃO PLÁSTICA — Vibrapack/Jobbol, Duque de Caxias (jks 40061ca5bd261cbd, c7ff3a13dd37d373); MECÂNICO A DIESEL e ELETRICISTA AUTOMOTIVO — Turismo Três Amigos, São João de Meriti (jks 05bb98a22bd10357, 6dab1ec327cd1011); Instrumentista I/l — Manserv, Duque de Caxias (jk b46058ae82031f9c); ELETRICISTA — Jobbol/Abler, Duque de Caxias, R$ 2.916 (jk 45a7049235d99c37); Eletricista de Manutenção — Manserv, Duque de Caxias (jk 5e1930f38c18adba); Engenheiro Eletricista — Seriella, Vargem Grande (jk 1ab12daa66bea4e8); Jovem Aprendiz - Niteroi — Baker Hughes (jk d5887a744df37ace). Pendente de leitura completa: TÉCNICO DE MANUTENÇÃO INDUSTRIAL — Oriente Serviços/Jobbol, Ilha do Governador, R$ 3.286,20 (jk 405018b61f2cc063) — não aberto nesta checagem (critério de abertura do navegador excluiu Ilha do Governador explícito no título); sem descrição, não pontuado — verificar na próxima checagem se reaparecer. Reaparecimentos fora da região já registrados: AUXILIAR DE MANUTENÇÃO Parque Araruama/São João de Meriti (b048c19ffb8ad528), MOTORISTA Ello Duque de Caxias (cc2c9e8afef1246d), Stone Niterói (6c86330357d652de), Aprendiz BRF Duque de Caxias (1e275c47f08d5759), Vibrapack Operador/Líder/Cozinheiro Duque de Caxias (e5b815859ba179f9, e165fa0bae097baf, 18f012fcd7a61423), Casas Pedro/RS3/VF Duque de Caxias (78504e7310f7b435, 54b5b319178251af, c63aa083d686b698).
+
+Vagas fora dos termos (não pontuadas, jk novo nesta checagem): Administrador — ACCERTH, R$ 7.559,69 (jk 2d3f4b4ffdf9bc9a); Profissional de Engenharia e Regulação — Radix (jk 1cc0d99aa9a386e8); PROFISSIONAL VENDEDOR TÉCNICO — METTA, R$ 8.000 (jk 46fb4b007aaaa3e8 — já registrado como fora dos termos em checagem anterior); AUXILIAR DE MANIPULAÇÃO DE ALIMENTOS - Galeão — Jobbol, R$ 1.802 (jk c7ce2efa975d086e); ASSISTENTE DE FATURAMENTO — Jobbol/Abler, R$ 2.675 (jk 648662a1225008b9); AUXILIAR DE SERVIÇOS GERAIS - Vargem Pequena — Jobbol (jk 8dd821a3b6bc3a5d); auxiliar de serviço gerais — SantCosta, Centro (jk db24de5f85f002fe); Estoquista/Subgerente Barra Shopping — BULLGUER (jks ec42f092881108f3, 547abb5334cc6044); Agilista PL — Wilson Sons (jk fd92de8174ac3fa1); ASSISTENTE ADMINISTRATIVO FACILITIES — Leve Saúde (jk c237996d01e42b80); Auxiliar Administrativo Jovem Aprendiz — Colégio Notre Dame Ilha (jk c3ef18687dd5b084); Auxiliar de Logística — JAE, Bonsucesso (jk 833e157f543ef3dc); Auxiliares de Cozinha — LLINEA Tijuca/Itanhangá (jks 3507126f28b7ce13, f8c661daf240e5ff, 9ee803d00ec0f166); AUXILIAR DE MANIPULAÇÃO DE ALIMENTOS - Ilha do Governador (jk 7d94937fea379ac6); AUXILIAR DE CONFEITARIA - Icaraí — Boa Mão, Niterói (jk f208b3c626af854e).
+
+Reaparecimentos já avaliados (não repontuados): Real Expresso ea0baa5beedd9714 (48); DK Bicicletas 2749f17f2019488a (56); Rede D'Or Rios D'Or II 0965c2d49a8469e6 (45); MotoChefe/GOMES 6642ea9aecca88d1 (58), 7095eba353ca7324 (58), 3eb6d31a53bd328a (54), 74d5fafe6e6e215f (54); Eletricistas Motoristas 15d532281a1a264c (61) e 4cfd5fe033d929a6 (56); Refritecom 47e0ea1e9d32916d (55); AGR RH Soldador Temporário 7a03964d0d0281f9 (73); Pharmes 03898b11aad2e1c7 (72); AMEP Manipulador 37e2356592207096 (71); SENAI CETIQT c96f88b8e3806ace e 7fa5fa730f476dc1 (fora da região — Barra da Tijuca no corpo); ICONIC f55b918a3b37ef4a (34); Worley 41f489400e2d30e2 (41); JOG 75ab335d3a3fee10 (47); JESBAN Técnico de Edificações cc25e4562fe68324 (51); RIALE 50026919923e7e95 (38); bfc diesel f2c29185db8d719c (51); Grupo Multidiesel soldador f34c2dceac0ce88e (63, dedup do alerta 18:22); AGR RH Ajudante de Pintura b4306721112af1af e Zelador Cara de Tigre 832467a3b0770a1a (fora dos termos, já registrados); KPMG Jovem Aprendiz Adm 14100982910faf46 (já registrado como fora dos termos/reaparecimento).
+
+Pendências mantidas: Aprendiz (Técnico em Mecânica) — Jobbol e Assistente de Manutenção — JESBAN (R$ 1.760) não reapareceram como cartão principal nas 24h (busca exata direcionada retornou 0 vagas para ambas); sem jk recuperável, não pontuadas — verificar na próxima checagem se reaparecerem. Nova pendência: TÉCNICO DE MANUTENÇÃO INDUSTRIAL — Oriente Serviços/Jobbol, Ilha do Governador (jk 405018b61f2cc063), não lido integralmente nesta checagem.
+
+Limitação de cobertura (registrada): cabeçalhos maiores que os cartões principais em eletromecânico (16×15), auxiliar mecânico (19×15) e trainee manutenção (23×15); mecânico de manutenção, auxiliar de manutenção, jovem aprendiz técnico e auxiliar de produção industrial sem número visível no título, coletada só a primeira página; contagem apenas de cartões principais antes de "Semelhantes", ignorando patrocinados — mesmo critério das checagens anteriores.
+
+Registros desta checagem:
+- Planilha Muse_Registro_Operacional (id 1iqhklGXUkbtbw9GmOoDSRKzFn6bvLxPifXrax8X7mF8): aba VAGAS linhas 158–169 com as 12 vagas (verificado por leitura de volta); aba EXECUÇÕES linha A01-20261210-2032 (linha 33, verificado por leitura de volta).
+- Notion: nenhuma tarefa nova criada (nenhuma vaga 80+, nenhuma mudança de etapa, nenhuma decisão ou incidente novo). SILIMED segue "Em andamento", Etapa 1/3; AGR RH segue com mensagens de 09/12 e 10/12 09:01 (conteúdo só na conta Indeed).
+- Telegram: nenhum aviso do item 7/8 nesta execução — sem vaga 80+ com candidatura, sem mudança de etapa/aprovação/entrevista verificável no e-mail — nada espelhado, conforme a regra de só espelhar esses eventos.
+
+Candidaturas feitas em 2026-12-10: 0 (nesta checagem; total 2 — SILIMED em 05/12 + AGR RH em 08/12).
+Total avaliadas: 167 pontuadas (155 até 14:32 + 12 novas) + 1 registro manual Infojobs (Pro Master, 08:40 de 06/12) = 168 linhas no ledger.
+Pendente: aguardar retorno SILIMED (Etapa 1/3) e resultado da entrevista AGR RH de hoje 09:00 + conteúdo das mensagens de 09/12 e 10/12 (verificar etapa na conta Indeed); verificar Aprendiz Técnico em Mecânica Jobbol, Assistente de Manutenção JESBAN e Técnico de Manutenção Industrial Oriente Serviços (Ilha do Governador) se reaparecerem.
+
+## Checagem 2026-12-11 02:32 (agendamento indeed-vagas-triagem-6h)
+
+Alertas lidos no Gmail (desde a checagem das 20:32 de 10/12): nenhum alerta novo do Indeed — busca `from:indeed.com after:2026/12/10` retornou só os 3 já registrados (2 alertas de 10/12 18:22–18:23 e a mensagem AGR RH de 10/12 09:01). Busca por SILIMED/Sólides/AGR RH/entrevista/candidatura desde 10/12 retornou só a mensagem AGR RH de 09:01 já registrada (id 1a25fd43002f7f36). Infojobs ignorado (fonte: só Indeed).
+
+Respostas de recrutadores: nenhuma nova desde 20:32 de 10/12. SILIMED segue em andamento, Etapa 1/3, sem resposta do recrutador. AGR RH: mensagens de 09/12 15:03:55 e 10/12 09:01:11 (só notificação por e-mail, conteúdo só na conta Indeed; entrevista de 10/12 09:00 informada por Gabriel ao agente principal, sem convite verificado no Gmail); etapa formal segue "mensagem recebida, conteúdo só na conta Indeed".
+
+Coleta no Indeed: navegador (browser-task:76c3887e-ac3d-5dba-a65b-fb5b4986ea27, 02:33–02:40 -03) nos 13 termos (Rio de Janeiro, RJ, últimas 24h pela interface, ordenado por data, primeira página). Sem captcha, sem login, nenhuma candidatura clicada; jk confirmado na URL do anúncio aberto. Contagem cabeçalho × cartões principais: cabeçalho sem número visível em todos os termos (exibia "Vagas: <termo> - Rio de Janeiro, RJ"); números só nos títulos de aba de 8 termos (eletromecânico 23, soldador 1, caldeireiro 1, técnico em química 13, desenhista industrial 1, AutoCAD 6, auxiliar mecânico 22, ajudante de soldador 2) × cartões: mecânico de manutenção 15, eletromecânico 15, soldador 1, caldeireiro 1, técnico em química 12, desenhista industrial 1, AutoCAD 6, auxiliar de manutenção 15, auxiliar mecânico 15, ajudante de soldador 2, trainee manutenção 15, jovem aprendiz técnico 15, auxiliar de produção industrial 15 — 128 cartões com repetições. 15 leituras completas (Oriente, Eletromecânico Manserv, Soldador AGR RH, Projetista Worley + 10 novas); 10 vagas novas em escopo pontuadas (dedup por jk contra o ledger integral); 1 nota 70-79, nenhuma 80+.
+
+Critérios: função 0-30, experiência 0-20, local 0-15, salário 0-15, formação 0-10, risco negativo 0-10. Piso R$ 1.621,00. Região até o Centro do Rio.
+
+| jk | Vaga | Empresa | Local | Salário | Nota (F/E/L/S/Fo/R) | Classificação / motivo | CV | Candidatura |
+|----|------|---------|-------|---------|---------------------|------------------------|----|-------------|
+| 405018b61f2cc063 | TÉCNICO DE MANUTENÇÃO INDUSTRIAL | Oriente Serviços e Gestão Empresarial (Jobbol) | Ilha do Governador, Rio de Janeiro, RJ | R$ 3.286,20 | 70 (25/8/11/13/7/6) | 70-79 — só registrar — manutenção mecânica, caldeiraria e pintura industrial em tanques, vasos de pressão, dutos, válvulas, bombas e compressores, com manutenção preditiva; exige experiência e técnico completo, a 10 pontos do corte de 80 | B | Não candidatada |
+| 15d1588fa6e1cbec | Mecânico Diesel | FADEL TRANSPORTES E LOGISTICA | Rio de Janeiro, RJ (sem bairro) | R$ 3.000,00 | 55 (18/8/6/12/6/5) | Descartada — manutenção preventiva/corretiva de veículos de distribuição urbana (mecânica diesel automotiva), fora do foco industrial; local sem bairro | B | Não candidatada |
+| a0af31c615a0b7a3 | TÉCNICO DE PLANEJAMENTO PL | EQS ENGENHARIA | Rio de Janeiro, RJ (CENPES/CIPD – Petrobras) | R$ 3.762,90 | 53 (18/5/8/13/5/4) | Descartada — PCM pleno de refrigeração/climatização/ventilação industrial; exige experiência comprovada em PCM, SAP PM e MS Project/Primavera | — | Não candidatada |
+| 2879807bb3f3a5f7 | Coordenador de Operações e Infraestrutura | Onbus Digital | Rio de Janeiro, RJ (sem bairro) | não informado | 34 (12/4/6/5/3/4) | Descartada — coordenação de operações de mídia OOH e infraestrutura; exige experiência em coordenação e gestão de equipes, superior desejável, salário não informado | — | Não candidatada |
+| d8eeeb80a2c4afbc | Técnico de Infraestrutura, Elétrica e Automação | Autopark | Rio de Janeiro, RJ (sem bairro) | R$ 5.000,00–6.000,00 | 51 (16/6/6/14/4/5) | Descartada — manutenção predial elétrica e automação; exige formação técnica em Elétrica/Automação, experiência predial e NR10/NR35 | — | Não candidatada |
+| 8b14db20b646606b | Técnico de Operações — Mídia e Infraestrutura | Onbus Digital | Rio de Janeiro, RJ (sem bairro) | não informado | 47 (16/9/6/5/6/5) | Descartada — instalação e manutenção de painéis de LED e infraestrutura de mídia OOH; exige experiência técnica de campo, salário não informado | B | Não candidatada |
+| 1fd3d99afb29a2b0 | Técnico em Eletrônica – Monitoramento, Diagnóstico e LED | Onbus Digital | Rio de Janeiro, RJ (sem bairro) | não informado | 36 (13/5/6/5/3/4) | Descartada — monitoramento e manutenção eletrônica de painéis de LED; exige formação técnica em Eletrônica/Telecom e experiência em manutenção eletrônica | — | Não candidatada |
+| 5fed969115dc0518 | Técnico Especializado em Inspeção de Telecomunicações EX Offshore | Infotec Brasil | Offshore (embarcado) | não informado | 30 (12/3/4/5/3/3) | Descartada — inspeção/manutenção EX offshore em telecomunicações; exige experiência comprovada EX offshore, normas IEC 60079 e certificações CBSP/HUET | — | Não candidatada |
+| b5c698550f8ee9d5 | DUTEIRO PL | EQS ENGENHARIA | Rio de Janeiro, RJ (CENPES/CIPD – Petrobras) | R$ 3.109,67 | 64 (24/7/8/12/8/5) | Descartada — fabricação, montagem e manutenção de dutos de climatização/ventilação; exige experiência comprovada como duteiro, caldeireiro ou mecânico de dutos | D | Não candidatada |
+| 31e528d74476e6f3 | Operador de Produção I | LEADERH | Rio de Janeiro, RJ (sem bairro) | R$ 2.433,33 | 63 (18/15/6/11/7/6) | Descartada — operação de etapas do processo produtivo e monitoramento de equipamentos; descrição mínima, sem setor/empresa-cliente e local sem bairro | — | Não candidatada |
+
+Detalhe das leituras completas (Indeed, 02:33–02:40, sem login, sem candidatura):
+- Oriente (405018b61f2cc063): pintura industrial em tanques, fiscalização de manutenção mecânica, caldeiraria e pintura em vasos de pressão, tanques, permutadores de calor, dutos, válvulas, bombas, compressores e embarcações; planejar/programar/executar manutenção em pintura, lubrificação, elétrica, mecânica, automação, instrumentação e civil; relatórios de manutenção preditiva; integridade de dutos e passagem de PIGs instrumentados; técnico completo; "Necessário experiência"; R$ 3.286,20 + adicional de periculosidade, plano de saúde/odontológico, VA/VT; efetivo presencial, escala 5x2; Ilha do Governador.
+- Manserv Eletromecânico (c6f10b5ea34e7d5e): manutenção preventiva/corretiva em equipamentos eletromecânicos industriais, diagnóstico de falhas, soldagem e usinagem básica, interpretação de desenhos; EM completo + curso técnico em Eletromecânica/Mecânica/Elétrica + NR10; Duque de Caxias — fora da região, não pontuado.
+- Verzani Planejador (8278f06392d7c30e): elaborar/acompanhar planos de manutenção preventiva e corretiva, programar serviços, controlar OS e indicadores; EM completo + vivência em planejamento e controle de manutenção; R$ 2.900,00 + VA R$ 27/dia; Barra da Tijuca — fora da região conforme precedente do ledger, não pontuado.
+- FADEL Mecânico Diesel: manutenção preventiva/corretiva de veículos de distribuição urbana, socorro a veículos, serviços mecânicos e elétricos; EM completo; R$ 3.000,00; CLT.
+- EQS Técnico de Planejamento PL: PCM de refrigeração, climatização e ventilação industrial do CENPES/CIPD – Petrobras; OS, backlog, MTBF/MTTR, relatórios gerenciais; formação técnica completa em Mecânica/Elétrica/Refrigeração/Climatização/Eletromecânica + experiência comprovada em PCM + SAP PM desejável + MS Project/Primavera desejável; R$ 3.762,90 + assistência médica/odontológica, VT, VR/VA.
+- Onbus Coordenador: coordenar operação de mídia OOH (LED, energia, conectividade, campo), cronogramas, equipes, SLA, fornecedores; experiência em coordenação de operações/infraestrutura/facilities e gestão de equipes; superior desejável; salário não informado.
+- Autopark: manutenção preventiva/corretiva em sistemas elétricos prediais, automação e infraestrutura, quadros elétricos, disjuntores, automação predial; formação técnica em Elétrica/Eletrotécnica/Automação/Mecatrônica + experiência predial + NR10/NR35; R$ 5.000–6.000 + VT/VR, assistência médica/odontológica; segunda a sexta 8h–18h com plantões.
+- Onbus Técnico de Operações: instalação/retirada/manutenção de painéis de LED e infraestrutura de energia/conectividade, testes e diagnóstico de falhas, trabalho em campo e em altura; experiência técnica de campo; CNH B desejável; salário não informado.
+- Onbus Técnico em Eletrônica: monitoramento, diagnóstico e manutenção de painéis de LED, placas, fontes e controladoras; formação técnica em Eletrônica/Eletrotécnica/Telecom + experiência em manutenção eletrônica; salário não informado.
+- Infotec EX Offshore: inspeção, manutenção e testes em telecomunicações EX em plataformas/FPSOs, normas IEC 60079, NR-37; formação técnica em Telecom/Eletrônica + experiência comprovada EX offshore + CBSP/HUET; embarque imediato, regime offshore; salário não informado.
+- EQS Duteiro PL: fabricação, montagem, instalação e manutenção de dutos de chapa galvanizada, alumínio e aço carbono para climatização/ventilação do CENPES/CIPD; corte, dobra, isométricos, guilhotina/viradeira; EF completo + desejável curso profissionalizante em mecânica/caldeiraria/climatização + experiência comprovada como duteiro, caldeireiro ou mecânico de dutos; R$ 3.109,67 + assistência médica/odontológica, VT, VR/VA.
+- LEADERH Operador de Produção I: interfaces de turnos, programar atividades de produção, monitorar equipamentos, controlar parâmetros do processo; EM; R$ 2.433,33 + refeição no local, VT, plano de saúde; descrição mínima.
+
+Abaixo do piso (não pontuadas, jk novo nesta checagem): Jovem Aprendiz - Benefícios — ASSIST, Rio de Janeiro, R$ 1.142,33 (jk d1d273dab07bce9d). Reaparecimentos já registrados abaixo do piso: Estágio em Mecânica/Elétrica Niterói R$ 1.100 (5225fa1232cafc13), Jovem Aprendiz Conac R$ 1.142,33 (cfb793ce552b0993), Jovem Aprendiz Padaria R$ 1.142 (477522301b3971e7), Jovem Aprendiz CSN R$ 761,55 (19dad67f670ea6c9), Jovem Aprendiz Brascher R$ 590–730 (06bdac595a8b21e5), Jovem Aprendiz Seven R$ 761,55 (3fa5e73eaac96c9e), Caderno Orientador Jovem Aprendiz R$ 761,55 (d53152d9b7a4623a), Jovem Aprendiz Dress Multicenter (57a91f16da62fac8), Jovem Aprendiz Cumim R$ 1.000+ (a104f51b02c01b16), Jovem Aprendiz Protege (17b521b74b6cd367).
+
+Vagas fora da região (não pontuadas, jk novo nesta checagem): Eletromecânico de Manutenção — Manserv, Duque de Caxias (jk c6f10b5ea34e7d5e, descrição lida integralmente); Planejador de Manutenção — VERZANI & SANDRINI, Barra da Tijuca, R$ 2.900 (jk 8278f06392d7c30e, descrição lida integralmente; Barra da Tijuca classificada fora da região conforme precedente do ledger). Reaparecimentos fora da região já registrados: MECÂNICO DE MÁQUINAS DE LINHA PET e MECÂNICO DE INJEÇÃO PLÁSTICA — Vibrapack, Duque de Caxias (40061ca5bd261cbd, c7ff3a13dd37d373); MECÂNICO A DIESEL e ELETRICISTA AUTOMOTIVO — Turismo Três Amigos, São João de Meriti (05bb98a22bd10357, 6dab1ec327cd1011); Instrumentista I — Manserv, Duque de Caxias (b46058ae82031f9c); ELETRICISTA — Jobbol/Abler, Duque de Caxias, R$ 2.916 (45a7049235d99c37); Eletricista de Manutenção — Manserv, Duque de Caxias (5e1930f38c18adba); AUX MANUT — Jobbol, São João de Meriti (b048c19ffb8ad528); Estágio em Mecânica/Elétrica — Niterói, R$ 1.100 (5225fa1232cafc13, também abaixo do piso); Jovem Aprendiz - Niteroi — Baker Hughes (d5887a744df37ace); Consultor Técnico – ensaios físicos e Analista de Processos – ensaios químicos — SENAI CETIQT, Barra da Tijuca no corpo (c96f88b8e3806ace, 7fa5fa730f476dc1); Engenheiro Eletricista — Seriella, Vargem Grande (1ab12daa66bea4e8); ENFERMEIRO — Leve Saúde (6508808601c6e6b4); OPERADOR DE PRODUÇÃO, LÍDER DE PRODUÇÃO e COZINHEIRO — Vibrapack, Duque de Caxias (e5b815859ba179f9, e165fa0bae097baf, 18f012fcd7a61423); Auxiliar de Produção — Casas Pedro e RS3, Duque de Caxias (78504e7310f7b435, 54b5b319178251af).
+
+Vagas fora dos termos (não pontuadas, jk novo nesta checagem): Consultor de Vulnerabilidades (jk 00ba2c9a33599fa5); CSIRT Analyst (jk 3f36d1580bd8f873); Auxiliar de Serviços Gerais — Velocity Maverick (jk 9bf34f387c8d5f06); Auxiliar de Jardinagem — EQS ENGENHARIA, R$ 1.855,50 (jk 556b7c1cd71a9478); Auxiliar de Gente e Gestão — Seven (jk eb3d8534f553e22f); AUX POS VENDAS — Grupo Itavema – Toyota Botafogo (jk cf5262d25af7984a); Jovem Aprendiz Administrativo — Amazon (jk 647b32c5f027e5b2); Auxiliar Administrativo — Grupo AB (jk 6f3030b0ac93023e); Analista de Produção Júnior – Museu Jardim Botânico — IDG (jk fab1631b69ce57eb, produção cultural, não industrial). Reaparecimentos já registrados como fora dos termos: Administrador (2d3f4b4ffdf9bc9a); Profissional de Engenharia e Regulação — Radix (1cc0d99aa9a386e8); VENDEDOR — METTA (46fb4b007aaaa3e8); AUX MANIPULAÇÃO ALIMENTOS — Jobbol (c7ce2efa975d086e); ASSISTENTE DE FATURAMENTO — Jobbol/Abler (648662a1225008b9); AUX SERVIÇOS GERAIS Vargem Pequena — Jobbol (8dd821a3b6bc3a5d); auxiliar de serviços gerais limpeza — Grupo Rocie, a partir de R$ 1.500 (de501b53e86320bb, também abaixo do piso); auxiliar de serviço gerais — SantCosta, Centro (db24de5f85f002fe); Estoquista e Subgerente — BULLGUER (ec42f092881108f3, 547abb5334cc6044); AUX ADMIN PEÇAS — Grupo Itavema – Fiat (f41a7bd9f7bfa1db); Auxiliar de Jovem Aprendiz — Colégio Notre Dame Ilha (c3ef18687dd5b084); Auxiliares de Cozinha — LLINEA Tijuca/Itanhangá (3507126f28b7ce13, f8c661daf240e5ff, 9ee803d00ec0f166); Auxiliar de Manipulação Alimentos (Temporário) — AGR RH, Ilha (7d94937fea379ac6).
+
+Reaparecimentos já avaliados (não repontuados): AUXILIAR DE MANUTENÇÃO (Abler) 245ac34ce3898909 (54); MECÂNICO DIESEL MULTT-RIO 1aefb46643540f0e (58); Meio Oficial de Bombeiro Hidráulico 6e73253e4c65d902 (57); Oficial de Manutenção CETEST eadb495f8ddab7cd (57); Técnico de Manutenção de Bicicletas DK 2749f17f2019488a (56); Técnico de Manutenção Rios D'Or II 0965c2d49a8469e6 (45); Auxiliar de Mecânica GOMES 7095eba353ca7324 (58); Soldador (Temporário) AGR RH 7a03964d0d0281f9 (73); ANALISTA DE LABORATÓRIO Unimed 3006e1d66a1f3a30 (40); Coordenador de Segurança ICONIC f55b918a3b37ef4a (34); Auxiliar de Laboratório Pharmes 03898b11aad2e1c7 (72); Manipulador de Laboratório AMEP 37e2356592207096 (71); Projetista Sênior ATO Worley 41f489400e2d30e2 (41); Arquiteto PVAX 363f8a36f7ec4c71 (35); Auxiliar Comercial JOG 75ab335d3a3fee10 (47); Técnico de Edificações JESBAN cc25e4562fe68324 (51); Consultor Técnico Júnior Selbetti 5eff2a6950dd17c1 (45); Auxiliar de Manutenção Fundação Bradesco b654315ddea67946 (52); Técnico de Manutenção Pleno Villarta de2cadac34cc93a8 (42); Menor Aprendiz Bradesco 0ff121ad4e2404e7 (49); Mecânico AUTOMOBILISTICO GOMES 3eb6d31a53bd328a (54); MEC DIESEL Real Expresso ea0baa5beedd9714 (48); Ajudante de Pintura AGR RH b4306721112af1af (69).
+
+Pendências mantidas: Aprendiz (Técnico em Mecânica) — Jobbol e Assistente de Manutenção — JESBAN (R$ 1.760) não reapareceram nas buscas direcionadas desta checagem (14 cartões principais e 6 cartões principais, respectivamente); sem jk recuperável, não pontuados — verificar na próxima checagem se reaparecerem. Pendência resolvida nesta checagem: TÉCNICO DE MANUTENÇÃO INDUSTRIAL — Oriente Serviços/Jobbol, Ilha do Governador (jk 405018b61f2cc063) — anúncio lido integralmente e pontuado com nota 70 (70-79, só registrar).
+
+Limitação de cobertura (registrada): cabeçalho sem número visível em todos os 13 termos (exibia "Vagas: <termo> - Rio de Janeiro, RJ"); números só nos títulos de aba de 8 termos; coletada só a primeira página; contagem apenas de cartões principais antes de "Semelhantes", ignorando patrocinados — mesmo critério das checagens anteriores. Ajudante de soldador variou entre sondagem (3) e extração (2) — rotatividade do Indeed.
+
+Registros desta checagem:
+- Planilha Muse_Registro_Operacional (id 1iqhklGXUkbtbw9GmOoDSRKzFn6bvLxPifXrax8X7mF8): aba VAGAS linhas 170–179 com as 10 vagas (verificado por leitura de volta); aba EXECUÇÕES linha A01-20261211-0232 (linha 34, verificado por leitura de volta).
+- Notion: nenhuma tarefa nova criada (nenhuma vaga 80+, nenhuma mudança de etapa, nenhuma decisão ou incidente novo). SILIMED segue "Em andamento", Etapa 1/3; AGR RH segue com mensagens de 09/12 e 10/12 09:01 (conteúdo só na conta Indeed).
+- Telegram: nenhum aviso do item 7/8 nesta execução — sem vaga 80+ com candidatura, sem mudança de etapa/aprovação/entrevista verificável no e-mail — nada espelhado, conforme a regra de só espelhar esses eventos.
+
+Candidaturas feitas em 2026-12-11: 0 (nesta checagem; total 2 — SILIMED em 05/12 + AGR RH em 08/12).
+Total avaliadas: 177 pontuadas (167 até 20:32 de 10/12 + 10 novas) + 1 registro manual Infojobs (Pro Master, 08:40 de 06/12) = 178 linhas no ledger.
+Pendente: aguardar retorno SILIMED (Etapa 1/3) e resultado da entrevista AGR RH de 10/12 09:00 + conteúdo das mensagens de 09/12 e 10/12 (verificar etapa na conta Indeed); verificar Aprendiz Técnico em Mecânica Jobbol e Assistente de Manutenção JESBAN se reaparecerem.
+
+## Checagem 2026-12-11 08:32 (agendamento indeed-vagas-triagem-6h)
+
+Alertas lidos no Gmail (desde a checagem das 02:32): nenhum alerta novo do
+Indeed — busca `from:indeed.com after:2026/12/11` sem resultados. Busca por
+SILIMED/Sólides/AGR RH/entrevista/candidatura desde 10/12 retornou só a
+mensagem AGR RH de 10/12 09:01 já registrada (id 1a25fd43002f7f36) e uma
+newsletter sem relação. Infojobs ignorado (fonte: só Indeed).
+
+Respostas de recrutadores: nenhuma nova desde 02:32. SILIMED segue em
+andamento, Etapa 1/3, sem resposta do recrutador. AGR RH: mensagens de
+09/12 15:03:55 e 10/12 09:01:11 (só notificação por e-mail, conteúdo só na
+conta Indeed; entrevista de 10/12 09:00 informada por Gabriel, sem convite
+verificado no Gmail); etapa formal segue "mensagem recebida, conteúdo só na
+conta Indeed".
+
+Coleta no Indeed: navegador (browser-task:fc07b497-f89d-5585-a43f-82bac6d87742,
+08:35–08:41 -03) nos 13 termos (Rio de Janeiro, RJ, últimas 24h, ordenado
+por data, primeira página). Sem captcha, sem login, nenhuma candidatura
+clicada; nenhum cartão principal patrocinado. Contagem cabeçalho × cartões
+principais: mecânico de manutenção 22×15, eletromecânico 13×13, soldador
+0×0, caldeireiro 1×1, técnico em química 8×7, desenhista industrial 0×0,
+AutoCAD 2×2, auxiliar de manutenção (número não visível, paginação até a
+pág. 3)×15, auxiliar mecânico 12×12, ajudante de soldador 1×1, trainee
+manutenção 19×15, jovem aprendiz técnico 13×12, auxiliar de produção
+industrial 22×15 — 108 cartões com repetições. Nenhuma vaga nova em escopo;
+0 pontuadas nesta checagem; nenhuma descrição completa aberta (os únicos
+3 jk novos são fora dos termos, dados só do cartão).
+
+Vagas fora dos termos (não pontuadas, jk novo nesta checagem):
+Consultor(a) Gestão de Vulnerabilidades — Deloitte, Rio de Janeiro, RJ,
+salário não informado (jk 39ac15eb34a3d5e0, TI/segurança); Auxiliar de
+serviços gerais — Restaurante oki oka, Rio de Janeiro, RJ, a partir de
+R$ 1.658 (jk b771544b558698e4); PCD – Auxiliar de Limpeza — AGR RH,
+Bonsucesso, RJ, R$ 1.621 (jk d1134bb7bb2be695).
+
+Reaparecimentos já avaliados/registrados (não repontuados, descrições não
+relidas): todos os demais 105 cartões principais, incluindo Técnico de
+Manutenção Industrial Oriente (405018b61f2cc063, nota 70), Auxiliar de
+Laboratório Pharmes (03898b11aad2e1c7, nota 72), Operador de Produção I
+LEADERH (31e528d74476e6f3, nota 63) e Duteiro PL EQS (b5c698550f8ee9d5,
+nota 64).
+
+Pendências mantidas: Aprendiz (Técnico em Mecânica) — Jobbol e Assistente
+de Manutenção — JESBAN (R$ 1.760) não apareceram como cartão principal em
+nenhum dos 13 termos; sem jk recuperável, não pontuados — verificar na
+próxima checagem se reaparecerem.
+
+Limitação de cobertura (registrada): cabeçalhos maiores que os cartões
+principais da primeira página em vários termos (22×15, 19×15, 8×7, 13×12);
+coletada só a primeira página; contagem apenas de cartões principais antes
+de "Semelhantes", ignorando patrocinados — mesmo critério das checagens
+anteriores. Filtro de distância padrão do Indeed ativo junto ao de data;
+resultados podem rotacionar entre buscas.
+
+Registros desta checagem:
+- Planilha Muse_Registro_Operacional (id 1iqhklGXUkbtbw9GmOoDSRKzFn6bvLxPifXrax8X7mF8):
+  aba EXECUÇÕES linha A01-20261211-0832 (linha 35, verificado por leitura
+  de volta); aba VAGAS sem linhas novas (nenhuma vaga pontuada).
+- Notion: nenhuma tarefa nova criada (nenhuma vaga 80+, nenhuma mudança de
+  etapa, nenhuma decisão ou incidente novo). SILIMED segue "Em andamento",
+  Etapa 1/3; AGR RH segue com mensagens de 09/12 e 10/12 09:01 (conteúdo
+  só na conta Indeed).
+- Telegram: nenhum aviso do item 7/8 nesta execução — sem vaga 80+ com
+  candidatura, sem mudança de etapa/aprovação/entrevista verificável no
+  e-mail — nada espelhado, conforme a regra de só espelhar esses eventos.
+
+Candidaturas feitas em 2026-12-11: 0 (nesta checagem; total 2 — SILIMED em
+05/12 + AGR RH em 08/12).
+Total avaliadas: 177 pontuadas (sem novas nesta checagem) + 1 registro
+manual Infojobs (Pro Master, 08:40 de 06/12) = 178 linhas no ledger.
+Pendente: aguardar retorno SILIMED (Etapa 1/3) e resultado da entrevista
+AGR RH de 10/12 09:00 + conteúdo das mensagens de 09/12 e 10/12 (verificar
+etapa na conta Indeed); verificar Aprendiz Técnico em Mecânica Jobbol e
+Assistente de Manutenção JESBAN se reaparecerem.
+
+## Checagem 2026-12-11 14:32 (agendamento indeed-vagas-triagem-6h)
+
+Alertas lidos no Gmail (desde a checagem das 08:32): nenhum alerta novo do
+Indeed — último em 10/12 18:23. E-mails Adecco/Renner de 11:56 e 11:59
+(Assistente de Loja) fora da fonte/termos, não são resposta a candidatura.
+Infojobs ignorado (fonte: só Indeed).
+
+Respostas de recrutadores: nenhuma nova desde 08:32. SILIMED segue em
+andamento, Etapa 1/3, sem resposta. AGR RH: mensagens de 09/12 e 10/12
+09:01 (conteúdo só na conta Indeed; entrevista de 10/12 09:00 informada
+por Gabriel, sem verificação no Gmail).
+
+Coleta no Indeed: navegador (browser-task:1e8324e9, 14:34–14:41 -03) nos
+13 termos (Rio de Janeiro, RJ, últimas 24h, ordenado por data, primeira
+página). Sem captcha, sem login, nenhuma candidatura clicada. Contagem
+título × cartões principais: mecânico de manutenção sem número×15,
+eletromecânico 13×13, soldador 1×1, caldeireiro 2×2, técnico em química
+9×8, desenhista industrial 0×0, AutoCAD 3×3, auxiliar de manutenção sem
+número×15, auxiliar mecânico 18×15, ajudante de soldador 2×2, trainee
+manutenção 22×15, jovem aprendiz técnico 15–16×14–15, auxiliar de
+produção industrial sem número×15. 5 vagas novas em escopo lidas na
+íntegra e pontuadas.
+
+Critérios: função 0-30, experiência 0-20, local 0-15, salário 0-15,
+formação 0-10, risco negativo 0-10. Piso R$ 1.621,00. Região até o Centro do Rio.
+
+| jk | Vaga | Empresa | Local | Salário | Nota (F/E/L/S/Fo/R) | Classificação / motivo | CV | Candidatura |
+|----|------|---------|-------|---------|---------------------|------------------------|----|-------------|
+| 402da51951bbc5ab | Profissional de manutenção | SKILLFORCE | Zona Norte, Rio de Janeiro, RJ | R$ 3.000 | 74 (27/8/11/13/8/7) | 70-79 — só registrar; manutenção industrial alinhada, mas exige experiência comprovada em mecânica, elétrica e pneumática | B | Não candidatada |
+| 4bba2c34467e1c3a | Auxiliar de Manutenção - Sem experiência | Caderno Nacional | Rio de Janeiro, RJ (sem bairro) | R$ 1.851,90 | 74 (25/18/6/10/8/7) | 70-79 — só registrar; sem experiência exigida, apoio a manutenção de máquinas, mas local sem bairro e empregador não nomeado. Atualização 11/12/2026: Gabriel decidiu aceitar vaga sem bairro quando o local é só "Rio de Janeiro" (decide depois se vai); candidatura enviada em 11/12/2026 às 15:19 via Caderno Nacional (vaga 87277317), confirmação "Candidatura efetuada com sucesso!", currículo simplificado no sistema com conteúdo do CV B. Divergência: no site da empresa, salário "A Combinar" e jornada seg–sex comercial, contra R$ 1.851,90 e 6x1 no Indeed | B | Candidatada em 11/12/2026 15:19 |
+| 265348d508070c3a | Ferramenteiro Júnior | NOVAXIS MACHINING | Penha, Rio de Janeiro, RJ | R$ 1.350/semana | 73 (24/9/11/15/8/6) | 70-79 — só registrar; usinagem/metrologia alinhadas, mas exige experiência como ferramenteiro ou em usinagem | B | Não candidatada |
+| 38a9d73220168c6f | Auxiliar de Produção | MEGALABS FARMACEUTICA S.A. | Turiaçu, Rio de Janeiro, RJ | não informado | 66 (20/15/11/5/8/7) | Descartada — produção farmacêutica genérica, salário não informado, experiência industrial desejável; candidatura no site da empresa | — | Não candidatada |
+| b8e5550d45057122 | Assistente Administrativo Industrial – Compras e PCP | NOVAXIS MACHINING | Penha, Rio de Janeiro, RJ | R$ 2.000–2.500 | 59 (16/9/11/11/6/6) | Descartada — função administrativa de compras/PCP fora do foco operacional, exige experiência administrativa industrial | — | Não candidatada |
+
+Vagas fora de escopo (não pontuadas, jk novo): Mecânico de Ar
+Condicionado Sênior AGR RH Barra (c41369e3419a937c, R$ 3.100);
+Orçamentista Automotivo MULTT (6e26979670dfa83d) e Orçamentista Mecânico
+(91b9b16193ecd3e5, R$ 5.030) — função orçamentista; serviços
+gerais/limpeza ODS (b22bc26372692453), MX Barra (9d915a86ed801e7d),
+Jobbol Barra (27f08ee35d604c82), Carvalho Niterói (c78292bd09b98127),
+IB Refeições Pilares (c38d8a3574465776, a partir de R$ 1.618), Grupo
+Seattle Centro (587410b49918cd5b), Forte Tijuca (4d912951316c9bfa),
+Motocar (4e0efc415d6fe0aa), Yins/Caderno Duque de Caxias
+(c7e575199b286165); Auxiliar Administrativo SKILLFORCE Copacabana
+(e993e9ee703d3901); Repositor Jobbol Jacarepaguá (6ae8c70c6a764392);
+Analista de Projetos Logísticos Morning (c98c99e9c4a11f1d); Ajudante de
+Motorista Caderno Nacional (3a0f7e153e8a74b3); Estagiário Administrativo
+Caderno Nacional R$ 900 (2057e66723f3a37a, abaixo do piso); Jovem
+Aprendiz TEKNO R$ 761 (b7145bf1d8309251, abaixo do piso); Jovem Aprendiz
+Tiffany varejo (313cada117d65af8); Cozinheiro Industrial IB Refeições
+Duque de Caxias (579ee107dfbc24c6); Técnico de manutenção predial Mach
+Engenharia volante/CNH B/viagens (1dc307fea437a82f, descrição lida, sem
+local fixo na região); Técnico de Refrigeração MVM Barra da Tijuca
+(aab12bb1dd79c9a5, descrição lida, fora da região).
+
+Pendências mantidas: Aprendiz (Técnico em Mecânica) — Jobbol e
+Assistente de Manutenção — JESBAN (R$ 1.760) não apareceram como cartão
+principal em nenhum dos 13 termos; sem jk recuperável, não pontuados.
+
+Limitação de cobertura: coletada só a primeira página; contagem apenas
+de cartões principais antes de "Semelhantes"; cabeçalhos maiores que
+cartões em auxiliar mecânico (18×15), trainee manutenção (22×15),
+técnico em química (9×8) e jovem aprendiz técnico (16×15 na
+reconferência). Anomalia: hrefs de 3 cartões do termo trainee
+retornaram jk já conhecidos de outros cartões — tratados como dedup.
+
+Registros desta checagem:
+- Planilha Muse_Registro_Operacional (id 1iqhklGXUkbtbw9GmOoDSRKzFn6bvLxPifXrax8X7mF8):
+  aba VAGAS linhas 180–184 com as 5 vagas (verificado por leitura de
+  volta); aba EXECUÇÕES linha A01-20261211-1432 (linha 36, verificado).
+- Notion: nenhuma tarefa nova criada (nenhuma vaga 80+, nenhuma mudança
+  de etapa, nenhuma decisão ou incidente novo).
+- Telegram: nenhum aviso do item 7/8 nesta execução — sem vaga 80+ com
+  candidatura, sem mudança de etapa/aprovação/entrevista — nada
+  espelhado, conforme a regra.
+
+Candidaturas feitas em 2026-12-11: 0 (nesta checagem; total 2 — SILIMED
+em 05/12 + AGR RH em 08/12).
+Total avaliadas: 182 pontuadas (177 até 08:32 + 5 novas) + 1 registro
+manual Infojobs = 183 linhas no ledger.
+Pendente: aguardar retorno SILIMED (Etapa 1/3) e resultado da entrevista
+AGR RH de 10/12 09:00 + conteúdo das mensagens de 09/12 e 10/12;
+verificar Aprendiz Técnico em Mecânica Jobbol e Assistente de
+Manutenção JESBAN se reaparecerem.
+
+Reavaliação 11/12/2026 (regra nova de local sem bairro, decisão de Gabriel): FLEXPOLI jk d05db28c3ccec3e3 relida, aberta, R$ 2.600 CLT, sem bairro e sem requisitos formais declarados; local 8→11, nota 75→78 (27/14/11/11/8/7), ainda abaixo do corte 80. 3corações jk d65dacd03dc2bedb relida, aberta, estágio 09h–16h seg–sex, bolsa não informada, exige estar cursando técnico em elétrica/eletrotécnica/áreas afins e fácil acesso à Penha; Gabriel já concluiu os cursos, requisito não atendido, não candidatar. Nenhuma outra vaga sem bairro passaria de 80 com a regra nova (demais ≤65).
+Atualização 11/12/2026 15:26: Gabriel autorizou candidatar na FLEXPOLI mesmo com nota 78. Candidatura enviada pelo Indeed com CV B, confirmação "Sua inscrição foi enviada", sem protocolo, sem perguntas do empregador.
+
+## Checagem 2026-12-11 20:32 (agendamento indeed-vagas-triagem-6h)
+
+Alertas Gmail desde 14:32: alerta 16:08 auxiliar de produção (MEGALABS, já avaliada nota 66; também LEADERH e Caderno Nacional já conhecidos); match 18:20 Auxiliar de Mecânico FLEXPOLI R$ 1.790 (vaga distinta da candidatada); confirmação inscrição FLEXPOLI 15:26. Respostas de recrutadores: nenhuma nova. SILIMED Etapa 1/3 sem resposta; AGR RH mensagens 09/12 15:03 e 10/12 09:01 (conteúdo só na conta Indeed, entrevista 10/12 informada por Gabriel); Caderno Nacional (11/12 15:19) e FLEXPOLI Mecânico (11/12 15:26) aguardando retorno.
+
+Coleta Indeed: navegador 20:33–20:43 -03, 13 termos, Rio de Janeiro RJ, últimas 24h, ordenado por data, 1ª página, cartões principais antes de "Semelhantes", sem captcha/login/candidatura. Totais título×cartões: mecânico de manutenção sem número×14 (+1 patrocinado BJ Gestão Duque de Caxias 164be04ed94b83c6 excluído), eletromecânico 10×10, soldador 3×3, caldeireiro 3×3, técnico em química 13×10, desenhista industrial 0×0, AutoCAD 1×1, auxiliar de manutenção sem número×14 (+patrocinado), auxiliar mecânico 19×14 (+patrocinado), ajudante de soldador 3×3 (reverificação 2), trainee manutenção 24×14 (+patrocinado), jovem aprendiz técnico 14×13, auxiliar de produção industrial 23×15. 7 leituras completas (6 jk + FLEXPOLI localizada); 5 novas pontuadas.
+
+| jk | Vaga | Empresa | Local | Salário | Nota (F/E/L/S/Fo/R) | Classificação / motivo | CV | Candidatura |
+|----|------|---------|-------|---------|---------------------|------------------------|----|-------------|
+| bec1161fa87566d2 | Auxiliar de Mecânico | FLEXPOLI | Rio de Janeiro, RJ (sem bairro; bairro a confirmar) | R$ 1.790 | 78 (26/17/11/9/8/7) | 70-79 — só registrar; manutenção de máquinas sem requisitos formais, salário baixo, só VT, descrição genérica | B | Não candidatada |
+| 825fe3659a394489 | montador industrial | Armco Staco | Honório Gurgel | R$ 2.000–2.580,60 | 73 (25/10/12/11/8/7) | 70-79 — só registrar; montagem metálica/desenho, exige experiência anterior | D | Não candidatada |
+| 50fef3b76fe01103 | AJUDANTE DE MECÂNICO DE REFRIGERAÇÃO | JG VIEIRA | Rio de Janeiro, RJ (sem bairro; clientes na região metropolitana) | R$ 1.650–1.950 | 70 (22/14/11/9/8/6) | 70-79 — só registrar; refrigeração adjacente, experiência desejável | B | Não candidatada |
+| 6efa0b3d8cf77167 | Técnico de Planejamento e Produção | Capco | Rio de Janeiro, RJ (híbrido, sem bairro) | não informado | 52 (16/8/11/5/7/5) | Descartada — PCP/SAP/Excel avançado, fora do foco | — | Não candidatada |
+| fa26656b0c31726a | PESQUISADOR(A) QMS II Química Computacional | Firjan | Parque Tecnológico/Cidade Universitária | não informado | 33 (10/3/8/5/3/4) | Descartada — exige mestrado/doutorado; cartão dizia Analista de Laboratório Químico Jr (divergência) | — | Não candidatada |
+
+Fora da região/fora dos termos (não pontuadas, jk novo): Firjan instrutor Eletricidade Industrial Região dos Lagos f55a6a3a902fbae6 (cartão dizia Analista Metrologia Jr); CALDEIREIRO Xerém 8000b935f490ed33 e SOLDADOR Xerém 56517407de1fbb96 Duque de Caxias; Mecânico Automotivo 81eb2d66d68e0b4d Duque de Caxias; TST Applus+ Niterói e166020939c9cb93 e Centro 5b7b34ce66400ee9 (fora dos termos); suporte laboratório Gávea 26bc4f887a7e7276; motorista caminhão a2b0f74c4b5a197f; serviços gerais f8dcdbd62f1a892d/1825faa6ddc38a32/25567b32e264e40d; Capco consultor cb718b7fd23124e9; financeiro 42c809303c28c7be; vendas AVIATOR 4c0ba7601e043ee5/06a663a781025e55/b9c8ee615eeba90b/2e03052c007e8be0; operador de carga MODEC 2163c2db36cc3915; gerente Cielo Niterói eeaf3f8f18ab3653; estagiário TI Nexans 3ec829de441f17dc; estágio produção gráfica 09a69d52a17c0448; assistente gerente Belford Roxo e9c63f5edcfd5712; ajudante cozinha c4ed01d5693b69d5; auxiliar operacional depósito Taquara 4dbab67fcfbfef6e (descrição lida, fora dos termos); auxiliar cantina e20dbd46f3d43fa3; patrocinado BJ Gestão Duque de Caxias 164be04ed94b83c6.
+
+Pendências mantidas: Aprendiz (Técnico em Mecânica) Jobbol e Assistente de Manutenção JESBAN não reapareceram. Limitação: 1ª página, cartões principais, cabeçalhos maiores em vários termos.
+
+Registros: Planilha VAGAS linhas 185–189 e EXECUÇÕES linha 38 (A01-20261211-2032), verificados por leitura de volta. Notion: nenhuma tarefa nova (sem 80+/mudança de etapa/decisão/incidente). Telegram: nada espelhado (sem evento do item 8).
+Candidaturas nesta checagem: 0 (total 4 — SILIMED, AGR RH, Caderno Nacional, FLEXPOLI). Total avaliadas: 187 pontuadas + 1 manual Infojobs = 188 linhas.
+
+## Checagem 2026-12-12 02:32 (agendamento indeed-vagas-triagem-6h)
+
+Gmail desde 11/12 20:32: nenhum alerta novo do Indeed e nenhuma resposta
+de recrutador (último e-mail pertinente 11/12 18:20, match FLEXPOLI já
+avaliado). SILIMED Etapa 1/3 sem resposta; AGR RH aguardando resposta
+pós-entrevista de 10/12; Caderno Nacional (11/12 15:19) e FLEXPOLI
+Mecânico (11/12 15:26) aguardando retorno.
+
+Coleta Indeed: navegador 02:34–02:38 -03, 13 termos, Rio de Janeiro RJ,
+últimas 24h, ordenado por data, 1ª página, cartões principais, sem
+captcha/login/candidatura. Totais título×cartões: mecânico de manutenção
+sem número×15, eletromecânico 10×10, soldador 3×3, caldeireiro 4×4,
+técnico em química 14×11, desenhista industrial 1×1, AutoCAD 1×1,
+auxiliar de manutenção sem número×15, auxiliar mecânico 19×15, ajudante
+de soldador 4×4, trainee manutenção 24×15, jovem aprendiz técnico 15×14,
+auxiliar de produção industrial sem número×15. 2 vagas novas em escopo
+lidas na íntegra e pontuadas; 10 fora de escopo com jk novo + 1
+patrocinado sem jk exposto.
+
+| jk | Vaga | Empresa | Local | Salário | Nota (F/E/L/S/Fo/R) | Classificação / motivo | CV | Candidatura |
+|----|------|---------|-------|---------|---------------------|------------------------|----|-------------|
+| 90f14793639e3a81 | ASSISTENTE DE PROJETOS DE AUTOMAÇÃO | Jobbol (Multiplás Embalagem) | Rio de Janeiro, RJ (sem bairro; bairro a confirmar) | R$ 3.000 | 58 (14/12/11/13/3/5) | Descartada — automação digital/IA (Python, SQL, APIs), exige superior cursando/concluído | — | Não candidatada |
+| f1476814143e50ce | Supervisor de Produção - Madureira | M. Dias Branco | Madureira, Rio de Janeiro, RJ | não informado | 45 (18/4/12/5/2/4) | Descartada — exige superior completo e experiência comprovada em gestão de produção de alimentos | — | Não candidatada |
+
+Fora de escopo (não pontuadas, jk novo): OFICIAL DE MANUTENÇÃO I SODEXO
+Belford Roxo 7e09904812c9d7e7; Balconista Toyota Itavema Duque de Caxias
+c3f5fc5b7a118567; Técnico de Calderaria New Wave Duque de Caxias
+37549d28c3a938c0; TST Manserv Duque de Caxias 5d004d9ec58e1ee6; DESIGNER
+DE INTERIORES Jobbol 7f55d86742e0bf98; ASSISTENTE DE SERVIÇOS GERAIS
+Jobbol Recreio 3e4f7b0e9b7be5c4; ARTIFICE SODEXO Belford Roxo
+325ff6098ab721b7; Analista de Logística Senior Shopee Jacarepaguá
+3fd02751e9f2016e; Auxiliar de Enfermagem Hitss c64d9a83e9fabe1b;
+patrocinado Borracheiro de Caminhões BJ Pneus Duque de Caxias R$ 2.654,32
+sem jk exposto.
+
+Pendências mantidas: Aprendiz (Técnico em Mecânica) Jobbol e Assistente
+de Manutenção JESBAN não reapareceram. Limitação: 1ª página, cartões
+principais, cabeçalhos maiores em técnico em química, auxiliar mecânico,
+trainee manutenção e jovem aprendiz técnico.
+
+Registros: Planilha VAGAS linhas 190–191 e EXECUÇÕES linha 39
+(A01-20261212-0232), verificados por leitura de volta. Notion: nenhuma
+tarefa nova (sem 80+/mudança de etapa/decisão/incidente). Telegram: nada
+espelhado (sem evento do item 8).
+Candidaturas nesta checagem: 0 (total 4 — SILIMED, AGR RH, Caderno
+Nacional, FLEXPOLI). Total avaliadas: 189 pontuadas + 1 manual Infojobs
+= 190 linhas.
+
+## Checagem 2026-12-12 08:32 (agendamento indeed-vagas-triagem-6h)
+
+Gmail desde 12/12 02:32: nenhum alerta novo do Indeed e nenhuma resposta
+de recrutador (último e-mail pertinente 11/12 18:20, match FLEXPOLI já
+avaliado). SILIMED Etapa 1/3 sem resposta; AGR RH aguardando resposta
+pós-entrevista de 10/12; Caderno Nacional (11/12 15:19) e FLEXPOLI
+Mecânico (11/12 15:26) aguardando retorno.
+
+Coleta Indeed: navegador 08:33–08:39 -03, 13 termos, Rio de Janeiro RJ,
+últimas 24h, ordenado por data, 1ª página, cartões principais, sem
+captcha/login/candidatura. Totais título×cartões: mecânico de manutenção
+13×12, eletromecânico 2×2, soldador 3×3, caldeireiro 3×3, técnico em
+química 8×6, desenhista industrial 1×1, AutoCAD 1×1, auxiliar de
+manutenção sem número×15, auxiliar mecânico 8×7, ajudante de soldador
+3×3, trainee manutenção 6×5, jovem aprendiz técnico 7×7, auxiliar de
+produção industrial 14×14. 55 cartões únicos (54 com jk + 1 patrocinado
+Borracheiro BJ Gestão, Duque de Caxias, sem jk exposto); 52 jk já
+conhecidos no ledger, 2 jk novos. 1 vaga nova em escopo lida na íntegra
+e pontuada.
+
+| jk | Vaga | Empresa | Local | Salário | Nota (F/E/L/S/Fo/R) | Classificação / motivo | CV | Candidatura |
+|----|------|---------|-------|---------|---------------------|------------------------|----|-------------|
+| 46aab61ac0298781 | ANALISTA DE CONTROLE DE QUALIDADE JÚNIOR - Jacarepaguá (Mane do Brasil) | Jobbol (Mane do Brasil) | Jacarepaguá, Rio de Janeiro, RJ | não informado (faixa na entrevista) | 55 (24/8/11/5/2/5) | Descartada — controle de qualidade em indústria de aromas alinhado à Química, mas exige ensino superior completo e experiência, salário só na entrevista e contrato temporário; candidatura no site da empresa | — | Não candidatada |
+
+Fora de escopo (não pontuada, jk novo): Jovem Aprendiz de Loja — Grupo S2
+(f88d9076705b9c11, Rio de Janeiro, RJ, R$ 766 — fora dos termos e abaixo
+do piso de R$ 1.621).
+
+Limitação: 1ª página, cartões principais; títulos maiores que cartões em
+mecânico de manutenção, técnico em química, auxiliar mecânico e trainee
+manutenção; raio padrão de 25 km do Indeed.
+
+Registros: Planilha VAGAS linha 192 e EXECUÇÕES linha 40
+(A01-20261212-0832), verificados por leitura de volta. Notion conectado;
+nenhuma tarefa nova (sem 80+/mudança de etapa/decisão/incidente).
+Telegram: nada espelhado (sem evento do item 8).
+Candidaturas nesta checagem: 0 (total 4 — SILIMED, AGR RH, Caderno
+Nacional, FLEXPOLI). Total avaliadas: 190 pontuadas + 1 manual Infojobs
+= 191 linhas.
