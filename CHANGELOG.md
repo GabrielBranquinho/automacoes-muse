@@ -25,6 +25,7 @@ A versão 0.4.0 está registrada nos documentos desde 2026-12-05, mas **não foi
 
 - O registro de 0.3.0 abaixo descreve o workflow como "versão simplificada, sem a etapa de verificação de existência dos arquivos obrigatórios". Correção: o arquivo `.github/workflows/validate.yml` presente no repositório **tem** essa etapa (verificação dos arquivos obrigatórios da 001); o `ÍNDICE.md` foi corrigido no mesmo sentido em 10/12/2026.
 - O comentário de cabeçalho do workflow cita números antigos do ledger ("44 avaliadas em 5 checagens"). A correção foi preparada em 10/12/2026 (não fixar contagens que envelhecem; os valores vigentes são os de `ESPERADO` em `pontuacao.py`), mas não pôde ser aplicada pelo erro 403 descrito acima — o comentário desatualizado segue no arquivo.
+- Correção de 11/12/2026 (consolidação diária 20h04) sobre o item acima: o comentário desatualizado do cabeçalho do workflow **não segue mais no arquivo** — a ampliação foi aplicada em 10/12/2026 (commit `b7b00fd`, workflow atual cobrindo 001+002) e o cabeçalho vigente não cita mais os números antigos do ledger. O registro original acima é mantido como histórico.
 
 ## [0.4.0] — 2026-12-05
 

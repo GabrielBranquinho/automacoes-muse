@@ -827,7 +827,7 @@ Limitação de cobertura (registrada): cabeçalhos maiores que os cartões princ
 Registros desta checagem:
 - Planilha Muse_Registro_Operacional (id 1iqhklGXUkbtbw9GmOoDSRKzFn6bvLxPifXrax8X7mF8): aba VAGAS linha 85 com a vaga (verificado por leitura de volta); aba EXECUÇÕES linha A01-20261208-1432 (linha 20, verificado por leitura de volta).
 - Notion: tarefa criada em Tarefas — "Candidatar AGR RH — Ajudante de Soldador (nota 81) — enviada, aguardando retorno", Status "Em andamento". Tarefa SILIMED segue "Em andamento", Etapa 1/3.
-- Telegram: aviso de vaga 80+ com candidatura espelhado via Zapier (Telegram Send Message, bot @Zapiertelegrambot) — confirmado pelo Zapier (chat privado do Gabriel, 2026-12-08T19:35:56Z).
+- Telegram: aviso de vaga 80+ com candidatura espelhado via Zapier (Telegram Send Message, bot @Zapiertelegrambot) — confirmado pelo Zapier (message_id 5, chat privado do Gabriel, 2026-12-08T19:35:56Z).
 
 Candidaturas feitas em 2026-12-08: 1 (AGR RH Ajudante de Soldador, nota 81, CV C; total 2 — SILIMED em 05/12 + AGR RH).
 Total avaliadas: 83 pontuadas (82 até 08:32 + 1 nova) + 1 registro manual Infojobs (Pro Master, 08:40 de 06/12) = 84 linhas no ledger.
@@ -1646,3 +1646,73 @@ Telegram: nada espelhado (sem evento do item 8).
 Candidaturas nesta checagem: 0 (total 4 — SILIMED, AGR RH, Caderno
 Nacional, FLEXPOLI). Total avaliadas: 190 pontuadas + 1 manual Infojobs
 = 191 linhas.
+
+## Decisões da revisão de 1 semana — aprovadas por Gabriel em 12/12/2026 09:10
+Corte de auto-candidatura mantido em 80 (não baixar para 70); exceções abaixo do corte só caso a caso por ordem expressa. Regra de local sem bairro vigente. LinkedIn aprovado como 2º portal em validação (aguardando login; agendamento ainda não alterado). n8n em modo sombra só mecânico aprovado (desenho e critério prontos). Superplano sem virada agora. Sync do ledger e correção do template D3 liberados e executados (commits a3869839, fc180405, 6a3ae385, verificados independentemente). Publicação do repositório NÃO executada: CI verde no HEAD 6a3ae385 não verificável pelo conector (sem acesso a Actions) e sem e-mail de sucesso; condição (c) sem dado bloqueado novo cumprida.
+Publicação do repositório em 12/12/2026: workflow "Validar Automações 001 e 002" run #31 do HEAD 6a3ae385 com success às 09:20 (https://github.com/GabrielBranquinho/automacoes-muse/actions/runs/48973485292); GabrielBranquinho/automacoes-muse tornado público em seguida, selo "Public" verificado, nenhuma outra configuração alterada. Gabriel havia aprovado publicar se CI verde.
+
+## Checagem 2026-12-12 14:32 (agendamento indeed-vagas-triagem-6h) — primeira com Indeed + LinkedIn
+
+Gmail desde 12/12 08:32: nenhum alerta novo do Indeed e nenhuma resposta
+de recrutador (só e-mails de segurança do LinkedIn da recuperação de
+senha de 09:47–09:50 e alertas fora da fonte). SILIMED Etapa 1/3 sem
+resposta; AGR RH aguardando resposta pós-entrevista de 10/12; Caderno
+Nacional (11/12 15:19) e FLEXPOLI Mecânico (11/12 15:26) aguardando retorno.
+
+Coleta: navegador 14:33–14:48 -03, 13 termos nos dois portais, Rio de
+Janeiro, últimas 24h, 1ª página. Indeed sem login/captcha; LinkedIn já
+logado, sem captcha, perfil não editado, nenhuma mensagem/conexão.
+Indeed: nenhuma vaga nova em escopo pontuável (jk novos só fora de
+escopo/região: 6efa74d68e84d0c3 Capco, 6ae651efd4c65644 TST São João de
+Meriti, dcd65de5f27b092a serviços gerais Niterói, 4e99e1f6a74b6592
+ajudante de caminhão Duque de Caxias, dca0a2c5f5e3b1d8 estagiário de TI).
+Divergência: jk bc0b68e350b4e653, 8c458afc95eb9e19 e 237b73f56b2c60ca dos
+cartões não abriram os anúncios dos cartões (rotação do Indeed) — os
+anúncios foram lidos no LinkedIn, sem inventar correspondência.
+LinkedIn: 7 vagas novas em escopo lidas na íntegra e pontuadas;
+Auxiliar de Produção Megalabs (jobId 4501563664, Turiaçu) é dedup da já
+avaliada no Indeed (jk 38a9d73220168c6f, nota 66) — conta uma vez só.
+Nenhuma das 7 é candidatura simplificada; todas são site da empresa/externo.
+
+Critérios: função 0-30, experiência 0-20, local 0-15, salário 0-15,
+formação 0-10, risco negativo 0-10. Piso R$ 1.621,00. Região até o Centro do Rio.
+
+| Fonte/ID | Vaga | Empresa | Local | Salário | Nota (F/E/L/S/Fo/R) | Classificação / motivo | CV | Candidatura |
+|----|------|---------|-------|---------|---------------------|------------------------|----|-------------|
+| LinkedIn 4501575304 | Mecânico Industrial | Megalabs Brasil | Turiaçu, Rio de Janeiro, RJ | não informado (VA R$ 580) | 71 (28/12/11/5/8/7) | 70-79 — só registrar; manutenção mecânica industrial alinhada (desenho técnico, medição, pneumática/hidráulica), experiência só desejável, mas pede técnico em Mecânica e salário não informado | B | Não candidatada |
+| LinkedIn 4501564582 | Operador de Manipulação - Fabricação | Megalabs Brasil | Turiaçu, Rio de Janeiro, RJ | não informado | 71 (25/14/11/5/9/7) | 70-79 — só registrar; manipulação/fabricação com técnico em Química desejável, experiência só desejável, salário não informado | A | Não candidatada |
+| LinkedIn 4498593408 | Estágio em Manutenção de Elevadores | TK Elevator | Rio de Janeiro, RJ (sem bairro; bairro a confirmar) | não informado (bolsa) | 66 (24/16/11/5/4/6) | Descartada — exige estar cursando técnico/superior em Mecânica/Elétrica/Eletromecânica; Gabriel já concluiu os cursos | — | Não candidatada |
+| LinkedIn 4432269952 | Técnico Projetista Elétrico | SEGULA Technologies | Campo Grande, Rio de Janeiro, RJ | não informado | 59 (22/9/12/5/5/6) | Descartada — exige formação técnica em Eletrotécnica/Elétrica e experiência em projetos elétricos/AutoCAD elétrico | — | Não candidatada |
+| LinkedIn 4499184395 | Oficial de Manutenção | Raiz Educação | Rio de Janeiro, RJ (sem bairro; bairro a confirmar) | não informado | 58 (20/9/11/5/7/6) | Descartada — manutenção predial escolar fora do foco industrial, exige experiência comprovada predial | — | Não candidatada |
+| LinkedIn 4499516220 | Mecânico de Manutenção de Automóveis, Motocicletas | NetCarreiras | Rio de Janeiro, RJ (sem bairro; bairro a confirmar) | não informado | 43 (16/2/11/5/5/4) | Descartada — exige mínimo de 5 anos em mecânica automotiva/motocicletas | — | Não candidatada |
+| LinkedIn 4500537192 | R&D Mechanical Engineer (Wireline & Perforating) | Halliburton | Ilha do Fundão, Rio de Janeiro, RJ | não informado | 39 (18/3/9/5/1/3) | Descartada — exige graduação em Engenharia Mecânica, experiência em P&D óleo e gás e inglês avançado | — | Não candidatada |
+
+Limitação: 1ª página/cartões principais nos dois portais; LinkedIn com
+busca por IA, ordem não estritamente cronológica, separador de
+relacionados e jobId não exposto nos cartões (capturado ao abrir);
+Indeed com cabeçalhos divergentes dos cartões e jk rotacionando entre
+cartões e anúncios abertos.
+
+Registros: Planilha Muse_Registro_Operacional aba VAGAS linhas 193–199 e
+EXECUÇÕES linha 43 (A01-20261212-1432), verificados por leitura de volta.
+Notion: nenhuma tarefa nova (sem 80+/mudança de etapa/decisão/incidente).
+Telegram: nada espelhado (sem evento do item 8).
+Candidaturas nesta checagem: 0 (total 4 — SILIMED, AGR RH, Caderno
+Nacional, FLEXPOLI). Total avaliadas: 197 pontuadas (190 até 08:32 + 7
+LinkedIn) + 1 manual Infojobs = 198 linhas.
+
+## Consolidação diária 2026-12-12 20h04 (agendamento automacao01-consolidacao-diaria)
+
+Reconciliação ledger × planilha Muse_Registro_Operacional (id 1iqhklGXUkbtbw9GmOoDSRKzFn6bvLxPifXrax8X7mF8), verificada nesta execução:
+- Avaliadas: 194 nas checagens (33 checagens, última em 12/12 14h32, primeira com Indeed + LinkedIn) + 3 pré-monitoramento = 197 pontuadas; + 1 registro manual Infojobs (Pro Master, sem nota) = 198 linhas na aba VAGAS (conferido: 198 linhas de dados, última linha a do LinkedIn 4500537192).
+- Notas 80+: 2 (SILIMED 83; AGR RH 81). Notas 70-79: 21 nas checagens (22 com o pré-monitoramento FLEXPOLI 78). Descartadas abaixo de 70: 171 nas checagens (173 com as 2 pré descartadas). Distribuição (checagens): {80-89: 2, 70-79: 21, 60-69: 48, 50-59: 77, 40-49: 31, 30-39: 14, 20-29: 1}.
+- Enviadas: 4 — SILIMED (05/12, Etapa 1/3, sem resposta até 12/12 20h04, pendente, não zero), AGR RH (08/12; mensagens do recrutador em 09/12 15:03:55 e 10/12 09:01:11, conteúdo só na conta Indeed; entrevista de 10/12 09:00 informada por Gabriel, sem convite verificado no Gmail; aguardando resultado), Caderno Nacional (11/12 15:19, aguardando retorno) e FLEXPOLI (11/12 15:26, aguardando retorno). Aprovação, novo convite de entrevista com data e hora e contratação: nenhum até 12/12 20h04 — pendentes, não zero.
+- Gmail desde a checagem das 14h32: nenhum e-mail de recrutador; só alerta do Indeed às 16:05:34 (auxiliar de produção / OPERADOR DE PROCESSOS FABRIS, GHS) e match às 18:22:09 (Oficial de Manutenção, Araujo Abreu Engenharia S/A, R$ 2.583) — serão processados na checagem das 20h32, não pontuados nesta consolidação.
+- jk/IDs: planilha com 189 células de jk/ID preenchidas (187 valores distintos, incluindo o literal "sem jk capturado" em 3 linhas) e 9 células em branco; linhas novas do LinkedIn com jobId capturado (4501575304, 4501564582, 4498593408, 4432269952, 4499184395, 4499516220, 4500537192). Texto do ledger: 5 linhas sem jk, 2 recuperadas em 07/12, efetivo pontuado sem jk = 3 — unicidade NÃO verificável (D3).
+
+Tempos desde a criação da automação (2026-12-04):
+- SILIMED: enviada em 05/12; sem resposta do recrutador até 12/12 20h04 — pendente.
+- AGR RH: confirmação de envio em 08/12 16:34:50; 1ª mensagem do recrutador em 09/12 15:03:55 (~22h29 depois); 2ª em 10/12 09:01:11; resultado pós-entrevista pendente.
+- Caderno Nacional e FLEXPOLI: enviadas em 11/12, sem resposta até 12/12 20h04 — pendentes.
+
+Sync ao GitHub nesta consolidação: ledger até 12/12 14h32 + esta consolidação, ESPERADO de pontuacao.py atualizado para os valores acima (194 nas checagens, por_checagem com 33 itens terminando em 7), template do dashboard atualizado para o corte 12/12 20h04 e DASHBOARD.md e gráficos regenerados pelos scripts (nunca à mão); nota de correção do item 8b no CHANGELOG (preparada em 11/12) incluída; parser de pontuacao.py corrigido para pular o cabeçalho "Fonte/ID" da tabela do LinkedIn (causa raiz do primeiro --check falho desta consolidação), com teste unittest novo. Checks pontuacao.py --check, gerar_dashboard.py --check e gerar_graficos.py --check executados antes do envio, no mesmo commit.

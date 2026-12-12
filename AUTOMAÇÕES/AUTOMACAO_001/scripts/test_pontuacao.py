@@ -156,6 +156,30 @@ Candidaturas nesta checagem: 0 (total 4 — A, B, C, D).
         stats = pontuacao.estatisticas(checagens, pre)
         self.assertEqual(stats["enviadas"], 2)
 
+    def test_cabecalho_fonte_id_linkedin(self):
+        # Tabela do LinkedIn (12/12/2026 14h32): cabeçalho "Fonte/ID"
+        # em vez de "jk"; a linha de cabeçalho não é uma vaga.
+        ledger = """# Ledger sintético
+
+## Checagem 2026-12-12 14:32
+
+Candidaturas nesta checagem: 0 (total 4).
+
+| Fonte/ID | Vaga | Empresa | Local | Salário | Nota (F/E/L/S/Fo/R) | Classificação / motivo | CV | Candidatura |
+|----|------|---------|-------|---------|---------------------|------------------------|----|-------------|
+| LinkedIn 4501575304 | Mecânico Industrial | Megalabs Brasil | Turiaçu, Rio de Janeiro, RJ | não informado | 71 (28/12/11/5/8/7) | 70-79 — só registrar | B | Não candidatada |
+"""
+        with tempfile.NamedTemporaryFile(
+                "w", suffix=".md", encoding="utf-8", delete=False) as f:
+            f.write(ledger)
+            caminho = f.name
+        self.addCleanup(lambda: Path(caminho).unlink(missing_ok=True))
+        checagens, _ = pontuacao.parse_ledger(caminho)
+        self.assertEqual(len(checagens[0]["linhas"]), 1)
+        self.assertEqual(checagens[0]["linhas"][0]["jk"],
+                         "LinkedIn 4501575304")
+        self.assertEqual(checagens[0]["linhas"][0]["nota"], 71)
+
     def test_verificar_dedup_sem_jk(self):
         checagens, _ = self._parse()
         dedup = pontuacao.verificar_dedup(checagens)

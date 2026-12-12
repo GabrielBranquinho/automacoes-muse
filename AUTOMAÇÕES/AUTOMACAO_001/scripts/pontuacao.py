@@ -32,19 +32,12 @@ TETOS = {
 CORTE_CANDIDATURA = 80
 FAIXA_REGISTRAR = 70
 
-# Valores esperados do ledger sincronizado até a checagem de
-# 2026-12-12 08h32 (32 checagens, de 04/12 20h32 a 12/12 08h32;
-# + 3 pré-monitoramento; contagens só das checagens,
-# pré-monitoramento separado em "pre_monitoramento").
-# Histórico: o snapshot anterior era o da consolidação de
-# 2026-12-09 20h04 (21 checagens, 122 nas checagens), congelado
-# durante a validação. A revisão de 12/12/2026 aprovou o fim do
-# baseline congelado e liberou o sync do ledger; este ESPERADO é a
-# consequência desse sync, derivado executando este script sobre o
-# ledger sincronizado e conferido contra os totais registrados no
-# próprio ledger (190 pontuadas = 187 nas checagens + 3 pré;
-# 80+ = 2; 70-79 = 19 nas checagens + 1 pré = 20; descartadas =
-# 166 + 2 pré = 168; candidaturas = 4).
+# Valores esperados do ledger na consolidação de 2026-12-12 20h04
+# (33 checagens, última em 12/12 14h32 — primeira com Indeed +
+# LinkedIn, 7 vagas novas do LinkedIn; 197 pontuadas = 194 nas
+# checagens + 3 pré-monitoramento; 80+ = 2; 70-79 = 21 nas
+# checagens + 1 pré = 22; descartadas = 171 + 2 pré = 173;
+# candidaturas = 4; respostas = 2 mensagens AGR RH).
 # Correção de causa raiz em 2026-12-08: o split de células da tabela
 # passou a respeitar o escape "\|" do markdown (linha Smart Fit,
 # jk aefa091dd6cf1f15, cujo título contém "|"), que antes quebrava
@@ -59,17 +52,17 @@ FAIXA_REGISTRAR = 70
 # (informada por Gabriel, sem convite no Gmail) NÃO são verificáveis
 # pelo script — ver aviso em verificar().
 ESPERADO = {
-    "total_checagens": 187,
+    "total_checagens": 194,
     "por_checagem": [9, 5, 12, 17, 1, 2, 3, 3, 0, 0, 1, 0, 9, 5, 7, 5, 1, 30,
-                     3, 3, 6, 9, 10, 3, 8, 12, 10, 0, 5, 5, 2, 1],
+                     3, 3, 6, 9, 10, 3, 8, 12, 10, 0, 5, 5, 2, 1, 7],
     "notas_80_mais": 2,
-    "notas_70_79": 19,
-    "descartadas": 166,
+    "notas_70_79": 21,
+    "descartadas": 171,
     "enviadas": 4,
     "respostas": 2,
     "pre_monitoramento": 3,
-    "distribuicao": {"80-89": 2, "70-79": 19, "60-69": 47,
-                     "50-59": 75, "40-49": 30, "30-39": 13, "20-29": 1},
+    "distribuicao": {"80-89": 2, "70-79": 21, "60-69": 48,
+                     "50-59": 77, "40-49": 31, "30-39": 14, "20-29": 1},
     "sem_jk_checagem_3": 5,
 }
 
@@ -199,7 +192,9 @@ def parse_ledger(caminho=LEDGER):
                                      linha.strip().strip("|"))]
         if len(celulas) < 7:
             continue
-        if celulas[0].lower() == "jk" or set(celulas[0]) <= {"-", " "}:
+        # Cabeçalho da tabela: "jk" (Indeed) ou "Fonte/ID" (LinkedIn,
+        # desde a checagem conjunta de 12/12/2026 14h32).
+        if celulas[0].lower() in ("jk", "fonte/id") or set(celulas[0]) <= {"-", " "}:
             continue
         jk, vaga, empresa, local, salario = celulas[0:5]
         nota_txt = celulas[5]
