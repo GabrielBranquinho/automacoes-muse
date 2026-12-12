@@ -136,3 +136,25 @@ própria pasta `AUTOMAÇÕES/AUTOMACAO_NNN/ANALISE/`:
 
 Automação 002 criada em 2026-12-05 (monitoramento de imóveis, v0.4.0);
 pasta ANALISE/ da 002 criada em 05/12 (21h01), com os 7 arquivos; re-verificada em 10/12 sem nova coleta (ver RESULTADOS da 002).
+
+## Atualização 2026-12-11, 21h01
+
+- D25 mantido (baixo, por decisão): sync do ledger/dashboard da
+  001 ao GitHub segurado pelo baseline congelado até a revisão de
+  12/12; GitHub segue no corte de 09/12, 20h04 nesses arquivos.
+- D26 mantido (baixo): entrevista AGR RH de 10/12, 09:00 informada
+  pelo responsável, sem convite verificado no Gmail; resultado
+  PENDENTE. Conteúdo das mensagens da AGR RH só na conta Indeed.
+- D27 NOVO (médio, definição de métrica): ver
+  QUALIDADE_DOS_DADOS.md — separar enviadas automáticas 80+ das
+  autorizadas abaixo do corte.
+- Issue #5 parcialmente avançada: o anúncio da FLEXPOLI foi relido
+  integralmente em 11/12 (nota 78) e houve candidatura autorizada;
+  Cladtek segue sem leitura do anúncio exato. Fechamento da #5
+  depende de registro no TESTES.md (D8) e da parte Cladtek —
+  decisão na revisão de 12/12, não nesta análise.
+- Cobertura: checagens de 11/12 só com a 1ª página e cartões
+  principais; cabeçalhos do Indeed maiores que os cartões em
+  vários termos. Percentual de cobertura NÃO VERIFICÁVEL.
+- Preditiva e econômica seguem suspensas: amostra pequena e sem
+  referência manual — não prever, tempo economizado NÃO ESTIMADO.

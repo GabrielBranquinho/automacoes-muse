@@ -221,3 +221,53 @@ consolidação diária.
 - Nenhuma previsão de volume de 80+ ou de resposta (sem série).
 - Nenhuma economia de tempo (sem referência manual).
 - Nenhuma causa para variação de volume entre checagens (sem período de comparação).
+
+## Atualização 2026-12-11, 21h01 (análise contínua; corte local 11/12, 20h32)
+
+Fontes relidas nesta execução: ledger local, planilha
+Muse_Registro_Operacional (VAGAS 188 linhas de dados; EXECUÇÕES 37
+registros, último A01-20261211-2032), Gmail, GitHub (HEAD 7e3312d,
+análise de 10/12; issues abertas #1, #4, #5), Notion e Drive.
+
+- Checagens de 11/12: 02h32 +10 pontuadas; 08h32 +0; 14h32 +5
+  (3 em 70–79, 2 descartadas); 20h32 +5 (3 em 70–79, 2 descartadas).
+  Nenhuma nota 80+ nova. Total: 184 pontuadas em 30 checagens
+  + 3 pré-monitoramento = 187 pontuadas; +1 manual Infojobs sem nota
+  = 188 linhas (VERIFICADO, ledger = planilha).
+- Distribuição das 187 pontuadas: 2 / 20 / 47 / 75 / 29 / 13 / 1
+  (80–89/70–79/60–69/50–59/40–49/30–39/20–29). Salário
+  "não informado" em 86 linhas da planilha (contagem literal).
+- Candidaturas: 4 enviadas. Às 2 automáticas 80+ (SILIMED 83,
+  AGR RH 81) somaram-se 2 autorizadas pelo responsável abaixo do
+  corte em 11/12: Caderno Nacional, Auxiliar de Manutenção sem
+  experiência, nota 74, enviada 15h19 pelo site da empresa
+  (confirmação registrada; divergência de salário/jornada entre
+  Indeed e site registrada no ledger) e FLEXPOLI, Mecânico de
+  Manutenção Industrial, nota 78 após releitura com a regra nova de
+  local sem bairro, enviada ~15h26 pelo Indeed (confirmação no
+  Gmail 15h26:55). Ambas aguardando retorno (PENDENTE, não zero).
+  A regra nova (11/12): vaga com local apenas "Rio de Janeiro", sem
+  bairro, é aceita sem penalizar a nota pela incerteza; o
+  responsável decide depois se vai. Reavaliação registrada: nenhuma
+  outra vaga sem bairro passaria de 80.
+- Respostas de recrutadores: nenhuma nova em 11/12 (Gmail relido).
+  AGR RH segue com as mensagens de 09/12, 15h03:55 e 10/12,
+  09h01:11 (conteúdo só na conta Indeed, NÃO VERIFICÁVEL pelo
+  e-mail); entrevista de 10/12, 09:00 informada pelo responsável,
+  resultado PENDENTE. SILIMED Etapa 1/3 sem resposta: PENDENTE há
+  ≈155h24 desde o envio (05/12, 09h37) até 11/12, 21h01.
+- Tempos de coleta registrados em 11/12: ≈6 min (08h35–08h41),
+  ≈7 min (14h34–14h41), ≈10 min (20h33–20h43). Tempo economizado:
+  NÃO ESTIMADO (sem referência manual comparável).
+- Criação da automação (04/12/2026, sem hora registrada) →
+  primeira resposta: 09/12, 15h03:55 (AGR RH). → entrevista:
+  10/12, 09:00 informada (sem convite verificado no Gmail).
+  → contratação: PENDENTE.
+- Sync ao GitHub segue SEGURADO pelo baseline congelado até a
+  revisão de 12/12 (D25): ledger/dashboard da 001 no GitHub seguem
+  no corte de 09/12, 20h04; esta análise atualiza só ANALISE/ e o
+  dashboard raiz. Sem perda: ledger local, planilha, Notion
+  (atualizada nesta execução) e backup no Drive estão em 11/12.
+- Nenhuma taxa de conversão/resposta, previsão ou economia é
+  afirmada: 4 envios (2 automáticos + 2 autorizados) não sustentam
+  taxa, e os dois grupos não são comparáveis entre si.

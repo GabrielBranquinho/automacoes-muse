@@ -167,3 +167,10 @@ dados incompletos.
   conferem com os esperados.
 - Nenhum número desta página mudou; disponibilidade segue não
   confirmada por contato ou visita (D4 dos links segue como em 06/12).
+
+## Atualização 2026-12-11, 21h01
+
+Sem nova coleta (ritmo semanal; próxima em 12/12).
+`validar_imoveis.py --check` re-executado nesta análise: exit 0,
+109 achados (8+35+46+20), contagens/preços/links/privacidade
+conferem. Nenhuma mudança de tarefa, decisão ou incidente na 002.

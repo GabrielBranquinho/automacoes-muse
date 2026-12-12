@@ -39,3 +39,12 @@ Nunca herdar a cadência da 001 para outra automação.
 - Análise econômica (tipo E do Perplexity): proposta, sem dados. Só entra quando P6 tiver medição.
 - Análise preditiva (tipo H): proposta futura. Não usar com 125 linhas pontuadas.
 - Comparação entre automações: a 002 existe desde 5/12, mas mede outra coisa (imóveis, semanal); comparar só método, nunca os números.
+
+## Atualização 2026-12-11, 21h01
+
+Mudanças de regra registradas para comparabilidade: (1) local sem
+bairro apenas "Rio de Janeiro" não penaliza a nota (decisão de
+11/12); (2) candidatura abaixo de 80 só com autorização expressa
+do responsável, registrada como grupo separado das automáticas
+80+. Pergunta, decisão apoiada e frequências da 001 inalteradas;
+revisão de validação em 12/12, 9h.

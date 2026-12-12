@@ -71,3 +71,18 @@ Taxas por CV, região, salário ou cargo: não calcular com 2 envios. Apresentar
 - Nota 83 não é 83% de chance de aprovação. A nota mede aderência ao perfil, não probabilidade.
 - 32 minutos de navegador não equivalem a 32 minutos de trabalho humano economizado.
 - Ausência de resposta do recrutador não é rejeição. A SILIMED está em Etapa 1/3 sem resposta (pendente); a AGR RH respondeu em 09/12 e 10/12, mas o conteúdo das mensagens não foi verificado — não afirmar etapa, aprovação/reprovação ou teor a partir do e-mail.
+
+## Atualização 2026-12-11, 21h01
+
+- Enviadas passa a ter dois grupos que NÃO se somam numa taxa só:
+  automáticas 80+ (2) e autorizadas pelo responsável abaixo do
+  corte (2, notas 74 e 78, em 11/12). Qualquer leitura futura de
+  resposta/entrevista deve separar os grupos (denominadores
+  distintos, decisão distinta).
+- Regra de local sem bairro (11/12): local apenas "Rio de Janeiro"
+  não penaliza a nota; séries antes/depois de 11/12 não são
+  diretamente comparáveis no critério local sem registrar a mudança.
+- Snapshot 11/12, 20h32: 187 pontuadas (2 em 80+, 20 em 70–79,
+  165 abaixo de 70), 4 enviadas, 1 candidatura com resposta
+  (AGR RH), 1 entrevista informada (resultado pendente),
+  contratação PENDENTE. Tempo economizado: NÃO ESTIMADO.

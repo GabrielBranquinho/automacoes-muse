@@ -307,3 +307,21 @@
 - Convite formal, etapa e resultado da entrevista informada de 10/12,
   09:00 (sem verificação no Gmail — D26); contratação (pendente, não
   zero); resposta da SILIMED (pendente, não zero).
+
+## Atualização 2026-12-11, 21h01
+
+- Ledger × planilha conferem em 11/12, 20h32: 188 linhas
+  (187 com nota + 1 manual sem nota); EXECUÇÕES com 37 registros
+  (último A01-20261211-2032). A linha da consolidação de 07/12,
+  20h04 segue ausente em EXECUÇÕES (D20 parcial, baixo).
+- Unicidade por jk segue NÃO VERIFICÁVEL (D19): planilha com
+  176 jk preenchidos e únicos, 3 "sem jk capturado" literais e
+  9 células de jk vazias; 2 pares de conteúdo idêntico com jk
+  diferente contados 2 vezes. Efetivo pontuado sem jk = 3.
+- D27 NOVO (médio, definição): candidaturas autorizadas abaixo do
+  corte (74 e 78) quebram a suposição "enviadas ⊆ 80+" do funil;
+  métricas devem separar automáticas de autorizadas (ver
+  METRICAS.md). Sem isso, qualquer taxa futura fica inválida.
+- Divergência de fonte registrada em 11/12: salário/jornada da
+  vaga do Caderno Nacional divergem entre Indeed e site da
+  empresa; vale o registro do ledger, sem escolher um como fato.
