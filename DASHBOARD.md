@@ -38,3 +38,16 @@ Produção confidencial 71. Parcial acumulado da checagem 20h32:
 +18 pontuadas em 5 portais (0 em 80+, 4 em 70–79, 14 abaixo de 70);
 Catho (6º portal) ainda sem seção às 21h05. Totais seguem provisórios
 e fora do snapshot 20h04 até fechar e reconciliar (D28).
+
+Fechamento 21h14 (mesma execução, após o push 3a244b9f): a checagem
+20h32 fechou nos seis portais — Catho +3 (0 em 80+, 1 em 70–79 nota 71,
+2 abaixo de 70; 2 possíveis duplicatas Catho=InfoJobs; sem paywall de
+descrição, plano gratuito). Total da checagem: 21 pontuadas
+(Indeed 1, LinkedIn 2, Gupy 2, Vagas.com 4, InfoJobs 9, Catho 3);
+80+ = 0; 70–79 = 5 (InfoJobs 4, Catho 1); abaixo de 70 = 16;
+candidaturas 0 (total 4). Ledger total: 218 pontuadas + 1 manual =
+219 linhas; planilha VAGAS linhas 200–220 e EXECUÇÕES A01-20261212-2032
+verificados por leitura de volta pela triagem (registrado no ledger).
+D28 ENCERRADO (parcial resolvido no fechamento). Destaque para decisão
+do responsável: VERO RH Técnico de Laboratório nota 79 — exceção
+abaixo do corte só por ordem expressa. Nenhum portal travou.
