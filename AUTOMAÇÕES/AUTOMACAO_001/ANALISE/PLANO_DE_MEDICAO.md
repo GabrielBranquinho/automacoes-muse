@@ -48,3 +48,23 @@ bairro apenas "Rio de Janeiro" não penaliza a nota (decisão de
 do responsável, registrada como grupo separado das automáticas
 80+. Pergunta, decisão apoiada e frequências da 001 inalteradas;
 revisão de validação em 12/12, 9h.
+
+## Atualização 2026-12-12, 21h01
+
+Mudanças de decisão do responsável em 12/12 incorporadas ao plano:
+(1) seis portais com validação conjunta, sequência um por vez
+Indeed → LinkedIn → Gupy → Vagas.com → InfoJobs → Catho, dedup entre
+portais pelo ledger; (2) todo total com quebra por origem e seção por
+portal no aviso; (3) desqualificadores explícitos antes da nota;
+(4) nota final só com descrição completa; 70–79 só registradas com
+conferência requisito a requisito; (5) formulário só com dado factual
+conhecido — dúvida vira pergunta exata, sem inventar; (6) login
+expirado/2FA/limite/bloqueio para só aquele portal, sem retry em loop;
+(7) disponibilidade a partir de 15/12/2026. Frequências inalteradas:
+execução/coleta 6h, consolidação diária 20h04, análise 21h01,
+publicação no GitHub a cada mudança técnica; Notion só com mudança de
+tarefa/decisão/incidente; Drive só evidência privada/backup.
+Indicadores novos por portal: pontuadas, faixas, duplicatas entre
+portais, bloqueadas por paywall/login, tempo de coleta por portal —
+fórmulas = contagens do ledger por Fonte/ID, denominador = pontuadas
+do portal na janela; sem meta arbitrária.

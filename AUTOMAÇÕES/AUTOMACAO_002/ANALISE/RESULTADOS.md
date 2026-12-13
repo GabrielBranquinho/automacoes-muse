@@ -174,3 +174,13 @@ Sem nova coleta (ritmo semanal; próxima em 12/12).
 `validar_imoveis.py --check` re-executado nesta análise: exit 0,
 109 achados (8+35+46+20), contagens/preços/links/privacidade
 conferem. Nenhuma mudança de tarefa, decisão ou incidente na 002.
+
+## Atualização 2026-12-12, 21h01
+
+Re-verificação sem coleta nova: validar_imoveis.py --check exit 0 em
+12/12 21h04 — 109 achados (aluguel 8, apto 35, casa 46, terreno 20),
+contagens/preços/links/privacidade conferem. VERIFICADO. Nenhuma
+atualização semanal de coleta registrada em 12/12 até este corte;
+valores seguem os da pesquisa inicial de 05/12 — atualidade limitada,
+não apresentar como mercado de 12/12. Sem mudança de tarefa/decisão/
+incidente: Notion/Drive sem atualização nesta execução.

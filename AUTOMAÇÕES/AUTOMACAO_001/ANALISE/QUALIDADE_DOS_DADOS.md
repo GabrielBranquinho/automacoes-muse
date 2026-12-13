@@ -325,3 +325,26 @@
 - Divergência de fonte registrada em 11/12: salário/jornada da
   vaga do Caderno Nacional divergem entre Indeed e site da
   empresa; vale o registro do ledger, sem escolher um como fato.
+
+## Atualização 2026-12-12, 21h01
+
+- Ledger × planilha reconciliados na consolidação 12/12 20h04:
+  198 linhas (197 pontuadas + 1 manual). VERIFICADO nessa consolidação;
+  esta análise não relê a planilha célula a célula.
+- D25 ENCERRADO: baseline liberado na revisão de 12/12; sync do ledger
+  ao GitHub retomado (fc180405, 6a3ae385, c98fa3ca) e repositório público
+  após CI verde. Cabeçalhos antigos deste arquivo (corte 10/12) são
+  histórico; vale esta atualização e a de RESULTADOS.md.
+- D3 mantido: unicidade NÃO VERIFICÁVEL (efetivo pontuado sem jk = 3;
+  planilha 189 células de ID preenchidas, 187 distintos incl. literal
+  "sem jk capturado" ×3, 9 em branco no corte 20h04). IDs novos por
+  portal (LinkedIn jobId, Gupy ID, Vagas.com v-código) melhoram a dedup,
+  mas duplicatas entre portais seguem por título+empresa+local.
+- D28 NOVO (médio, atualidade/integridade): checagem 12/12 20h32
+  parcial no ledger às 21h03 (4 de 6 portais); totais provisórios +9
+  não reconciliados com planilha/EXECUÇÕES. Não somar ao snapshot 20h04
+  até fechar. Item GHS "a verificar" sem jk/descrição: ausência não é
+  zero nem descarte pontuado.
+- D27/D26/D19/D20 parcial/D8 mantidos. Issues abertas: #1, #4, #5
+  (verificado 12/12 21h01); #5 avançada (FLEXPOLI relida/candidatada),
+  Cladtek pendente.

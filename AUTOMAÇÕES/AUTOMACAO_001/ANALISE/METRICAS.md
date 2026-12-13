@@ -86,3 +86,19 @@ Taxas por CV, região, salário ou cargo: não calcular com 2 envios. Apresentar
   165 abaixo de 70), 4 enviadas, 1 candidatura com resposta
   (AGR RH), 1 entrevista informada (resultado pendente),
   contratação PENDENTE. Tempo economizado: NÃO ESTIMADO.
+
+## Atualização 2026-12-12, 21h01
+
+Snapshot VERIFICADO 12/12 20h04: 197 pontuadas (194/33 checagens + 3 pré)
++ 1 manual = 198 linhas; 80+ 2/197; 70–79 22/197; enviadas 4
+(2 automáticas 80+; 2 autorizadas 74/78); respostas 1 candidatura
+(AGR RH, 2 mensagens). Contagens, não taxas públicas de conversão:
+denominador de enviadas pequeno e heterogêneo (D27). Quebra por origem
+passa a ser obrigatória em todo total (decisão 12/12): no corte, só
+Indeed + LinkedIn tinham coleta; Gupy/Vagas.com/InfoJobs/Catho entram a
+partir da checagem 20h32, ainda parcial (+9 provisórias abaixo de 70,
+fora do snapshot — D28). Tempo criação (04/12) → 1ª resposta
+09/12 15:03:55; → entrevista informada 10/12 09:00; → contratação
+PENDENTE. SILIMED sem resposta desde 05/12 (pendente, não zero).
+Tempo por checagem registrado por portal em 12/12 20h32 (7/3/4/5 min
+nos 4 primeiros); tempo economizado NÃO ESTIMADO.

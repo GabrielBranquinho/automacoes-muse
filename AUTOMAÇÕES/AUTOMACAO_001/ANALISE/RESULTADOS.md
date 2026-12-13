@@ -271,3 +271,50 @@ análise de 10/12; issues abertas #1, #4, #5), Notion e Drive.
 - Nenhuma taxa de conversão/resposta, previsão ou economia é
   afirmada: 4 envios (2 automáticos + 2 autorizados) não sustentam
   taxa, e os dois grupos não são comparáveis entre si.
+
+## Atualização 2026-12-12, 21h01 — corte verificado 20h04; checagem 20h32 parcial
+
+Estado: VERIFICADO no ledger local e na consolidação de 12/12 20h04
+(ledger × planilha reconciliados nessa consolidação; sync ao GitHub
+commit c98fa3ca). Checagens de 12/12 até o corte: 02h32, 08h32 e
+14h32 (primeira Indeed + LinkedIn, +7 LinkedIn, 0 candidaturas).
+Total no corte: 197 pontuadas (194 em 33 checagens + 3 pré) + 1 manual
+Infojobs sem nota = 198 linhas; 80+ = 2 (SILIMED 83, AGR RH 81);
+70–79 = 22 (21 nas checagens + 1 pré); abaixo de 70 = 173 (171 + 2 pré);
+distribuição nas checagens 2/21/48/77/31/14/1. Enviadas = 4
+(2 automáticas 80+ + 2 autorizadas abaixo do corte em 11/12, notas 74 e
+78 — grupos separados, D27). Respostas: 1 candidatura com resposta
+(AGR RH, mensagens 09/12 15:03:55 e 10/12 09:01:11, conteúdo só na
+conta Indeed — etapa NÃO VERIFICÁVEL pelo e-mail). Sem resposta nova de
+recrutador em 12/12 até 20h04. Entrevista AGR RH 10/12 09:00 informada
+pelo responsável, resultado PENDENTE; contratação PENDENTE (não zero).
+Repositório tornado público em 12/12 após CI verde (run #31, HEAD
+6a3ae385) — VERIFICADO no ledger; D25 (sync segurado pelo baseline)
+ENCERRADO: ledger/dashboard sincronizados (fc180405, 6a3ae385, c98fa3ca).
+
+Expansão de portais decidida pelo responsável em 12/12: validação
+conjunta de seis portais (Indeed, LinkedIn, Gupy, Vagas.com, InfoJobs,
+Catho, nessa ordem, um por vez), sem validação separada por portal;
+aviso separado por plataforma. Checagem de 12/12 20h32, primeira com os
+seis portais, estava PARCIAL no ledger às 21h03 (registrados Indeed,
+LinkedIn, Gupy e Vagas.com; InfoJobs e Catho ainda sem seção):
++9 pontuadas provisórias (Indeed 1, LinkedIn 2, Gupy 2, Vagas.com 4),
+todas abaixo de 70, 0 em 80+, 0 em 70–79, 0 candidaturas, 2 duplicatas
+entre portais (Araujo Abreu jk novo; Atento Madureira Gupy×Indeed) e
+1 a verificar (GHS, anúncio não localizado, sem nota). Esses +9 NÃO
+entram nos totais do corte 20h04 nem em taxa alguma até a checagem
+fechar e reconciliar com a planilha (D28). Tempos de coleta 20h32:
+Indeed 20:35–20:42, LinkedIn 20:44–20:47, Gupy 20:48–20:52,
+Vagas.com 20:53–20:58. Tempo economizado: NÃO ESTIMADO (sem referência
+manual comparável). Sem previsão (amostra e série insuficientes para H).
+
+Adendo 21h05 (mesma execução): InfoJobs fechou no ledger (coleta
+20:59–21:03): +9 pontuadas (0 em 80+, 4 em 70–79, 5 abaixo de 70),
+0 candidaturas. Destaque 70–79: Técnico de Laboratório VERO RH nota 79
+(InfoJobs 12286483, CV A, temporário 90 dias, bairro a confirmar) — a
+1 ponto do corte, exceção é decisão do responsável, não automática;
+HKP Trainee 75, Ajudante de Refrigeração Centro 72, Auxiliar de
+Produção confidencial 71. Parcial acumulado da checagem 20h32:
++18 pontuadas em 5 portais (0 em 80+, 4 em 70–79, 14 abaixo de 70);
+Catho (6º portal) ainda sem seção às 21h05. Totais seguem provisórios
+e fora do snapshot 20h04 até fechar e reconciliar (D28).

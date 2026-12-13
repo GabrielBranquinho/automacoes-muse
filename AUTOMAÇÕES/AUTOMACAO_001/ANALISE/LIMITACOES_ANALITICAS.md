@@ -158,3 +158,21 @@ pasta ANALISE/ da 002 criada em 05/12 (21h01), com os 7 arquivos; re-verificada 
   vários termos. Percentual de cobertura NÃO VERIFICÁVEL.
 - Preditiva e econômica seguem suspensas: amostra pequena e sem
   referência manual — não prever, tempo economizado NÃO ESTIMADO.
+
+## Atualização 2026-12-12, 21h01
+
+- Cobertura: 1ª página/cartões principais por portal; LinkedIn com
+  busca por IA e raio de 80 km; Gupy/Vagas.com sem filtro de data
+  equivalente (recorte de leitura de 7 dias registrado). Cobertura em
+  percentual segue NÃO VERIFICÁVEL (denominador de anúncios em escopo
+  por portal não defensável). Issue #1 (E1) aberta.
+- D28: checagem 20h32 de 12/12 parcial (InfoJobs/Catho sem seção no
+  ledger às 21h03) — classificação: integração/atualidade; acionável
+  só se não fechar na próxima consolidação; sem Issue nova por ora
+  (uma Issue por problema recorrente, não por tentativa).
+- Comparativo antes/depois da expansão de portais: NÃO VERIFICÁVEL como
+  efeito causal com uma checagem parcial; registrar mudança e data
+  (12/12) e só comparar após série completa por portal (G experimental).
+- Preditiva (H): não aplicada. Econômica (E): tempo economizado
+  NÃO ESTIMADO. Vaga 80+ atrás de paywall/assinatura (Catho): registrar
+  bloqueada, sem gasto — regra vigente, nenhum caso ainda.
