@@ -176,3 +176,16 @@ pasta ANALISE/ da 002 criada em 05/12 (21h01), com os 7 arquivos; re-verificada 
 - Preditiva (H): não aplicada. Econômica (E): tempo economizado
   NÃO ESTIMADO. Vaga 80+ atrás de paywall/assinatura (Catho): registrar
   bloqueada, sem gasto — regra vigente, nenhum caso ainda.
+
+## Atualização 2026-12-13 (análise contínua, 21h01)
+
+- D29 (integração): parser do ledger não cobre backlog/candidaturas
+  avulsas; sync ao GitHub segurado para não regredir números (ver
+  QUALIDADE_DOS_DADOS.md). Acionável: estender pontuacao.py e revalidar
+  contra a planilha antes de retomar o sync.
+- Currículo cadastrado em portal que não aceita PDF deve ser verificado
+  (e atualização autorizada) antes de candidatar — regra de 13/12 após
+  envio com currículo desatualizado na Catho; currículo corrigido e
+  relido em 13/12. Pretensão do Vagas.com corrigida de R$ 600 para
+  R$ 2.000 em 13/12, verificada por leitura de volta.
+- Issues abertas: #1, #4, #5 (verificado 13/12 21h01).

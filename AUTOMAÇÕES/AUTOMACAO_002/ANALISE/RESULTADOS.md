@@ -184,3 +184,9 @@ atualização semanal de coleta registrada em 12/12 até este corte;
 valores seguem os da pesquisa inicial de 05/12 — atualidade limitada,
 não apresentar como mercado de 12/12. Sem mudança de tarefa/decisão/
 incidente: Notion/Drive sem atualização nesta execução.
+
+## Atualização 2026-12-13 (análise contínua, 21h01)
+
+Sem coleta nova registrada em 13/12; último estado verificado segue
+109 achados (12/12, --check exit 0). NÃO VERIFICÁVEL nesta execução
+além disso; próxima atualização semanal conforme agendamento próprio.

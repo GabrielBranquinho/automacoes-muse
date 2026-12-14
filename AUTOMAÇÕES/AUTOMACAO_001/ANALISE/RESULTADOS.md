@@ -331,3 +331,19 @@ verificados por leitura de volta pela triagem (registrado no ledger).
 D28 ENCERRADO (parcial resolvido no fechamento). Destaque para decisão
 do responsável: VERO RH Técnico de Laboratório nota 79 — exceção
 abaixo do corte só por ordem expressa. Nenhum portal travou.
+
+## Atualização 2026-12-13 (análise contínua, 21h01) — VERIFICADO
+
+Critério binário formalizado pelo responsável em 13/12 substitui o corte
+de nota 80 e o limite geográfico até o Centro: candidata quando função,
+requisitos obrigatórios, salário (>= piso ou não informado) e local na
+cidade do Rio passarem nos portões; nota 0–100 é só prioridade interna.
+Varredura de backlog de até 30 dias concluída nos seis portais em 13/12
+(55 novas pontuadas, 0 em 80+, 9 em 70–79) e checagem 14:32 com 8 novas
+pontuadas, todas abaixo de 70. Corte da consolidação 20h04: planilha
+VAGAS 316 linhas de dados, 307 pontuadas (2 em 80+, 37 em 70–79, 268
+abaixo de 70), 9 sem nota; 13 candidaturas aguardando retorno (8 novas
+em 13/12); respostas de recrutador 2 (AGR RH, 09/12 e 10/12), sem
+resposta nova em 13/12; entrevista 10/12 informada, resultado pendente;
+contratação PENDENTE (9 dias desde a criação em 04/12). Tempo
+economizado: NÃO ESTIMADO. Sem previsão.

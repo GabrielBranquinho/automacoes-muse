@@ -51,3 +51,14 @@ verificados por leitura de volta pela triagem (registrado no ledger).
 D28 ENCERRADO (parcial resolvido no fechamento). Destaque para decisão
 do responsável: VERO RH Técnico de Laboratório nota 79 — exceção
 abaixo do corte só por ordem expressa. Nenhum portal travou.
+
+## Atualização 2026-12-13 (análise contínua, 21h01)
+
+Automação 001: critério binário vigente desde 13/12 (nota só
+prioridade); 307 pontuadas (2 em 80+, 37 em 70–79, 268 abaixo de 70),
+13 candidaturas aguardando retorno, 2 respostas (AGR RH), entrevista
+10/12, contratação pendente. Sync do ledger ao GitHub segurado (D29:
+parser não cobre backlog/candidaturas avulsas) — números do GitHub
+defasados desde 12/12 até a correção. Issues abertas: #1, #4, #5.
+Automação 002 sem coleta nova em 13/12. Tempo economizado não
+estimado; sem previsão.

@@ -361,3 +361,15 @@ verificados por leitura de volta pela triagem (registrado no ledger).
 D28 ENCERRADO (parcial resolvido no fechamento). Destaque para decisão
 do responsável: VERO RH Técnico de Laboratório nota 79 — exceção
 abaixo do corte só por ordem expressa. Nenhum portal travou.
+
+## Atualização 2026-12-13 (análise contínua, 21h01)
+
+D29 (NOVO, integração/dados): sync do ledger ao GitHub SEGURADO na
+consolidação de 13/12 20h04 — o parser pontuacao.py não cobre varreduras
+de backlog nem candidaturas fora de checagem e zerou a checagem 14:32
+(240+3 no parser vs 307 pontuadas na planilha; enviadas 7 vs 13 reais).
+GitHub permanece no corte de 12/12 (HEAD 9a19a21c) até o parser cobrir
+os novos tipos de seção; publicar agora regrediria os números. Planilha
+com duplicatas e linhas placeholder a limpar (unicidade D3 segue NÃO
+VERIFICÁVEL). Cobertura segue 1ª página/cartões principais; rotação de
+cartões InfoJobs/Catho deixou vagas a verificar.
