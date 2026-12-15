@@ -7,6 +7,7 @@
 | 003 | Concursos públicos + superplano de estudos | Monitoramento + educação | Alta | Implementada (monitoramento e plano em uso; nenhuma inscrição feita pela automação) | [PROJETOS/003-concursos-e-superplano/](PROJETOS/003-concursos-e-superplano/README.md) |
 | 004 | Central de Monitoramento | Painel / observabilidade | Média | Implementada (painel atualizado no menor intervalo das automações) | [PROJETOS/004-central-de-monitoramento/](PROJETOS/004-central-de-monitoramento/README.md) |
 | 005 | Marca de conteúdo sem aparecer na câmera | Conteúdo / redes sociais | Alta | Implementada (publicação diária com aprovação; métricas iniciais pequenas, sem conclusão de formato) | [PROJETOS/005-industria-automatica/](PROJETOS/005-industria-automatica/README.md) |
+| 006 | Inventário de skills, ferramentas e plugins | Catálogo / gestão | Média | Implementada (refresh diário) | [PROJETOS/006-inventario-de-skills/](PROJETOS/006-inventario-de-skills/README.md) |
 
 ## Legado
 | ID | Nome | Status | Documentação |

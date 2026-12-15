@@ -4,7 +4,7 @@ Biblioteca pública de projetos reais construídos com um agente de IA, cada um 
 
 Repositório renomeado de `automacoes-muse` para `projetos-muse` em 15/12/2026; a URL antiga redireciona. Licença MIT.
 
-## Projetos migrados (5 de 10 marcados)
+## Projetos migrados (6 de 10 marcados)
 | # | Projeto | Categoria | Status | Skill |
 |---|---|---|---|---|
 | 001 | [Triagem agêntica de vagas](PROJETOS/001-triagem-de-vagas/README.md) | Automação agêntica | Implementada (em operação; critério binário vigente desde 13/12/2026) | [SKILL.md](PROJETOS/001-triagem-de-vagas/SKILL.md) |
@@ -12,9 +12,9 @@ Repositório renomeado de `automacoes-muse` para `projetos-muse` em 15/12/2026; 
 | 003 | [Concursos públicos + superplano de estudos](PROJETOS/003-concursos-e-superplano/README.md) | Monitoramento + educação | Implementada (monitoramento e plano em uso; nenhuma inscrição feita pela automação) | [SKILL.md](PROJETOS/003-concursos-e-superplano/SKILL.md) |
 | 004 | [Central de Monitoramento](PROJETOS/004-central-de-monitoramento/README.md) | Painel / observabilidade | Implementada (painel atualizado no menor intervalo das automações) | [SKILL.md](PROJETOS/004-central-de-monitoramento/SKILL.md) |
 | 005 | [Marca de conteúdo sem aparecer na câmera](PROJETOS/005-industria-automatica/README.md) | Conteúdo / redes sociais | Implementada (publicação diária com aprovação; métricas iniciais pequenas, sem conclusão de formato) | [SKILL.md](PROJETOS/005-industria-automatica/SKILL.md) |
+| 006 | [Inventário de skills, ferramentas e plugins](PROJETOS/006-inventario-de-skills/README.md) | Catálogo / gestão | Implementada (refresh diário) | [SKILL.md](PROJETOS/006-inventario-de-skills/SKILL.md) |
 
 ## Migração em andamento
-- 006 — Inventário de skills, ferramentas e plugins (migração pendente)
 - 007 — Sistema operacional do agente (migração pendente)
 - 008 — Biblioteca de skills próprias (migração pendente)
 - 009 — Organização dos salvos do Instagram (migração pendente)
