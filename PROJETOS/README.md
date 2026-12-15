@@ -1,11 +1,7 @@
-# Projetos — Automações Muse
+# Projetos — Projetos Muse
 
-Cada projeto fica em `PROJETOS/NOME/`, com README, DIÁRIO, DECISÕES, TESTES, CHANGELOG e `src/`.
+Cada projeto fica em `PROJETOS/NNN-nome/`, com `SKILL.md` autossuficiente, README, workflow, prompt, configuração de exemplo, templates, checklists, análise, testes, limitações e privacidade.
 
-## Projetos registrados
-
-| Projeto | Descrição | Status | Início |
-|---|---|---|---|
-| Automações Muse | Projeto permanente: repositório técnico de automações, softwares, apps e sites, com documentação, testes e registros. Este próprio repositório é o projeto. Gestão no Notion "Automações Muse: Central". | Em andamento | 2026-12-03 |
-
-Nenhum outro projeto de software, app ou site registrado até 2026-12-05. Projetos futuros entram na tabela acima quando criados — nenhum projeto é afirmado sem existir.
+| # | Projeto | Status |
+|---|---|---|
+| 001 | [Triagem agêntica de vagas](001-triagem-de-vagas/README.md) | Implementada (em operação; critério binário vigente desde 13/12/2026) |

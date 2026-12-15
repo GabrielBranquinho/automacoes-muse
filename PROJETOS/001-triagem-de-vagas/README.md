@@ -1,0 +1,20 @@
+# 001 — Triagem agêntica de vagas
+
+Monitora portais de vagas em sequência, lê cada anúncio por completo, aplica portões binários de elegibilidade, registra tudo em um ledger deduplicado e só se candidata quando todos os portões passam.
+
+- Categoria: Automação agêntica
+- Dificuldade: Alta
+- Status: Implementada (em operação; critério binário vigente desde 13/12/2026)
+- Atualizado em: 2026-12-15
+
+## Evidência e estado real
+Operação real registrada neste repositório em `AUTOMAÇÕES/AUTOMACAO_001/` (ledger, scripts de pontuação/dashboard/gráficos com `--check` e testes). Corte de 14/12/2026 na análise contínua: 358 vagas pontuadas e 24 candidaturas enviadas no histórico do projeto. Números vivos ficam no ledger/dashboard legado, não nesta pasta.
+
+## Como reproduzir
+Baixe [`SKILL.md`](SKILL.md) e coloque na sua IA. Ela fará a entrevista de adaptação e executará adaptado à sua realidade. [`WORKFLOW.md`](WORKFLOW.md) descreve o fluxo completo, [`PROMPT.md`](PROMPT.md) traz o prompt reproduzível e [`CONFIG.example.yaml`](CONFIG.example.yaml) as variáveis.
+
+## Legado
+`AUTOMAÇÕES/AUTOMACAO_001/` continua como registro histórico e código executável; esta pasta é a versão reproduzível e atualizada do método.
+
+## Limites
+Não promete emprego, entrevista ou resposta de recrutador. Cobertura é a dos portais configurados e do que estiver acessível sem paywall. Tempo economizado só é afirmado com medição própria.

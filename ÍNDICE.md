@@ -1,23 +1,15 @@
-# Índice — Automações Muse
+# Índice — Projetos Muse
 
-- [README.md](README.md) — apresentação do projeto.
-- [CATÁLOGO.md](CATÁLOGO.md) — catálogo central das automações.
+- [README.md](README.md) — apresentação e lista de projetos.
+- [CATÁLOGO.md](CATÁLOGO.md) — catálogo central.
 - [DASHBOARD.md](DASHBOARD.md) — painel de acompanhamento.
 - [CHANGELOG.md](CHANGELOG.md) — histórico de alterações.
 - [SECURITY.md](SECURITY.md) — política de segurança.
 - [CONTRIBUTING.md](CONTRIBUTING.md) — como contribuir.
-- [AUTOMAÇÕES/](AUTOMAÇÕES/) — documentação individual de cada automação.
-- [AUTOMAÇÕES/AUTOMACAO_001/scripts/](AUTOMAÇÕES/AUTOMACAO_001/scripts/) — código executável da Automação 001 (pontuação, dashboard, gráficos).
-- [AUTOMAÇÕES/AUTOMACAO_001/config.yaml](AUTOMAÇÕES/AUTOMACAO_001/config.yaml) — configuração da Automação 001.
-- [.github/workflows/validate.yml](.github/workflows/validate.yml) — workflow de validação (ativo desde 2026-12-05, commit c1cbbf4; **com** etapa de verificação de existência dos arquivos obrigatórios; ampliação para a Automação 002, `gerar_graficos.py --check` e unittest preparada em 10/12/2026, mas não aplicada — escrita recusada com erro 403 da integração; vigente cobre só a 001).
-- [AUTOMAÇÕES/AUTOMACAO_002/](AUTOMAÇÕES/AUTOMACAO_002/) — documentação da Automação 002 (monitoramento de imóveis em Santa Cruz).
-- [AUTOMAÇÕES/AUTOMACAO_002/scripts/](AUTOMAÇÕES/AUTOMACAO_002/scripts/) — código executável da Automação 002 (validação dos dados de imóveis).
-- [AUTOMAÇÕES/AUTOMACAO_002/config.yaml](AUTOMAÇÕES/AUTOMACAO_002/config.yaml) — configuração da Automação 002.
-- [AUTOMAÇÕES/AUTOMACAO_002/dados/imoveis.md](AUTOMAÇÕES/AUTOMACAO_002/dados/imoveis.md) — registro dos achados de imóveis de 05/12/2026 (109 achados).
-- [PROJETOS/](PROJETOS/) — softwares, apps e sites.
-- [CONECTORES/](CONECTORES/) — documentação de cada conector.
-- [MODELOS/](MODELOS/) — modelos de automação, prompt e testes.
-- [GUIAS/](GUIAS/) — como implementar, utilizar e resolver problemas.
-- [GUIAS/COMO_REPRODUZIR_TRIAGEM.md](GUIAS/COMO_REPRODUZIR_TRIAGEM.md) — como reproduzir a triagem da Automação 001.
-- [PADRÕES/](PADRÕES/) — documentação, versionamento e identidade visual.
-- [PADRÕES/HONESTIDADE_E_PRIVACIDADE.md](PADRÕES/HONESTIDADE_E_PRIVACIDADE.md) — honestidade e privacidade.
+- [PROJETOS/001-triagem-de-vagas/](PROJETOS/001-triagem-de-vagas/README.md) — Triagem agêntica de vagas ([SKILL.md](PROJETOS/001-triagem-de-vagas/SKILL.md)).
+- [AUTOMAÇÕES/](AUTOMAÇÕES/) — legado histórico e código das Automações 001 e 002.
+- [CONECTORES/](CONECTORES/) — documentação de conectores.
+- [GUIAS/](GUIAS/) — guias de implementação e uso.
+- [MODELOS/](MODELOS/) — modelos.
+- [PADRÕES/](PADRÕES/) — padrões de documentação, honestidade e privacidade.
+- [.github/workflows/validate.yml](.github/workflows/validate.yml) — validação do legado executável (001 e 002).

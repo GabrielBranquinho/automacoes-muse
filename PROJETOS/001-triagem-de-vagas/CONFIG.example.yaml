@@ -1,0 +1,10 @@
+portais_em_ordem: []        # ex.: [portal_a, portal_b]
+frequencia_checagem: "6h"
+piso_salarial: null          # valor mínimo aceitável
+salario_nao_informado_bloqueia: false
+cidade_e_raio: ""
+funcoes_aceitas: []
+desqualificadores: []
+curriculos: {}               # nome -> tipo de vaga
+canal_de_aviso: ""
+consolidacao_diaria: "20:00"

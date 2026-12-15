@@ -1,63 +1,41 @@
-# Automações Muse
+# Projetos Muse
 
-Repositório técnico permanente do projeto **Automações Muse**: automações, softwares, apps e sites, com documentação técnica, testes e registros.
+Biblioteca pública de projetos reais construídos com um agente de IA, cada um em pasta própria com uma `SKILL.md` autossuficiente: baixe o arquivo, coloque na sua IA (Muse, Claude Code ou outra) e reproduza o projeto adaptado à sua realidade, sem buracos.
 
-## Objetivos
+Repositório renomeado de `automacoes-muse` para `projetos-muse` em 15/12/2026; a URL antiga redireciona. Licença MIT.
 
-- Registrar todas as automações desenvolvidas.
-- Documentar cada automação de forma completa e reproduzível.
-- Manter um catálogo centralizado e um painel de acompanhamento.
-- Preservar a biblioteca de prompts, o histórico de versões e os registros de testes e resultados.
-- Servir como portfólio, biblioteca de automações e base de conhecimento compartilhável.
+## Projetos migrados (1 de 10 marcados)
+| # | Projeto | Categoria | Status | Skill |
+|---|---|---|---|---|
+| 001 | [Triagem agêntica de vagas](PROJETOS/001-triagem-de-vagas/README.md) | Automação agêntica | Implementada (em operação; critério binário vigente desde 13/12/2026) | [SKILL.md](PROJETOS/001-triagem-de-vagas/SKILL.md) |
 
-## Público-alvo
-
-Pessoas interessadas em automação, desenvolvimento de software e documentação técnica, e quem quiser reproduzir as automações documentadas aqui.
+## Migração em andamento
+- 002 — Monitoramento de imóveis (migração pendente)
+- 003 — Concursos públicos + superplano de estudos (migração pendente)
+- 004 — Central de Monitoramento (migração pendente)
+- 005 — Marca de conteúdo sem aparecer na câmera (migração pendente)
+- 006 — Inventário de skills, ferramentas e plugins (migração pendente)
+- 007 — Sistema operacional do agente (migração pendente)
+- 008 — Biblioteca de skills próprias (migração pendente)
+- 009 — Organização dos salvos do Instagram (migração pendente)
+- 010 — Currículos e perfis profissionais (template anonimizado) (migração pendente)
 
 ## Estrutura
+- `PROJETOS/NNN-nome/` — cada projeto com `SKILL.md`, README, workflow, prompt, configuração de exemplo, templates, checklists, análise, testes, limitações e privacidade.
+- `AUTOMAÇÕES/` — legado das Automações 001 e 002: registro histórico, dados e código executável com testes. Não é apagado na migração.
+- `CATÁLOGO.md`, `ÍNDICE.md`, `DASHBOARD.md`, `CHANGELOG.md` — catálogo, navegação, painel e histórico.
+- `CONECTORES/`, `GUIAS/`, `MODELOS/`, `PADRÕES/` — documentação de apoio.
 
-- `AUTOMAÇÕES/` — documentação individual de cada automação.
-- `PROJETOS/` — softwares, apps e sites, com diário e decisões.
-- `CONECTORES/` — documentação de cada conector (`CONECTORES/NOME.md`).
-- `MODELOS/` — modelos de automação, prompt e testes.
-- `GUIAS/` — como implementar, utilizar e resolver problemas.
-- `PADRÕES/` — documentação, versionamento e identidade visual.
-- `CATÁLOGO.md` — catálogo central das automações.
-- `DASHBOARD.md` — painel de acompanhamento.
-- `CHANGELOG.md` — histórico de alterações.
-- `ÍNDICE.md` — índice de navegação.
+## Regras
+- Nada de dado pessoal desnecessário, credencial ou documento neste repositório público.
+- Nenhum resultado, métrica ou teste é afirmado sem evidência; limite é declarado.
+- Quem faz não verifica: cada projeto migrado fecha com verificação independente por leitura de volta.
+- "PARAR TUDO" suspende execuções e agendamentos do responsável.
 
-## Automações
-
-Quantidade de automações: 2.
-Categorias: Automação agêntica: 1; Monitoramento: 1.
-Última atualização: 2026-12-10.
-Versão do repositório: 0.4.0 — **não lançada / em desenvolvimento**, sem tag nem release (decisão de 10/12/2026 de não criar release nesta fase).
-
-## Regras de autorização
-
-Em 5 de dezembro de 2026 o responsável concedeu autonomia total para atualizar o repositório e qualquer outro arquivo, revogando a regra anterior de pedir autorização com a pergunta exata a cada alteração. Exceção: arquivos pessoais do Drive na pasta "Minha Vida" (MINHA VIDA) — não alterar, mover ou excluir sem autorização explícita. Mantidas as regras de nunca registrar senhas, tokens ou chaves e de não declarar executado, testado ou compatível o que não foi verificado. "PARAR TUDO" suspende execuções e agendamentos. Falha crítica ou incidente de segurança continua com aviso imediato.
-
-## Código e execução
-
-Cada automação tem código real e executável na sua pasta (por exemplo, `AUTOMAÇÕES/AUTOMACAO_001/scripts/`), arquivo de configuração (`config.yaml`) e, quando aplicável, workflow de validação em `.github/workflows/` (o da 001 existe no repositório desde 05/12). Nenhuma integração com API é afirmada sem existir: a Automação 001 usa agendamento, Gmail, Indeed, Planilhas e Notion, sem API própria do Indeed. A Automação 002 usa pesquisa na web e atualização de página Space, sem API própria de portais de imóveis; sua validação é local, com `AUTOMAÇÕES/AUTOMACAO_002/scripts/validar_imoveis.py`.
-
-## Verificar em 5 minutos
-
-A partir da raiz do repositório, com Python 3.12 (somente biblioteca padrão, sem instalar dependências):
-
+## Verificar em 5 minutos (legado executável)
 ```bash
 python3 "AUTOMAÇÕES/AUTOMACAO_001/scripts/pontuacao.py" --check
 python3 "AUTOMAÇÕES/AUTOMACAO_001/scripts/gerar_dashboard.py" --check
-python3 "AUTOMAÇÕES/AUTOMACAO_001/scripts/gerar_graficos.py" --check
 python3 "AUTOMAÇÕES/AUTOMACAO_002/scripts/validar_imoveis.py" --check
 python3 -m unittest discover -s "AUTOMAÇÕES/AUTOMACAO_001/scripts" -p "test_*.py" -v
 ```
-
-Cada comando deve terminar com exit code 0. Os modos `--check` não escrevem arquivos.
-
-**Limite importante:** a coleta de vagas e a candidatura da Automação 001 são **agênticas e externas a este repositório** (agendamento, Gmail, Indeed e navegador, conduzidos pelo agente). Não há coleta automatizada, scraping nem API do Indeed neste repositório: os scripts apenas processam e verificam dados já registrados no ledger `AUTOMAÇÕES/AUTOMACAO_001/dados/vagas-avaliadas.md`.
-
-## Licença
-
-MIT. Ver `LICENSE`.
