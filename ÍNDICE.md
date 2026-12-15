@@ -14,6 +14,7 @@
 - [PROJETOS/006-inventario-de-skills/](PROJETOS/006-inventario-de-skills/README.md) — Inventário de skills, ferramentas e plugins ([SKILL.md](PROJETOS/006-inventario-de-skills/SKILL.md)).
 - [PROJETOS/007-sistema-operacional-do-agente/](PROJETOS/007-sistema-operacional-do-agente/README.md) — Sistema operacional do agente ([SKILL.md](PROJETOS/007-sistema-operacional-do-agente/SKILL.md)).
 - [PROJETOS/008-biblioteca-de-skills/](PROJETOS/008-biblioteca-de-skills/README.md) — Biblioteca de skills próprias ([SKILL.md](PROJETOS/008-biblioteca-de-skills/SKILL.md)).
+- [PROJETOS/009-salvos-do-instagram/](PROJETOS/009-salvos-do-instagram/README.md) — Organização dos salvos do Instagram ([SKILL.md](PROJETOS/009-salvos-do-instagram/SKILL.md)).
 - [AUTOMAÇÕES/](AUTOMAÇÕES/) — legado histórico e código das Automações 001 e 002.
 - [CONECTORES/](CONECTORES/) — documentação de conectores.
 - [GUIAS/](GUIAS/) — guias de implementação e uso.

@@ -10,6 +10,7 @@
 | 006 | Inventário de skills, ferramentas e plugins | Catálogo / gestão | Média | Implementada (refresh diário) | [PROJETOS/006-inventario-de-skills/](PROJETOS/006-inventario-de-skills/README.md) |
 | 007 | Sistema operacional do agente | Governança / método | Alta | Implementada (em medição com revisão datada) | [PROJETOS/007-sistema-operacional-do-agente/](PROJETOS/007-sistema-operacional-do-agente/README.md) |
 | 008 | Biblioteca de skills próprias | Biblioteca | Média | Implementada (16 skills próprias catalogadas) | [PROJETOS/008-biblioteca-de-skills/](PROJETOS/008-biblioteca-de-skills/README.md) |
+| 009 | Organização dos salvos do Instagram | Organização / redes sociais | Média | Implementada parcialmente (maioria classificada via API; restante exige navegador logado) | [PROJETOS/009-salvos-do-instagram/](PROJETOS/009-salvos-do-instagram/README.md) |
 
 ## Legado
 | ID | Nome | Status | Documentação |

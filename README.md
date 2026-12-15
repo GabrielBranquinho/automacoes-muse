@@ -4,7 +4,7 @@ Biblioteca pública de projetos reais construídos com um agente de IA, cada um 
 
 Repositório renomeado de `automacoes-muse` para `projetos-muse` em 15/12/2026; a URL antiga redireciona. Licença MIT.
 
-## Projetos migrados (8 de 10 marcados)
+## Projetos migrados (9 de 10 marcados)
 | # | Projeto | Categoria | Status | Skill |
 |---|---|---|---|---|
 | 001 | [Triagem agêntica de vagas](PROJETOS/001-triagem-de-vagas/README.md) | Automação agêntica | Implementada (em operação; critério binário vigente desde 13/12/2026) | [SKILL.md](PROJETOS/001-triagem-de-vagas/SKILL.md) |
@@ -15,9 +15,9 @@ Repositório renomeado de `automacoes-muse` para `projetos-muse` em 15/12/2026; 
 | 006 | [Inventário de skills, ferramentas e plugins](PROJETOS/006-inventario-de-skills/README.md) | Catálogo / gestão | Implementada (refresh diário) | [SKILL.md](PROJETOS/006-inventario-de-skills/SKILL.md) |
 | 007 | [Sistema operacional do agente](PROJETOS/007-sistema-operacional-do-agente/README.md) | Governança / método | Implementada (em medição com revisão datada) | [SKILL.md](PROJETOS/007-sistema-operacional-do-agente/SKILL.md) |
 | 008 | [Biblioteca de skills próprias](PROJETOS/008-biblioteca-de-skills/README.md) | Biblioteca | Implementada (16 skills próprias catalogadas) | [SKILL.md](PROJETOS/008-biblioteca-de-skills/SKILL.md) |
+| 009 | [Organização dos salvos do Instagram](PROJETOS/009-salvos-do-instagram/README.md) | Organização / redes sociais | Implementada parcialmente (maioria classificada via API; restante exige navegador logado) | [SKILL.md](PROJETOS/009-salvos-do-instagram/SKILL.md) |
 
 ## Migração em andamento
-- 009 — Organização dos salvos do Instagram (migração pendente)
 - 010 — Currículos e perfis profissionais (template anonimizado) (migração pendente)
 
 ## Estrutura
