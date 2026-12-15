@@ -1,0 +1,4 @@
+itens_monitorados: []
+regra_refresh: menor_intervalo_entre_itens
+visibilidade: privado
+alertas_imediatos: [falha_critica, incidente_de_seguranca]
