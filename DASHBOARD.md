@@ -1,8 +1,8 @@
 # Dashboard — Projetos Muse
 
 - Projetos marcados para migração: 10
-- Projetos migrados e verificados: 4
-- Migração pendente: 6
+- Projetos migrados e verificados: 5
+- Migração pendente: 5
 - Última atualização: 2026-12-15
 - Versão do repositório: 0.4.0 — não lançada / em desenvolvimento, sem tag nem release nesta fase
 
@@ -11,9 +11,9 @@
 | 002 | [Monitoramento de imóveis](PROJETOS/002-monitoramento-de-imoveis/README.md) | Monitoramento | Implementada (atualização semanal) | [SKILL.md](PROJETOS/002-monitoramento-de-imoveis/SKILL.md) |
 | 003 | [Concursos públicos + superplano de estudos](PROJETOS/003-concursos-e-superplano/README.md) | Monitoramento + educação | Implementada (monitoramento e plano em uso; nenhuma inscrição feita pela automação) | [SKILL.md](PROJETOS/003-concursos-e-superplano/SKILL.md) |
 | 004 | [Central de Monitoramento](PROJETOS/004-central-de-monitoramento/README.md) | Painel / observabilidade | Implementada (painel atualizado no menor intervalo das automações) | [SKILL.md](PROJETOS/004-central-de-monitoramento/SKILL.md) |
+| 005 | [Marca de conteúdo sem aparecer na câmera](PROJETOS/005-industria-automatica/README.md) | Conteúdo / redes sociais | Implementada (publicação diária com aprovação; métricas iniciais pequenas, sem conclusão de formato) | [SKILL.md](PROJETOS/005-industria-automatica/SKILL.md) |
 
 ## Pendentes
-- 005 — Marca de conteúdo sem aparecer na câmera (migração pendente)
 - 006 — Inventário de skills, ferramentas e plugins (migração pendente)
 - 007 — Sistema operacional do agente (migração pendente)
 - 008 — Biblioteca de skills próprias (migração pendente)

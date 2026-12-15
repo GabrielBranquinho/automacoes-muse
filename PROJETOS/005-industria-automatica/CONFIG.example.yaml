@@ -1,0 +1,7 @@
+tema: ""
+dono_aparece_na_camera: false
+frequencia: diaria
+horario_producao: "15:00"
+horario_publicacao: "19:00"
+rota_publicacao: conector_oficial_ou_app
+aprovacao_obrigatoria: true
