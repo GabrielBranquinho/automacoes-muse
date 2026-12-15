@@ -10,3 +10,4 @@ Cada projeto fica em `PROJETOS/NNN-nome/`, com `SKILL.md` autossuficiente, READM
 | 004 | [Central de Monitoramento](004-central-de-monitoramento/README.md) | Implementada (painel atualizado no menor intervalo das automações) |
 | 005 | [Marca de conteúdo sem aparecer na câmera](005-industria-automatica/README.md) | Implementada (publicação diária com aprovação; métricas iniciais pequenas, sem conclusão de formato) |
 | 006 | [Inventário de skills, ferramentas e plugins](006-inventario-de-skills/README.md) | Implementada (refresh diário) |
+| 007 | [Sistema operacional do agente](007-sistema-operacional-do-agente/README.md) | Implementada (em medição com revisão datada) |

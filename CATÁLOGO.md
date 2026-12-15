@@ -8,6 +8,7 @@
 | 004 | Central de Monitoramento | Painel / observabilidade | Média | Implementada (painel atualizado no menor intervalo das automações) | [PROJETOS/004-central-de-monitoramento/](PROJETOS/004-central-de-monitoramento/README.md) |
 | 005 | Marca de conteúdo sem aparecer na câmera | Conteúdo / redes sociais | Alta | Implementada (publicação diária com aprovação; métricas iniciais pequenas, sem conclusão de formato) | [PROJETOS/005-industria-automatica/](PROJETOS/005-industria-automatica/README.md) |
 | 006 | Inventário de skills, ferramentas e plugins | Catálogo / gestão | Média | Implementada (refresh diário) | [PROJETOS/006-inventario-de-skills/](PROJETOS/006-inventario-de-skills/README.md) |
+| 007 | Sistema operacional do agente | Governança / método | Alta | Implementada (em medição com revisão datada) | [PROJETOS/007-sistema-operacional-do-agente/](PROJETOS/007-sistema-operacional-do-agente/README.md) |
 
 ## Legado
 | ID | Nome | Status | Documentação |

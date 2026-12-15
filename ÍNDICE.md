@@ -12,6 +12,7 @@
 - [PROJETOS/004-central-de-monitoramento/](PROJETOS/004-central-de-monitoramento/README.md) — Central de Monitoramento ([SKILL.md](PROJETOS/004-central-de-monitoramento/SKILL.md)).
 - [PROJETOS/005-industria-automatica/](PROJETOS/005-industria-automatica/README.md) — Marca de conteúdo sem aparecer na câmera ([SKILL.md](PROJETOS/005-industria-automatica/SKILL.md)).
 - [PROJETOS/006-inventario-de-skills/](PROJETOS/006-inventario-de-skills/README.md) — Inventário de skills, ferramentas e plugins ([SKILL.md](PROJETOS/006-inventario-de-skills/SKILL.md)).
+- [PROJETOS/007-sistema-operacional-do-agente/](PROJETOS/007-sistema-operacional-do-agente/README.md) — Sistema operacional do agente ([SKILL.md](PROJETOS/007-sistema-operacional-do-agente/SKILL.md)).
 - [AUTOMAÇÕES/](AUTOMAÇÕES/) — legado histórico e código das Automações 001 e 002.
 - [CONECTORES/](CONECTORES/) — documentação de conectores.
 - [GUIAS/](GUIAS/) — guias de implementação e uso.
