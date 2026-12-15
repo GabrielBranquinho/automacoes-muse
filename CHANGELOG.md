@@ -6,6 +6,10 @@ Histórico de alterações do projeto, em ordem cronológica inversa. Versioname
 
 A versão 0.4.0 está registrada nos documentos desde 2026-12-05, mas **não foi lançada**: não há tag `v0.4.0` nem release correspondente, e por decisão de 10/12/2026 nenhuma release será criada nesta fase. Os registros históricos abaixo foram mantidos.
 
+### CI de PROJETOS não ativada — escrita no workflow recusada (2026-12-15)
+
+- A ampliação de `.github/workflows/validate.yml` para incluir `PROJETOS/**` nos `paths` e o passo `python3 scripts/validar_projetos.py --check`, mantendo intactos os passos das Automações 001 e 002, foi tentada em 2026-12-15 e recusada pela integração do GitHub com erro 403 (sem permissão para workflows). Sem insistência nem rota alternativa: a CI de `PROJETOS` **não está ativa** e o workflow vigente continua cobrindo somente 001 e 002. O passo manual está documentado em `PROJETOS/README.md`, seção "Validação da estrutura".
+
 ### Validador de PROJETOS (2026-12-15)
 
 - Publicado `scripts/validar_projetos.py` (somente biblioteca padrão): confere os 11 arquivos do padrão em cada `PROJETOS/NNN-*/`, frontmatter com `name` e `description` em todo `SKILL.md` sob `PROJETOS/`, links internos relativos existentes e ausência de padrões proibidos óbvios (CPF formatado, telefone brasileiro formatado, caminho local absoluto ou de workspace pessoal). Execução local registrada em `PROJETOS/README.md`: 10 projetos, 128 arquivos, 26 `SKILL.md`, 83 links internos, sem falhas. A ampliação da CI para `PROJETOS/**` é registrada em entrada própria conforme o desfecho da escrita no workflow; sem evidência de execução no GitHub Actions, nenhuma CI nova é declarada verde.

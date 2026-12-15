@@ -41,4 +41,4 @@ Para a CI rodar o mesmo validador, o workflow `.github/workflows/validate.yml` p
           python3 scripts/validar_projetos.py --check
 ```
 
-Se a escrita no workflow for recusada pela integração, esse passo é manual: quem tiver permissão de workflows no GitHub aplica o trecho acima nas configurações do repositório. Sem evidência de execução no GitHub Actions, a CI de `PROJETOS` não é declarada ativa nem verde.
+A tentativa de aplicar essa ampliação em 2026-12-15 foi recusada pela integração do GitHub com erro 403 (sem permissão para workflows), sem insistência nem rota alternativa. Portanto a CI de `PROJETOS` **não está ativa**: o passo acima é manual, para quem tiver permissão de workflows no GitHub aplicar nas configurações do repositório. O workflow vigente continua cobrindo somente as Automações 001 e 002. Sem evidência de execução no GitHub Actions, nenhuma CI nova é declarada verde.
