@@ -6,6 +6,10 @@ Histórico de alterações do projeto, em ordem cronológica inversa. Versioname
 
 A versão 0.4.0 está registrada nos documentos desde 2026-12-05, mas **não foi lançada**: não há tag `v0.4.0` nem release correspondente, e por decisão de 10/12/2026 nenhuma release será criada nesta fase. Os registros históricos abaixo foram mantidos.
 
+### Migração projetos-muse — 002 Monitoramento de imóveis (2026-12-15)
+
+- Repositório renomeado de `automacoes-muse` para `projetos-muse` (URL antiga redireciona) e projeto 002 publicado em `PROJETOS/002-monitoramento-de-imoveis/` com `SKILL.md` autossuficiente, workflow, prompt, configuração, templates, checklists, análise, testes, limitações e privacidade. Migração aditiva: `AUTOMAÇÕES/` permanece como legado histórico e código executável.
+
 ### Migração projetos-muse — 001 Triagem agêntica de vagas (2026-12-15)
 
 - Repositório renomeado de `automacoes-muse` para `projetos-muse` (URL antiga redireciona) e projeto 001 publicado em `PROJETOS/001-triagem-de-vagas/` com `SKILL.md` autossuficiente, workflow, prompt, configuração, templates, checklists, análise, testes, limitações e privacidade. Migração aditiva: `AUTOMAÇÕES/` permanece como legado histórico e código executável.

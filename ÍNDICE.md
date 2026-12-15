@@ -7,6 +7,7 @@
 - [SECURITY.md](SECURITY.md) — política de segurança.
 - [CONTRIBUTING.md](CONTRIBUTING.md) — como contribuir.
 - [PROJETOS/001-triagem-de-vagas/](PROJETOS/001-triagem-de-vagas/README.md) — Triagem agêntica de vagas ([SKILL.md](PROJETOS/001-triagem-de-vagas/SKILL.md)).
+- [PROJETOS/002-monitoramento-de-imoveis/](PROJETOS/002-monitoramento-de-imoveis/README.md) — Monitoramento de imóveis ([SKILL.md](PROJETOS/002-monitoramento-de-imoveis/SKILL.md)).
 - [AUTOMAÇÕES/](AUTOMAÇÕES/) — legado histórico e código das Automações 001 e 002.
 - [CONECTORES/](CONECTORES/) — documentação de conectores.
 - [GUIAS/](GUIAS/) — guias de implementação e uso.
