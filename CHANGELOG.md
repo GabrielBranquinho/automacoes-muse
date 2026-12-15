@@ -6,6 +6,10 @@ Histórico de alterações do projeto, em ordem cronológica inversa. Versioname
 
 A versão 0.4.0 está registrada nos documentos desde 2026-12-05, mas **não foi lançada**: não há tag `v0.4.0` nem release correspondente, e por decisão de 10/12/2026 nenhuma release será criada nesta fase. Os registros históricos abaixo foram mantidos.
 
+### Biblioteca de skills completa — 16 skills individuais (2026-12-15)
+
+- As 16 skills próprias foram publicadas como arquivos individuais baixáveis e sanitizados em `PROJETOS/008-biblioteca-de-skills/SKILLS/<nome>/SKILL.md`, com catálogo em `PROJETOS/008-biblioteca-de-skills/CATALOGO.md`. Cada arquivo tem frontmatter, quando usar/não usar, perguntas de adaptação, o método real da skill generalizado e limites honestos, sem dado pessoal, caminho local, conta ou regra privada do ambiente do autor.
+
 ### Migração projetos-muse — 010 Currículos e perfis profissionais (template anonimizado) (2026-12-15)
 
 - Repositório renomeado de `automacoes-muse` para `projetos-muse` (URL antiga redireciona) e projeto 010 publicado em `PROJETOS/010-curriculos-e-perfis/` com `SKILL.md` autossuficiente, workflow, prompt, configuração, templates, checklists, análise, testes, limitações e privacidade. Migração aditiva: `AUTOMAÇÕES/` permanece como legado histórico e código executável.
