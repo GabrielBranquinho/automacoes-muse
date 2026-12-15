@@ -1,8 +1,8 @@
 # Dashboard — Projetos Muse
 
 - Projetos marcados para migração: 10
-- Projetos migrados e verificados: 7
-- Migração pendente: 3
+- Projetos migrados e verificados: 8
+- Migração pendente: 2
 - Última atualização: 2026-12-15
 - Versão do repositório: 0.4.0 — não lançada / em desenvolvimento, sem tag nem release nesta fase
 
@@ -14,9 +14,9 @@
 | 005 | [Marca de conteúdo sem aparecer na câmera](PROJETOS/005-industria-automatica/README.md) | Conteúdo / redes sociais | Implementada (publicação diária com aprovação; métricas iniciais pequenas, sem conclusão de formato) | [SKILL.md](PROJETOS/005-industria-automatica/SKILL.md) |
 | 006 | [Inventário de skills, ferramentas e plugins](PROJETOS/006-inventario-de-skills/README.md) | Catálogo / gestão | Implementada (refresh diário) | [SKILL.md](PROJETOS/006-inventario-de-skills/SKILL.md) |
 | 007 | [Sistema operacional do agente](PROJETOS/007-sistema-operacional-do-agente/README.md) | Governança / método | Implementada (em medição com revisão datada) | [SKILL.md](PROJETOS/007-sistema-operacional-do-agente/SKILL.md) |
+| 008 | [Biblioteca de skills próprias](PROJETOS/008-biblioteca-de-skills/README.md) | Biblioteca | Implementada (16 skills próprias catalogadas) | [SKILL.md](PROJETOS/008-biblioteca-de-skills/SKILL.md) |
 
 ## Pendentes
-- 008 — Biblioteca de skills próprias (migração pendente)
 - 009 — Organização dos salvos do Instagram (migração pendente)
 - 010 — Currículos e perfis profissionais (template anonimizado) (migração pendente)
 

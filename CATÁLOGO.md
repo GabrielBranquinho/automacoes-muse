@@ -9,6 +9,7 @@
 | 005 | Marca de conteúdo sem aparecer na câmera | Conteúdo / redes sociais | Alta | Implementada (publicação diária com aprovação; métricas iniciais pequenas, sem conclusão de formato) | [PROJETOS/005-industria-automatica/](PROJETOS/005-industria-automatica/README.md) |
 | 006 | Inventário de skills, ferramentas e plugins | Catálogo / gestão | Média | Implementada (refresh diário) | [PROJETOS/006-inventario-de-skills/](PROJETOS/006-inventario-de-skills/README.md) |
 | 007 | Sistema operacional do agente | Governança / método | Alta | Implementada (em medição com revisão datada) | [PROJETOS/007-sistema-operacional-do-agente/](PROJETOS/007-sistema-operacional-do-agente/README.md) |
+| 008 | Biblioteca de skills próprias | Biblioteca | Média | Implementada (16 skills próprias catalogadas) | [PROJETOS/008-biblioteca-de-skills/](PROJETOS/008-biblioteca-de-skills/README.md) |
 
 ## Legado
 | ID | Nome | Status | Documentação |

@@ -4,7 +4,7 @@ Biblioteca pública de projetos reais construídos com um agente de IA, cada um 
 
 Repositório renomeado de `automacoes-muse` para `projetos-muse` em 15/12/2026; a URL antiga redireciona. Licença MIT.
 
-## Projetos migrados (7 de 10 marcados)
+## Projetos migrados (8 de 10 marcados)
 | # | Projeto | Categoria | Status | Skill |
 |---|---|---|---|---|
 | 001 | [Triagem agêntica de vagas](PROJETOS/001-triagem-de-vagas/README.md) | Automação agêntica | Implementada (em operação; critério binário vigente desde 13/12/2026) | [SKILL.md](PROJETOS/001-triagem-de-vagas/SKILL.md) |
@@ -14,9 +14,9 @@ Repositório renomeado de `automacoes-muse` para `projetos-muse` em 15/12/2026; 
 | 005 | [Marca de conteúdo sem aparecer na câmera](PROJETOS/005-industria-automatica/README.md) | Conteúdo / redes sociais | Implementada (publicação diária com aprovação; métricas iniciais pequenas, sem conclusão de formato) | [SKILL.md](PROJETOS/005-industria-automatica/SKILL.md) |
 | 006 | [Inventário de skills, ferramentas e plugins](PROJETOS/006-inventario-de-skills/README.md) | Catálogo / gestão | Implementada (refresh diário) | [SKILL.md](PROJETOS/006-inventario-de-skills/SKILL.md) |
 | 007 | [Sistema operacional do agente](PROJETOS/007-sistema-operacional-do-agente/README.md) | Governança / método | Implementada (em medição com revisão datada) | [SKILL.md](PROJETOS/007-sistema-operacional-do-agente/SKILL.md) |
+| 008 | [Biblioteca de skills próprias](PROJETOS/008-biblioteca-de-skills/README.md) | Biblioteca | Implementada (16 skills próprias catalogadas) | [SKILL.md](PROJETOS/008-biblioteca-de-skills/SKILL.md) |
 
 ## Migração em andamento
-- 008 — Biblioteca de skills próprias (migração pendente)
 - 009 — Organização dos salvos do Instagram (migração pendente)
 - 010 — Currículos e perfis profissionais (template anonimizado) (migração pendente)
 

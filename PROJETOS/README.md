@@ -11,3 +11,4 @@ Cada projeto fica em `PROJETOS/NNN-nome/`, com `SKILL.md` autossuficiente, READM
 | 005 | [Marca de conteúdo sem aparecer na câmera](005-industria-automatica/README.md) | Implementada (publicação diária com aprovação; métricas iniciais pequenas, sem conclusão de formato) |
 | 006 | [Inventário de skills, ferramentas e plugins](006-inventario-de-skills/README.md) | Implementada (refresh diário) |
 | 007 | [Sistema operacional do agente](007-sistema-operacional-do-agente/README.md) | Implementada (em medição com revisão datada) |
+| 008 | [Biblioteca de skills próprias](008-biblioteca-de-skills/README.md) | Implementada (16 skills próprias catalogadas) |
