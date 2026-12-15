@@ -27,11 +27,15 @@ on:
       - "AUTOMAÇÕES/AUTOMACAO_001/**"
       - "AUTOMAÇÕES/AUTOMACAO_002/**"
       - ".github/workflows/validate.yml"
+      - "PROJETOS/**"
+      - "scripts/validar_projetos.py"
   pull_request:
     paths:
       - "AUTOMAÇÕES/AUTOMACAO_002/**"
       - "AUTOMAÇÕES/AUTOMACAO_001/**"
       - ".github/workflows/validate.yml"
+      - "PROJETOS/**"
+      - "scripts/validar_projetos.py"
 
 jobs:
   validate:
@@ -90,3 +94,6 @@ jobs:
         working-directory: "AUTOMAÇÕES/AUTOMACAO_002"
         run: |
           python3 scripts/validar_imoveis.py --check
+      - name: Validar estrutura de PROJETOS
+      run: |
+        python3 scripts/validar_projetos.py --check
