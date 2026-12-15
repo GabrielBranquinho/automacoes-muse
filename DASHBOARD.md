@@ -1,8 +1,8 @@
 # Dashboard — Projetos Muse
 
 - Projetos marcados para migração: 10
-- Projetos migrados e verificados: 9
-- Migração pendente: 1
+- Projetos migrados e verificados: 10
+- Migração pendente: 0
 - Última atualização: 2026-12-15
 - Versão do repositório: 0.4.0 — não lançada / em desenvolvimento, sem tag nem release nesta fase
 
@@ -16,8 +16,9 @@
 | 007 | [Sistema operacional do agente](PROJETOS/007-sistema-operacional-do-agente/README.md) | Governança / método | Implementada (em medição com revisão datada) | [SKILL.md](PROJETOS/007-sistema-operacional-do-agente/SKILL.md) |
 | 008 | [Biblioteca de skills próprias](PROJETOS/008-biblioteca-de-skills/README.md) | Biblioteca | Implementada (16 skills próprias catalogadas) | [SKILL.md](PROJETOS/008-biblioteca-de-skills/SKILL.md) |
 | 009 | [Organização dos salvos do Instagram](PROJETOS/009-salvos-do-instagram/README.md) | Organização / redes sociais | Implementada parcialmente (maioria classificada via API; restante exige navegador logado) | [SKILL.md](PROJETOS/009-salvos-do-instagram/SKILL.md) |
+| 010 | [Currículos e perfis profissionais (template anonimizado)](PROJETOS/010-curriculos-e-perfis/README.md) | Carreira / método | Método implementado (documentos pessoais fora do repositório) | [SKILL.md](PROJETOS/010-curriculos-e-perfis/SKILL.md) |
 
 ## Pendentes
-- 010 — Currículos e perfis profissionais (template anonimizado) (migração pendente)
+- Nenhum: os 10 projetos marcados foram migrados.
 
 Números operacionais vivos de cada projeto ficam nos registros próprios (ledger, painel ou página do projeto); este dashboard não inventa estatística.

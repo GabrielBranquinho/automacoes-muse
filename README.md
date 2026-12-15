@@ -4,7 +4,7 @@ Biblioteca pública de projetos reais construídos com um agente de IA, cada um 
 
 Repositório renomeado de `automacoes-muse` para `projetos-muse` em 15/12/2026; a URL antiga redireciona. Licença MIT.
 
-## Projetos migrados (9 de 10 marcados)
+## Projetos migrados (10 de 10 marcados)
 | # | Projeto | Categoria | Status | Skill |
 |---|---|---|---|---|
 | 001 | [Triagem agêntica de vagas](PROJETOS/001-triagem-de-vagas/README.md) | Automação agêntica | Implementada (em operação; critério binário vigente desde 13/12/2026) | [SKILL.md](PROJETOS/001-triagem-de-vagas/SKILL.md) |
@@ -16,9 +16,10 @@ Repositório renomeado de `automacoes-muse` para `projetos-muse` em 15/12/2026; 
 | 007 | [Sistema operacional do agente](PROJETOS/007-sistema-operacional-do-agente/README.md) | Governança / método | Implementada (em medição com revisão datada) | [SKILL.md](PROJETOS/007-sistema-operacional-do-agente/SKILL.md) |
 | 008 | [Biblioteca de skills próprias](PROJETOS/008-biblioteca-de-skills/README.md) | Biblioteca | Implementada (16 skills próprias catalogadas) | [SKILL.md](PROJETOS/008-biblioteca-de-skills/SKILL.md) |
 | 009 | [Organização dos salvos do Instagram](PROJETOS/009-salvos-do-instagram/README.md) | Organização / redes sociais | Implementada parcialmente (maioria classificada via API; restante exige navegador logado) | [SKILL.md](PROJETOS/009-salvos-do-instagram/SKILL.md) |
+| 010 | [Currículos e perfis profissionais (template anonimizado)](PROJETOS/010-curriculos-e-perfis/README.md) | Carreira / método | Método implementado (documentos pessoais fora do repositório) | [SKILL.md](PROJETOS/010-curriculos-e-perfis/SKILL.md) |
 
 ## Migração em andamento
-- 010 — Currículos e perfis profissionais (template anonimizado) (migração pendente)
+- Nenhum: os 10 projetos marcados foram migrados.
 
 ## Estrutura
 - `PROJETOS/NNN-nome/` — cada projeto com `SKILL.md`, README, workflow, prompt, configuração de exemplo, templates, checklists, análise, testes, limitações e privacidade.
