@@ -1,0 +1,8 @@
+estado: ""
+nivel: ""
+cargos_alvo: []
+aceita_outra_cidade: false
+fontes: [agregador, edital_oficial]
+frequencia_atualizacao: "4 dias"
+horas_estudo_dia: null
+canal_de_aviso: ""

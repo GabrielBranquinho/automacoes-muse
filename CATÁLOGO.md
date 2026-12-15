@@ -4,6 +4,7 @@
 |---|---|---|---|---|---|
 | 001 | Triagem agêntica de vagas | Automação agêntica | Alta | Implementada (em operação; critério binário vigente desde 13/12/2026) | [PROJETOS/001-triagem-de-vagas/](PROJETOS/001-triagem-de-vagas/README.md) |
 | 002 | Monitoramento de imóveis | Monitoramento | Média | Implementada (atualização semanal) | [PROJETOS/002-monitoramento-de-imoveis/](PROJETOS/002-monitoramento-de-imoveis/README.md) |
+| 003 | Concursos públicos + superplano de estudos | Monitoramento + educação | Alta | Implementada (monitoramento e plano em uso; nenhuma inscrição feita pela automação) | [PROJETOS/003-concursos-e-superplano/](PROJETOS/003-concursos-e-superplano/README.md) |
 
 ## Legado
 | ID | Nome | Status | Documentação |

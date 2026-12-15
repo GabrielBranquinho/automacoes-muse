@@ -1,17 +1,17 @@
 # Dashboard — Projetos Muse
 
 - Projetos marcados para migração: 10
-- Projetos migrados e verificados: 2
-- Migração pendente: 8
+- Projetos migrados e verificados: 3
+- Migração pendente: 7
 - Última atualização: 2026-12-15
 - Versão do repositório: 0.4.0 — não lançada / em desenvolvimento, sem tag nem release nesta fase
 
 ## Migrados
 | 001 | [Triagem agêntica de vagas](PROJETOS/001-triagem-de-vagas/README.md) | Automação agêntica | Implementada (em operação; critério binário vigente desde 13/12/2026) | [SKILL.md](PROJETOS/001-triagem-de-vagas/SKILL.md) |
 | 002 | [Monitoramento de imóveis](PROJETOS/002-monitoramento-de-imoveis/README.md) | Monitoramento | Implementada (atualização semanal) | [SKILL.md](PROJETOS/002-monitoramento-de-imoveis/SKILL.md) |
+| 003 | [Concursos públicos + superplano de estudos](PROJETOS/003-concursos-e-superplano/README.md) | Monitoramento + educação | Implementada (monitoramento e plano em uso; nenhuma inscrição feita pela automação) | [SKILL.md](PROJETOS/003-concursos-e-superplano/SKILL.md) |
 
 ## Pendentes
-- 003 — Concursos públicos + superplano de estudos (migração pendente)
 - 004 — Central de Monitoramento (migração pendente)
 - 005 — Marca de conteúdo sem aparecer na câmera (migração pendente)
 - 006 — Inventário de skills, ferramentas e plugins (migração pendente)
