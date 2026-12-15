@@ -95,5 +95,5 @@ jobs:
         run: |
           python3 scripts/validar_imoveis.py --check
       - name: Validar estrutura de PROJETOS
-      run: |
+        run: |
         python3 scripts/validar_projetos.py --check
