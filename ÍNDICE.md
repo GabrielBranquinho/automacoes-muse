@@ -23,4 +23,4 @@
 - [MODELOS/](MODELOS/) — modelos.
 - [PADRÕES/](PADRÕES/) — padrões de documentação, honestidade e privacidade.
 - [scripts/validar_projetos.py](scripts/validar_projetos.py) — validador da estrutura de `PROJETOS/` (11 arquivos por projeto, frontmatter, links internos, padrões proibidos).
-- [.github/workflows/validate.yml](.github/workflows/validate.yml) — validação do legado executável (001 e 002); a ampliação para `PROJETOS/**` foi recusada com 403 em 2026-12-15 e a CI de `PROJETOS` não está ativa (passo manual em `PROJETOS/README.md`).
+- [.github/workflows/validate.yml](.github/workflows/validate.yml) — validação do legado executável (001 e 002) e da estrutura de `PROJETOS/`; a ampliação foi recusada com 403 pela integração em 2026-12-15, aplicada pela interface web e confirmada na [execução #39 do GitHub Actions](https://github.com/GabrielBranquinho/projetos-muse/actions/runs/49457460547), que passou (detalhes em `PROJETOS/README.md`).

@@ -33,7 +33,7 @@ Links internos conferidos: 83
 OK: estrutura de PROJETOS válida, sem padrões proibidos.
 ```
 
-Para a CI rodar o mesmo validador, o workflow `.github/workflows/validate.yml` precisa incluir `PROJETOS/**` (e `scripts/validar_projetos.py`) nos `paths` de `push` e `pull_request` e um passo:
+A CI roda o mesmo validador: o workflow `.github/workflows/validate.yml` inclui `PROJETOS/**` e `scripts/validar_projetos.py` nos `paths` de `push` e `pull_request` e o passo final:
 
 ```yaml
       - name: Validar estrutura de PROJETOS
@@ -41,4 +41,4 @@ Para a CI rodar o mesmo validador, o workflow `.github/workflows/validate.yml` p
           python3 scripts/validar_projetos.py --check
 ```
 
-A tentativa de aplicar essa ampliação em 2026-12-15 foi recusada pela integração do GitHub com erro 403 (sem permissão para workflows), sem insistência nem rota alternativa. Portanto a CI de `PROJETOS` **não está ativa**: o passo acima é manual, para quem tiver permissão de workflows no GitHub aplicar nas configurações do repositório. O workflow vigente continua cobrindo somente as Automações 001 e 002. Sem evidência de execução no GitHub Actions, nenhuma CI nova é declarada verde.
+Histórico honesto da ampliação: a tentativa de aplicá-la pela integração do GitHub em 2026-12-15 foi recusada com erro 403 (sem permissão para workflows). A ampliação foi então aplicada pela interface web do GitHub (commits `43e81fa`, `686cc99` e `7e3a463`); as execuções #37 e #38 do GitHub Actions falharam por indentação YAML do novo passo e foram corrigidas em seguida. A CI de `PROJETOS` está **ativa**, com evidência na [execução #39](https://github.com/GabrielBranquinho/projetos-muse/actions/runs/49457460547), que passou incluindo o passo "Validar estrutura de PROJETOS" com saída OK (10 projetos, 128 arquivos, 26 `SKILL.md`, 83 links internos). O workflow vigente cobre as Automações 001 e 002 e a estrutura de `PROJETOS/`.
