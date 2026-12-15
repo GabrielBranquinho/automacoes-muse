@@ -62,3 +62,14 @@ parser não cobre backlog/candidaturas avulsas) — números do GitHub
 defasados desde 12/12 até a correção. Issues abertas: #1, #4, #5.
 Automação 002 sem coleta nova em 13/12. Tempo economizado não
 estimado; sem previsão.
+
+## Atualização 2026-12-14 (análise contínua, 21h01)
+
+Automação 001 no corte de 14/12 20h04: 358 pontuadas (5 em 80+,
+47 em 70–79, 306 abaixo de 70), 24 candidaturas enviadas, 23
+aguardando retorno; Adecco (80) descartada 14/12 09:07; teste Aegea
+feito pelo responsável em 14/12; contratação pendente (10 dias desde
+04/12). Sync do ledger ao GitHub segue segurado (D29, parser);
+checagem 20:32 parcial às 21h01 fora do corte. Issues abertas:
+#1, #4, #5. Automação 002 sem coleta nova em 14/12 (109 achados).
+Tempo economizado não estimado; sem previsão.

@@ -347,3 +347,27 @@ em 13/12); respostas de recrutador 2 (AGR RH, 09/12 e 10/12), sem
 resposta nova em 13/12; entrevista 10/12 informada, resultado pendente;
 contratação PENDENTE (9 dias desde a criação em 04/12). Tempo
 economizado: NÃO ESTIMADO. Sem previsão.
+
+## Atualização 2026-12-14 (análise contínua, 21h01) — VERIFICADO
+
+Corte da consolidação 20h04 (ledger × planilha reconciliados):
+planilha VAGAS 371 linhas de dados, 358 pontuadas (5 em 80+, 47 em
+70–79, 306 abaixo de 70; distribuição 5/47/112/119/53/18/4), 13 sem
+nota. Candidaturas: 24 enviadas, 23 aguardando retorno. Novas em
+14/12: Ik3 nota 64 (Indeed, 08:32), LRV Recicldora nota 80 e
+Hp Refrigeração nota 75 (LinkedIn, 14:32, confirmações no Gmail
+14:42:35 e 14:44:37). Mudança de etapa: Adecco Montador A (80)
+descartada em 14/12 09:07:28; teste Aegea feito pelo responsável em
+14/12 e marcado como feito na Gupy (verificação somente leitura),
+aguardando retorno. Respostas de recrutador: AGR RH 09/12 e 10/12 +
+descarte Adecco; nenhuma aprovação nova. Entrevista 10/12 informada,
+resultado pendente; contratação PENDENTE (10 dias desde a criação em
+04/12/2026; primeira resposta 09/12 15:03:55). Bloqueios em 14/12:
+LinkedIn HTTP 429 e captcha Vagas.com na checagem 02:32 (só aqueles
+portais, sem retry); demais checagens sem bloqueio. Seguradas
+aguardando decisão do responsável: Catho PD7 TECH notas 82 e 74
+(pergunta de acesso ao Centro) e autorização para atualizar o CV
+da Gupy. Checagem 20:32 pós-corte PARCIAL às 21h01 (Indeed e
+LinkedIn registrados; 1 candidatura nova Auxiliar de Padeiro nota
+63) — fora dos totais do corte até fechar e reconciliar. Tempo
+economizado: NÃO ESTIMADO (sem referência manual). Sem previsão.

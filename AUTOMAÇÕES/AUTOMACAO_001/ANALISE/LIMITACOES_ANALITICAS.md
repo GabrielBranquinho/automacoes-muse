@@ -189,3 +189,15 @@ pasta ANALISE/ da 002 criada em 05/12 (21h01), com os 7 arquivos; re-verificada 
   relido em 13/12. Pretensão do Vagas.com corrigida de R$ 600 para
   R$ 2.000 em 13/12, verificada por leitura de volta.
 - Issues abertas: #1, #4, #5 (verificado 13/12 21h01).
+
+## Atualização 2026-12-14 (análise contínua, 21h01)
+
+- D29 (integração/dados) segue acionável: estender o parser e
+  revalidar contra a planilha antes de retomar o sync; até lá os
+  números de ledger/dashboard da 001 no GitHub estão defasados
+  desde 12/12 (documentado aqui e no dashboard raiz).
+- Bloqueios externos pontuais em 14/12 02:32 (LinkedIn 429,
+  Vagas.com captcha) pararam só aqueles portais, sem retry — regra
+  funcionando; cobertura percentual segue NÃO VERIFICÁVEL.
+- Econômica: tempo economizado NÃO ESTIMADO. Preditiva: não aplicada.
+- Issues abertas: #1, #4, #5 (verificado 14/12).

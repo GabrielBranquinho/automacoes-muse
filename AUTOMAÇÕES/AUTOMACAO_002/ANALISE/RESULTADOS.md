@@ -190,3 +190,10 @@ incidente: Notion/Drive sem atualização nesta execução.
 Sem coleta nova registrada em 13/12; último estado verificado segue
 109 achados (12/12, --check exit 0). NÃO VERIFICÁVEL nesta execução
 além disso; próxima atualização semanal conforme agendamento próprio.
+
+## Atualização 2026-12-14 (análise contínua, 21h01)
+
+Sem coleta nova registrada em 14/12; último estado verificado segue
+109 achados (12/12, --check exit 0). Atualidade limitada: não
+apresentar como mercado de 14/12. Sem mudança de tarefa, decisão ou
+incidente: Notion/Drive sem atualização nesta execução.

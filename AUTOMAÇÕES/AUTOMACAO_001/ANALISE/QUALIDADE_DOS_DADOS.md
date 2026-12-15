@@ -373,3 +373,16 @@ os novos tipos de seção; publicar agora regrediria os números. Planilha
 com duplicatas e linhas placeholder a limpar (unicidade D3 segue NÃO
 VERIFICÁVEL). Cobertura segue 1ª página/cartões principais; rotação de
 cartões InfoJobs/Catho deixou vagas a verificar.
+
+## Atualização 2026-12-14 (análise contínua, 21h01)
+
+D29 MANTIDO: sync ledger→GitHub segurado na consolidação de 14/12
+20h04 — pontuacao.py/gerar_dashboard.py --check exit 1; parser conta
+240 nas checagens e 7 enviadas vs 358 pontuadas e 24 enviadas
+verificadas na planilha (não cobre backlog, candidaturas fora de
+checagem nem checagens em prosa pós-12/12). Não atualizar o ESPERADO
+para números do parser. Unicidade D3 NÃO VERIFICÁVEL: 345 células de
+jk/ID preenchidas, 334 distintos, 26 em branco, 3 "sem jk capturado".
+Checagem 20:32 parcial às 21h01 (2 de 6 portais no ledger) — números
+provisórios fora do corte. Issues abertas: #1, #4, #5 (verificado
+14/12 via GitHub; HEAD f9ab0d81 da análise de 13/12).
