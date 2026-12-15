@@ -6,6 +6,10 @@ Histórico de alterações do projeto, em ordem cronológica inversa. Versioname
 
 A versão 0.4.0 está registrada nos documentos desde 2026-12-05, mas **não foi lançada**: não há tag `v0.4.0` nem release correspondente, e por decisão de 10/12/2026 nenhuma release será criada nesta fase. Os registros históricos abaixo foram mantidos.
 
+### Validador de PROJETOS (2026-12-15)
+
+- Publicado `scripts/validar_projetos.py` (somente biblioteca padrão): confere os 11 arquivos do padrão em cada `PROJETOS/NNN-*/`, frontmatter com `name` e `description` em todo `SKILL.md` sob `PROJETOS/`, links internos relativos existentes e ausência de padrões proibidos óbvios (CPF formatado, telefone brasileiro formatado, caminho local absoluto ou de workspace pessoal). Execução local registrada em `PROJETOS/README.md`: 10 projetos, 128 arquivos, 26 `SKILL.md`, 83 links internos, sem falhas. A ampliação da CI para `PROJETOS/**` é registrada em entrada própria conforme o desfecho da escrita no workflow; sem evidência de execução no GitHub Actions, nenhuma CI nova é declarada verde.
+
 ### Biblioteca de skills completa — 16 skills individuais (2026-12-15)
 
 - As 16 skills próprias foram publicadas como arquivos individuais baixáveis e sanitizados em `PROJETOS/008-biblioteca-de-skills/SKILLS/<nome>/SKILL.md`, com catálogo em `PROJETOS/008-biblioteca-de-skills/CATALOGO.md`. Cada arquivo tem frontmatter, quando usar/não usar, perguntas de adaptação, o método real da skill generalizado e limites honestos, sem dado pessoal, caminho local, conta ou regra privada do ambiente do autor.

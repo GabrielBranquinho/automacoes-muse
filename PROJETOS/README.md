@@ -14,3 +14,31 @@ Cada projeto fica em `PROJETOS/NNN-nome/`, com `SKILL.md` autossuficiente, READM
 | 008 | [Biblioteca de skills próprias](008-biblioteca-de-skills/README.md) | Implementada (16 skills próprias publicadas em arquivos individuais baixáveis) |
 | 009 | [Organização dos salvos do Instagram](009-salvos-do-instagram/README.md) | Implementada parcialmente (maioria classificada via API; restante exige navegador logado) |
 | 010 | [Currículos e perfis profissionais (template anonimizado)](010-curriculos-e-perfis/README.md) | Método implementado (documentos pessoais fora do repositório) |
+
+## Validação da estrutura
+
+O script `scripts/validar_projetos.py` (somente biblioteca padrão do Python) confere, para cada pasta `PROJETOS/NNN-*/`: os 11 arquivos do padrão, frontmatter com `name` e `description` em todo `SKILL.md` sob `PROJETOS/` (inclusive as skills individuais da biblioteca 008), links internos relativos existentes e ausência de padrões proibidos óbvios (CPF formatado, telefone brasileiro formatado, caminho local absoluto ou de workspace pessoal).
+
+```bash
+python3 scripts/validar_projetos.py --check
+```
+
+Saída registrada em 2026-12-15, na publicação do validador:
+
+```text
+Projetos conferidos: 10
+Arquivos em PROJETOS: 128
+SKILL.md com frontmatter conferido: 26
+Links internos conferidos: 83
+OK: estrutura de PROJETOS válida, sem padrões proibidos.
+```
+
+Para a CI rodar o mesmo validador, o workflow `.github/workflows/validate.yml` precisa incluir `PROJETOS/**` (e `scripts/validar_projetos.py`) nos `paths` de `push` e `pull_request` e um passo:
+
+```yaml
+      - name: Validar estrutura de PROJETOS
+        run: |
+          python3 scripts/validar_projetos.py --check
+```
+
+Se a escrita no workflow for recusada pela integração, esse passo é manual: quem tiver permissão de workflows no GitHub aplica o trecho acima nas configurações do repositório. Sem evidência de execução no GitHub Actions, a CI de `PROJETOS` não é declarada ativa nem verde.

@@ -44,4 +44,5 @@ python3 "AUTOMAÇÕES/AUTOMACAO_001/scripts/pontuacao.py" --check
 python3 "AUTOMAÇÕES/AUTOMACAO_001/scripts/gerar_dashboard.py" --check
 python3 "AUTOMAÇÕES/AUTOMACAO_002/scripts/validar_imoveis.py" --check
 python3 -m unittest discover -s "AUTOMAÇÕES/AUTOMACAO_001/scripts" -p "test_*.py" -v
+python3 scripts/validar_projetos.py --check
 ```
