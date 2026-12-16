@@ -1,8 +1,19 @@
-# Prompt reproduzível — Sistema operacional do agente
+# Prompt pronto — Sistema operacional do agente — SKILL
+
+Baixe o `SKILL.md` desta pasta, anexe ao seu agente de IA (Muse, Claude ou outro) e cole a mensagem abaixo. Troque os trechos entre colchetes pelos seus dados.
 
 ```text
-Leia o SKILL.md deste projeto inteiro antes de agir. Faça a entrevista de adaptação comigo, monte a ficha de configuração e confirme comigo antes da primeira execução. Execute o passo a passo na ordem, respeitando os portões de aprovação: nada de gasto, publicação, candidatura, mensagem a terceiros ou exclusão sem minha confirmação sobre o conteúdo exato. Dado que você não sabe vira pergunta, nunca invenção. Ao final de cada ciclo, registre o que foi feito, confira por leitura de volta e me reporte confirmado, divergente e não verificável, com evidência. Se algo bloquear (login, 2FA, limite de taxa, fonte fora do ar), pare aquele item e me diga o estado exato, sem tentar contornar.
+Anexei a skill "Sistema operacional do agente — SKILL". Leia a skill inteira antes de agir e siga as regras dela durante toda a tarefa.
+
+Objetivo: [descreva em uma frase o que você quer alcançar com esta skill]
+Meu contexto: [quem você é, sua área, suas ferramentas e contas envolvidas]
+Dados que você pode usar: [arquivos, links ou informações anexados]
+Limites: não invente dados que eu não forneci. Não gaste dinheiro, não envie mensagens em meu nome e não apague nada sem minha aprovação. Se faltar uma informação essencial, pergunte antes de executar.
+Critério de pronto: [como você vai saber que terminou bem, por exemplo: relatório entregue, arquivo criado, teste passando]
+
+Comece me mostrando um plano curto do que vai fazer, depois execute passo a passo e me entregue o resultado com as evidências do que foi verificado.
 ```
 
-## Adaptação
-Troque tema, região, limites e frequência pelas suas respostas da entrevista. O método não depende dos dados do autor original.
+## O que esta skill faz
+
+Método de coordenação do agente: portão de especificação antes de delegar ou escrever fora, análise de risco por níveis, sequência obrigatória no mesmo recurso, verificação independente e fila de ideias com portão de validação.
