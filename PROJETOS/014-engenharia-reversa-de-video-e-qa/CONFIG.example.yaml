@@ -1,0 +1,6 @@
+analise:
+  saidas: [json, markdown, frames]
+  transcrever_so_com_rota_verificavel: true
+qa:
+  dimensoes: [tecnica, legenda, identidade, fundo_transicoes, ritmo, afirmacoes]
+  publicar_so_com_aprovacao_exata: true
