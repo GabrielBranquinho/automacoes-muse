@@ -1,0 +1,4 @@
+roteadora:
+  uma_ferramenta_por_saida: true
+  anunciar_ferramenta: true
+  conferir_resultado_final: true
