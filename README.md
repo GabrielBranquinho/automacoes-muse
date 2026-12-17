@@ -1,6 +1,6 @@
 # Projetos Muse
 
-Biblioteca pública de 18 projetos reais de automação com agentes de IA, cada um em pasta própria com uma `SKILL.md` autossuficiente: baixe o arquivo, coloque na sua IA (Muse, Claude Code ou outra) e reproduza o projeto adaptado à sua realidade, sem buracos.
+Biblioteca pública de 19 projetos reais de automação com agentes de IA, cada um em pasta própria com uma `SKILL.md` autossuficiente: baixe o arquivo, coloque na sua IA (Muse, Claude Code ou outra) e reproduza o projeto adaptado à sua realidade, sem buracos.
 
 Repositório renomeado de `automacoes-muse` para `projetos-muse` em 15/12/2026; a URL antiga redireciona. Licença MIT.
 
@@ -18,7 +18,7 @@ Três exemplos concretos do que há aqui dentro:
 2. Anexe o arquivo ao seu agente de IA — Muse, Claude Code ou outro; a skill é autossuficiente e não depende de um fornecedor específico.
 3. Cole a mensagem do `PROMPT.md` ao lado da skill, trocando os trechos entre colchetes pelos seus dados e critérios.
 
-Quem quiser tudo de uma vez pode baixar a [SKILL-COMPLETA](SKILL-COMPLETA/SKILL.md), um único arquivo com 34 skills (os 18 projetos + as 16 skills da biblioteca).
+Quem quiser tudo de uma vez pode baixar a [SKILL-COMPLETA](SKILL-COMPLETA/SKILL.md), um único arquivo com 35 skills (os 19 projetos + as 16 skills da biblioteca).
 
 
 https://github.com/user-attachments/assets/7e55aa97-8b5b-47fd-84c7-6cf34d2e1443
@@ -51,6 +51,7 @@ Este repositório é mantido com o Muse, o agente pessoal de IA da Meta: cada pr
 | 016 | [Academia de Desenvolvimento](PROJETOS/016-academia-de-desenvolvimento/README.md) | Educação / curadoria | Publicado em 16/12/2026 | [SKILL.md](PROJETOS/016-academia-de-desenvolvimento/SKILL.md) |
 | 017 | [Ferramentas complementares](PROJETOS/017-ferramentas-complementares/README.md) | Biblioteca / ferramentas | Publicado em 16/12/2026 | [SKILL.md](PROJETOS/017-ferramentas-complementares/SKILL.md) |
 | 018 | [Checklist por projeto grande](PROJETOS/018-checklist-por-projeto/README.md) | Produtividade / método | Publicado em 17/12/2026 | [SKILL.md](PROJETOS/018-checklist-por-projeto/SKILL.md) |
+| 019 | [Vigia de estado — o vidro no vértice do L](PROJETOS/019-vigia-de-estado/README.md) | Produtividade / método | Publicado em 17/12/2026 | [SKILL.md](PROJETOS/019-vigia-de-estado/SKILL.md) |
 
 ## Skills baixáveis da biblioteca (16)
 Cada skill própria publicada como arquivo individual sanitizado em `PROJETOS/008-biblioteca-de-skills/SKILLS/` (catálogo em [CATALOGO.md](PROJETOS/008-biblioteca-de-skills/CATALOGO.md)):
@@ -61,10 +62,10 @@ Cada skill própria publicada como arquivo individual sanitizado em `PROJETOS/00
 
 Cada projeto e cada skill da biblioteca tem um `PROMPT.md` ao lado do `SKILL.md`: baixe a skill, anexe ao seu agente de IA e cole a mensagem pronta, trocando os trechos entre colchetes pelos seus dados.
 
-Quem quiser tudo de uma vez baixa [SKILL-COMPLETA/SKILL.md](SKILL-COMPLETA/SKILL.md), um único arquivo com 34 skills (os 18 projetos + as 16 da biblioteca), e usa o [prompt pronto](SKILL-COMPLETA/PROMPT.md) dizendo qual projeto executar primeiro.
+Quem quiser tudo de uma vez baixa [SKILL-COMPLETA/SKILL.md](SKILL-COMPLETA/SKILL.md), um único arquivo com 35 skills (os 19 projetos + as 16 da biblioteca), e usa o [prompt pronto](SKILL-COMPLETA/PROMPT.md) dizendo qual projeto executar primeiro.
 
 ## Migração em andamento
-- Nenhum: os 10 projetos marcados originalmente foram migrados e, em 16/12/2026, entraram os projetos 011–017 e, em 17/12/2026, o projeto 018, totalizando 18 projetos em `PROJETOS/`.
+- Nenhum: os 10 projetos marcados originalmente foram migrados e, em 16/12/2026, entraram os projetos 011–017 e, em 17/12/2026, os projetos 018 e 019, totalizando 19 projetos em `PROJETOS/`.
 
 ## Estrutura
 - `PROJETOS/NNN-nome/` — cada projeto com `SKILL.md`, README, workflow, prompt, configuração de exemplo, templates, checklists, análise, testes, limitações e privacidade.

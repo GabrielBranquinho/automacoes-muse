@@ -6,6 +6,11 @@ Histórico de alterações do projeto, em ordem cronológica inversa. Versioname
 
 A versão 0.4.0 está registrada nos documentos desde 2026-12-05, mas **não foi lançada**: não há tag `v0.4.0` nem release correspondente, e por decisão de 10/12/2026 nenhuma release será criada nesta fase. Os registros históricos abaixo foram mantidos.
 
+### Projeto 019 — Vigia de estado, o vidro no vértice do L (2026-12-17)
+
+- Novo projeto `PROJETOS/019-vigia-de-estado/` no padrão de 11 arquivos: vigia local que observa só metadados de estado (data de modificação + tamanho) e acorda o agente quando a pessoa age numa tela (autorizar, aprovar, responder formulário, mudar status), com reivindicação anti-duplicação, progressão visível, cooldown entre despertares e script modelo genérico comentado em português, só com placeholders.
+- `SKILL-COMPLETA/SKILL.md` ganhou a entrada do projeto 019: 35 entradas no total (19 projetos + 16 skills da biblioteca 008). Vitrines atualizadas: `README.md`, `ÍNDICE.md`, `CATÁLOGO.md`, `DASHBOARD.md` e `PROJETOS/README.md` com 19 projetos.
+
 ### Projeto 018 — Checklist por projeto grande (2026-12-17)
 
 - Novo projeto `PROJETOS/018-checklist-por-projeto/` no padrão de 11 arquivos: painel por projeto grande derivado do plano completo, com colunas Feito, Fazer agora (dono clica para autorizar), Rotina e Não mexer ainda com razão resumida, custo estimado por item e barra de progresso até a taxa de manutenção.

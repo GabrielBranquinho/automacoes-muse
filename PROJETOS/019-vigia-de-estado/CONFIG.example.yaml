@@ -1,0 +1,24 @@
+# Configuração de exemplo do vigia de estado — ajuste aos seus limites.
+# Nenhum valor aqui é dado real; são pontos de partida para medir e ajustar.
+
+superficie: "<NOME_DA_SUPERFICIE>"        # ex.: checklist do projeto X
+pasta_de_estado: "<PASTA_DE_ESTADO>"      # onde os arquivos de estado moram
+pasta_de_controle: "<PASTA_DE_CONTROLE_DO_VIGIA>"  # linha de base + último despertar
+canal_de_entrega: "<CANAL_DE_ENTREGA>"    # chat/canal onde o agente acorda
+
+intervalo_observacao_segundos: 15         # espera típica ≈ este valor (15, 30 ou 60)
+cooldown_despertar_segundos: 600          # 10 min entre despertares; mudança na janela fica pendente
+
+observar:                                 # só metadados, nunca conteúdo
+  - data_de_modificacao
+  - tamanho
+
+ao_acordar:
+  ler_pela_via_oficial: true
+  reivindicar_antes_de_executar: true     # marcar + reler (anti-duplicação)
+  progressao_visivel: true
+  sem_item_pendente: encerrar_em_silencio
+
+excecoes_permanentes:                     # nunca executam pelo vigia
+  - gastar_qualquer_valor
+  - comercial_proposta_sensivel

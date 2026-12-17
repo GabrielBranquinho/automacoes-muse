@@ -1,6 +1,6 @@
 # Projetos — Projetos Muse
 
-Cada projeto fica em `PROJETOS/NNN-nome/`, com `SKILL.md` autossuficiente, README, workflow, prompt, configuração de exemplo, templates, checklists, análise, testes, limitações e privacidade. Total: 18 projetos (001–018).
+Cada projeto fica em `PROJETOS/NNN-nome/`, com `SKILL.md` autossuficiente, README, workflow, prompt, configuração de exemplo, templates, checklists, análise, testes, limitações e privacidade. Total: 19 projetos (001–019).
 
 | # | Projeto | Status |
 |---|---|---|
@@ -22,6 +22,7 @@ Cada projeto fica em `PROJETOS/NNN-nome/`, com `SKILL.md` autossuficiente, READM
 | 016 | [Academia de Desenvolvimento](016-academia-de-desenvolvimento/README.md) | Implementada (curadoria com revisão mensal) |
 | 017 | [Ferramentas complementares](017-ferramentas-complementares/README.md) | Implementada (8 skills agregadas) |
 | 018 | [Checklist por projeto grande](018-checklist-por-projeto/README.md) | Implementada (painel em uso) |
+| 019 | [Vigia de estado — o vidro no vértice do L](019-vigia-de-estado/README.md) | Implementada (vigia em uso; teste de clique real pendente) |
 
 ## Validação da estrutura
 
