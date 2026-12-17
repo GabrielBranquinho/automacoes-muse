@@ -49,7 +49,7 @@ Um vigia local, pequeno e barato, instalado no vértice:
 
 ## Fluxo de instalação/adaptação
 1. Identifique a superfície e onde o estado dela mora (arquivo, banco local, pasta). Se o estado é só remoto e sem arquivo local, o vigia precisa observar outra coisa (ex.: um endpoint leve) — declare a adaptação.
-2. Copie `TEMPLATES/vigia-modelo.sh`, troque os placeholders: `<PASTA_DE_ESTADO>`, `<PASTA_DE_CONTROLE_DO_VIGIA>`, `<INTERVALO_SEGUNDOS>`, `<COOLDOWN_SEGUNDOS>` e `<COMANDO_QUE_ACORDA_O_AGENTE>`.
+2. Copie `TEMPLATES/vigia-modelo.sh`, troque os placeholders `<PASTA_DE_ESTADO>`, `<PASTA_DE_CONTROLE_DO_VIGIA>` e `<COMANDO_QUE_ACORDA_O_AGENTE>`, e ajuste `COOLDOWN_SEGUNDOS` no script (o intervalo de observação é do agendador que chama o script, não do script).
 3. Ajuste `CONFIG.example.yaml` aos seus limites (intervalo, cooldown, canal de entrega, exceções).
 4. Rode em dry-run: primeira passagem registra a linha de base sem acordar ninguém; passagem seguinte sem mudança fica em silêncio.
 5. Simule uma mudança fora do cooldown e confirme o despertar; simule dentro do cooldown e confirme que fica pendente.
