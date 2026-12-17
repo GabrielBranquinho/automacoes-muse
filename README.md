@@ -20,6 +20,10 @@ Três exemplos concretos do que há aqui dentro:
 
 Quem quiser tudo de uma vez pode baixar a [SKILL-COMPLETA](SKILL-COMPLETA/SKILL.md), um único arquivo com 33 skills (os 17 projetos + as 16 skills da biblioteca).
 
+
+https://github.com/user-attachments/assets/7e55aa97-8b5b-47fd-84c7-6cf34d2e1443
+
+
 ## Apoie este repositório / Support this repository — código de convite do Muse: `59FREV`
 
 Este repositório é mantido com o Muse, o agente pessoal de IA da Meta: cada projeto aqui foi construído, testado e documentado com ele, e os tokens são o combustível para continuar — novas automações, manutenção dos projetos e meu estudo. Se você for entrar no Muse, resgate meu código de convite nas Configurações **em até 48 horas após criar a conta**: você e eu ganhamos **1 bilhão de tokens** cada, nos termos da tela de convite, sem custo para você. É uma forma de apoiar este trabalho e ainda começar com saldo de sobra para construir o seu. Entre em https://muse.ai/join; no aplicativo, Configurações > Resgatar código de indicação; na web, Configurações > Geral > Uso > Resgatar código de convite. Código gratuito: nunca pague por um código de convite.
