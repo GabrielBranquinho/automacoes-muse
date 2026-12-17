@@ -8,6 +8,9 @@ Autorização registrada e nada acontece — item parado até a pessoa reclamar.
 ## Solução
 Script local observa só metadados (data de modificação + tamanho) dos arquivos de estado, sem ler conteúdo. Mudou, acorda o agente com instrução fixa: ler pela via oficial, reivindicar o item (anti-duplicação), executar com progressão visível. Cooldown entre despertares evita rajada; sem item pendente, silêncio. Custo zero parado; token só no despertar. Latência típica é o intervalo de observação (15s, 30s, 60s — ajuste seu), até o cooldown se o gesto cair na janela.
 
+## Como funciona tecnicamente
+É um **script** local (bash, modelo em `TEMPLATES/vigia-modelo.sh`), chamado em **polling** por um agendador a cada 15s/30s/60s. A cada passagem ele monta uma **assinatura** só de metadados — caminho + **mtime** + **tamanho** de cada arquivo de estado, sem abrir conteúdo — e compara com a **linha de base** gravada. Sem mudança: silêncio. Mudou dentro do **cooldown**: grava marca de **pendente** e dispara na janela seguinte. Mudou fora do cooldown: atualiza a base, registra o despertar e executa o comando que acorda o agente; o agente então lê pela via oficial, **reivindica** o item (anti-duplicação) e executa com progressão. O modelo só tem **placeholders** para preencher e um modo **dry-run** (`DRY_RUN=1`) para testar sem acordar ninguém. Detalhe completo na seção técnica da `SKILL.md`.
+
 ## Como reproduzir
 1. Copie `SKILL.md` para a pasta de skills do seu agente.
 2. Copie `TEMPLATES/vigia-modelo.sh` e troque os placeholders (`<PASTA_DE_ESTADO>`, `<COMANDO_QUE_ACORDA_O_AGENTE>` etc.).

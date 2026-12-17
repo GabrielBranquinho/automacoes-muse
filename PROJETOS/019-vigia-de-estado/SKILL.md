@@ -19,7 +19,7 @@ Com agente de IA é igual. A pessoa age numa tela — clica em autorizar, aprova
 - O problema não é de um projeto só: acontece em qualquer superfície onde a pessoa age e o agente precisa reagir — checklist de projeto, fila de aprovações, formulário respondido, status alterado, decisão registrada num painel.
 
 ## Solução
-Um vigia local, pequeno e barato, instalado no vértice:
+Um **script local** (bash, modelo em `TEMPLATES/vigia-modelo.sh`), pequeno e barato, instalado no vértice. Em linguagem simples: ele olha de tempos em tempos se algo mudou e, se mudou, acorda o agente. O detalhe técnico está em "Como funciona tecnicamente" abaixo.
 
 1. **Observa só metadados** dos arquivos de estado da superfície (data de modificação + tamanho), sem ler o conteúdo. Ler o conteúdo continua sendo trabalho do agente, pelas vias oficiais da superfície (ações, API, leitura do painel).
 2. **Compara com a linha de base** registrada na passagem anterior. Sem mudança: silêncio, custo zero.
@@ -28,6 +28,21 @@ Um vigia local, pequeno e barato, instalado no vértice:
 5. **Progressão visível durante a execução**, não só no fim — a pessoa vê no painel que o gesto dela foi visto.
 6. **Cooldown entre despertares** (ex.: 10 min): várias mudanças juntas geram um despertar só; mudança dentro do cooldown fica pendente e dispara na janela seguinte. Nada se perde, nada acorda em rajada.
 7. **Sem item pendente, encerra em silêncio.** Despertar vazio é esperado (a própria progressão do agente muda o estado) e precisa ser barato e mudo.
+
+## Como funciona tecnicamente (o script)
+O vigia **é um script** — não é um agente, não chama modelo nenhum e não lê o conteúdo do estado. Passo a passo do que ele faz a cada passagem:
+
+1. **Polling:** um agendador local (hook, cron ou equivalente) chama o script em intervalo fixo — 15s, 30s, 60s, ajuste seu. O intervalo é do agendador, não do script; é ele que define a latência típica entre o gesto e o despertar.
+2. **Assinatura de metadados:** o script lista os arquivos da pasta de estado e monta uma assinatura textual com caminho + **mtime** (data/hora de modificação) + **tamanho em bytes** de cada arquivo (no modelo: `find ... -printf '%p %T@ %s'`, ordenado). Conteúdo nunca é aberto.
+3. **Linha de base:** na primeira passagem, a assinatura é gravada num arquivo de controle (`linha-de-base.txt`) e o script sai **sem acordar ninguém e sem iniciar o cooldown** — o primeiro gesto real não espera à toa.
+4. **Comparação:** nas passagens seguintes, a assinatura atual é comparada com a linha de base. Igual e sem pendência: silêncio, saída imediata, custo zero.
+5. **Cooldown e pendente:** se mudou mas o último despertar foi há menos que o cooldown (ex.: 600s), o script grava uma marca de **mudança pendente** (`mudanca-pendente.txt`), atualiza a linha de base e sai. A mudança não se perde: na primeira passagem após o cooldown vencer, ela dispara o despertar mesmo sem mudança nova.
+6. **Despertar:** fora do cooldown, o script atualiza a linha de base, limpa a marca de pendente, registra o horário em `ultimo-despertar.txt` e executa o **comando que acorda o agente** (placeholder `<COMANDO_QUE_ACORDA_O_AGENTE>`: hook, CLI ou webhook local do seu ambiente), com a instrução fixa de ler o estado pela via oficial e agir.
+7. **Reivindicação (lado do agente, não do script):** ao acordar, o agente lê o estado pela via oficial, marca que pegou o item (ex.: progressão 5% + nota) e relê antes de executar — anti-duplicação entre despertares. Sem item pendente, encerra em silêncio.
+8. **Placeholders:** o modelo só tem espaços para preencher — `<PASTA_DE_ESTADO>` (onde o estado mora), `<PASTA_DE_CONTROLE_DO_VIGIA>` (linha de base, último despertar, pendente) e `<COMANDO_QUE_ACORDA_O_AGENTE>` — mais `COOLDOWN_SEGUNDOS` ajustável. Nenhum dado de ninguém vem no modelo.
+9. **Dry-run:** com `DRY_RUN=1`, o script faz tudo igual, mas em vez de executar o comando de despertar só registra que acordaria. É assim que se testa linha de base, silêncio, pendente e despertar antes de habilitar de verdade.
+
+Resumo técnico numa frase: polling de metadados (mtime + tamanho) → assinatura comparada à linha de base → cooldown com marca de pendente → comando de despertar → agente reivindica e executa.
 
 ## Custo
 - Vigia parado: **zero token**. É um script local de milissegundos por passagem; não chama modelo nenhum.
