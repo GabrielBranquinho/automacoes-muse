@@ -4,6 +4,12 @@ Biblioteca pública de projetos reais construídos com um agente de IA, cada um 
 
 Repositório renomeado de `automacoes-muse` para `projetos-muse` em 15/12/2026; a URL antiga redireciona. Licença MIT.
 
+## Apoie este repositório / Support this repository — código de convite do Muse: `59FREV`
+
+Este repositório é mantido com o Muse, o agente pessoal de IA da Meta: cada projeto aqui foi construído, testado e documentado com ele, e os tokens são o combustível para continuar — novas automações, manutenção dos projetos e meu estudo. Se você for entrar no Muse, resgate meu código de convite nas Configurações **em até 48 horas após criar a conta**: você e eu ganhamos **1 bilhão de tokens** cada, nos termos da tela de convite, sem custo para você. É uma forma de apoiar este trabalho e ainda começar com saldo de sobra para construir o seu. Entre em https://muse.ai/join; no aplicativo, Configurações > Resgatar código de indicação; na web, Configurações > Geral > Uso > Resgatar código de convite. Código gratuito: nunca pague por um código de convite.
+
+*This repository is maintained with Muse, Meta's personal AI agent: every project here was built, tested and documented with it, and tokens are the fuel to keep going — new automations, project maintenance and my studies. If you join Muse, redeem my invite code in Settings **within 48 hours of creating your account**: we both get **1 billion tokens**, under the terms on the invite screen, at no cost to you. It is a way to support this work and still start with plenty of balance to build your own. Join at https://muse.ai/join; in the app, Settings > Redeem referral code; on the web, Settings > General > Usage > Redeem invite code. The code is free: never pay for an invite code.*
+
 ## Projetos migrados (10 de 10 marcados)
 | # | Projeto | Categoria | Status | Skill |
 |---|---|---|---|---|
