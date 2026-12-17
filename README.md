@@ -21,7 +21,7 @@ Três exemplos concretos do que há aqui dentro:
 Quem quiser tudo de uma vez pode baixar a [SKILL-COMPLETA](SKILL-COMPLETA/SKILL.md), um único arquivo com 35 skills (os 19 projetos + as 16 skills da biblioteca).
 
 
-https://github.com/user-attachments/assets/7e55aa97-8b5b-47fd-84c7-6cf34d2e1443
+https://github.com/user-attachments/assets/54fdd1ad-8794-48fb-b255-63b413fd9685
 
 
 ## Apoie este repositório / Support this repository — código de convite do Muse: `59FREV`
