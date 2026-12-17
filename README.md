@@ -1,8 +1,24 @@
 # Projetos Muse
 
-Biblioteca pública de projetos reais construídos com um agente de IA, cada um em pasta própria com uma `SKILL.md` autossuficiente: baixe o arquivo, coloque na sua IA (Muse, Claude Code ou outra) e reproduza o projeto adaptado à sua realidade, sem buracos.
+Biblioteca pública de 17 projetos reais de automação com agentes de IA, cada um em pasta própria com uma `SKILL.md` autossuficiente: baixe o arquivo, coloque na sua IA (Muse, Claude Code ou outra) e reproduza o projeto adaptado à sua realidade, sem buracos.
 
 Repositório renomeado de `automacoes-muse` para `projetos-muse` em 15/12/2026; a URL antiga redireciona. Licença MIT.
+
+## Comece por aqui
+
+Três exemplos concretos do que há aqui dentro:
+
+1. **[Triagem agêntica de vagas](PROJETOS/001-triagem-de-vagas/README.md)** — lê cada anúncio por completo em seis portais e decide candidatar ou não por portões binários (função alinhada, requisitos reais, piso salarial, local, desqualificadores), sem nota inventada e sem envio fingido quando há bloqueio.
+2. **[Monitoramento de imóveis](PROJETOS/002-monitoramento-de-imoveis/README.md)** — acompanha aluguéis e vendas com teto rígido de custo total mensal, filtros de preço e proximidade conferidos, e relatório semanal só do que mudou.
+3. **[Concursos públicos + superplano de estudos](PROJETOS/003-concursos-e-superplano/README.md)** — monitora concursos de nível médio, cruza edital com o perfil real e monta plano de estudos por subtema, com exercícios, gabarito e análise de como a banca cobra.
+
+## Como usar em 3 passos
+
+1. Escolha um projeto na tabela abaixo e baixe o `SKILL.md` dele.
+2. Anexe o arquivo ao seu agente de IA — Muse, Claude Code ou outro; a skill é autossuficiente e não depende de um fornecedor específico.
+3. Cole a mensagem do `PROMPT.md` ao lado da skill, trocando os trechos entre colchetes pelos seus dados e critérios.
+
+Quem quiser tudo de uma vez pode baixar a [SKILL-COMPLETA](SKILL-COMPLETA/SKILL.md), um único arquivo com 26 skills (os 10 primeiros projetos + as 16 skills da biblioteca); os projetos 011–017 estão em arquivos individuais nas pastas deles.
 
 ## Apoie este repositório / Support this repository — código de convite do Muse: `59FREV`
 
@@ -10,7 +26,7 @@ Este repositório é mantido com o Muse, o agente pessoal de IA da Meta: cada pr
 
 *This repository is maintained with Muse, Meta's personal AI agent: every project here was built, tested and documented with it, and tokens are the fuel to keep going — new automations, project maintenance and my studies. If you join Muse, redeem my invite code in Settings **within 48 hours of creating your account**: we both get **1 billion tokens**, under the terms on the invite screen, at no cost to you. It is a way to support this work and still start with plenty of balance to build your own. Join at https://muse.ai/join; in the app, Settings > Redeem referral code; on the web, Settings > General > Usage > Redeem invite code. The code is free: never pay for an invite code.*
 
-## Projetos migrados (10 de 10 marcados)
+## Projetos (17)
 | # | Projeto | Categoria | Status | Skill |
 |---|---|---|---|---|
 | 001 | [Triagem agêntica de vagas](PROJETOS/001-triagem-de-vagas/README.md) | Automação agêntica | Implementada (em operação; critério binário vigente desde 13/12/2026) | [SKILL.md](PROJETOS/001-triagem-de-vagas/SKILL.md) |
@@ -23,6 +39,13 @@ Este repositório é mantido com o Muse, o agente pessoal de IA da Meta: cada pr
 | 008 | [Biblioteca de skills próprias](PROJETOS/008-biblioteca-de-skills/README.md) | Biblioteca | Implementada (16 skills próprias publicadas em arquivos individuais baixáveis) | [SKILL.md](PROJETOS/008-biblioteca-de-skills/SKILL.md) |
 | 009 | [Organização dos salvos do Instagram](PROJETOS/009-salvos-do-instagram/README.md) | Organização / redes sociais | Implementada parcialmente (maioria classificada via API; restante exige navegador logado) | [SKILL.md](PROJETOS/009-salvos-do-instagram/SKILL.md) |
 | 010 | [Currículos e perfis profissionais (template anonimizado)](PROJETOS/010-curriculos-e-perfis/README.md) | Carreira / método | Método implementado (documentos pessoais fora do repositório) | [SKILL.md](PROJETOS/010-curriculos-e-perfis/SKILL.md) |
+| 011 | [Eficiência de token e validação](PROJETOS/011-eficiencia-de-token/README.md) | Método / economia de contexto | Publicado em 16/12/2026 | [SKILL.md](PROJETOS/011-eficiencia-de-token/SKILL.md) |
+| 012 | [Agente de Especificação](PROJETOS/012-agente-de-especificacao/README.md) | Governança / método | Publicado em 16/12/2026 (em medição) | [SKILL.md](PROJETOS/012-agente-de-especificacao/SKILL.md) |
+| 013 | [Retenção de conhecimento](PROJETOS/013-retencao-de-conhecimento/README.md) | Aprendizagem / revisão espaçada | Publicado em 16/12/2026 | [SKILL.md](PROJETOS/013-retencao-de-conhecimento/SKILL.md) |
+| 014 | [Engenharia reversa de vídeo + QA gate](PROJETOS/014-engenharia-reversa-de-video-e-qa/README.md) | Conteúdo / vídeo | Publicado em 16/12/2026 | [SKILL.md](PROJETOS/014-engenharia-reversa-de-video-e-qa/SKILL.md) |
+| 015 | [Organização de conversas por frente](PROJETOS/015-organizacao-de-conversas/README.md) | Organização / método | Publicado em 16/12/2026 | [SKILL.md](PROJETOS/015-organizacao-de-conversas/SKILL.md) |
+| 016 | [Academia de Desenvolvimento](PROJETOS/016-academia-de-desenvolvimento/README.md) | Educação / curadoria | Publicado em 16/12/2026 | [SKILL.md](PROJETOS/016-academia-de-desenvolvimento/SKILL.md) |
+| 017 | [Ferramentas complementares](PROJETOS/017-ferramentas-complementares/README.md) | Biblioteca / ferramentas | Publicado em 16/12/2026 | [SKILL.md](PROJETOS/017-ferramentas-complementares/SKILL.md) |
 
 ## Skills baixáveis da biblioteca (16)
 Cada skill própria publicada como arquivo individual sanitizado em `PROJETOS/008-biblioteca-de-skills/SKILLS/` (catálogo em [CATALOGO.md](PROJETOS/008-biblioteca-de-skills/CATALOGO.md)):
@@ -33,10 +56,10 @@ Cada skill própria publicada como arquivo individual sanitizado em `PROJETOS/00
 
 Cada projeto e cada skill da biblioteca tem um `PROMPT.md` ao lado do `SKILL.md`: baixe a skill, anexe ao seu agente de IA e cole a mensagem pronta, trocando os trechos entre colchetes pelos seus dados.
 
-Quem quiser tudo de uma vez baixa [SKILL-COMPLETA/SKILL.md](SKILL-COMPLETA/SKILL.md), um único arquivo com as 26 skills do repositório, e usa o [prompt pronto](SKILL-COMPLETA/PROMPT.md) dizendo qual projeto executar primeiro.
+Quem quiser tudo de uma vez baixa [SKILL-COMPLETA/SKILL.md](SKILL-COMPLETA/SKILL.md), um único arquivo com 26 skills (os 10 primeiros projetos + as 16 da biblioteca; os projetos 011–017 estão em arquivos individuais), e usa o [prompt pronto](SKILL-COMPLETA/PROMPT.md) dizendo qual projeto executar primeiro.
 
 ## Migração em andamento
-- Nenhum: os 10 projetos marcados foram migrados.
+- Nenhum: os 10 projetos marcados originalmente foram migrados e, em 16/12/2026, entraram os projetos 011–017, totalizando 17 projetos em `PROJETOS/`.
 
 ## Estrutura
 - `PROJETOS/NNN-nome/` — cada projeto com `SKILL.md`, README, workflow, prompt, configuração de exemplo, templates, checklists, análise, testes, limitações e privacidade.
