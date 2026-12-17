@@ -1,0 +1,7 @@
+portao:
+  disparos: [delegacao, escrita_externa, multiplas_frentes, criterio_vago, escopo_novo_em_validacao]
+  ciclos_revisao_max: 3
+  risco_medio_riscos: [3, 5]
+medicao:
+  janela_dias: 7
+  revisao: manter_simplificar_ou_aposentar
