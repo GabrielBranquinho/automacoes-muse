@@ -1,6 +1,6 @@
 # Projetos — Projetos Muse
 
-Cada projeto fica em `PROJETOS/NNN-nome/`, com `SKILL.md` autossuficiente, README, workflow, prompt, configuração de exemplo, templates, checklists, análise, testes, limitações e privacidade.
+Cada projeto fica em `PROJETOS/NNN-nome/`, com `SKILL.md` autossuficiente, README, workflow, prompt, configuração de exemplo, templates, checklists, análise, testes, limitações e privacidade. Total: 18 projetos (001–018).
 
 | # | Projeto | Status |
 |---|---|---|

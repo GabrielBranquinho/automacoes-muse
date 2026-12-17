@@ -1,5 +1,7 @@
 # Catálogo — Projetos Muse
 
+18 projetos em `PROJETOS/` (001–018), mais as 16 skills baixáveis da biblioteca 008.
+
 | # | Projeto | Categoria | Dificuldade | Status | Documentação |
 |---|---|---|---|---|---|
 | 001 | Triagem agêntica de vagas | Automação agêntica | Alta | Implementada (em operação; critério binário vigente desde 13/12/2026) | [PROJETOS/001-triagem-de-vagas/](PROJETOS/001-triagem-de-vagas/README.md) |
