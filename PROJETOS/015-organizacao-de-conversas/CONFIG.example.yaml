@@ -1,0 +1,5 @@
+conversas:
+  um_chat_por_frente: true
+  principal: decisoes_e_sem_dono
+  transbordo: responder_e_continuar_no_certo
+  arquivar_pontuais_encerrados: true
