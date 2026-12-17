@@ -1,0 +1,6 @@
+curadoria:
+  somente_gratuitos: true
+  somente_plataformas_oficiais: true
+  idioma_preferido: portugues
+  revisao: mensal
+progresso: [nao_iniciado, em_andamento, concluido]
