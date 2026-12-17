@@ -6,6 +6,11 @@ Histórico de alterações do projeto, em ordem cronológica inversa. Versioname
 
 A versão 0.4.0 está registrada nos documentos desde 2026-12-05, mas **não foi lançada**: não há tag `v0.4.0` nem release correspondente, e por decisão de 10/12/2026 nenhuma release será criada nesta fase. Os registros históricos abaixo foram mantidos.
 
+### SKILL-COMPLETA completa e varredura de consistência (2026-12-16)
+
+- `SKILL-COMPLETA/SKILL.md` regenerada com os projetos 011–017: 33 entradas no total (17 projetos + 16 skills da biblioteca 008), mantido o critério de incluir projeto e versão da biblioteca quando ambos existem.
+- Varredura de consistência nas vitrines: `CATÁLOGO.md`, `ÍNDICE.md` e `DASHBOARD.md` ganharam os projetos 011–017 e as contagens corrigidas; `README.md` e `ÍNDICE.md` passaram a declarar as 33 skills da SKILL-COMPLETA, sem a limitação de cobertura anterior.
+
 ### CI de PROJETOS ativa — ampliação aplicada pela interface web (2026-12-15)
 
 - A ampliação de `.github/workflows/validate.yml` para incluir `PROJETOS/**` e `scripts/validar_projetos.py` nos `paths` de `push` e `pull_request` e o passo `python3 scripts/validar_projetos.py --check`, mantendo intactos os passos das Automações 001 e 002, foi tentada em 2026-12-15 e recusada pela integração do GitHub com erro 403 (sem permissão para workflows). A ampliação foi então aplicada pela interface web do GitHub (commits `43e81fa`, `686cc99` e `7e3a463`); as execuções #37 e #38 do GitHub Actions falharam por indentação YAML do novo passo e foram corrigidas em seguida. A CI de `PROJETOS` está ativa, com evidência na [execução #39](https://github.com/GabrielBranquinho/projetos-muse/actions/runs/49457460547), que passou incluindo o passo "Validar estrutura de PROJETOS" com saída OK (10 projetos, 128 arquivos, 26 `SKILL.md`, 83 links internos). Detalhes em `PROJETOS/README.md`, seção "Validação da estrutura".

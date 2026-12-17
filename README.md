@@ -18,7 +18,7 @@ Três exemplos concretos do que há aqui dentro:
 2. Anexe o arquivo ao seu agente de IA — Muse, Claude Code ou outro; a skill é autossuficiente e não depende de um fornecedor específico.
 3. Cole a mensagem do `PROMPT.md` ao lado da skill, trocando os trechos entre colchetes pelos seus dados e critérios.
 
-Quem quiser tudo de uma vez pode baixar a [SKILL-COMPLETA](SKILL-COMPLETA/SKILL.md), um único arquivo com 26 skills (os 10 primeiros projetos + as 16 skills da biblioteca); os projetos 011–017 estão em arquivos individuais nas pastas deles.
+Quem quiser tudo de uma vez pode baixar a [SKILL-COMPLETA](SKILL-COMPLETA/SKILL.md), um único arquivo com 33 skills (os 17 projetos + as 16 skills da biblioteca).
 
 ## Apoie este repositório / Support this repository — código de convite do Muse: `59FREV`
 
@@ -56,7 +56,7 @@ Cada skill própria publicada como arquivo individual sanitizado em `PROJETOS/00
 
 Cada projeto e cada skill da biblioteca tem um `PROMPT.md` ao lado do `SKILL.md`: baixe a skill, anexe ao seu agente de IA e cole a mensagem pronta, trocando os trechos entre colchetes pelos seus dados.
 
-Quem quiser tudo de uma vez baixa [SKILL-COMPLETA/SKILL.md](SKILL-COMPLETA/SKILL.md), um único arquivo com 26 skills (os 10 primeiros projetos + as 16 da biblioteca; os projetos 011–017 estão em arquivos individuais), e usa o [prompt pronto](SKILL-COMPLETA/PROMPT.md) dizendo qual projeto executar primeiro.
+Quem quiser tudo de uma vez baixa [SKILL-COMPLETA/SKILL.md](SKILL-COMPLETA/SKILL.md), um único arquivo com 33 skills (os 17 projetos + as 16 da biblioteca), e usa o [prompt pronto](SKILL-COMPLETA/PROMPT.md) dizendo qual projeto executar primeiro.
 
 ## Migração em andamento
 - Nenhum: os 10 projetos marcados originalmente foram migrados e, em 16/12/2026, entraram os projetos 011–017, totalizando 17 projetos em `PROJETOS/`.

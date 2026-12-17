@@ -12,6 +12,13 @@
 | 008 | Biblioteca de skills próprias | Biblioteca | Média | Implementada (16 skills próprias publicadas em arquivos individuais baixáveis) | [PROJETOS/008-biblioteca-de-skills/](PROJETOS/008-biblioteca-de-skills/README.md) |
 | 009 | Organização dos salvos do Instagram | Organização / redes sociais | Média | Implementada parcialmente (maioria classificada via API; restante exige navegador logado) | [PROJETOS/009-salvos-do-instagram/](PROJETOS/009-salvos-do-instagram/README.md) |
 | 010 | Currículos e perfis profissionais (template anonimizado) | Carreira / método | Média | Método implementado (documentos pessoais fora do repositório) | [PROJETOS/010-curriculos-e-perfis/](PROJETOS/010-curriculos-e-perfis/README.md) |
+| 011 | Eficiência de token e validação | Método / economia de contexto | — | Publicado em 16/12/2026 | [PROJETOS/011-eficiencia-de-token/](PROJETOS/011-eficiencia-de-token/README.md) |
+| 012 | Agente de Especificação | Governança / método | — | Publicado em 16/12/2026 (em medição) | [PROJETOS/012-agente-de-especificacao/](PROJETOS/012-agente-de-especificacao/README.md) |
+| 013 | Retenção de conhecimento | Aprendizagem / revisão espaçada | — | Publicado em 16/12/2026 | [PROJETOS/013-retencao-de-conhecimento/](PROJETOS/013-retencao-de-conhecimento/README.md) |
+| 014 | Engenharia reversa de vídeo + QA gate | Conteúdo / vídeo | — | Publicado em 16/12/2026 | [PROJETOS/014-engenharia-reversa-de-video-e-qa/](PROJETOS/014-engenharia-reversa-de-video-e-qa/README.md) |
+| 015 | Organização de conversas por frente | Organização / método | — | Publicado em 16/12/2026 | [PROJETOS/015-organizacao-de-conversas/](PROJETOS/015-organizacao-de-conversas/README.md) |
+| 016 | Academia de Desenvolvimento | Educação / curadoria | — | Publicado em 16/12/2026 | [PROJETOS/016-academia-de-desenvolvimento/](PROJETOS/016-academia-de-desenvolvimento/README.md) |
+| 017 | Ferramentas complementares | Biblioteca / ferramentas | — | Publicado em 16/12/2026 | [PROJETOS/017-ferramentas-complementares/](PROJETOS/017-ferramentas-complementares/README.md) |
 
 ## Skills baixáveis (projeto 008)
 As 16 skills próprias publicadas individualmente (catálogo detalhado em [PROJETOS/008-biblioteca-de-skills/CATALOGO.md](PROJETOS/008-biblioteca-de-skills/CATALOGO.md)):
