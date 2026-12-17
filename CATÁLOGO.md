@@ -19,6 +19,7 @@
 | 015 | Organização de conversas por frente | Organização / método | — | Publicado em 16/12/2026 | [PROJETOS/015-organizacao-de-conversas/](PROJETOS/015-organizacao-de-conversas/README.md) |
 | 016 | Academia de Desenvolvimento | Educação / curadoria | — | Publicado em 16/12/2026 | [PROJETOS/016-academia-de-desenvolvimento/](PROJETOS/016-academia-de-desenvolvimento/README.md) |
 | 017 | Ferramentas complementares | Biblioteca / ferramentas | — | Publicado em 16/12/2026 | [PROJETOS/017-ferramentas-complementares/](PROJETOS/017-ferramentas-complementares/README.md) |
+| 018 | Checklist por projeto grande | Produtividade / método | — | Publicado em 17/12/2026 | [PROJETOS/018-checklist-por-projeto/](PROJETOS/018-checklist-por-projeto/README.md) |
 
 ## Skills baixáveis (projeto 008)
 As 16 skills próprias publicadas individualmente (catálogo detalhado em [PROJETOS/008-biblioteca-de-skills/CATALOGO.md](PROJETOS/008-biblioteca-de-skills/CATALOGO.md)):

@@ -1,0 +1,9 @@
+checklist:
+  um_painel_por_projeto_grande: true
+  colunas: [feito, fazer_agora, rotina, nao_mexer_ainda]
+  bloqueado_exige_razao: true
+  rotina_pede_clique: false
+  custo_estimado_por_item: true
+manutencao:
+  semanas_estaveis_para_declarar: 2
+  excecoes_permanentes: [gastar_qualquer_valor, comercial_proposta_sensivel]

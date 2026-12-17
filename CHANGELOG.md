@@ -6,6 +6,11 @@ Histórico de alterações do projeto, em ordem cronológica inversa. Versioname
 
 A versão 0.4.0 está registrada nos documentos desde 2026-12-05, mas **não foi lançada**: não há tag `v0.4.0` nem release correspondente, e por decisão de 10/12/2026 nenhuma release será criada nesta fase. Os registros históricos abaixo foram mantidos.
 
+### Projeto 018 — Checklist por projeto grande (2026-12-17)
+
+- Novo projeto `PROJETOS/018-checklist-por-projeto/` no padrão de 11 arquivos: painel por projeto grande derivado do plano completo, com colunas Feito, Fazer agora (dono clica para autorizar), Rotina e Não mexer ainda com razão resumida, custo estimado por item e barra de progresso até a taxa de manutenção.
+- `SKILL-COMPLETA/SKILL.md` ganhou a entrada do projeto 018: 34 entradas no total (18 projetos + 16 skills da biblioteca 008). Vitrines atualizadas: `README.md`, `ÍNDICE.md`, `CATÁLOGO.md`, `DASHBOARD.md` e `PROJETOS/README.md` com 18 projetos.
+
 ### SKILL-COMPLETA completa e varredura de consistência (2026-12-16)
 
 - `SKILL-COMPLETA/SKILL.md` regenerada com os projetos 011–017: 33 entradas no total (17 projetos + 16 skills da biblioteca 008), mantido o critério de incluir projeto e versão da biblioteca quando ambos existem.

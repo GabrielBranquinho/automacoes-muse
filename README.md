@@ -1,6 +1,6 @@
 # Projetos Muse
 
-Biblioteca pública de 17 projetos reais de automação com agentes de IA, cada um em pasta própria com uma `SKILL.md` autossuficiente: baixe o arquivo, coloque na sua IA (Muse, Claude Code ou outra) e reproduza o projeto adaptado à sua realidade, sem buracos.
+Biblioteca pública de 18 projetos reais de automação com agentes de IA, cada um em pasta própria com uma `SKILL.md` autossuficiente: baixe o arquivo, coloque na sua IA (Muse, Claude Code ou outra) e reproduza o projeto adaptado à sua realidade, sem buracos.
 
 Repositório renomeado de `automacoes-muse` para `projetos-muse` em 15/12/2026; a URL antiga redireciona. Licença MIT.
 
@@ -18,7 +18,7 @@ Três exemplos concretos do que há aqui dentro:
 2. Anexe o arquivo ao seu agente de IA — Muse, Claude Code ou outro; a skill é autossuficiente e não depende de um fornecedor específico.
 3. Cole a mensagem do `PROMPT.md` ao lado da skill, trocando os trechos entre colchetes pelos seus dados e critérios.
 
-Quem quiser tudo de uma vez pode baixar a [SKILL-COMPLETA](SKILL-COMPLETA/SKILL.md), um único arquivo com 33 skills (os 17 projetos + as 16 skills da biblioteca).
+Quem quiser tudo de uma vez pode baixar a [SKILL-COMPLETA](SKILL-COMPLETA/SKILL.md), um único arquivo com 34 skills (os 18 projetos + as 16 skills da biblioteca).
 
 
 https://github.com/user-attachments/assets/7e55aa97-8b5b-47fd-84c7-6cf34d2e1443
@@ -30,7 +30,7 @@ Este repositório é mantido com o Muse, o agente pessoal de IA da Meta: cada pr
 
 *This repository is maintained with Muse, Meta's personal AI agent: every project here was built, tested and documented with it, and tokens are the fuel to keep going — new automations, project maintenance and my studies. If you join Muse, redeem my invite code in Settings **within 48 hours of creating your account**: we both get **1 billion tokens**, under the terms on the invite screen, at no cost to you. It is a way to support this work and still start with plenty of balance to build your own. Join at https://muse.ai/join; in the app, Settings > Redeem referral code; on the web, Settings > General > Usage > Redeem invite code. The code is free: never pay for an invite code.*
 
-## Projetos (17)
+## Projetos (18)
 | # | Projeto | Categoria | Status | Skill |
 |---|---|---|---|---|
 | 001 | [Triagem agêntica de vagas](PROJETOS/001-triagem-de-vagas/README.md) | Automação agêntica | Implementada (em operação; critério binário vigente desde 13/12/2026) | [SKILL.md](PROJETOS/001-triagem-de-vagas/SKILL.md) |
@@ -50,6 +50,7 @@ Este repositório é mantido com o Muse, o agente pessoal de IA da Meta: cada pr
 | 015 | [Organização de conversas por frente](PROJETOS/015-organizacao-de-conversas/README.md) | Organização / método | Publicado em 16/12/2026 | [SKILL.md](PROJETOS/015-organizacao-de-conversas/SKILL.md) |
 | 016 | [Academia de Desenvolvimento](PROJETOS/016-academia-de-desenvolvimento/README.md) | Educação / curadoria | Publicado em 16/12/2026 | [SKILL.md](PROJETOS/016-academia-de-desenvolvimento/SKILL.md) |
 | 017 | [Ferramentas complementares](PROJETOS/017-ferramentas-complementares/README.md) | Biblioteca / ferramentas | Publicado em 16/12/2026 | [SKILL.md](PROJETOS/017-ferramentas-complementares/SKILL.md) |
+| 018 | [Checklist por projeto grande](PROJETOS/018-checklist-por-projeto/README.md) | Produtividade / método | Publicado em 17/12/2026 | [SKILL.md](PROJETOS/018-checklist-por-projeto/SKILL.md) |
 
 ## Skills baixáveis da biblioteca (16)
 Cada skill própria publicada como arquivo individual sanitizado em `PROJETOS/008-biblioteca-de-skills/SKILLS/` (catálogo em [CATALOGO.md](PROJETOS/008-biblioteca-de-skills/CATALOGO.md)):
@@ -60,10 +61,10 @@ Cada skill própria publicada como arquivo individual sanitizado em `PROJETOS/00
 
 Cada projeto e cada skill da biblioteca tem um `PROMPT.md` ao lado do `SKILL.md`: baixe a skill, anexe ao seu agente de IA e cole a mensagem pronta, trocando os trechos entre colchetes pelos seus dados.
 
-Quem quiser tudo de uma vez baixa [SKILL-COMPLETA/SKILL.md](SKILL-COMPLETA/SKILL.md), um único arquivo com 33 skills (os 17 projetos + as 16 da biblioteca), e usa o [prompt pronto](SKILL-COMPLETA/PROMPT.md) dizendo qual projeto executar primeiro.
+Quem quiser tudo de uma vez baixa [SKILL-COMPLETA/SKILL.md](SKILL-COMPLETA/SKILL.md), um único arquivo com 34 skills (os 18 projetos + as 16 da biblioteca), e usa o [prompt pronto](SKILL-COMPLETA/PROMPT.md) dizendo qual projeto executar primeiro.
 
 ## Migração em andamento
-- Nenhum: os 10 projetos marcados originalmente foram migrados e, em 16/12/2026, entraram os projetos 011–017, totalizando 17 projetos em `PROJETOS/`.
+- Nenhum: os 10 projetos marcados originalmente foram migrados e, em 16/12/2026, entraram os projetos 011–017 e, em 17/12/2026, o projeto 018, totalizando 18 projetos em `PROJETOS/`.
 
 ## Estrutura
 - `PROJETOS/NNN-nome/` — cada projeto com `SKILL.md`, README, workflow, prompt, configuração de exemplo, templates, checklists, análise, testes, limitações e privacidade.

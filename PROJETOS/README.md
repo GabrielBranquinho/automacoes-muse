@@ -21,6 +21,7 @@ Cada projeto fica em `PROJETOS/NNN-nome/`, com `SKILL.md` autossuficiente, READM
 | 015 | [Organização de conversas por frente](015-organizacao-de-conversas/README.md) | Implementada (mapa de chats em uso) |
 | 016 | [Academia de Desenvolvimento](016-academia-de-desenvolvimento/README.md) | Implementada (curadoria com revisão mensal) |
 | 017 | [Ferramentas complementares](017-ferramentas-complementares/README.md) | Implementada (8 skills agregadas) |
+| 018 | [Checklist por projeto grande](018-checklist-por-projeto/README.md) | Implementada (painel em uso) |
 
 ## Validação da estrutura
 

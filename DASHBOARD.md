@@ -3,9 +3,10 @@
 - Projetos marcados para migração: 10
 - Projetos migrados e verificados: 10
 - Projetos publicados em 2026-12-16 (011–017): 7
-- Total de projetos em `PROJETOS/`: 17
+- Projetos publicados em 2026-12-17 (018): 1
+- Total de projetos em `PROJETOS/`: 18
 - Migração pendente: 0
-- Última atualização: 2026-12-16
+- Última atualização: 2026-12-17
 - Versão do repositório: 0.4.0 — não lançada / em desenvolvimento, sem tag nem release nesta fase
 
 ## Migrados
@@ -26,11 +27,12 @@
 | 015 | [Organização de conversas por frente](PROJETOS/015-organizacao-de-conversas/README.md) | Organização / método | Publicado em 16/12/2026 | [SKILL.md](PROJETOS/015-organizacao-de-conversas/SKILL.md) |
 | 016 | [Academia de Desenvolvimento](PROJETOS/016-academia-de-desenvolvimento/README.md) | Educação / curadoria | Publicado em 16/12/2026 | [SKILL.md](PROJETOS/016-academia-de-desenvolvimento/SKILL.md) |
 | 017 | [Ferramentas complementares](PROJETOS/017-ferramentas-complementares/README.md) | Biblioteca / ferramentas | Publicado em 16/12/2026 | [SKILL.md](PROJETOS/017-ferramentas-complementares/SKILL.md) |
+| 018 | [Checklist por projeto grande](PROJETOS/018-checklist-por-projeto/README.md) | Produtividade / método | Publicado em 17/12/2026 | [SKILL.md](PROJETOS/018-checklist-por-projeto/SKILL.md) |
 
 ## Skills baixáveis publicadas (16)
 [Agente de código OpenCode](PROJETOS/008-biblioteca-de-skills/SKILLS/agente_codigo_opencode/SKILL.md) · [Agente de Especificação](PROJETOS/008-biblioteca-de-skills/SKILLS/agente_especificacao/SKILL.md) · [Automação com n8n](PROJETOS/008-biblioteca-de-skills/SKILLS/automacao_n8n/SKILL.md) · [Conto Narrado](PROJETOS/008-biblioteca-de-skills/SKILLS/conto_narrado/SKILL.md) · [Design Visual](PROJETOS/008-biblioteca-de-skills/SKILLS/design_visual/SKILL.md) · [Engenharia Reversa de Vídeo](PROJETOS/008-biblioteca-de-skills/SKILLS/engenharia_reversa_video/SKILL.md) · [Motion com GSAP](PROJETOS/008-biblioteca-de-skills/SKILLS/gsap_motion/SKILL.md) · [Infográfico Animado](PROJETOS/008-biblioteca-de-skills/SKILLS/infografico_animado/SKILL.md) · [Triagem de vagas](PROJETOS/008-biblioteca-de-skills/SKILLS/job_vacancy_triage/SKILL.md) · [Marketing de Conteúdo](PROJETOS/008-biblioteca-de-skills/SKILLS/marketing_conteudo/SKILL.md) · [Monitoramento de imóveis](PROJETOS/008-biblioteca-de-skills/SKILLS/monitoramento-imoveis/SKILL.md) · [Motion Design](PROJETOS/008-biblioteca-de-skills/SKILLS/motion_design/SKILL.md) · [Produzir Vídeo Dinâmico](PROJETOS/008-biblioteca-de-skills/SKILLS/produzir_video_dinamico/SKILL.md) · [Vídeo com Remotion](PROJETOS/008-biblioteca-de-skills/SKILLS/remotion_video/SKILL.md) · [Testar Página no Chrome](PROJETOS/008-biblioteca-de-skills/SKILLS/testar_pagina_chrome/SKILL.md) · [Video QA Gate](PROJETOS/008-biblioteca-de-skills/SKILLS/video_qa_gate/SKILL.md)
 
 ## Pendentes
-- Nenhum: os 10 projetos marcados foram migrados e os projetos 011–017 foram publicados em 2026-12-16, totalizando 17 projetos.
+- Nenhum: os 10 projetos marcados foram migrados e os projetos 011–017 foram publicados em 2026-12-16, e o projeto 018 foi publicado em 2026-12-17, totalizando 18 projetos.
 
 Números operacionais vivos de cada projeto ficam nos registros próprios (ledger, painel ou página do projeto); este dashboard não inventa estatística.
