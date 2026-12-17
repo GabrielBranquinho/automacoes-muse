@@ -27,6 +27,7 @@ Cada item mostra custo estimado (tokens, tempo do dono ou dinheiro — o que for
 - Custo estimado é rotulado como estimativa e conferido contra o consumo real no relatório periódico.
 - Progresso mede fundação concluída sobre fundação total planejada; rotina não entra no denominador.
 - Taxa de manutenção tem critério objetivo escrito no painel (ex.: N semanas de rotina estável, aprovações dentro do orçamento de tempo, zero bloqueio/moderação, métricas sem lacuna). Atingido o critério, o desenho congela e só muda por decisão do dono ou sinal novo relevante.
+- **Autorização é ordem de execução imediata:** item autorizado pelo dono não fica parado aguardando — o agente executa com progressão dinâmica visível (percentual e nota atualizados durante a execução, não só no fim). Vale para todos os itens e para futuros projetos no mesmo padrão, não só para o item da vez.
 - Exceções permanentes ficam visíveis no painel: gastar qualquer valor e comercial/proposta/sensível sempre são decisão do dono, mesmo após período de teste aprovado ampliar a autonomia do agente.
 
 ## Fluxo
@@ -34,10 +35,10 @@ Cada item mostra custo estimado (tokens, tempo do dono ou dinheiro — o que for
 2. Derivar o painel: classificar cada item em Feito, Fazer agora, Rotina ou Não mexer ainda (com razão).
 3. Estimar custo por item e definir o critério objetivo de taxa de manutenção.
 4. Dono clica nos itens de Fazer agora que quer executar; clique registra autorização com data.
-5. Agente executa um de cada vez, verifica e move para Feito com evidência.
+5. Agente executa um de cada vez, verifica e move para Feito com evidência. Autorização registrada é execução imediata: progressão atualizada durante o trabalho; se não puder executar, o agente avisa o motivo exato no mesmo turno, nunca deixa o item parado em 0% sem aviso.
 6. Rotina roda no ritmo próprio e reporta em lote, sem pedir clique.
 7. Item bloqueado destrava quando a razão some; a razão é apagada e o item migra para Fazer agora.
 8. Critério de manutenção atingido por N semanas seguidas: declarar manutenção, congelar o desenho e manter só rotina + lote periódico.
 
 ## Limites
-O painel não substitui o plano: sem plano completo discriminado, o checklist vira lista de tarefas solta e o progresso vira número inventado. Custo estimado não é medição. Clique de autorização vale para aquele item exato; ampliar autonomia é decisão separada, registrada, com exceções permanentes.
+O painel não substitui o plano: sem plano completo discriminado, o checklist vira lista de tarefas solta e o progresso vira número inventado. Custo estimado não é medição. Clique de autorização vale para aquele item exato e dispara a execução dele. Limitação técnica comum: em muitos painéis o clique não acorda o agente sozinho — a mitigação é o agente conferir o quadro ao início de cada turno/conversa do projeto e executar item autorizado parado antes de responder outra coisa, com uma coleta periódica (ex.: monitoramento diário) apenas como rede de segurança, nunca como caminho principal. ampliar autonomia é decisão separada, registrada, com exceções permanentes.
