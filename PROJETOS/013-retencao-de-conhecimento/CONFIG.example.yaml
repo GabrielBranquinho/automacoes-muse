@@ -1,0 +1,6 @@
+retencao:
+  ideias_por_item: 1
+  sintese: semanal
+  separar_referencias: true
+revisao:
+  mostrar_pergunta_antes_da_resposta: true
