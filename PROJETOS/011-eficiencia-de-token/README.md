@@ -18,5 +18,13 @@ Regra permanente + skill condicional economiza mais que skill sempre lida, sem a
 3. Meça antes/depois com `MEDICAO.md`: tamanho médio de resposta e retrabalho (correções pedidas). Token exato nem sempre é visível ao usuário — não invente esse número.
 4. Código só entra se provar resultado: rodar, mostrar saída/exit code, comparar antes/depois. Sem prova, descarta.
 
+## Estimativa aplicada (16/12/2026)
+Além da regra enxuta, as rotinas agendadas foram fundidas/reduzidas e o
+contexto fixo enxugado. Estimativa honesta por proxy (acordadas/dia e bytes
+de contexto, sem inventar token medido) em
+`ANALISE/ESTIMATIVA_ECONOMIA.md`: 45 → ~21 acordadas/dia nas rotinas
+listadas e −6,5% de bytes de contexto por turno, sem cortar a rotina que
+produz o objetivo principal nem a auditoria independente.
+
 ## Limites
 Economia nunca vence qualidade, segurança ou correção. Se enxutar prejudicar, declare o trade-off em uma linha e aprofunde.

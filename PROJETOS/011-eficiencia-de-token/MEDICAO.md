@@ -13,3 +13,10 @@ Amostrar a mesma quantidade, mesmo tipo de pergunta, após 7 dias.
 
 ## Critério de sucesso
 Resposta simples menor, sem aumento de retrabalho. Se retrabalho subir, a regra falhou — revisar, não defender.
+
+## Estimativa por proxy das configurações de 16/12/2026
+Acordadas de agente/dia e bytes de contexto fixo antes/depois, com tabela
+rotina a rotina, o que não foi cortado e como medir de verdade depois:
+ver `ANALISE/ESTIMATIVA_ECONOMIA.md`. Resumo: 45 → ~21 acordadas/dia nas
+rotinas listadas (−53%) e 50.477 → 47.212 bytes de contexto por turno
+(−6,5%). É estimativa por proxy, não token medido.
