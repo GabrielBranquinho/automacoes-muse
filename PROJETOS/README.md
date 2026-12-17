@@ -14,6 +14,13 @@ Cada projeto fica em `PROJETOS/NNN-nome/`, com `SKILL.md` autossuficiente, READM
 | 008 | [Biblioteca de skills próprias](008-biblioteca-de-skills/README.md) | Implementada (16 skills próprias publicadas em arquivos individuais baixáveis) |
 | 009 | [Organização dos salvos do Instagram](009-salvos-do-instagram/README.md) | Implementada parcialmente (maioria classificada via API; restante exige navegador logado) |
 | 010 | [Currículos e perfis profissionais (template anonimizado)](010-curriculos-e-perfis/README.md) | Método implementado (documentos pessoais fora do repositório) |
+| 011 | [Eficiência de token e validação](011-eficiencia-de-token/README.md) | Estudo de caso em medição |
+| 012 | [Agente de Especificação](012-agente-de-especificacao/README.md) | Implementada (em medição com revisão datada) |
+| 013 | [Retenção de conhecimento](013-retencao-de-conhecimento/README.md) | Implementada (espaço em uso) |
+| 014 | [Engenharia reversa de vídeo + QA gate](014-engenharia-reversa-de-video-e-qa/README.md) | Implementada (regras em uso na produção) |
+| 015 | [Organização de conversas por frente](015-organizacao-de-conversas/README.md) | Implementada (mapa de chats em uso) |
+| 016 | [Academia de Desenvolvimento](016-academia-de-desenvolvimento/README.md) | Implementada (curadoria com revisão mensal) |
+| 017 | [Ferramentas complementares](017-ferramentas-complementares/README.md) | Implementada (8 skills agregadas) |
 
 ## Validação da estrutura
 
