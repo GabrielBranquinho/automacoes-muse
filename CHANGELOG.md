@@ -12,6 +12,15 @@ Dado pessoal e número de operação pessoal não entram aqui: empresa de candid
 
 A versão 0.4.0 está registrada nos documentos desde 2026-12-05, mas **não foi lançada**: não há tag `v0.4.0` nem release correspondente, e por decisão de 10/12/2026 nenhuma release será criada nesta fase. Os registros históricos abaixo foram mantidos.
 
+### Remoção da pasta legada `AUTOMAÇÕES/` (2026-12-18)
+
+- A pasta legada `AUTOMAÇÕES/` (46 arquivos) foi removida da árvore atual depois da migração sanitizada do que tinha valor futuro para os projetos numerados: código parametrizado por configuração de exemplo, testes com dados fictícios, dados de exemplo e documentação dos arquivos novos em `PROJETOS/001-triagem-de-vagas/` e `PROJETOS/002-monitoramento-de-imoveis/` (commit de migração `60fa88e`). Os registros de operação com dados reais — ledgers, dashboards e análises sobre dados reais — não migraram.
+- Antes da remoção, a CI foi conferida verde já no endereço novo: execução #92 do GitHub Actions no commit `eebacaf`, com o workflow de validação apontando para os scripts dos projetos 001 e 002 em `PROJETOS/` e mantendo a validação da estrutura de `PROJETOS/`.
+- A medição real agregada e datada continua publicada nos projetos numerados (README e `scripts/README.md` de 001 e 002): contagens, taxas com denominador explícito, períodos e volumes, sem o dado específico de cada registro.
+- Um backup privado integral da pasta legada, fora deste repositório, foi feito e conferido arquivo a arquivo (46/46) antes de qualquer remoção.
+- O histórico de commits foi preservado, sem reescrita: o conteúdo removido continua acessível nos commits antigos e em cópias já baixadas. A remoção tira a pasta da árvore atual, da busca de código no HEAD e do clone novo; não apaga o passado. Links para arquivos da pasta legada no HEAD passam a responder 404; links para commits antigos continuam vivos.
+- Esta entrada substitui, para o estado atual, a nota da padronização logo abaixo que registrava a decisão sobre a pasta legada como pendente; as notas históricas deste arquivo foram mantidas sem reescrita.
+
 ### Padronização completa da documentação (2026-12-18)
 
 - Todos os arquivos dos 19 projetos foram elevados, lote a lote com verificação independente nos lotes fechados até esta entrada (a elevação das vitrines e pastas de apoio registrada abaixo aguarda a verificação independente do lote dela), ao mesmo padrão: linguagem fácil (o que é, para que serve, como usar, exemplo preenchido fictício declarado) e linguagem técnica (mecanismo, limites com caso concreto, evidência), com placeholders para qualquer pessoa adaptar e sem dado pessoal nem biografia nos exemplos. Entraram nesse trabalho registros, skills, limitações, testes, privacidade, configurações de exemplo, READMEs, as 16 skills da biblioteca 008, as 8 skills agregadas do projeto 017, workflows, prompts, checklists e análises.
