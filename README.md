@@ -70,7 +70,7 @@ Uma pessoa fictícia, dona de uma papelaria, quer parar de perder encomenda por 
 
 ## Como funciona por dentro (técnico)
 
-Cada projeto é um método documentado, não um programa instalado: a `SKILL.md` é a instrução autossuficiente (entrevista de adaptação, passo a passo, portões de aprovação, exemplo preenchido fictício, limites e privacidade), e os arquivos ao lado detalham o mesmo método por ângulo — `WORKFLOW.md` (fluxo com entrada e saída por etapa), `PROMPT.md` (mensagem pronta com placeholders), `CONFIG.example.yaml` (configuração comentada, só com placeholders e padrões seguros), `TEMPLATES/registro.md` (modelo de registro com exemplo), `CHECKLISTS/pronto-quando.md` (critério verificável item a item), `ANALISE/METODOLOGIA.md` (o que medir, com denominador), `TESTES.md` (roteiro executável, distinto de resultado medido), `LIMITACOES.md` (o que o método não promete, com caso concreto) e `PRIVACIDADE.md` (o que nunca entra em arquivo público). São 11 arquivos por projeto, com extras declarados onde existem: a biblioteca 008 tem catálogo e 16 skills individuais, o projeto 011 tem estudo de caso e medição próprios, o 017 agrega 8 skills individuais e o 019 traz um script modelo comentado. A contagem conferida na árvore do repositório é de 19 pastas de projeto e 254 arquivos dentro delas.
+Cada projeto é um método documentado, não um programa instalado: a `SKILL.md` é a instrução autossuficiente (entrevista de adaptação, passo a passo, portões de aprovação, exemplo preenchido fictício, limites e privacidade), e os arquivos ao lado detalham o mesmo método por ângulo — `WORKFLOW.md` (fluxo com entrada e saída por etapa), `PROMPT.md` (mensagem pronta com placeholders), `CONFIG.example.yaml` (configuração comentada, só com placeholders e padrões seguros), `TEMPLATES/registro.md` (modelo de registro com exemplo), `CHECKLISTS/pronto-quando.md` (critério verificável item a item), `ANALISE/METODOLOGIA.md` (o que medir, com denominador), `TESTES.md` (roteiro executável, distinto de resultado medido), `LIMITACOES.md` (o que o método não promete, com caso concreto) e `PRIVACIDADE.md` (o que nunca entra em arquivo público). São 11 arquivos por projeto, com extras declarados onde existem: a biblioteca 008 tem catálogo e 16 skills individuais, o projeto 011 tem estudo de caso e medição próprios, o 017 agrega 8 skills individuais, o 019 traz um script modelo comentado e os projetos 001 e 002 trazem código executável sanitizado com testes e exemplo fictício (pontuação/dedup/dashboard/gráficos na triagem de vagas; validador de custo total no monitoramento de imóveis), incluindo medição real apenas agregada e datada, sem dado específico de operação. A contagem conferida na árvore do repositório é de 19 pastas de projeto e 267 arquivos dentro delas.
 
 O mecanismo de confiança é o mesmo em todos: regra fixa vira conferência mecânica quando dá (contar, comparar, validar estrutura); julgamento fica com o agente e com o dono; ação externa relevante (gastar, publicar, enviar em nome de alguém, apagar) passa por aprovação específica; e quem executa não é quem verifica o próprio trabalho antes de declarar pronto.
 
@@ -79,14 +79,14 @@ O mecanismo de confiança é o mesmo em todos: regra fixa vira conferência mec�
 - Baixar uma skill não instala automação nenhuma: sem conector, agendamento ou acesso às suas contas, o agente trabalha com o que você fornecer (links, exportações, listas) e declara o que ficou sem verificar. Caso concreto: a triagem de vagas sem acesso a um portal registra o bloqueio daquele portal e segue nos outros — não finge candidatura enviada.
 - Método documentado não é resultado garantido: os exemplos preenchidos são fictícios e declarados, e número de operação real de quem usa fica no registro privado de cada um, não neste repositório.
 - Status na tabela abaixo é o estado registrado nas vitrines, com data onde ela importa; o estado vivo de cada projeto (o que rodou, quando, com que resultado) fica nos registros de quem opera, e a pasta do projeto é a fonte do método.
-- A pasta `AUTOMAÇÕES/` é legado histórico com código executável das duas primeiras automações; ela não é a forma atual de usar os projetos 001 e 002, que vivem em `PROJETOS/`.
+- O código executável das duas primeiras automações vive hoje, sanitizado e com testes, dentro dos projetos 001 e 002 em `PROJETOS/`; registro real de operação não entra na árvore atual, só medição agregada e datada.
 
 ## Migração em andamento
 - Nenhum: os 10 projetos marcados originalmente foram migrados e, em 16/12/2026, entraram os projetos 011–017 e, em 17/12/2026, os projetos 018 e 019, totalizando 19 projetos em `PROJETOS/`.
 
 ## Estrutura
 - `PROJETOS/NNN-nome/` — cada projeto com `SKILL.md`, README, workflow, prompt, configuração de exemplo, templates, checklists, análise, testes, limitações e privacidade.
-- `AUTOMAÇÕES/` — legado das Automações 001 e 002: registro histórico, dados e código executável com testes. Não é apagado na migração.
+- Código executável com testes dentro de `PROJETOS/001-triagem-de-vagas/scripts/` e `PROJETOS/002-monitoramento-de-imoveis/scripts/`, com dados de exemplo fictícios.
 - `CATÁLOGO.md`, `ÍNDICE.md`, `DASHBOARD.md`, `CHANGELOG.md` — catálogo, navegação, painel e histórico.
 - `CERTIFICADOS/` — projeto reproduzível de organização de certificados e cursos ao longo do tempo, sem dados pessoais.
 - `SKILL-COMPLETA/` — as 35 entradas (19 projetos + 16 skills da biblioteca) num arquivo só, com prompt pronto.
@@ -100,11 +100,13 @@ O mecanismo de confiança é o mesmo em todos: regra fixa vira conferência mec�
 - Gastar qualquer valor e decisão comercial ou sensível são sempre do dono; nenhuma skill deste repositório autoriza isso por conta própria.
 - "PARAR TUDO" suspende execuções e agendamentos do responsável.
 
-## Verificar em 5 minutos (legado executável)
+## Verificar em 5 minutos (código executável)
 ```bash
-python3 "AUTOMAÇÕES/AUTOMACAO_001/scripts/pontuacao.py" --check
-python3 "AUTOMAÇÕES/AUTOMACAO_001/scripts/gerar_dashboard.py" --check
-python3 "AUTOMAÇÕES/AUTOMACAO_002/scripts/validar_imoveis.py" --check
-python3 -m unittest discover -s "AUTOMAÇÕES/AUTOMACAO_001/scripts" -p "test_*.py" -v
+python3 "PROJETOS/001-triagem-de-vagas/scripts/pontuacao.py" --check
+python3 "PROJETOS/001-triagem-de-vagas/scripts/gerar_dashboard.py" --check
+python3 "PROJETOS/001-triagem-de-vagas/scripts/gerar_graficos.py" --check
+python3 "PROJETOS/002-monitoramento-de-imoveis/scripts/validar_imoveis.py" --check
+python3 -m unittest discover -s "PROJETOS/001-triagem-de-vagas/scripts" -p "test_*.py" -v
+python3 -m unittest discover -s "PROJETOS/002-monitoramento-de-imoveis/scripts" -p "test_*.py" -v
 python3 scripts/validar_projetos.py --check
 ```

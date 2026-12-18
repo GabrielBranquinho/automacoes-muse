@@ -1,0 +1,13 @@
+{
+  "_comentario": "Exemplo fictício. Copie para um arquivo seu, fora do repositório público, e ajuste os cortes ao seu critério. Os tetos somam 100.",
+  "corte_candidatura": 80,
+  "faixa_registrar": 70,
+  "tetos": {
+    "funcao": 30,
+    "experiencia": 20,
+    "local": 15,
+    "salario": 15,
+    "formacao": 10,
+    "risco": 10
+  }
+}

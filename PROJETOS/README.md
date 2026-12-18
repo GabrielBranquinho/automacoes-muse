@@ -6,7 +6,7 @@ Esta é a vitrine da pasta `PROJETOS/`: os 19 projetos (001–019) em tabela, a 
 
 Cada projeto fica em `PROJETOS/NNN-nome/`, com 11 arquivos: `SKILL.md` autossuficiente (entrevista de adaptação, passo a passo, portões, exemplo preenchido fictício, limites e privacidade), `README.md` (apresentação com exemplo de uso e resultado), `WORKFLOW.md` (fluxo com entrada e saída por etapa), `PROMPT.md` (mensagem pronta com placeholders), `CONFIG.example.yaml` (configuração comentada só com placeholders e padrões seguros), `TEMPLATES/registro.md` (modelo de registro com exemplo), `CHECKLISTS/pronto-quando.md` (critério verificável item a item), `ANALISE/METODOLOGIA.md` (o que medir, com denominador e contas que precisam fechar), `TESTES.md` (roteiro executável, distinto de resultado medido), `LIMITACOES.md` (o que o método não promete, com caso concreto) e `PRIVACIDADE.md` (o que nunca entra em arquivo público).
 
-Extras existem onde o projeto pede, declarados no README dele: a biblioteca 008 tem `CATALOGO.md` e 16 skills individuais em `SKILLS/`; o projeto 011 tem estudo de caso, medição e estimativa próprios; o 017 agrega 8 skills individuais em `skills/`; o 019 traz `TEMPLATES/vigia-modelo.sh`, script modelo comentado. A contagem conferida na árvore em 2026-12-18 é de 254 arquivos dentro das 19 pastas, incluindo 43 `SKILL.md` (19 de projeto + 16 da biblioteca + 8 agregadas do 017).
+Extras existem onde o projeto pede, declarados no README dele: a biblioteca 008 tem `CATALOGO.md` e 16 skills individuais em `SKILLS/`; o projeto 011 tem estudo de caso, medição e estimativa próprios; o 017 agrega 8 skills individuais em `skills/`; o 019 traz `TEMPLATES/vigia-modelo.sh`, script modelo comentado; os projetos 001 e 002 trazem `scripts/` com código executável sanitizado, testes, configuração de exemplo e `dados-exemplo/` fictício, e o 001 traz ainda `TEMPLATES/preparacao-entrevista.md`. A contagem conferida na árvore em 2026-12-18 é de 267 arquivos dentro das 19 pastas, incluindo 43 `SKILL.md` (19 de projeto + 16 da biblioteca + 8 agregadas do 017).
 
 Exemplo de uso preenchido (fictício): uma pessoa que perde prazo de edital escolhe o projeto 003, lê o README, baixa a skill e cola o prompt com os dados dela — estado, nível, formação real e orçamento de taxa. O agente faz a entrevista antes de monitorar qualquer coisa, confirma cada concurso no edital oficial e monta o plano de estudos; inscrição e pagamento de taxa continuam decisão dela, nunca da automação.
 
@@ -56,7 +56,7 @@ Links internos conferidos: 83
 OK: estrutura de PROJETOS válida, sem padrões proibidos.
 ```
 
-Contagem atual conferida na árvore em 2026-12-18, sem executar o validador nesta conferência: 19 projetos, 254 arquivos dentro das pastas de projeto e 43 `SKILL.md` sob `PROJETOS/`. O número de links internos conferidos só existe como saída do validador executado; sem execução registrada com data, ele não é afirmado aqui.
+Contagem atual conferida na árvore em 2026-12-18: 19 projetos, 267 arquivos dentro das pastas de projeto e 43 `SKILL.md` sob `PROJETOS/`. O número de links internos conferidos só existe como saída do validador executado; sem execução registrada com data, ele não é afirmado aqui.
 
 A CI roda o mesmo validador: o workflow `.github/workflows/validate.yml` inclui `PROJETOS/**` e `scripts/validar_projetos.py` nos `paths` de `push` e `pull_request` e o passo final:
 
@@ -66,7 +66,7 @@ A CI roda o mesmo validador: o workflow `.github/workflows/validate.yml` inclui 
           python3 scripts/validar_projetos.py --check
 ```
 
-Histórico honesto da ampliação: a tentativa de aplicá-la pela integração do GitHub em 2026-12-15 foi recusada com erro 403 (sem permissão para workflows). A ampliação foi então aplicada pela interface web do GitHub (commits `43e81fa`, `686cc99` e `7e3a463`); as execuções #37 e #38 do GitHub Actions falharam por indentação YAML do novo passo e foram corrigidas em seguida. A CI de `PROJETOS` está **ativa**, com evidência na [execução #39](https://github.com/GabrielBranquinho/projetos-muse/actions/runs/49457460547), que passou incluindo o passo "Validar estrutura de PROJETOS" com saída OK (10 projetos, 128 arquivos, 26 `SKILL.md`, 83 links internos). O workflow vigente cobre as Automações 001 e 002 e a estrutura de `PROJETOS/`.
+Histórico honesto da ampliação: a tentativa de aplicá-la pela integração do GitHub em 2026-12-15 foi recusada com erro 403 (sem permissão para workflows). A ampliação foi então aplicada pela interface web do GitHub (commits `43e81fa`, `686cc99` e `7e3a463`); as execuções #37 e #38 do GitHub Actions falharam por indentação YAML do novo passo e foram corrigidas em seguida. A CI de `PROJETOS` está **ativa**, com evidência na [execução #39](https://github.com/GabrielBranquinho/projetos-muse/actions/runs/49457460547), que passou incluindo o passo "Validar estrutura de PROJETOS" com saída OK (10 projetos, 128 arquivos, 26 `SKILL.md`, 83 links internos). O workflow vigente cobre o código executável dos projetos 001 e 002 (scripts e testes sobre os exemplos fictícios) e a estrutura de `PROJETOS/`.
 
 ## Como conferir esta vitrine
 

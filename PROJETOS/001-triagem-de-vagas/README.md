@@ -48,6 +48,18 @@ Todos os nomes, empresas e valores abaixo são inventados para mostrar o método
 - [`LIMITACOES.md`](LIMITACOES.md) — limites do método, cada um com caso concreto e mitigação.
 - [`TESTES.md`](TESTES.md) — roteiro de testes executável (entrada, ação, resultado esperado, evidência).
 - [`PRIVACIDADE.md`](PRIVACIDADE.md) — o que nunca entra em registro público e como conferir antes de publicar.
+- [`scripts/README.md`](scripts/README.md) — código executável sanitizado (pontuação, dedup, dashboard e gráficos) com testes e exemplo fictício; rode `python3 scripts/pontuacao.py --check` a partir desta pasta.
+- [`TEMPLATES/preparacao-entrevista.md`](TEMPLATES/preparacao-entrevista.md) — modelo genérico de preparação para entrevista, com exemplo fictício e regra de honestidade sobre experiência.
+
+## Medição real agregada
+
+O código deste projeto rodou em operação real antes de virar método
+público. Só o agregado fica público, sem empresa, salário ou desfecho
+individual: de 04/12/2026 a 12/12/2026 foram 33 checagens, 194 vagas
+avaliadas nelas (2 com nota 80 ou mais, 21 entre 70–79 e 171 descartadas
+abaixo de 70; 2 + 21 + 171 = 194), 4 candidaturas enviadas no período e 2
+respostas de recrutadores registradas até 12/12/2026. Tabela completa, com
+denominadores e leitura honesta, em [`scripts/README.md`](scripts/README.md).
 
 ## Como funciona por dentro
 

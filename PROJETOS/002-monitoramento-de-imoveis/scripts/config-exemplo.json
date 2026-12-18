@@ -1,0 +1,11 @@
+{
+  "_comentario": "Exemplo fictício. Copie para um arquivo seu, fora do repositório público: teto e região são critério pessoal e não entram em arquivo compartilhável. contagens_esperadas é opcional; sem ele, o validador só conta e classifica.",
+  "categorias": ["ALUGUEL", "APTO", "CASA", "TERRENO"],
+  "teto_custo_total": 1000,
+  "contagens_esperadas": {
+    "ALUGUEL": 3,
+    "APTO": 1,
+    "CASA": 1,
+    "TERRENO": 1
+  }
+}

@@ -47,6 +47,16 @@ Na compra, dois terrenos fictícios entram na aba própria, com área e preço, 
 - [`LIMITACOES.md`](LIMITACOES.md) — limites com caso concreto: preço-isca, custo incompleto, anúncio expirado.
 - [`TESTES.md`](TESTES.md) — roteiro de testes executável com evidência esperada.
 - [`PRIVACIDADE.md`](PRIVACIDADE.md) — o que nunca entra no registro público e como conferir.
+- [`scripts/README.md`](scripts/README.md) — validador executável sanitizado (contagens, custo total, preço e link) com testes e exemplo fictício; rode `python3 scripts/validar_imoveis.py --check` a partir desta pasta.
+
+## Medição real agregada
+
+O validador deste projeto conferiu uma pesquisa real antes de virar método
+público. Só o agregado fica público, sem bairro, preço individual, link ou
+teto pessoal: na rodada inicial de 05/12/2026 foram 109 achados validados
+(8 aluguéis dentro do teto configurado na época, 35 apartamentos, 46 casas
+e 20 terrenos para compra; 8 + 35 + 46 + 20 = 109). Tabela e limites dessa
+medição em [`scripts/README.md`](scripts/README.md).
 
 ## Como funciona por dentro
 

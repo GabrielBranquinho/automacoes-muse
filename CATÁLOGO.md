@@ -42,11 +42,8 @@ As 16 skills próprias publicadas individualmente (catálogo detalhado em [PROJE
 
 [Agente de código OpenCode](PROJETOS/008-biblioteca-de-skills/SKILLS/agente_codigo_opencode/SKILL.md) · [Agente de Especificação](PROJETOS/008-biblioteca-de-skills/SKILLS/agente_especificacao/SKILL.md) · [Automação com n8n](PROJETOS/008-biblioteca-de-skills/SKILLS/automacao_n8n/SKILL.md) · [Conto Narrado](PROJETOS/008-biblioteca-de-skills/SKILLS/conto_narrado/SKILL.md) · [Design Visual](PROJETOS/008-biblioteca-de-skills/SKILLS/design_visual/SKILL.md) · [Engenharia Reversa de Vídeo](PROJETOS/008-biblioteca-de-skills/SKILLS/engenharia_reversa_video/SKILL.md) · [Motion com GSAP](PROJETOS/008-biblioteca-de-skills/SKILLS/gsap_motion/SKILL.md) · [Infográfico Animado](PROJETOS/008-biblioteca-de-skills/SKILLS/infografico_animado/SKILL.md) · [Triagem de vagas](PROJETOS/008-biblioteca-de-skills/SKILLS/job_vacancy_triage/SKILL.md) · [Marketing de Conteúdo](PROJETOS/008-biblioteca-de-skills/SKILLS/marketing_conteudo/SKILL.md) · [Monitoramento de imóveis](PROJETOS/008-biblioteca-de-skills/SKILLS/monitoramento-imoveis/SKILL.md) · [Motion Design](PROJETOS/008-biblioteca-de-skills/SKILLS/motion_design/SKILL.md) · [Produzir Vídeo Dinâmico](PROJETOS/008-biblioteca-de-skills/SKILLS/produzir_video_dinamico/SKILL.md) · [Vídeo com Remotion](PROJETOS/008-biblioteca-de-skills/SKILLS/remotion_video/SKILL.md) · [Testar Página no Chrome](PROJETOS/008-biblioteca-de-skills/SKILLS/testar_pagina_chrome/SKILL.md) · [Video QA Gate](PROJETOS/008-biblioteca-de-skills/SKILLS/video_qa_gate/SKILL.md)
 
-## Legado
-| ID | Nome | Status | Documentação |
-|---|---|---|---|
-| AUTOMACAO_001 | Triagem agêntica de vagas (histórico e código) | Implementada | AUTOMAÇÕES/AUTOMACAO_001/README.md |
-| AUTOMACAO_002 | Monitoramento de imóveis (histórico e código) | Implementada | AUTOMAÇÕES/AUTOMACAO_002/README.md |
+## Código executável dos projetos 001 e 002
+O código das duas primeiras automações vive sanitizado dentro dos projetos numerados, com testes, exemplo fictício e medição real apenas agregada e datada: [scripts do projeto 001](PROJETOS/001-triagem-de-vagas/scripts/README.md) (pontuação, dedup, dashboard e gráficos) e [scripts do projeto 002](PROJETOS/002-monitoramento-de-imoveis/scripts/README.md) (validador de contagens, custo total, preço e link).
 
 Nota de correção: descrições antigas da Automação 001 citavam corte de nota 80+ e fonte única; o critério vigente desde 13/12/2026 é o binário descrito em [PROJETOS/001-triagem-de-vagas/](PROJETOS/001-triagem-de-vagas/README.md), com seis portais em sequência e nota apenas como prioridade interna.
 
