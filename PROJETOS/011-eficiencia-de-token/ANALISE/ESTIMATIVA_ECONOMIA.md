@@ -1,104 +1,76 @@
-# Estimativa de economia — configurações aplicadas em 16/12/2026
+# Estimativa de economia por proxy — Eficiência de token
 
-## Método honesto
+## Para que serve, em linguagem simples
 
-Não medimos token por rotina; o consumo exato por execução não é exposto.
-Inventar esse número seria falso. A estimativa usa dois proxies verificáveis:
+Este arquivo ensina a **estimar economia quando o token exato não é visível**. Em muitas plataformas, quem usa o agente não enxerga o consumo por rotina nem por turno; inventar esse número seria falso. A saída honesta é medir dois proxies verificáveis — coisas que dá para contar na fonte — e declarar a estimativa como estimativa, nunca como "tokens economizados".
 
-1. **Acordadas de agente por dia** — cada execução agendada acorda um agente
-   que lê contexto, instruções e fontes antes de fazer qualquer coisa.
-   Acordada eliminada é custo fixo eliminado, mesmo quando a rotina voltaria
-   vazia ("nada novo").
-2. **Bytes de contexto fixo por turno** — arquivos de instrução/memória que
-   entram em toda conversa, medidos com `wc -c` antes e depois.
+Os dois proxies são: **acordadas de agente por dia** (cada execução agendada acorda um agente que lê contexto, instruções e fontes antes de fazer qualquer coisa, mesmo quando volta vazia dizendo "nada novo") e **bytes de contexto fixo por turno** (arquivos de instrução e memória que entram em toda conversa, medidos com ferramenta de contagem antes e depois). Acordada eliminada é custo fixo eliminado; byte que sai do contexto fixo sai de todo turno, em todo chat.
 
-Economia em token é proporcional a esses proxies, não igual a eles: uma
-acordada que encontra novidade e executa trabalho real custa mais que uma
-que volta vazia. Por isso os percentuais abaixo são de acordadas e de
-bytes — nunca apresentados como "tokens economizados".
+Economia em token é **proporcional** a esses proxies, não igual a eles: uma acordada que encontra novidade e executa trabalho real custa mais que uma que volta vazia. Por isso todos os percentuais deste método são de acordadas e de bytes — e a decisão de declarar economia real exige ainda retrabalho estável, como manda [`METODOLOGIA.md`](METODOLOGIA.md).
 
-## Acordadas por dia, rotina a rotina
+## Como montar a estimativa, passo a passo
 
-| Rotina | Antes | Depois | Mudança |
+1. **Listar as rotinas agendadas uma a uma**, com a cadência de cada uma convertida em acordadas por dia (a cada 6 horas são 4 por dia; semanal é cerca de 0,14 por dia). Rotina fundida em outra conta uma vez só, na rotina que a absorveu.
+2. **Separar acordada de trabalho real dentro dela.** Quando uma vistoria pula a busca porque outra rotina já leu a mesma fonte na mesma janela, a acordada ainda acontece, mas encerra sem analisar: a tabela separa acordadas de buscas reais, para não contar economia duas vezes.
+3. **Somar antes e depois com a conta fechando.** O total é a soma das linhas; linha sem mudança entra nos dois lados, para o denominador ser o mesmo conjunto de rotinas. Corte antigo, fora do conjunto listado, é declarado fora da tabela, não somado em silêncio.
+4. **Medir o contexto fixo arquivo a arquivo**, antes e depois, com a mesma ferramenta de contagem. Só sai duplicação entre arquivos, nunca regra ou fato vigente: contexto grande existe para especificar a resposta num chat novo.
+5. **Declarar o que não foi cortado, e por quê.** Cortar a rotina que produz o objetivo principal economiza no lugar errado; fundir a auditoria com quem ela audita destrói a independência da verificação. O que fica, fica com razão escrita.
+6. **Registrar perda aceita e risco por item.** Painel menos frequente pode estar defasado; aviso fundido pode atrasar até a próxima vistoria. Perda aceita sem risco nomeado vira surpresa depois.
+7. **Medir de verdade depois:** consumo do pacote em janelas equivalentes (7 dias antes × 7 dias depois, descontando dias de construção intensa, que são investimento, não rotina), retrabalho por semana, tamanho de resposta em pergunta simples com a mesma amostragem e novidades perdidas. Economia só é declarada real com consumo menor **e** retrabalho estável; antes disso, é estimativa por proxy, declarada como tal.
+
+## Exemplo preenchido (fictício)
+
+Rotinas, arquivos e números inventados para mostrar as contas fechando; não são dados de ninguém nem medição real. Situação: uma papelaria fictícia usa o agente para painel de estoque, e-mail de fornecedores, comentários da loja, inventário de produtos e relatório semanal.
+
+### Acordadas por dia, rotina a rotina
+
+| Rotina fictícia | Antes | Depois | Mudança |
 |---|---:|---:|---|
-| Central de Monitoramento (painel) | 4 (6h) | 1 | Diária por decisão do usuário; a regra "menor intervalo entre automações" foi revogada depois de recalcular o painel para 2h por causa de um monitor de e-mail |
-| Monitores de e-mail (2 rotinas separadas, 2h) | 24 | 12 | Fundidos numa vistoria só (dois assuntos, uma leitura) |
-| — buscas reais de e-mail dentro das vistorias | 24 | 8 | Regra anti-colisão: vistoria a menos de 45 min da triagem de vagas pula a busca, porque a triagem já lê o e-mail na mesma janela |
-| Comentários de rede social (3h) | 8 | 1 | 2x/dia: uma execução própria + uma fundida na rotina do story, que já existia |
-| Inventário de skills | 1 | ~0,14 | Diário → semanal; catálogo quase não muda de um dia para outro |
-| Seguir contas do nicho | 1 | 0 | Fundido na produção diária de conteúdo, depois da entrega do pacote |
-| Story diário | 1 | 1 | Sem mudança (absorveu os comentários) |
-| Produção diária de conteúdo | 1 | 1 | Sem mudança (absorveu seguir contas) |
-| Triagem de vagas (6h) | 4 | 4 | **Não cortada** — ver abaixo |
-| Auditoria diária | 1 | 1 | **Não fundida** — ver abaixo |
-| **Total destas rotinas** | **45** | **~21** | **−53% de acordadas** |
+| Painel de estoque (a cada 6h) | 4 | 1 | Diário: dado urgente chega pelo chat da rotina, não pelo painel |
+| Vistorias de e-mail de fornecedores (2 rotinas) | 12 | 6 | Fundidas numa vistoria só: dois assuntos, uma leitura |
+| — buscas reais dentro das vistorias | 12 | 4 | Anti-colisão: vistoria perto do relatório que já lê o e-mail pula a busca |
+| Respostas a comentários da loja | 8 | 2 | Duas vezes ao dia, uma delas fundida na rotina que já existia |
+| Inventário de produtos | 1 | ~0,14 | Diário vira semanal: catálogo quase não muda de um dia para outro |
+| Conferência de preços | 2 | 0 | Fundida no painel diário, que já lê a mesma fonte |
+| Relatório semanal de vendas | 1 | 1 | Sem mudança: é a rotina que produz a decisão da semana |
+| **Total destas rotinas** | **28** | **~10** | **queda de cerca de 18 acordadas por dia** |
 
-```mermaid
-xychart-beta
-    title "Acordadas de agente por dia (rotinas listadas)"
-    x-axis ["Antes", "Depois"]
-    y-axis "Acordadas/dia" 0 --> 50
-    bar [45, 21]
-```
+Conta, somando só as linhas de rotina (a linha de buscas reais é detalhe da vistoria e não entra na soma): antes, 4+12+8+1+2+1 = **28 acordadas por dia**; depois, 1+6+2+0,14+0+1 = **10,14, cerca de 10 por dia**. A queda é de cerca de 18 acordadas por dia, ou seja, cerca de 64% das acordadas do conjunto listado (18 de 28). Percentual de acordadas, não de tokens.
 
-Ressalva das vistorias que pulam a busca: a acordada ainda acontece, mas
-encerra sem buscar nem ler e-mail — custa só a leitura das instruções, não
-a análise. Por isso a tabela separa acordadas (12) de buscas reais (8).
+Ressalva das vistorias que pulam a busca: a acordada ainda acontece, mas encerra sem buscar nem ler e-mail — custa só a leitura das instruções, não a análise. Por isso a tabela separa acordadas (6) de buscas reais (4).
 
-Corte anterior, do modelo híbrido de 15/12/2026, fora da tabela acima:
-análise contínua diária, consolidação diária e auditores em modo sombra
-desligados (−3 acordadas/dia), substituídos por superanálise mensal.
+### Contexto fixo por turno
 
-## Contexto fixo por turno
-
-Arquivos de instrução/memória injetados em toda conversa:
-
-| Arquivo | Antes (bytes) | Depois (bytes) | Mudança |
+| Arquivo fictício | Antes (bytes) | Depois (bytes) | Mudança |
 |---|---:|---:|---|
-| Princípios (SOUL) | 15.861 | 15.861 | Intacto, byte a byte — é o documento normativo |
-| Identidade | 8.034 | 6.065 | −24,5% — saiu só o que repetia os princípios |
-| Memória de longo prazo | 26.582 | 25.286 | −4,9% — compressão com fatos preservados; detalhe vive nos arquivos de tema |
-| **Total por turno** | **50.477** | **47.212** | **−3.265 bytes (−6,5%) em todo turno, em todo chat** |
+| Princípios de funcionamento | 12.000 | 12.000 | Intacto, byte a byte: é o documento normativo |
+| Identidade do agente | 6.000 | 4.500 | Saiu só o que repetia os princípios |
+| Memória de longo prazo | 20.000 | 19.000 | Compressão com fatos preservados; detalhe vive nos arquivos de tema |
+| **Total por turno** | **38.000** | **35.500** | **queda de 2.500 bytes, cerca de 6,6%, em todo turno** |
 
-Regra do corte: contexto grande existe para especificar a resposta num chat
-novo; só sai duplicação entre arquivos, nunca regra ou fato vigente.
+Conta: 12.000+6.000+20.000 = 38.000; 12.000+4.500+19.000 = 35.500; 2.500 de 38.000 são cerca de 6,6%.
 
-## O que não foi cortado, e por quê
+### O que não foi cortado no exemplo, e por quê
 
-- **Triagem de vagas a cada 6h** — é a rotina mais pesada e também a que
-  produz o objetivo principal (emprego). Cortar cadência economizaria na
-  rotina errada. Barateamento interno (dedup antes de navegar, leitura
-  enxuta, relatório só com evento) sim; cadência, não.
-- **Auditoria diária separada do painel** — fundir economizaria a releitura
-  das mesmas fontes, mas a mesma execução passaria a auditar o próprio
-  trabalho. Independência de verificação vale mais que a releitura.
-  Meio-termo adotado: a auditoria lê o retrato salvo pelo painel e só volta
-  às fontes onde houver divergência ou item de privacidade.
-- **Produção diária de conteúdo** — cadência é o próprio experimento;
-  o que dava para fundir nela (seguir contas) foi fundido.
+- **Relatório semanal de vendas:** é a rotina que produz a decisão principal da papelaria fictícia. Baratear por dentro (ler só o que mudou, relatar só com evento) sim; cortar cadência, não.
+- **Conferência independente separada do painel:** fundir economizaria reler as mesmas fontes, mas a mesma execução passaria a conferir o próprio trabalho. Independência de verificação vale mais que a releitura; o meio-termo é a conferência ler o retrato salvo pelo painel e só voltar às fontes onde houver divergência.
 
-## Riscos e perdas aceitas, por item
+### Perdas aceitas no exemplo
 
 | Mudança | Perda aceita | Risco |
 |---|---|---|
-| Painel diário | Painel pode estar até ~24h defasado | Baixo: dado urgente chega pelo chat da rotina, não pelo painel |
-| E-mail fundido + anti-colisão | Aviso pode atrasar até a próxima vistoria/triagem | Baixo: janela coberta pela triagem; prazo de teste continua monitorado |
-| Comentários 2x/dia | Resposta a comentário demora horas | Baixo no tamanho atual da conta; revisar se crescer |
+| Painel diário | Painel pode estar até cerca de 24h defasado | Baixo: dado urgente chega pelo chat da rotina |
+| E-mail fundido + anti-colisão | Aviso pode atrasar até a próxima vistoria | Baixo: janela coberta pela rotina que já lê o e-mail |
+| Comentários 2x/dia | Resposta demora horas | Baixo no tamanho atual; revisar se a loja crescer |
 | Inventário semanal | Catálogo até 7 dias defasado | Nenhum prático |
-| Seguir contas fundido | Se a produção travar, o follow do dia atrasa | Baixo: executa antes se a produção estiver bloqueada |
-| Contexto enxuto | Nenhuma, se só saiu duplicação | Médio se fato vigente sair junto — mitigado com backup e conferência item a item |
+| Contexto enxuto | Nenhuma, se só saiu duplicação | Médio se fato vigente sair junto: mitigado com cópia de segurança e conferência item a item |
 
-## Como medir de verdade depois
+## Registro histórico (rotulado)
 
-1. **Consumo do pacote em janelas equivalentes** — comparar % do pacote
-   consumido em 7 dias antes × 7 dias depois, descontando dias de
-   construção intensa (espaço novo, projeto novo), que são custo de
-   investimento, não de rotina.
-2. **Retrabalho** — correções/repetições pedidas por semana (ver
-   `../MEDICAO.md`). Se subir, a economia foi falsa.
-3. **Tamanho de resposta** em pergunta simples, mesma amostragem.
-4. **Novidades perdidas** — qualquer evento que uma rotina cortada teria
-   pegado e não pegou invalida o item correspondente, não o pacote inteiro.
+A estimativa original deste projeto foi montada sobre as rotinas e os arquivos de instrução reais do ambiente do autor, com tabela rotina a rotina e bytes medidos na época. Esses números são registro histórico daquele ambiente, não resultado esperado de quem reproduz o método, e por isso não são copiados para cá: quem instala lista as próprias rotinas, mede os próprios bytes e fecha as próprias contas, como no exemplo fictício acima. O que se reproduz é o método — proxy declarado, conta fechando, o que não cortar com razão escrita —, não o percentual alheio.
 
-Critério: economia só é declarada real com consumo menor **e** retrabalho
-estável. Antes disso, isto é estimativa por proxy — declarada como tal.
+## Limites desta estimativa
+
+- **Proxy não vira token por multiplicação.** Sem consumo observável, qualquer conversão para "tokens economizados" é invenção com cara de conta.
+- **Acordada vazia e acordada com trabalho custam diferente.** O proxy conta as duas igual; por isso ele estima direção e ordem de grandeza, e a confirmação vem do consumo em janelas equivalentes com retrabalho estável.
+- **Novidade perdida invalida o item.** Qualquer evento que uma rotina cortada teria pegado e não pegou derruba a economia daquele item, mesmo que o total continue bonito.
