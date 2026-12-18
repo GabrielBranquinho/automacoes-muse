@@ -35,7 +35,7 @@ A fonte única de cada tipo de registro — código, arquivos, gestão, planilha
 
 ## Exemplo que reprova (fictício, para reconhecer o padrão)
 
-> "Ficha real: lançar o produto Exemplo para a Loja Exemplo em março, risco de o sócio Maria Exemplo sair, orçamento de R$ 12.000, telefone de escalada (00) 90000-0000, ideia seguinte guardada na fila: vender a operação."
+> "Ficha real: lançar o produto Exemplo para a Loja Exemplo em março, risco de o sócio Maria Exemplo sair, orçamento de R$ 12.000, telefone de escalada (00) 90000-XXXX, ideia seguinte guardada na fila: vender a operação."
 
 Reprova por expor projeto, pessoa, valor, telefone e intenção futura num registro só. Versão que passa, ensinando o mesmo método:
 

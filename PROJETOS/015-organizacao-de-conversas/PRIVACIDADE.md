@@ -36,7 +36,7 @@ A fronteira prática: o mapa público ensina a estrutura; o seu mapa conta a sua
 
 ## Exemplo que reprova (fictício, para reconhecer o padrão)
 
-> "Mapa de Maria Exemplo: principal para decisões e o tratamento da mãe dela; chat do emprego na Empresa Exemplo com relatório toda sexta às 18h; chat arquivado em fevereiro, 'divórcio e guarda'; telefone dela (00) 90000-0000 para avisos."
+> "Mapa de Maria Exemplo: principal para decisões e o tratamento da mãe dela; chat do emprego na Empresa Exemplo com relatório toda sexta às 18h; chat arquivado em fevereiro, 'divórcio e guarda'; telefone dela (00) 90000-XXXX para avisos."
 
 Reprova por juntar nome, empresa, rotina com horário, assunto pessoal arquivado e telefone — retrato de vida com nome trocado continua retrato. Versão que passa, ensinando o mesmo método:
 

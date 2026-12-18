@@ -35,7 +35,7 @@ A fronteira prática: o primeiro comentário e a legenda são públicos depois d
 
 ## Exemplo que reprova (fictício, para reconhecer o padrão)
 
-> "Conta tocada por Maria Exemplo, que grava na Rua Exemplo, 123, depois do trabalho na Empresa Exemplo; receita do mês de R$ 1.800, proposta da Loja Exemplo por telefone (00) 90000-0000 aguardando resposta."
+> "Conta tocada por Maria Exemplo, que grava na Rua Exemplo, 123, depois do trabalho na Empresa Exemplo; receita do mês de R$ 1.800, proposta da Loja Exemplo por telefone (00) 90000-XXXX aguardando resposta."
 
 Reprova por ligar marca, pessoa, endereço, empregador, receita e negociação numa frase. Versão que passa, ensinando o mesmo método:
 

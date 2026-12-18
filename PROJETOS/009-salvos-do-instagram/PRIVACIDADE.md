@@ -35,7 +35,7 @@ A fronteira prática: relatório com contagens por coleção já revela interess
 
 ## Exemplo que reprova (fictício, para reconhecer o padrão)
 
-> "Conta maria.exemplo, 412 salvos: coleção de vagas de emprego com 96 posts, coleção de tratamento de saúde com 74, senha guardada no registro para concluir o restante, telefone (00) 90000-0000 para aviso."
+> "Conta maria.exemplo, 412 salvos: coleção de vagas de emprego com 96 posts, coleção de tratamento de saúde com 74, senha guardada no registro para concluir o restante, telefone (00) 90000-XXXX para aviso."
 
 Reprova por ligar conta, interesses sensíveis, credencial e telefone num relatório só. Versão que passa, ensinando o mesmo método:
 

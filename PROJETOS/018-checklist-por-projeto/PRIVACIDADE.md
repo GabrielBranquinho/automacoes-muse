@@ -36,7 +36,7 @@ A fronteira prática: o painel público ensina a estrutura; o seu painel conta o
 
 ## Exemplo que reprova (fictício, para reconhecer o padrão)
 
-> "Painel de Maria Exemplo: objetivo, sair do emprego na Empresa Exemplo até junho; Fazer agora, aceitar a proposta comercial de R$ 9.000 aguardando decisão dela; bloqueado, aguardando o chefe Exemplo liberar; custo real do mês, 40 horas dela; telefone (00) 90000-0000."
+> "Painel de Maria Exemplo: objetivo, sair do emprego na Empresa Exemplo até junho; Fazer agora, aceitar a proposta comercial de R$ 9.000 aguardando decisão dela; bloqueado, aguardando o chefe Exemplo liberar; custo real do mês, 40 horas dela; telefone (00) 90000-XXXX."
 
 Reprova por juntar nome, empresa, objetivo pessoal, proposta comercial aguardando decisão, bloqueio nomeando terceiro, custo real e telefone — retrato de projeto com nome trocado continua retrato. Versão que passa, ensinando o mesmo método:
 

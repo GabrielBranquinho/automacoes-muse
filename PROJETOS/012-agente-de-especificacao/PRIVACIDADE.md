@@ -35,7 +35,7 @@ A fronteira prática: a ficha pública ensina a estrutura; a ficha preenchida co
 
 ## Exemplo que reprova (fictício, para reconhecer o padrão)
 
-> "Ficha — enviar proposta para Maria Exemplo, da Empresa Exemplo, telefone (00) 90000-0000: resultado, proposta de R$ 18.000 enviada até sexta; limite, usar a senha Exemplo123 do portal; risco, ela recusar como recusou em janeiro."
+> "Ficha — enviar proposta para Maria Exemplo, da Empresa Exemplo, telefone (00) 90000-XXXX: resultado, proposta de R$ 18.000 enviada até sexta; limite, usar a senha Exemplo123 do portal; risco, ela recusar como recusou em janeiro."
 
 Reprova por juntar nome, empresa, telefone, valor, credencial e histórico de negociação — ficha completa de trabalho real com nome trocado continua ficha real. Versão que passa, ensinando o mesmo método:
 

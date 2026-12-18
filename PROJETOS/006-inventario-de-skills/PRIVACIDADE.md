@@ -35,7 +35,7 @@ A fronteira prática: publicar que você mantém um inventário com refresh diá
 
 ## Exemplo que reprova (fictício, para reconhecer o padrão)
 
-> "Conector de e-mail da conta maria.exemplo@correio.exemplo, token guardado na pasta pessoal, skill própria 'resumo das conversas com a Loja Exemplo', caminho completo da máquina de Maria Exemplo, telefone de alerta (00) 90000-0000."
+> "Conector de e-mail da conta maria.exemplo@correio.exemplo, token guardado na pasta pessoal, skill própria 'resumo das conversas com a Loja Exemplo', caminho completo da máquina de Maria Exemplo, telefone de alerta (00) 90000-XXXX."
 
 Reprova por expor conta, segredo, cliente, caminho pessoal e telefone num item só. Versão que passa, ensinando o mesmo método:
 

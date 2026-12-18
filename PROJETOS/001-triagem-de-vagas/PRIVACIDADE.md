@@ -36,7 +36,7 @@ A separação é o mecanismo: o agente lê a ficha privada para decidir, mas esc
 
 ## Exemplo que reprova (fictício, para reconhecer o padrão)
 
-> "Candidatura de Maria Exemplo, CPF 000.000.000-00, telefone (00) 90000-0000, para a vaga de atendente da Loja Exemplo, pretensão de R$ 2.300, reprovada na etapa de teste em 10/02/2026."
+> "Candidatura de Maria Exemplo, CPF 000.000.000-XX, telefone (00) 90000-XXXX, para a vaga de atendente da Loja Exemplo, pretensão de R$ 2.300, reprovada na etapa de teste em 10/02/2026."
 
 Reprova por acumular documento, telefone, pretensão real e histórico de reprovação numa linha só — mesmo com nome trocado, os identificadores entregam a pessoa. Versão que passa, ensinando a mesma coisa:
 

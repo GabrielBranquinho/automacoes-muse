@@ -35,7 +35,7 @@ A decisão de a skill citar seu nome e cidade ou ser totalmente genérica é tom
 
 ## Exemplo que reprova (fictício, para reconhecer o padrão)
 
-> "Skill de atendimento: responda os clientes da Loja Exemplo e da Padaria Exemplo cobrando R$ 300 por mês, salve na pasta pessoal de Maria Exemplo, use a conta maria.exemplo@correio.exemplo e o telefone (00) 90000-0000 para escalada."
+> "Skill de atendimento: responda os clientes da Loja Exemplo e da Padaria Exemplo cobrando R$ 300 por mês, salve na pasta pessoal de Maria Exemplo, use a conta maria.exemplo@correio.exemplo e o telefone (00) 90000-XXXX para escalada."
 
 Reprova por expor clientes, preço, caminho pessoal, conta e telefone dentro do método. Versão que passa, ensinando o mesmo:
 

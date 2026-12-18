@@ -35,7 +35,7 @@ Visibilidade é decisão explícita da entrevista de adaptação, junto com a li
 
 ## Exemplo que reprova (fictício, para reconhecer o padrão)
 
-> "Painel público: automação de candidaturas roda às 06h e às 12h, conexão com o banco Exemplo ativa, saldo monitorado de R$ 4.200, tarefa 'pagar aluguel da Rua Exemplo, 123' vence dia 10, telefone de alerta (00) 90000-0000."
+> "Painel público: automação de candidaturas roda às 06h e às 12h, conexão com o banco Exemplo ativa, saldo monitorado de R$ 4.200, tarefa 'pagar aluguel da Rua Exemplo, 123' vence dia 10, telefone de alerta (00) 90000-XXXX."
 
 Reprova por expor rotina, valor privado, endereço e telefone num retrato só. Versão que passa, ensinando o mesmo método:
 

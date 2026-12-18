@@ -35,7 +35,7 @@ Atenção à fronteira mais fácil de cruzar sem perceber: a página de acompanh
 
 ## Exemplo que reprova (fictício, para reconhecer o padrão)
 
-> "Busco sair do apartamento atual na Rua Exemplo, 123, até março, porque o aluguel subiu. Teto real de R$ 1.150 com minha renda de R$ 3.400. Corretor Exemplo, telefone (00) 90000-0000, já tem minha proposta."
+> "Busco sair do apartamento atual na Rua Exemplo, 123, até março, porque o aluguel subiu. Teto real de R$ 1.150 com minha renda de R$ 3.400. Corretor Exemplo, telefone (00) 90000-XXXX, já tem minha proposta."
 
 Reprova por expor endereço atual, prazo, renda, teto real e negociação em andamento numa frase só. Versão que passa, ensinando o mesmo método:
 

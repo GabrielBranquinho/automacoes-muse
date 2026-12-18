@@ -36,7 +36,7 @@ A fronteira prática: o template ensina a estrutura; a ficha preenchida é sua v
 
 ## Exemplo que reprova (fictício, para reconhecer o padrão)
 
-> "Ficha de Maria Exemplo: formada em 2018 pela Instituição Exemplo, registro nº 000000, telefone (00) 90000-0000, não aceita mudar de cidade, pretensão de R$ 2.900 no portal Exemplo, reprovada na Empresa Exemplo em fevereiro."
+> "Ficha de Maria Exemplo: formada em 2018 pela Instituição Exemplo, registro nº 000000, telefone (00) 90000-XXXX, não aceita mudar de cidade, pretensão de R$ 2.900 no portal Exemplo, reprovada na Empresa Exemplo em fevereiro."
 
 Reprova por juntar formação datada, registro, telefone, restrição, pretensão e reprovação — biografia completa com nome trocado continua biografia. Versão que passa, ensinando o mesmo método:
 
