@@ -27,7 +27,23 @@ Arquivo autossuficiente: baixe este `.md`, coloque na sua IA e peça para execut
 7. Pretensão salarial definida? Disponibilidade para viajar ou mudar de domicílio?
 8. Como e onde avisar cada checagem, candidatura e mudança de etapa?
 
-Registre as respostas como os portões vigentes da execução. Regra substituída está morta em todo lugar, inclusive em nota antiga; nunca a reviva porque um anúncio pontuou perto dela.
+Registre as respostas na configuração abaixo como os portões vigentes da execução. Regra substituída está morta em todo lugar, inclusive em nota antiga; nunca a reviva porque um anúncio pontuou perto dela.
+
+## Configuração de exemplo (placeholders)
+
+Registre as respostas da entrevista aqui, confirmadas pelo dono, como os portões vigentes da execução. Campo sem resposta conhecida vira pergunta exata, nunca presunção; regra substituída está morta em todo lugar, inclusive em nota antiga.
+
+```yaml
+triagem:
+  funcoes_alinhadas_e_fora: "<funcoes que contam como alinhadas agora e quais estao fora>"
+  piso_salarial: "<valor do piso; salario nao informado passa ou bloqueia>"
+  regiao_e_escala: "<cidade, bairros ou distancia aceitos; escala e horario aceitos>"
+  requisitos_reais: "<requisitos obrigatorios que o dono atende de verdade e quais nao atende>"
+  portais_e_curriculos: "<portais na ordem de prioridade; curriculo anexado ou perfil armazenado em cada um>"
+  permissao_perfil: "<onde a IA pode atualizar perfil ou curriculo armazenado, campos nomeados, e onde nunca toca sem permissao expressa>"
+  pretensao_e_disponibilidade: "<pretensao salarial definida ou indefinida; viajar e mudar de domicilio, sim ou nao>"
+  como_avisar: "<como e onde avisar cada checagem, candidatura e mudanca de etapa>"
+```
 
 ## Rode os portais um por vez
 
@@ -92,3 +108,17 @@ Registre as respostas como os portões vigentes da execução. Regra substituíd
 ## Limites honestos
 
 Triagem bem feita não garante resposta, entrevista ou contratação. Cobertura depende do que cada portal mostra para a conta e a busca usadas; declare o que não foi lido.
+
+## Exemplo preenchido (fictício, completo)
+
+Situação fictícia: uma pessoa fictícia procura vaga de auxiliar de biblioteca ou atendente de livraria, com piso de R$ 2.200,00 e salário não informado bloqueando, na cidade onde mora e nas vizinhas até 15 km, em escala de segunda a sábado em horário comercial. Atende ensino médio completo e experiência com atendimento ao público; não atende diploma superior nem licença de motorista profissional. Pretensão de R$ 2.400,00; aceita viajar a trabalho e aceita mudar de cidade. Dois portais fictícios, um por vez: no Portal A, currículo anexado e perfil que a IA nunca toca sem permissão expressa; no Portal B, perfil armazenado que a IA pode atualizar só nos campos nomeados por ela. Relatório por portal ao fim de cada checagem.
+
+**Portal A, fechado e lido de volta antes do Portal B:** 18 anúncios lidos por completo, cada um com chave estável registrada. Pelos portões binários, 15 reprovaram — entre eles, um com salário declarado de R$ 1.900,00, abaixo do piso; um sem salário informado, bloqueado pela regra combinada; e um exigindo diploma superior, desqualificador explícito — e 3 passaram em todos os portões: 15 mais 3 fecham os 18 lidos. Dos 3 que passaram, 2 candidaturas foram enviadas com o currículo anexado e confirmação verificada antes do relatório, com salário declarado de R$ 2.350,00 e R$ 2.600,00. A terceira ficou segurada: o formulário perguntava um dado factual que a pessoa nunca confirmou, e a pergunta exata voltou para ela em vez de resposta inventada. Fora desses 18 lidos por completo, um anúncio atrás de paywall foi registrado como bloqueado, sem gasto e sem envio fingido, e um anúncio com descrição vazia ficou como "a verificar", sem candidatura às cegas — nenhum dos dois entrou na conta dos lidos nem foi apresentado como cobertura completa.
+
+**Portal B, só depois do A fechado:** 12 anúncios lidos por completo; 1 era o mesmo anúncio já visto no Portal A, deduplicado pela chave estável, restando 11 únicos — 12 menos 1 duplicado. Dos 11 únicos, 10 reprovaram nos portões e 1 passou, com salário declarado de R$ 2.500,00: 10 mais 1 fecham os 11. Antes de candidatar pelo perfil armazenado, a IA leu o perfil e achou o campo de disponibilidade para mudar preenchido como "não", contra o fato confirmado de que a pessoa aceita mudar; como a permissão cobria só os campos nomeados e esse era um deles, o campo foi realinhado e relido antes do envio, e nenhum outro campo do perfil foi tocado. A candidatura foi enviada e a confirmação, verificada. Um teste de candidatura pedido por um anúncio ficou registrado como esperando a dona da busca, sem ser iniciado nem respondido pela IA.
+
+**Relatório, com quebra por plataforma:** Portal A — 18 lidos por completo, 2 enviadas confirmadas e 1 segurada com a pergunta exata; fora dos lidos, 1 bloqueada por paywall e 1 a verificar, declaradas como cobertura não completa. Portal B — 12 lidos, 1 duplicado removido, 1 enviada confirmada e 1 teste esperando a pessoa. No total, 29 anúncios únicos lidos (18 do A mais 11 únicos do B) e 3 candidaturas enviadas confirmadas. Em seção própria e em destaque, um convite de recrutador recebido — convite, não candidatura enviada — com função, tipo de contrato, remuneração com fixo e variável separados, local, data e prazo de resposta no dia seguinte, e leitura honesta de aderência. Nenhuma nota numérica autorizou ou bloqueou candidatura; quando usada, ela só ordenou a prioridade do relatório.
+
+## Privacidade
+
+Currículo, perfil armazenado e formulário carregam os dados factuais do dono e nada além: identificador sensível e endereço completo são digitados por ele quando essa é a preferência dele, resposta comportamental ou subjetiva nunca é inventada em nome dele e a resposta crua dele é reescrita, mostrada no texto exato e só enviada após aprovação. Registro de triagem e relatório guardam portal, chave do anúncio, função, local, salário declarado e resultado dos portões — nunca documento, endereço completo ou credencial de portal. Exemplo declarado fictício usa outra área, outros valores e outras restrições, sem reproduzir a busca real de ninguém.

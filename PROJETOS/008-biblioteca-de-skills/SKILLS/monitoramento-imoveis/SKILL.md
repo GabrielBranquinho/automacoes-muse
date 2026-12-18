@@ -24,7 +24,20 @@ Arquivo autossuficiente: baixe este `.md`, coloque na sua IA e peça para execut
 4. Qual cadência de atualização e onde fica a página de acompanhamento?
 5. Quais portais usar e algum exige login que você não quer usar?
 
-Registre os parâmetros nas notas da execução para a próxima rodada repetir o mesmo escopo. Mantenha aluguel e compra separados; nunca misture preço de aluguel com preço de venda.
+Registre os parâmetros na configuração acima e nas notas da execução para a próxima rodada repetir o mesmo escopo. Mantenha aluguel e compra separados; nunca misture preço de aluguel com preço de venda.
+
+## Configuração de exemplo (placeholders)
+
+Registre os parâmetros aqui, confirmados pelo dono, para a próxima rodada repetir o mesmo escopo. Campo sem resposta conhecida vira pergunta, nunca presunção; aluguel e compra ficam separados, sem misturar preço de aluguel com preço de venda.
+
+```yaml
+imoveis:
+  regiao: "<regiao em ordem de proximidade do ponto de referencia; bairros fora>"
+  teto_aluguel: "<custo total mensal (aluguel + condominio + IPTU) ou so aluguel, e o valor>"
+  categorias_compra: "<apartamento, casa, terreno; teto de preco de compra, se houver>"
+  cadencia_e_pagina: "<cadencia de atualizacao e onde fica a pagina de acompanhamento>"
+  portais: "<portais a usar; algum exige login que o dono nao quer usar>"
+```
 
 ## Busque e verifique cada anúncio
 
@@ -68,3 +81,20 @@ Registre os parâmetros nas notas da execução para a próxima rodada repetir o
 ## Limites honestos
 
 Anúncio expira e preço muda em dias: antes de visitar, confirme preço vigente, endereço exato, condomínio, IPTU e disponibilidade com o anunciante. Esta skill não contata anunciante nem agenda visita.
+
+## Exemplo preenchido (fictício, completo)
+
+Situação fictícia: uma pessoa fictícia acompanha aluguel com teto de custo total mensal de R$ 1.400,00 e compra de apartamento, casa e terreno sem teto de preço, nos bairros fictícios Jardim Aurora e Vila Serena, nessa ordem de proximidade do centro da cidade fictícia onde mora, com atualização semanal na página de acompanhamento e filtros de preço máximo, bairro e ordenação funcionando. Todos os anúncios abaixo são inventados, com link direto fictício registrado na página.
+
+**Aluguel, com o total sempre ao lado do aluguel:**
+
+- **Anúncio A1, Jardim Aurora:** aluguel de R$ 1.100,00, condomínio de R$ 220,00 e IPTU de R$ 80,00, total confirmado de R$ 1.400,00 — exatamente no teto, dentro do critério. Aberto e conferido, com quartos, área, mobiliado ou não e data de publicação registrados.
+- **Anúncio A2, Vila Serena:** aluguel de R$ 1.000,00 e condomínio de R$ 250,00, soma conhecida de R$ 1.250,00, mas IPTU não informado no anúncio. O total ficou marcado como "a confirmar", com a cobrança faltante nomeada — sem inferir o IPTU e sem apresentar o anúncio como dentro do teto confirmado.
+- **Anúncio A3, Jardim Aurora:** estava na página na rodada anterior e foi marcado como removido, com a data da conferência, depois de a página do anúncio não estar mais ativa.
+
+**Compra, separada do aluguel:**
+
+- **Terreno T1, Vila Serena:** preço de R$ 90.000,00 para 300 metros quadrados, ou seja, R$ 300,00 por metro quadrado, registrado para a ordenação por menor preço por metro quadrado.
+- **Apartamento C1, Jardim Aurora:** marcado como "somente à vista", com o aviso de que pode não haver financiamento; nenhum número de programa habitacional, FGTS ou condição de banco foi afirmado sem fonte oficial vigente na data da consulta.
+
+**Reconciliação e reporte só do que mudou:** página, arquivo de dados e notas foram comparados e nenhuma divergência ficou sem lista; a seção "o que não pôde ser confirmado" registra o IPTU do A2. O reporte da rodada traz só as mudanças: 2 anúncios novos (A2 e T1) e 1 removido (A3); A1 e C1, que já estavam na página, continuam ativos e no mesmo preço conferido. Nenhum anunciante foi contatado e nenhuma visita foi agendada: contato e visita só com aprovação específica da pessoa.

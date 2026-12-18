@@ -18,10 +18,24 @@ Arquivo autossuficiente: baixe este `.md`, coloque na sua IA e peça para execut
 
 ## Perguntas de adaptação
 
+Antes de começar, a IA pergunta e registra as respostas na configuração abaixo:
+
 1. Qual é o brief (formato, duração, estilo de legenda, avatar ou sem avatar, marca e CTA)?
 2. Existe vídeo ou imagem de referência cuja identidade precisa persistir?
 3. Qual é a nota-alvo por dimensão, se houver, e o que acontece se o teto da rota ficar abaixo dela?
 4. Quais são as regras de publicação da conta (conector oficial, aplicativo do dono, rótulo de IA)?
+
+## Configuração de exemplo (placeholders)
+
+Registre as respostas da entrevista aqui, confirmadas pelo dono, antes de começar a conferência. Campo sem resposta conhecida vira pergunta, nunca presunção.
+
+```yaml
+qa:
+  brief: "<formato, duracao, estilo de legenda, avatar ou sem avatar, marca e CTA>"
+  referencia: "<video ou imagem de referencia cuja identidade precisa persistir, ou nenhuma>"
+  nota_alvo: "<nota-alvo por dimensao, se houver; o que acontece se o teto da rota ficar abaixo dela>"
+  regras_publicacao: "<conector oficial, aplicativo do dono, rotulo de IA; nunca login automatizado no navegador>"
+```
 
 ## Inspecione o render tecnicamente
 
@@ -85,3 +99,21 @@ Arquivo autossuficiente: baixe este `.md`, coloque na sua IA e peça para execut
 ## Limites honestos
 
 QA encontra defeito verificável; não garante alcance, retenção ou aprovação da plataforma. Sem métricas suficientes, desempenho continua não concluído.
+
+## Exemplo preenchido (fictício, completo)
+
+Situação fictícia: vídeo vertical de 30 segundos de uma conta fictícia de confeitaria, sem avatar, narração por TTS declarada como TTS, legenda curta com a palavra principal destacada, marca no início, CTA único de salvamento e nota-alvo de 8 em cada dimensão, numa escala combinada de 0 a 10. A identidade a preservar é a da embalagem fictícia que aparece nas cenas; publicação só pelo conector oficial ou pelo aplicativo da dona, com rótulo de conteúdo de IA. As ferramentas de conferência foram anunciadas antes de começar.
+
+**Render inspecionado tecnicamente:** o arquivo final mede 1080 por 1920, codec H.264, sem metadado de rotação indesejado, uma trilha de áudio estéreo e duração de 30,0 segundos. A trilha foi ouvida inteira: sem som seco ou irregular, loudness corrigida antes da entrega. Em tamanho cheio a imagem não estava mole nem blocada, então não foi preciso renderizar de novo com bitrate mais forte.
+
+**Legendas quadro a quadro:** frames e eventos de legenda do vídeo inteiro foram extraídos e comparados com as palavras faladas. Um evento tinha 28 caracteres em 1,4 segundo, ou seja, 20 caracteres por segundo, rápido demais para ler; foi dividido em dois eventos de 14 caracteres, cada um no seu trecho de fala. Um atraso de legenda foi apontado e corrigido, sem sobreposição entre caixas, sem flicker e sem texto fora da zona segura depois da correção. O destaque da palavra principal não escondia as outras palavras.
+
+**Avatar, afirmações, fundo e rótulos:** sem avatar no brief, nenhum avatar foi inventado e a narração por TTS está declarada, sem fingir voz clonada nem sincronia labial. Uma afirmação sem suporte que parecia evidência real foi removida; a marca aparece cedo e o CTA continua único e leve. O fundo muda de verdade a cada troca de cena, sem repintura do mesmo fundo, as transições preenchem a tela e variam, e nenhum rótulo apresenta ilustração como demonstração real.
+
+**Identidade, fala e ritmo:** os traços definidores da embalagem fictícia foram listados antes e persistem nos frames amostrados do vídeo inteiro, sem deriva para embalagem genérica. A transcrição do áudio final, comparada palavra por palavra com o roteiro aprovado, achou uma palavra trocada que a legenda escondia; o trecho foi corrigido e reconferido. As 6 cenas duram 3, 4, 6, 5, 7 e 5 segundos, somando os 30 segundos do vídeo, com velocidade de legenda variando junto — ritmo que respira, sem metrônomo e sem decaimento no fim.
+
+**Nota honesta e portão de entrega:** cada dimensão foi pontuada contra a meta de 8 sem inflação — render técnico 9, legenda 6 na primeira passada por causa do evento rápido demais e do atraso, avatar e afirmações 9, fundo e transições 8, identidade, fala e ritmo 8. A legenda só subiu para 9 depois da correção reconferida nas mesmas conferências: nota medida depois do conserto, não ajustada para alcançar a meta, e nenhuma dimensão ficou abaixo do alvo na entrega. Nenhuma falha verificável conhecida ficou sem declaração na nota de entrega. O vídeo foi entregue para aprovação da dona sobre vídeo, legenda e conta exatos, sem publicar antes dela e sem login automatizado no navegador.
+
+## Privacidade
+
+O vídeo conferido, os frames amostrados e a transcrição ficam no ambiente de trabalho de quem produz: material de terceiro usado como referência não é republicado, dado pessoal que apareça em frame ou fala não é reproduzido no relatório de QA e credencial de conta nunca entra no processo de publicação. Comentário comercial, reclamação ou sensível é segurado para aprovação do dono. Exemplo declarado fictício não reproduz conta, vídeo nem métrica real de ninguém.
