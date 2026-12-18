@@ -1,0 +1,136 @@
+# CONFIG.example.yaml — Protocolo de verificação e estado externo
+#
+# O que é este arquivo: a configuração de exemplo do método, com todos os
+# campos comentados e só placeholders e padrões seguros. Ele serve para
+# você declarar, num lugar só, onde o estado externo mora e quem o
+# atualiza, quais são as fontes de verdade onde número, contagem e status
+# são conferidos, quais rótulos são obrigatórios, qual é a declaração
+# quando não houve conferência, qual é a regra de paralelismo, onde
+# correção do dono vira regra registrada, o que exige verificador
+# independente e quem pode verificar.
+#
+# Como usar: copie para o seu ambiente, troque cada placeholder <...> pelos
+# seus valores e guarde a versão preenchida fora de repositório público —
+# estado externo real, números reais, decisões e regras internas são
+# operação sua. Os campos abaixo são o contrato de adaptação entre você, o
+# agente e quem mais executa, e são exatamente os campos da entrevista e
+# do bloco de configuração da SKILL.md deste projeto, com os mesmos nomes.
+# Nenhum arquivo executável acompanha este projeto: quem lê esta
+# configuração é o agente, na entrevista e a cada afirmação, e o dono, ao
+# corrigir e ao decidir. Preencher campo que nenhum script lê não muda
+# comportamento de script nenhum — muda o do agente e o do dono, e é para
+# isso que ele existe.
+#
+# Regras que valem para qualquer preenchimento:
+#   - Credencial nunca entra aqui. Se alguma fonte exige segredo, ele mora
+#     no cofre ou na variável de ambiente; aqui fica, no máximo, a
+#     referência a onde o segredo mora.
+#   - Fonte de verdade é lugar de leitura real, não de memória: arquivo
+#     relido, lista contada, sistema consultado. "O que foi relatado na
+#     conversa" não é fonte e não entra neste campo.
+#   - A declaração sem conferência não é opcional nem configurável para
+#     silêncio: o que se configura é o texto exato do rótulo (o padrão do
+#     método é "não conferido"), nunca a existência dele.
+#   - Atualização do estado externo é no mesmo ciclo, antes de declarar
+#     pronto. Campo que permita "atualizar depois" fura o protocolo.
+#   - Paralelismo sem estado externo comum atualizado é proibido. O que
+#     se configura é como o estado comum funciona, não uma exceção a ele.
+
+verificacao:
+  # Onde o estado externo mora: o artefato legível com fato + onde
+  # conferir, decisões, distinções e regras. Declare também quem pode
+  # ler — estado que só quem escreveu enxerga não serve para outra
+  # sessão nem para frente paralela.
+  onde_estado_externo: "<memória/checklist/arquivo legível, com quem lê>"
+
+  # Quem atualiza o estado externo. O padrão do método é quem executa, no
+  # mesmo ciclo em que conclui ou muda algo. Se outra pessoa atualiza,
+  # declare como ela fica sabendo no mesmo ciclo — atualização que
+  # depende de aviso esquecido é atualização que não acontece.
+  quem_atualiza_estado: "<quem executa, no mesmo ciclo>"
+
+  # As fontes de verdade: onde número, contagem, status e "está feito"
+  # são conferidos por leitura real antes de afirmar. Nomeie o lugar
+  # exato de cada tipo de fato; fonte genérica ("o sistema") não permite
+  # conferir nem auditar depois onde a conferência aconteceu.
+  fontes_de_verdade: "<onde número, contagem e status são conferidos>"
+
+  # Rótulos obrigatórios nas afirmações relevantes. O padrão do método:
+  # fato conferido, inferência (com pressupostos declarados), proposta e
+  # não conferido. Rótulo a menos é afirmação com cara de fato sem ser.
+  rotulos_obrigatorios: "<fato conferido / inferência / proposta / não conferido>"
+
+  # Declaração exata quando não houve conferência. Viaja junto da
+  # afirmação, no mesmo texto, para quem recebe não decidir como se
+  # fosse fato conferido.
+  declaracao_sem_conferencia: "não conferido"
+
+  # Quando o estado externo é atualizado. O padrão do método não admite
+  # variação: no mesmo ciclo em que algo conclui ou muda, antes de
+  # declarar pronto. Declarar outro momento é declarar outro método.
+  quando_atualizar_estado: "<no mesmo ciclo, antes de declarar pronto>"
+
+  # Regra de paralelismo: em que condições frentes paralelas sobre o
+  # mesmo trabalho são permitidas. O padrão do método é só com estado
+  # externo comum atualizado no mesmo ciclo por todas as frentes, com
+  # regra de quem atualiza o quê; sem isso, uma frente por vez.
+  regra_paralelismo: "<só com estado externo comum atualizado; sem ele, uma frente por vez>"
+
+  # Onde correção do dono vira regra registrada, e com que alcance: este
+  # projeto ou todos os do mesmo padrão, a partir de quando. Correção sem
+  # registro conserta o caso da vez e garante a repetição na próxima
+  # sessão.
+  onde_regras_registradas: "<onde correção do dono vira regra, e com que alcance>"
+
+  # O que exige verificador independente antes de declarar pronto. O
+  # padrão do método é tudo que se publica com o próprio nome; lista mais
+  # específica é permitida, desde que declarada antes, não inventada na
+  # pressa de publicar.
+  o_que_exige_verificador_independente: "<o que se publica com o próprio nome>"
+
+  # Quem pode ser o verificador independente: outra pessoa ou outro
+  # agente, nunca quem executou o trabalho conferido. Declare também o
+  # que acontece sem verificador disponível — publicar declarando que
+  # não houve verificação independente, ou não publicar.
+  quem_verifica_independente: "<outra pessoa ou outro agente, nunca quem executou>"
+
+# O que nunca executa sem decisão do dono, mesmo como efeito colateral de
+# uma conferência, atualização de estado ou verificação: gastar qualquer
+# valor, compromisso comercial e assunto sensível são o padrão deste
+# método. O protocolo organiza a afirmação; ele não autoriza o que o dono
+# não autorizou.
+excecoes_permanentes: "<o que nunca executa sem decisão do dono: gastar, comercial, sensível>"
+
+# Exemplo preenchido (fictício), para mostrar o formato com valores reais
+# de um caso inventado. Biblioteca, planilha e números são fictícios; não
+# copie como se fossem seus:
+#   verificacao:
+#     onde_estado_externo: "planilha de registro com uma linha por livro
+#       e coluna de status, mais caderno de regras do projeto; a equipe lê"
+#     quem_atualiza_estado: "quem cataloga, ao fechar cada caixa"
+#     fontes_de_verdade: "contagem física das caixas e planilha de
+#       registro; prateleira e etiqueta para livro catalogado"
+#     rotulos_obrigatorios: "fato conferido / inferência / proposta /
+#       não conferido"
+#     declaracao_sem_conferencia: "não conferido"
+#     quando_atualizar_estado: "no mesmo ciclo, antes de declarar pronto"
+#     regra_paralelismo: "só com a mesma planilha atualizada no mesmo
+#       ciclo e caixas nomeadas por pessoa; sem isso, uma frente por vez"
+#     onde_regras_registradas: "caderno de regras do projeto, valendo
+#       para toda a catalogação a partir do registro"
+#     o_que_exige_verificador_independente: "lista pública de títulos com
+#       o nome da biblioteca e qualquer total divulgado fora da equipe"
+#     quem_verifica_independente: "voluntário que não catalogou o lote
+#       conferido"
+#   excecoes_permanentes: "gastar, compromisso comercial e assunto
+#     sensível só com decisão da coordenadora"
+#
+# Com essa configuração, o caso fictício andou assim: relato inicial de
+# 240 recebidos e 180 catalogados saiu rotulado não conferido em
+# 2026-04-06 e foi conferido no mesmo dia — 228 livros no denominador
+# corrigido (12 revistas fora, por regra registrada), 154 catalogados
+# conferidos, 26 em andamento e 48 aguardando, fechando
+# 154 + 26 + 48 = 228. Em 2026-04-27, 190 catalogados conferidos na
+# fonte, verificação independente com leitura de volta de 38 fichas e 2
+# erros corrigidos e reconferidos, e só então a lista pública com o nome
+# da biblioteca.
