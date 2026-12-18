@@ -51,6 +51,19 @@ O mecanismo é **critério fechado com verificação na fonte**. Fechado: só gr
 - Selo de conclusão não é certificação profissional; o cartão diz isso quando importa, para ninguém contar com documento que o mercado não reconhece como certificação.
 - Inscrição em plataforma, cadastro com dado pessoal e qualquer gasto são do dono; a curadoria entrega o cartão verificado, não se cadastra pela pessoa.
 
+## Configuração de exemplo (placeholders)
+
+```yaml
+curadoria:
+  especializacao: "<especialização>"
+  projetos_que_destrava: ["<projeto real que a especialização destrava>"]
+  idioma_preferido: "<ex.: português primeiro>"
+  outro_idioma_aceitavel: "<ex.: inglês só sem equivalente no idioma de preferência>"
+  certificado: "<selo de conclusão basta / precisa certificação / não importa>"
+  onde_trilha_e_cartoes: "<espaço/arquivo da trilha e dos cartões>"
+  revisao: "<cadência de revisão da trilha; padrão: mensal>"
+```
+
 ## Template embutido (placeholders)
 
 ```markdown

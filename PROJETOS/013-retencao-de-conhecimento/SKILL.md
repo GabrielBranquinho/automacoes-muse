@@ -51,6 +51,18 @@ O mecanismo é **recuperação ativa com espaçamento**. Tentar lembrar antes de
 - Fila vencida aparece, não pune: nada de transformar revisão em obrigação diária pesada nem em cobrança. Sistema que vira dívida gera abandono, e sistema abandonado retém zero.
 - Apagar cartão ou coleção é decisão do dono; a skill propõe limpeza com a lista exata, não apaga sozinha.
 
+## Configuração de exemplo (placeholders)
+
+```yaml
+retencao:
+  onde_cartoes: "<espaço/arquivo/aplicativo onde os cartões vivem>"
+  onde_colecao_referencias: "<coleção separada de listas e referências, sem vencimento>"
+  temas_sintese_semanal: ["<tema>"]
+  ritmo_revisao: "<ex.: cartões vencidos uma vez ao dia, síntese uma vez por semana>"
+  criterio_retencao_ativa: "<o que entra como retenção ativa; o resto é só referência>"
+  gatilho_lembrar_quando: "<sim/não; exemplos de contexto de uso>"
+```
+
 ## Template embutido (placeholders)
 
 ```markdown

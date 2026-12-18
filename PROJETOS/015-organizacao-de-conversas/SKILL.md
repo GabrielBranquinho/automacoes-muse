@@ -52,6 +52,18 @@ Três regras mecânicas sustentam o mapa. **Principal com papel definido** imped
 - Aviso de roteio é curto e estruturado — o que a mensagem é, para qual chat foi, onde o resultado cai. Repetir o pedido inteiro no aviso é defeito, não capricho.
 - Decisão importante nunca vive só no chat: sem registro em estado externo, ela não está guardada.
 
+## Configuração de exemplo (placeholders)
+
+```yaml
+conversas:
+  frentes_ativas: ["<frente ativa real>"]
+  rotinas_por_frente: ["<rotina agendada → frente onde ela entrega>"]
+  principal: "<o que fica no chat principal: decisões que cruzam frentes, pessoal, sem dono>"
+  pontuais_para_arquivar: ["<chat pontual encerrado>"]
+  onde_mapa_registrado: "<arquivo/espaço do mapa>"
+  quem_altera_mapa: "<quem pode alterar o mapa; dono aprova mudança de frente>"
+```
+
 ## Template embutido (placeholders)
 
 ```markdown

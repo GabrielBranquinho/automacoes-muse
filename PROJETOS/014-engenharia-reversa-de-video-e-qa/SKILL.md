@@ -62,6 +62,21 @@ O mecanismo é **separação epistêmica com portão**. Separar medido/estimativ
 - Afirmação sem prova sai do vídeo; não entra com ressalva escondida.
 - Marca, identidade ou roteiro de terceiro detectado no material barra a entrega até sair.
 
+## Configuração de exemplo (placeholders)
+
+```yaml
+formato_videos: "<ex.: vertical 9:16, duração alvo, plataforma>"
+analise:
+  ferramentas_extracao: "<ex.: FFmpeg/FFprobe ou equivalente>"
+  rota_transcricao: "<rota verificável de transcrição, ou nenhuma>"
+  onde_analises_e_registros_qa: "<pasta/espaço das análises (JSON/timeline) e dos registros de QA>"
+qa:
+  elementos_identidade: ["<avatar, fundo, cores, logo, transições conferidos em frames>"]
+  padroes_legenda: "<zona segura, caracteres por segundo, atraso máximo>"
+  quem_aprova_pacote_exato: "<dono que aprova vídeo, legenda e conta exatos>"
+  canal_oficial_publicacao: "<canal oficial da plataforma>"
+```
+
 ## Template embutido (placeholders)
 
 ```markdown

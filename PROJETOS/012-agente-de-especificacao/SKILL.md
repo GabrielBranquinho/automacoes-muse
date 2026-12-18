@@ -54,6 +54,19 @@ Três travas mecânicas fazem a ficha funcionar além do papel. **Sequência no 
 - Bloqueio é parada declarada; contorno silencioso é violação, não iniciativa.
 - Fechamento sem verificador diferente está incompleto, mesmo com todos os itens "confirmados" pelo implementador.
 
+## Configuração de exemplo (placeholders)
+
+```yaml
+portao:
+  recursos_sem_paralelo: ["<repositório/conta/arquivo/provedor que não pode ser disputado em paralelo>"]
+  risco_alto_alem_do_padrao: ["<o que é risco alto no seu contexto, além de dinheiro, publicação, exclusão, credenciais e dado pessoal>"]
+  ciclos_revisao_max: "<padrão: 3>"
+  verificador_independente: "<agente/pessoa diferente do implementador>"
+  onde_fichas_e_fila: "<arquivo/espaço das fichas e da fila de escopo novo>"
+medicao:
+  janela_dias: "<período para decidir manter, simplificar ou aposentar o portão>"
+```
+
 ## Template embutido (placeholders)
 
 ```markdown

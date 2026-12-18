@@ -52,6 +52,19 @@ O mecanismo é **roteamento por tipo de saída com regras comuns centralizadas**
 - Ferramenta anunciada antes de começar, sempre. Trocar de ferramenta no meio é nova escolha, anunciada de novo com o porquê.
 - Entrega sem conferência do artefato final não é declarada pronta.
 
+## Configuração de exemplo (placeholders)
+
+```yaml
+roteadora:
+  ferramentas_mantidas: ["<ferramenta complementar>"]
+  onde_skills_individuais: "<pasta onde ficam as skills individuais>"
+  ferramentas_instaladas: ["<instalada no seu ambiente>"]
+  ferramentas_ausentes: ["<ausente no seu ambiente — declarada, não fingida como disponível>"]
+  regras_comuns: ["<anunciar a ferramenta, conferir o artefato final, não publicar sem aprovação>"]
+  onde_registros_de_uso: "<arquivo/espaço dos registros de uso>"
+  criterio_virar_projeto_proprio: "<operação e métrica próprias que fazem a skill sair do agregador>"
+```
+
 ## Template embutido (placeholders)
 
 ```markdown
