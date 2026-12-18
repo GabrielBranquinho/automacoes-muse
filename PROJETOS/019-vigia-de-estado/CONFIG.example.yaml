@@ -9,120 +9,150 @@
 # neste arquivo, no máximo a referência a onde o segredo mora.
 # Campo sem resposta fica placeholder e vira pergunta quando necessário — nunca complete
 # com o valor mais plausível apresentando como se fosse a resposta do dono.
-# Coerência com a SKILL.md: a SKILL.md deste projeto usa fluxo de instalação/adaptação numerado em vez de entrevista: cada chave aponta o passo de onde ela vem.
+# Coerência com a SKILL.md: a SKILL.md deste projeto tem "Entrevista de adaptação" com
+# 7 perguntas e um bloco "Configuração de exemplo (placeholders)"; cada chave abaixo
+# aponta a pergunta, a seção ou o item vigente de onde ela vem ("A solução, passo a
+# passo" itens 1-8, "Como funciona tecnicamente (o script)" itens 1-8, "Custo e
+# latência", "Portões de aprovação" e "Fluxo de instalação e adaptação" passos 1-8).
+# Três respostas da entrevista ganharam chave própria aqui, com o mesmo nome e o mesmo
+# placeholder do bloco de configuração da SKILL.md: gesto_que_importa (pergunta 2),
+# via_oficial_de_leitura (pergunta 3) e onde_registros_de_despertar (pergunta 7) —
+# sem elas, essas respostas não teriam onde ficar neste arquivo. A segunda metade da
+# pergunta 7 (quem confere a medição) não tem chave própria neste exemplo nem no bloco
+# da SKILL.md: registre quem confere junto aos registros de despertar, na pasta privada
+# indicada em onde_registros_de_despertar, nunca neste arquivo de exemplo público.
 # Mecanismo vigente: a lista observar traz hash_sha256_conteudo e
 # debounce_estabilidade_duas_passagens, coerentes com a SKILL.md. Data de
 # modificação e tamanho aparecem aqui só explicados como insuficientes
 # (duas gravações no mesmo segundo com o mesmo tamanho passam batido),
 # nunca como mecanismo. A chave comando_que_acorda_o_agente é o placeholder
-# do script modelo citado no fluxo de instalação da SKILL.md.
+# do script modelo citado no passo 2 do "Fluxo de instalação e adaptação" e no
+# item 6 de "Como funciona tecnicamente (o script)" da SKILL.md.
 # Em cada chave: a pergunta da entrevista (ou a regra) que ela recebe, o que é e para que
 # serve, valores aceitos, padrão seguro e o que acontece se errar, com caso concreto.
 
-# [Fluxo de instalação, passo 1 (identifique a superfície)]
+# [Entrevista de adaptação, pergunta 1 (qual é a superfície); "Fluxo de instalação e adaptação", passo 1]
 # O que é / para que serve: nome da superfície observada (checklist, fila de aprovações, formulário, status); um vigia por superfície.
 # Valores aceitos: texto com o nome. Padrão seguro: placeholder; nenhum nome real neste exemplo.
 # Se errar: vigia sem superfície nomeada acorda o agente sem dizer onde o gesto aconteceu.
 superficie: "<NOME_DA_SUPERFICIE>"
 
-# [Fluxo passo 1 (onde o estado mora) e passo 2 (placeholder do modelo)]
+# [Entrevista de adaptação, pergunta 1 (onde o estado mora); "Fluxo de instalação e adaptação", passos 1-2]
 # O que é / para que serve: pasta onde os arquivos de estado da superfície moram; o script só hasheia os bytes, não interpreta conteúdo.
 # Valores aceitos: texto com o caminho. Padrão seguro: placeholder; caminho pessoal real nunca entra neste exemplo.
 # Se errar: pasta errada observa arquivo que nunca muda e o clique real passa despercebido para sempre.
 pasta_de_estado: "<PASTA_DE_ESTADO>"
 
-# [Fluxo passo 2 (placeholder do modelo)]
+# [Entrevista de adaptação, pergunta 2 (qual gesto importa e o que ele grava)]
+# O que é / para que serve: o gesto da pessoa que o vigia precisa perceber (autorizar, aprovar, responder, mudar status) e o que esse gesto grava no estado; é ele que define o que a mudança de hash significa.
+# Valores aceitos: texto nomeando o gesto e a gravação que ele faz. Padrão seguro: placeholder igual ao do bloco de configuração da SKILL.md; nenhum gesto real neste exemplo.
+# Se errar: gesto que não grava nada no estado observado nunca muda o hash, e o vigia fica em silêncio justamente no clique que importava — o limite declarado em "Quando usar / quando não usar" da SKILL.md.
+gesto_que_importa: "<autorizar/aprovar/responder/mudar status>"
+
+# [Bloco "Configuração de exemplo (placeholders)" da SKILL.md; "Fluxo de instalação e adaptação", passo 2 (placeholder do modelo)]
 # O que é / para que serve: pasta do vigia: linha de base (hash), último despertar e marca de mudança pendente.
 # Valores aceitos: texto com o caminho. Padrão seguro: placeholder, separada da pasta de estado.
 # Se errar: controle dentro da pasta de estado faz o próprio vigia detectar a própria escrita e acordar em loop.
 pasta_de_controle: "<PASTA_DE_CONTROLE_DO_VIGIA>"
 
-# [Fluxo passo 3 (ajuste o CONFIG aos seus limites)]
+# [Entrevista de adaptação, pergunta 3 (qual é a via oficial de leitura)]
+# O que é / para que serve: a via oficial pela qual o agente lê e interpreta o estado ao acordar (ações, API ou leitura do painel da superfície), com as permissões dela; é diferente da regra ler_pela_via_oficial abaixo, que só diz que a leitura é pela via oficial — esta chave diz qual via é essa.
+# Valores aceitos: texto nomeando a via oficial da sua superfície. Padrão seguro: placeholder igual ao do bloco de configuração da SKILL.md.
+# Se errar: via errada ou inexistente faz o agente acordar, não conseguir ler o estado com permissão e encerrar sem executar o item autorizado.
+via_oficial_de_leitura: "<ações/API/painel da superfície>"
+
+# [Entrevista de adaptação, pergunta 4 (em qual canal o agente acorda); "Fluxo de instalação e adaptação", passo 3]
 # O que é / para que serve: chat/canal do projeto onde o agente acorda com a instrução fixa de ler o estado pela via oficial e agir.
 # Valores aceitos: texto com o canal. Padrão seguro: placeholder.
 # Se errar: despertar entregue no canal errado executa no contexto de outro projeto.
 canal_de_entrega: "<CANAL_DE_ENTREGA>"
 
-# [Fluxo passo 2 (placeholder do modelo)]
+# [Entrevista de adaptação, pergunta 4 (qual comando local dispara o despertar); "Fluxo de instalação e adaptação", passo 2; "Como funciona tecnicamente (o script)", item 6]
 # O que é / para que serve: comando local (hook, CLI ou webhook local) que acorda o agente; é referência ao mecanismo do seu ambiente, nunca segredo ou token escrito aqui — credencial, se houver, fica no cofre/variável do ambiente.
 # Valores aceitos: texto com o comando ou referência a ele. Padrão seguro: placeholder.
 # Se errar: comando com token colado neste arquivo vaza a credencial junto com qualquer cópia do exemplo.
 comando_que_acorda_o_agente: "<COMANDO_QUE_ACORDA_O_AGENTE>"
 
-# [Fluxo passo 3 (intervalo) e seção Latência e ajuste]
+# [Entrevista de adaptação, pergunta 5 (intervalo de observação); "Custo e latência"; "Fluxo de instalação e adaptação", passo 3; "Como funciona tecnicamente (o script)", item 1 (polling)]
 # O que é / para que serve: intervalo do agendador que chama o script (polling): define a latência típica entre o gesto e o despertar, que fora do cooldown fica entre um e dois intervalos mais a entrega do comando, porque o debounce confirma na segunda passagem; o intervalo é do agendador, não do script.
 # Valores aceitos: número inteiro de segundos (ex.: 15, 30 ou 60). Padrão seguro: 15s como ponto de partida da SKILL.md (faixa inicial 15-30s); meça e ajuste.
 # Se errar: intervalo longo demais faz a autorização esperar minutos (lembre que o debounce soma uma segunda passagem); curto demais sem necessidade só multiplica passagens do script e leitura de bytes para hashear.
 intervalo_observacao_segundos: 15
 
-# [Fluxo passo 3 (cooldown) e seção Latência e ajuste]
+# [Entrevista de adaptação, pergunta 5 (cooldown entre despertares); "Custo e latência"; "Fluxo de instalação e adaptação", passo 3; "Como funciona tecnicamente (o script)", item 5 (cooldown e pendente)]
 # O que é / para que serve: tempo mínimo entre despertares: mudança dentro da janela grava marca de pendente e dispara na janela seguinte, sem se perder e sem rajada.
 # Valores aceitos: número inteiro de segundos. Padrão seguro: 600s (10 min), o ponto de partida da SKILL.md; ajuste com dado medido.
 # Se errar: cooldown curto demais gera despertares vazios em rajada (token à toa); longo demais atrasa gesto legítimo que caiu na janela.
 cooldown_despertar_segundos: 600
 
-# [Mecanismo vigente da SKILL.md (Como funciona tecnicamente, passo 2)]
+# [Mecanismo vigente da SKILL.md: "A solução, passo a passo", itens 1-2; "Como funciona tecnicamente (o script)", item 2]
 # O que é / para que serve: o que o script observa para detectar mudança: assinatura por hash do conteúdo com debounce de estabilidade; metadado sozinho não basta.
 # Valores aceitos: lista com os dois itens abaixo. Padrão seguro: hash + debounce, o mecanismo atual do método.
 # Se errar: observar só metadado perde a troca de mesmo tamanho no mesmo segundo (ex.: "fazer" virando "feito") e a autorização não acorda ninguém.
 observar:
 
-  # [SKILL.md, Solução item 1 e Como funciona passo 2]
+  # [SKILL.md, "A solução, passo a passo", item 1 (assina o conteúdo por hash); "Como funciona tecnicamente (o script)", item 2]
   # O que é / para que serve: assinatura sha256 do conteúdo de cada arquivo de estado (caminho + hash, ordenado); só o hash é guardado, o conteúdo não sai do script nem é registrado.
   # Valores aceitos: item fixo da lista observar. Padrão seguro: hash_sha256_conteudo, sempre.
   # Se errar: guardar conteúdo em vez de hash expõe o estado inteiro num arquivo de controle que era para ser só assinatura.
   - hash_sha256_conteudo
 
-  # [SKILL.md, Como funciona passo 2 (debounce de estabilidade)]
+  # [SKILL.md, "A solução, passo a passo", item 2 (debounce de estabilidade); "Como funciona tecnicamente (o script)", item 2]
   # O que é / para que serve: mudança só confirma quando o hash fica igual em duas passagens seguidas, para gravação em duas etapas (temporário, depois rename) não acordar o agente no meio.
   # Valores aceitos: item fixo da lista observar. Padrão seguro: debounce de duas passagens, sempre.
   # Se errar: sem debounce, o agente acorda no meio da gravação, lê estado pela metade e encerra achando que não há item pendente.
   - debounce_estabilidade_duas_passagens
 
-# [Grupo: regras do despertar]
+# [Grupo: regras do despertar — SKILL.md, "A solução, passo a passo", itens 4-8; "Portões de aprovação"]
 # O que é / para que serve: regras de como o agente age ao acordar; despertar sem item pendente não vira trabalho inventado.
 # Valores aceitos: mapa (grupo de chaves). Padrão seguro: grupo do método.
 # Se errar: regra do despertar fora do grupo faz o agente acordar sem saber como agir.
 ao_acordar:
 
-  # [SKILL.md, Solução itens 1 e 3]
+  # [SKILL.md, Entrevista de adaptação, pergunta 3; "A solução, passo a passo", itens 1 e 4; "Como funciona tecnicamente (o script)", item 7]
   # O que é / para que serve: ao acordar, o agente lê e interpreta o estado pela via oficial da superfície (ações, API, leitura do painel), nunca pelo hash.
   # Valores aceitos: true ou false. Padrão seguro: true, sempre.
   # Se errar: tentar interpretar o hash é impossível por desenho; ler por fora da via oficial ignora as permissões da superfície.
   ler_pela_via_oficial: true
 
-  # [SKILL.md, Solução item 4 (reivindicação anti-duplicação)]
+  # [SKILL.md, "A solução, passo a passo", item 6 (reivindicação anti-duplicação); "Como funciona tecnicamente (o script)", item 7]
   # O que é / para que serve: antes de executar, o agente marca que pegou o item (ex.: progressão 5% + nota) e relê o estado; se outro despertar já pegou, encerra em silêncio — a reivindicação não é atômica, a janela é mínima, não inexistente.
   # Valores aceitos: true ou false. Padrão seguro: true, sempre.
   # Se errar: sem reivindicação, dois despertares executam o mesmo item autorizado duas vezes.
   reivindicar_antes_de_executar: true
 
-  # [SKILL.md, Solução item 5 (progressão visível)]
+  # [SKILL.md, "A solução, passo a passo", item 7 (progressão visível); "Portões de aprovação" (durante a operação)]
   # O que é / para que serve: progressão atualizada durante a execução, não só no fim: a pessoa vê no painel que o gesto dela foi visto.
   # Valores aceitos: true ou false. Padrão seguro: true, sempre.
   # Se errar: progressão só no fim deixa o item parado em 0% na tela e a pessoa reclama achando que nada aconteceu.
   progressao_visivel: true
 
-  # [SKILL.md, Solução item 7]
+  # [SKILL.md, "A solução, passo a passo", item 8 (sem item pendente, encerra em silêncio); "Como funciona tecnicamente (o script)", item 7]
   # O que é / para que serve: despertar sem item pendente (esperado: a própria progressão do agente muda o estado) encerra em silêncio, barato e mudo.
   # Valores aceitos: encerrar_em_silencio (regra do método). Padrão seguro: a regra do método.
   # Se errar: despertar vazio que avisa vira ruído e a pessoa para de ler também o despertar de verdade.
   sem_item_pendente: encerrar_em_silencio
 
-# [Fluxo passo 3 (exceções) e SKILL.md, Regras]
+# [Entrevista de adaptação, pergunta 6 (itens que nunca executam pelo despertar); SKILL.md, "Portões de aprovação" (exceções permanentes); "Fluxo de instalação e adaptação", passo 3]
 # O que é / para que serve: o que nunca executa pelo despertar automático, mesmo autorizado no painel: vira proposta para decisão da pessoa.
 # Valores aceitos: lista com as duas exceções abaixo. Padrão seguro: as duas exceções do método.
 # Se errar: exceção fora da lista faz gasto ou proposta comercial executar pelo clique comum.
 excecoes_permanentes:
 
-  # [SKILL.md, Regras (exceções permanentes)]
+  # [SKILL.md, "Portões de aprovação" (exceções permanentes); "Quando usar / quando não usar"]
   # O que é / para que serve: gastar qualquer valor é sempre decisão da pessoa, nunca do vigia.
   # Valores aceitos: item fixo da lista. Padrão seguro: gastar_qualquer_valor, sempre.
   # Se errar: vigia executando gasto transforma autorização de tarefa em autorização de compra.
   - gastar_qualquer_valor
 
-  # [SKILL.md, Regras (exceções permanentes)]
+  # [SKILL.md, "Portões de aprovação" (exceções permanentes); "Quando usar / quando não usar"]
   # O que é / para que serve: comercial, proposta e sensível são sempre decisão da pessoa, nunca do vigia.
   # Valores aceitos: item fixo da lista. Padrão seguro: comercial_proposta_sensivel, sempre.
   # Se errar: proposta enviada pelo despertar automático compromete a pessoa sem ela ter lido o texto.
   - comercial_proposta_sensivel
+
+# [Entrevista de adaptação, pergunta 7 (onde ficam os registros de despertar); SKILL.md, "Critério de pronto e evidência" e "Privacidade"]
+# O que é / para que serve: pasta privada onde ficam os registros reais de despertar (gesto, horários, latência, despertares vazios, custo e falhas), que são a evidência da medição; quem confere a medição fica registrado junto a esses registros, nesta pasta, como declarado no cabeçalho.
+# Valores aceitos: texto com o caminho de uma pasta privada. Padrão seguro: placeholder igual ao do bloco de configuração da SKILL.md; registro real e caminho pessoal nunca entram neste exemplo público.
+# Se errar: registros dentro de repositório público expõem gestos, horários e canais reais; sem registro nenhum, latência e custo viram impressão em vez de número medido.
+onde_registros_de_despertar: "<pasta privada de registros>"
