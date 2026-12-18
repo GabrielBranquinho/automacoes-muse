@@ -1,0 +1,117 @@
+# CONFIG.example.yaml — Script na frente, agente supervisiona
+#
+# O que é este arquivo: a configuração de exemplo da coleta mecânica, com
+# todos os campos comentados e só placeholders e padrões seguros. Ele serve
+# para você declarar, num lugar só, quais superfícies o script vigia, qual
+# é a regra fixa de cada uma, onde mora a fonte de verdade, com que
+# cadência ele coleta, como o agente é acordado e o que ele pode fazer
+# sozinho ao acordar.
+#
+# Como usar: copie para o seu ambiente, troque cada placeholder <...> pelos
+# seus valores e guarde a versão preenchida fora de repositório público —
+# superfície real, endereço, valor esperado e registro de operação são
+# seus. O script modelo (TEMPLATES/coleta-modelo.py) lê a mesma estrutura
+# em JSON; os campos abaixo são o contrato entre você, o script e o agente.
+#
+# Regras que valem para qualquer preenchimento:
+#   - Credencial nunca entra aqui. Se uma fonte exige segredo, ele mora no
+#     cofre ou na variável de ambiente; aqui fica, no máximo, a referência
+#     a onde o segredo mora.
+#   - Valor esperado tem fonte de verdade única, com dono. Dois lugares
+#     com o "mesmo" número garantem divergência falsa.
+#   - Superfície que não aceita coleta legítima por script (login
+#     interativo, captcha, só imagem) não entra em "superficies": entra em
+#     "fora_da_coleta", declarada, com caminho alternativo.
+#   - Sem novidade, silêncio. Não existe campo "avisar que está tudo bem":
+#     se você sente falta dele, o que falta é registro de passagem, não
+#     despertar diário.
+
+coleta:
+  # Cadência da coleta inteira ou por superfície, conforme o seu
+  # agendador. Cadência é compromisso entre atraso aceitável e respeito à
+  # superfície: coletar de minuto em minuto o que muda uma vez por dia é
+  # ruído e pode violar o limite de uso da fonte.
+  cadencia: "<ex.: 1x/dia às 08:00>"
+
+  # Onde cada passagem (inclusive a silenciosa) e cada desfecho ficam
+  # registrados, em arquivo privado seu. Silêncio para o agente não é
+  # ausência de evidência: é o registro que prova que a coleta rodou.
+  onde_registro: "<arquivo ou pasta privada de registro>"
+
+  # Arquivo de estado com os valores da passagem anterior (contagens e
+  # linhas de base). Sem estado persistente, "mudou desde ontem" não tem
+  # com o que comparar.
+  arquivo_estado: "<caminho privado do estado da coleta>"
+
+  # Como o agente é acordado quando há fato: comando, hook ou agendamento
+  # que lê a saída do script. Saída vazia não acorda ninguém; saída com
+  # fato acorda com o fato anexado. Vazio aqui = o script só registra e
+  # imprime, e alguém (agente em rotina ou você) lê o registro.
+  como_acorda_agente: "<comando/hook do seu ambiente, ou vazio>"
+
+  # Tempo limite de leitura por superfície, em segundos. Estourar o tempo
+  # é falha de leitura e acorda o agente — nunca vira "sem mudança".
+  tempo_limite_segundos: 15
+
+# Superfícies vigiadas. Uma entrada por superfície, cada uma com a regra
+# fixa dela. Tipos de regra do modelo:
+#   texto-contem    o texto esperado precisa existir na superfície
+#   numero-igual    o número extraído precisa ser igual ao esperado
+#   contagem-mudou  o número extraído é comparado com a passagem anterior
+#   no-ar           a superfície precisa responder (conteúdo não é julgado)
+superficies:
+  - nome: "<nome curto e estável da superfície>"
+    tipo: "<texto-contem | numero-igual | contagem-mudou | no-ar>"
+    # URL pública ou caminho de arquivo que você tem direito de ler.
+    # Nada de contornar login, captcha ou limite de uso: superfície assim
+    # vai para "fora_da_coleta".
+    fonte: "<URL pública ou caminho de arquivo>"
+    # Para numero-igual e contagem-mudou: padrão de extração do número,
+    # com um grupo de captura. Padrão que não casa é falha de leitura,
+    # nunca zero inventado.
+    padrao: "<ex.: padrão que captura o número, ou vazio nos outros tipos>"
+    # Valor esperado (texto ou número). Para contagem-mudou, o esperado é
+    # a passagem anterior guardada no arquivo de estado.
+    esperado: "<valor/texto da fonte de verdade>"
+    # Onde o valor esperado mora e quem pode alterá-lo. Divergência é
+    # sempre "superfície diz X, fonte diz Y": sem os dois lados, não há
+    # fato para acordar ninguém.
+    fonte_de_verdade: "<arquivo/planilha/registro e dono da alteração>"
+
+# Exemplo preenchido (fictício) de uma superfície, para mostrar o formato.
+# Loja, valor e endereço são inventados; não copie como se fossem seus.
+#   - nome: "pagina-de-precos"
+#     tipo: "numero-igual"
+#     fonte: "https://loja-ficticia.exemplo/precos"
+#     padrao: "Revisão completa: R\\$\\s*([\\d.,]+)"
+#     esperado: 180
+#     fonte_de_verdade: "arquivo local de preços, alterado só pelo dono"
+
+# Superfícies fora da coleta, declaradas. O que o script não lê continua
+# precisando de conferência: aqui fica o caminho alternativo e a cadência
+# dele, para "fora da coleta" não virar "ninguém olha".
+fora_da_coleta:
+  - nome: "<superfície que o script não lê>"
+    motivo: "<julgamento, login interativo, captcha, só imagem...>"
+    caminho_alternativo: "<leitura do agente, conferência do dono, exportação manual...>"
+    cadencia: "<ex.: semanal, ou junto da auditoria>"
+
+# Autonomia do agente ao acordar com fato. Despertar não é autorização:
+# o script entrega o fato, o agente confere na via oficial e julga, e as
+# exceções permanentes do dono continuam valendo mesmo com urgência.
+ao_acordar:
+  agente_pode_sozinho: "<ex.: conferir na via oficial, registrar desfecho, preparar correção e resumo>"
+  exige_aprovacao_do_dono: "<gastar qualquer valor, publicar, responder terceiros, corrigir superfície pública, apagar>"
+
+# Auditoria periódica dos scripts pelo agente: reler cada regra contra a
+# superfície real (formato mudou, valor esperado velho, superfície nova
+# fora da lista). Formato mudou, script corrige, com registro. Sem
+# auditoria, o silêncio apodrece e vira silêncio falso.
+auditoria_dos_scripts:
+  cadencia: "<ex.: mensal, ou junto da revisão geral do sistema>"
+  onde_registra: "<registro privado da auditoria>"
+  confere:
+    - "cada regra ainda casa com o formato atual da superfície"
+    - "valores esperados batem com a fonte de verdade vigente"
+    - "superfícies novas criadas desde a última auditoria entraram na coleta"
+    - "taxa de silêncio, despertares e falhas do período, com denominador"

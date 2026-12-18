@@ -12,6 +12,11 @@ Dado pessoal e número de operação pessoal não entram aqui: empresa de candid
 
 A versão 0.4.0 está registrada nos documentos desde 2026-12-05, mas **não foi lançada**: não há tag `v0.4.0` nem release correspondente, e por decisão de 10/12/2026 nenhuma release será criada nesta fase. Os registros históricos abaixo foram mantidos.
 
+### Projeto 020 — Script na frente, agente supervisiona (2026-12-18)
+
+- Novo projeto `PROJETOS/020-script-na-frente-agente-supervisiona/` no padrão de 11 arquivos, mais script modelo comentado declarado como extra (`TEMPLATES/coleta-modelo.py`, com modo seco e autoteste sobre dados fictícios): desenho de monitoramento em que um script local coleta e compara superfícies por regra fixa e fica em silêncio sem novidade, com zero tokens de modelo na passagem; novidade, divergência ou falha de leitura acordam o agente com o fato coletado; o script nunca decide significado, superfície nova entra na coleta no mesmo ciclo em que é criada e o agente audita os scripts periodicamente.
+- `SKILL-COMPLETA/SKILL.md` ganhou a entrada do projeto 020: 36 entradas no total (20 projetos + 16 skills da biblioteca 008), com a duplicidade de nome `agente-especificacao` e as 8 cópias agregadas do projeto 017 fora da conta, como declarado no cabeçalho do arquivo. Vitrines atualizadas no mesmo ciclo: `README.md`, `ÍNDICE.md`, `CATÁLOGO.md`, `DASHBOARD.md` e `PROJETOS/README.md` com 20 projetos, 279 arquivos dentro das pastas de projeto e 44 `SKILL.md` sob `PROJETOS/`.
+
 ### Remoção da pasta legada `AUTOMAÇÕES/` (2026-12-18)
 
 - A pasta legada `AUTOMAÇÕES/` (46 arquivos) foi removida da árvore atual depois da migração sanitizada do que tinha valor futuro para os projetos numerados: código parametrizado por configuração de exemplo, testes com dados fictícios, dados de exemplo e documentação dos arquivos novos em `PROJETOS/001-triagem-de-vagas/` e `PROJETOS/002-monitoramento-de-imoveis/` (commit de migração `60fa88e`). Os registros de operação com dados reais — ledgers, dashboards e análises sobre dados reais — não migraram.
