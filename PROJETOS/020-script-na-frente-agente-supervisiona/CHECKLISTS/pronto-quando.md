@@ -20,7 +20,7 @@ Este checklist é o critério verificável de implantação do desenho "script n
 
 ## Linha de base, agendamento e despertar
 
-- [ ] A primeira passagem real registrou a linha de base em silêncio, sem acordar o agente com falso alarme completo.
+- [ ] A primeira passagem real registrou a linha de base das superfícies de contagem (`contagem-mudou`) em silêncio, sem falso alarme completo; regras com valor esperado (`numero-igual`/`texto-contem`) e `no-ar` já conferiram na estreia — divergência ou falha nelas acorda com o fato desde a primeira passagem.
 - [ ] A coleta está agendada na cadência combinada e o registro mostra passagens acontecendo no horário (inclusive as silenciosas).
 - [ ] Saída vazia não acorda o agente; saída com fato acorda com o fato anexado — provado com uma mudança controlada (alterar um valor de teste, ver o despertar com o fato certo, desfazer e ver o silêncio voltar).
 - [ ] A instrução de despertar do agente está escrita: conferir o fato na via oficial antes de concluir, julgar, agir na autonomia combinada ou pedir aprovação, registrar o desfecho.
@@ -28,7 +28,7 @@ Este checklist é o critério verificável de implantação do desenho "script n
 
 ## Superfície nova e auditoria
 
-- [ ] Existe caminho escrito para superfície nova entrar na coleta no mesmo ciclo da criação, com linha de base — e quem cria a superfície sabe que a responsabilidade é de quem cria.
+- [ ] Existe caminho escrito para superfície nova entrar na coleta no mesmo ciclo da criação, com linha de base quando a regra é de contagem (regra com valor esperado confere desde a estreia) — e quem cria a superfície sabe que a responsabilidade é de quem cria.
 - [ ] A auditoria periódica dos scripts está agendada (cadência combinada) e tem onde registrar: regras relidas contra as superfícies reais, correções de formato, valores esperados conferidos, superfícies novas incluídas.
 - [ ] Falha repetida na mesma superfície tem desfecho definido: corrigir a coleta ou declarar a superfície fora, com razão — nunca treinar o agente a ignorar o despertar.
 
@@ -36,11 +36,11 @@ Este checklist é o critério verificável de implantação do desenho "script n
 
 - [ ] Toda passagem é registrada (horário, superfícies conferidas, resultado), inclusive a silenciosa; o número de superfícies conferidas fecha com a configuração.
 - [ ] Todo despertar tem desfecho registrado (fato, conferência, decisão, estado) ou aparece como pendente explícito.
-- [ ] A medição do período fecha com denominador: passagens = silêncios + novidades + falhas, sem número solto de "economia" sem base (ver [`../ANALISE/METODOLOGIA.md`](../ANALISE/METODOLOGIA.md)).
+- [ ] A medição do período fecha com denominador: passagens = silêncios + passagens com fato; no desdobramento por tipo, novidades + falhas desconta as passagens `falha+novidade`, que contam uma vez no total e uma vez em cada tipo de fato — sem esse desconto a soma passa do total. Sem número solto de "economia" sem base (ver [`../ANALISE/METODOLOGIA.md`](../ANALISE/METODOLOGIA.md)).
 
 ## Exemplo de conferência preenchido (fictício)
 
-Loja e valores inventados, coerentes com o exemplo da [`SKILL.md`](../SKILL.md). A loja fictícia de bicicletas fecha a implantação conferindo: inventário com 4 superfícies de regra fixa e 1 fora da coleta declarada (caixa de mensagens de clientes, que exige login interativo — caminho alternativo: leitura do dono 2 vezes por semana); fonte de verdade do preço num arquivo local único; autoteste fictício passando nas três saídas e falha provada removendo o arquivo de status de teste; linha de base registrada em silêncio na primeira passagem das 8h; despertar provado mudando o preço de teste de R$ 180 para R$ 195 e vendo o agente acordar com "esperado 180, encontrado 195", depois desfazendo e vendo o silêncio voltar; instrução de despertar com aprovação do dono para preço público; perfil novo da loja entrando na coleta no mesmo ciclo da criação como 5ª superfície; auditoria mensal agendada; registro com passagens silenciosas incluídas. Item que ficou "não conferido" na implantação fictícia: comportamento quando duas superfícies falham na mesma passagem — declarado para testar na primeira auditoria, em vez de marcado como pronto sem prova.
+Loja e valores inventados, coerentes com o exemplo da [`SKILL.md`](../SKILL.md). A loja fictícia de bicicletas fecha a implantação conferindo: inventário com 4 superfícies de regra fixa e 1 fora da coleta declarada (caixa de mensagens de clientes, que exige login interativo — caminho alternativo: leitura do dono 2 vezes por semana); fonte de verdade do preço num arquivo local único; autoteste fictício passando nas três saídas e falha provada removendo o arquivo de status de teste; linha de base da contagem do formulário registrada em silêncio na primeira passagem das 8h, com preço e status já conferindo contra o esperado e batendo; despertar provado mudando o preço de teste de R$ 180 para R$ 195 e vendo o agente acordar com "esperado 180, encontrado 195", depois desfazendo e vendo o silêncio voltar; instrução de despertar com aprovação do dono para preço público; perfil novo da loja entrando na coleta no mesmo ciclo da criação como 5ª superfície; auditoria mensal agendada; registro com passagens silenciosas incluídas. Item que ficou "não conferido" na implantação fictícia: comportamento quando duas superfícies falham na mesma passagem — declarado para testar na primeira auditoria, em vez de marcado como pronto sem prova.
 
 ## Limites deste checklist
 

@@ -6,13 +6,13 @@ Este arquivo é o roteiro de testes da implantação do desenho "script na frent
 
 Execute os testes na implantação e repita os de número 1 a 4 a cada mudança relevante de script ou configuração. Use dados fictícios ou superfícies de teste controladas por você; nunca quebre superfície real de produção para "testar a falha" — crie uma cópia de teste e quebre a cópia. Registre cada execução no seu registro privado, no formato da linha-modelo no fim deste arquivo.
 
-## Teste 1 — Linha de base em silêncio
+## Teste 1 — Linha de base de contagem em silêncio
 
 - **Entrada:** script adaptado e configuração com pelo menos uma superfície de contagem, sem arquivo de estado anterior.
 - **Ação:** rodar a primeira passagem real (não modo seco).
-- **Resultado esperado:** nenhuma saída, código de saída 0, nenhum despertar do agente e arquivo de estado criado com os valores encontrados.
+- **Resultado esperado:** nenhuma saída, código de saída 0, nenhum despertar do agente e arquivo de estado criado com os valores encontrados. O silêncio da estreia é só da regra de contagem (`contagem-mudou`), que ainda não tem passagem anterior: se a configuração também tiver regra com valor esperado (`numero-igual`/`texto-contem`) ou `no-ar`, ela já confere na primeira passagem — batendo, continua o silêncio; divergindo ou falhando, acorda com o fato, e isso é conferência funcionando, não falso alarme.
 - **Evidência:** saída vazia da execução, código de saída e conteúdo do arquivo de estado.
-- **Reprova se:** a primeira passagem acordar o agente com "tudo é novidade" ou não gravar a linha de base.
+- **Reprova se:** a primeira passagem acordar o agente com "tudo é novidade" pela contagem sem passagem anterior, ou não gravar a linha de base. Divergência contra valor esperado já na estreia acordando não reprova: é o comportamento da regra com esperado.
 
 ## Teste 2 — Silêncio sem mudança (zero tokens)
 
@@ -50,9 +50,9 @@ Execute os testes na implantação e repita os de número 1 a 4 a cada mudança 
 
 - **Entrada:** superfície nova fictícia criada para o teste (arquivo ou página de teste) ainda fora da configuração.
 - **Ação:** seguir o caminho escrito de entrada: adicionar à configuração com regra fixa, rodar a passagem e conferir o registro.
-- **Resultado esperado:** primeira coleta da superfície nova registra linha de base sem falso alarme, e a superfície aparece nas passagens seguintes e na conta de cobertura (coleta + fora declaradas = inventário).
+- **Resultado esperado:** primeira coleta da superfície nova sem falso alarme conforme o tipo de regra — contagem (`contagem-mudou`) registra a linha de base em silêncio; regra com valor esperado (`numero-igual`/`texto-contem`) ou `no-ar` já confere na estreia, e divergência ou falha acorda com o fato — e a superfície aparece nas passagens seguintes e na conta de cobertura (coleta + fora declaradas = inventário).
 - **Evidência:** configuração atualizada, registro da passagem com a superfície nova conferida e a conta de cobertura fechando.
-- **Reprova se:** a superfície nova ficar fora da coleta sem declaração, ou a estreia dela acordar o agente como se tudo fosse novidade.
+- **Reprova se:** a superfície nova ficar fora da coleta sem declaração, ou a estreia de uma contagem acordar o agente como se tudo fosse novidade. Estreia de regra com esperado divergindo e acordando com o fato não reprova.
 
 ## Teste 7 — Auditoria encontra regra quebrada
 
