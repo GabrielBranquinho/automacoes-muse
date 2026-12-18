@@ -51,14 +51,14 @@ O mecanismo é **critério fechado com verificação na fonte**. Fechado: só gr
 
 ## Exemplo preenchido
 
-Valores ilustrativos, para mostrar o nível de detalhe esperado — não são dados de ninguém:
+Valores ilustrativos, com nome e plataforma fictícios, para mostrar o nível de detalhe esperado — não são dados de ninguém nem um curso real:
 
 ```markdown
 # Cartão de curso — 1º da trilha de orquestração de agentes
 
-- Nome: <nome exato do curso introdutório>
-- Plataforma: plataforma oficial da empresa que produz a ferramenta
-- Link: <link verificado na página oficial em 2026-01-15>
+- Nome: Fundamentos de Prompt para Fluxos com Agentes (curso fictício deste exemplo)
+- Plataforma: Escola Exemplo de Tecnologia (plataforma fictícia deste exemplo)
+- Link: https://exemplo.invalid/cursos/fundamentos-de-prompt (link fictício; num cartão real, o link verificado na página oficial em 2026-01-15)
 - Gratuito confirmado: sim, verificado na página em 2026-01-15
 - Idioma: português
 - Duração: carga declarada na página: 4 horas

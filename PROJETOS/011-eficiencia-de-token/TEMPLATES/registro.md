@@ -53,13 +53,13 @@ Valores ilustrativos, para mostrar o nível de detalhe esperado — não são da
 # Medição de eficiência — semana de 2026-01-12 a 2026-01-18, tarefas médias/grandes
 
 - Janela: 7 dias, 23 respostas em tarefas médias/grandes (perguntas simples fora da medição)
-- Linha de base (antes da regra): janela anterior equivalente, tamanho médio e correções medidos do mesmo jeito
-- Tamanho médio de resposta: medido em palavras por resposta, método idêntico nas duas janelas
+- Linha de base (antes da regra): janela anterior equivalente, 20 respostas em tarefas médias/grandes, tamanho médio de 420 palavras por resposta e 5 correções pedidas, medidos do mesmo jeito
+- Tamanho médio de resposta: 310 palavras por resposta nesta janela, contra 420 na linha de base (contagem de palavras por resposta, método idêntico nas duas janelas; números ilustrativos)
 - Correções pedidas (retrabalho): 2 nesta janela, contra 5 na linha de base (números ilustrativos)
 - Código entregue que provou resultado: 4, todos com saída mostrada e antes/depois comparado
 - Código descartado por não provar ganho: 1, descartado sem entregar
 - Trade-off declarado: uma resposta longa mantida integral porque o critério de pronto exigia item a item
-- Observação: tamanho caiu sem retrabalho subir; manter a regra e repetir a medição na próxima janela
+- Observação: o tamanho médio caiu de 420 para 310 palavras (queda de 110 palavras, cerca de 26%) e as correções caíram de 5 para 2 no mesmo período; os dois números juntos sustentam manter a regra e repetir a medição na próxima janela
 ```
 
 ## Regras deste registro

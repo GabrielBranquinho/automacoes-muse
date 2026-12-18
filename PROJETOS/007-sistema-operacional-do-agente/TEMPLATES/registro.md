@@ -74,6 +74,8 @@ Valores ilustrativos, para mostrar o nível de detalhe esperado — não são da
 Risco: médio
 Riscos relevantes:
 - Publicar sobre estado remoto mudado — prevenção: conferir o topo do ramo antes; detecção: comparação de conteúdo; plano A: parar e reportar; plano B: reconciliar com decisão do dono; parada: qualquer divergência.
+- Dado pessoal entrar num texto público — prevenção: exemplo fictício de verdade e varredura de nome, local, código e biografia antes de publicar; detecção: varredura por script mais leitura do verificador independente; plano A: corrigir o arquivo e republicar; plano B: se já publicado, corrigir no mesmo ciclo e registrar o ocorrido; parada: qualquer traço pessoal encontrado antes do commit.
+- Exemplo preenchido ficar com placeholder ou número sem sustentação — prevenção: conferir cada exemplo contra a regra do próprio arquivo; detecção: leitura integral do verificador, item a item contra o "pronto quando"; plano A: lote de correção só dos arquivos reprovados; plano B: reduzir o exemplo ao que se sustenta, declarando o limite; parada: exemplo que o verificador não consegue conferir não é declarado pronto.
 
 Execução e verificação:
 - Quem executou: agente executor do lote
@@ -82,8 +84,8 @@ Execução e verificação:
 - Escopo novo surgido no meio: ideias fora da lista foram para a fila, não entraram no lote
 
 Medição do método (janela definida):
-- Retrabalho, bloqueios e perguntas tardias na janela: a medir no fechamento do lote
-- Revisão em: <data> — manter / simplificar / aposentar
+- Retrabalho, bloqueios e perguntas tardias na janela: retrabalho 1 lote de correção; bloqueios 0; perguntas tardias 2 (números ilustrativos)
+- Revisão em: 2026-02-15 — decidir manter, simplificar ou aposentar conforme a medição da janela
 ```
 
 ## Regras deste registro

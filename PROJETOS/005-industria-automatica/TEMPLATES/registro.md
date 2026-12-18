@@ -62,7 +62,7 @@ O pacote funciona como **contrato de versão**: aprovação, publicação e medi
 
 ## Exemplo preenchido
 
-Valores ilustrativos, para mostrar o nível de detalhe esperado — não são dados de ninguém:
+Pacote fictício completo, com contas, textos e links de exemplo, para mostrar o nível de detalhe esperado — nenhum dado abaixo é de uma conta real. Repare que no pacote aprovado não sobra placeholder: legenda e primeiro comentário estão escritos por extenso, cada plataforma tem a conta exata e a rota exata, e cada link publicado está registrado.
 
 ```markdown
 # Pacote de publicação — 2026-01-15 — por que a máquina para sem aviso
@@ -70,10 +70,10 @@ Valores ilustrativos, para mostrar o nível de detalhe esperado — não são da
 ## O pacote exato (o que o dono aprova)
 - Vídeo: video-2026-01-15-v3.mp4
 - Capa: capa-2026-01-15.png
-- Legenda: <texto exato da legenda, como foi ao ar>
-- Primeiro comentário: <texto exato do primeiro comentário>
+- Legenda: "A máquina não parou do nada. Ela avisou três vezes — no ruído, na vibração e na temperatura — e ninguém registrou. Parada sem aviso quase sempre é aviso sem registro. Você já viu isso acontecer no seu turno?"
+- Primeiro comentário: "Quem trabalha no chão de fábrica: qual foi o aviso mais ignorado que você já viu virar parada? Conta aqui embaixo."
 - Rótulo de IA: sim
-- Plataformas: <conta exata em cada uma das três plataformas>
+- Plataformas: Instagram @fabrica.explicada.exemplo; YouTube @FabricaExplicadaExemplo; TikTok @fabrica.explicada.exemplo (contas fictícias deste exemplo)
 
 ## QA antes da aprovação
 - QA técnico: 1080x1920, codec e áudio conferidos, sem corte no meio de frase
@@ -81,13 +81,13 @@ Valores ilustrativos, para mostrar o nível de detalhe esperado — não são da
 - Nota de qualidade e teto declarado: 8/10; teto: narração gerada, ritmo limitado pela ferramenta
 
 ## Aprovação e publicação
-- Aprovação do dono: aprovado em 2026-01-15 18:20
-- Rota de publicação: conector oficial / aplicativo do dono
-- Publicado em: 2026-01-15 19:00, links conferidos por leitura de volta nas três plataformas
+- Aprovação do dono: aprovado em 2026-01-15 18:20, cobrindo vídeo v3, capa, legenda e primeiro comentário acima, nas três contas listadas
+- Rota de publicação: Instagram pelo conector oficial da plataforma; YouTube pelo aplicativo do dono; TikTok pelo aplicativo do dono
+- Publicado em: 2026-01-15 19:00 — Instagram: https://exemplo.invalid/instagram/video-2026-01-15; YouTube: https://exemplo.invalid/youtube/video-2026-01-15; TikTok: https://exemplo.invalid/tiktok/video-2026-01-15 (links fictícios; os três relidos de volta após publicar)
 
 ## Resultado medido (antes do próximo vídeo)
-- Medição 24 h: plataforma A: 42 visualizações; B: 17; C: 9 (números ilustrativos)
-- Medição 7 dias: a medir
+- Medição 24 h: Instagram: 42 visualizações; YouTube: 17; TikTok: 9 (números ilustrativos)
+- Medição 7 dias: a medir em 2026-01-22
 - Leitura honesta: amostra pequena; insuficiente para julgar o formato. Gargalo provável: distribuição.
 ```
 

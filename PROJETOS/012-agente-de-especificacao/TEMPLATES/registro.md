@@ -69,6 +69,8 @@ Valores ilustrativos, para mostrar o nível de detalhe esperado — não são da
 Risco: médio
 Riscos relevantes:
 - Publicar versão diferente da aprovada — causa: arquivo editado depois da aprovação; prevenção: registrar a versão aprovada; detecção: leitura de volta comparando título e abertura; plano A: corrigir na plataforma se ela permitir edição; plano B: despublicar e republicar com nova aprovação; parada: qualquer divergência de conteúdo.
+- Dado pessoal escapar no texto do artigo — causa: exemplo tirado da ficha real do dono em vez de exemplo fictício; prevenção: varredura de nome, local, código e biografia antes de aprovar; detecção: leitura do verificador independente contra o item (d); plano A: corrigir o texto e pedir nova aprovação antes de publicar; plano B: se já publicado, editar ou despublicar no mesmo ciclo e registrar; parada: qualquer traço pessoal encontrado.
+- Link publicado quebrado ou apontando para o artigo errado — causa: link copiado de rascunho ou de publicação anterior; prevenção: copiar o link da página publicada, nunca de memória; detecção: leitura de volta abrindo o link registrado; plano A: corrigir o registro com o link certo; plano B: se o artigo não estiver no ar, tratar como não publicado e reportar; parada: link que não abre o artigo aprovado.
 
 Fechamento:
 - Implementador: agente executor

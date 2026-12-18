@@ -34,7 +34,7 @@ Copie o bloco abaixo para cada rodada de organização. Primeiro o cabeçalho de
 - **Removidos dos salvos**: zero por padrão. Só muda com ordem expressa do dono, registrada aqui com a data da ordem.
 - **coleção**: o nome da coleção temática, definido na taxonomia antes de mover qualquer item. Taxonomia decidida no meio da classificação gera coleções sobrepostas e item que cabe em três lugares.
 - **critério**: a regra de entrada daquela coleção, escrita em uma frase que outra pessoa conseguiria aplicar igual. "Coisas legais" não é critério; "receitas que pretendo cozinhar, não restaurantes" é.
-- **itens**: a contagem da coleção **relida depois** de classificar, não a contagem planejada. A soma das coleções mais "revisar" tem que bater com o total classificado do cabeçalho.
+- **itens**: a contagem da coleção **relida depois** de classificar, não a contagem planejada. As contas fecham assim: a soma das coleções temáticas tem que bater com o total **classificado** do cabeçalho; essa soma mais "revisar" tem que bater com o total **retornado pela API**. "Revisar" não entra no classificado — ele é justamente o que ainda não foi classificado.
 - **conferido em**: a data da leitura de volta daquela coleção. Contagem sem data de conferência envelhece em silêncio, porque post salvo pode ser apagado pelo autor a qualquer momento.
 
 ## O mecanismo por trás do registro (técnico)
@@ -77,5 +77,5 @@ A soma das coleções (340) mais "revisar" (10) bate com os 350 retornados pela 
 - **Total antes de porcentagem.** Nenhuma conclusão é declarada sem o denominador contado.
 - **Nada removido sem ordem expressa** registrada com data.
 - **Ambíguo vai para "revisar"**, nunca para chute confiante.
-- **Evidência de conclusão:** contagem por coleção relida na plataforma e soma batendo com o cabeçalho de totais. Sem essa conferência, a rodada não é declarada concluída.
+- **Evidência de conclusão:** contagem por coleção relida na plataforma, soma das coleções igual ao classificado e soma mais "revisar" igual ao retornado pela API. Sem essa conferência, a rodada não é declarada concluída.
 - **Restante inacessível é declarado com o caminho** para concluir. Relatório que finge 100% é o defeito que este registro existe para impedir.

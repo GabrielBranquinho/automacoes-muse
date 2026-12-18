@@ -40,7 +40,7 @@ Copie o bloco abaixo e preencha com os seus fatos comprováveis. Abaixo, a expli
 
 ## O mecanismo por trás do registro (técnico)
 
-O mecanismo é **fonte única com propagação conferida**. Um fato existe num lugar só (esta ficha); versões e perfis são vistas derivadas. Correção segue o caminho ficha → todas as versões → todos os cadastros, com leitura de volta em cada destino — corrigir uma versão só é como a divergência nasce. Ao candidatar, título, resumo e pretensão do perfil são realinhados à vaga quando o portal exige, sem reutilizar valores da candidatura anterior por descuido. Auditoria que apontar divergência entre ficha e perfil vira decisão do dono registrada no histórico, não correção silenciosa: às vezes a divergência é erro, às vezes é escolha (por exemplo, período exibido de um jeito por decisão do dono), e só o dono distingue os dois casos.
+O mecanismo é **fonte única com propagação conferida**. Um fato existe num lugar só (esta ficha); versões e perfis são vistas derivadas. Correção segue o caminho ficha → todas as versões → todos os cadastros, com leitura de volta em cada destino — corrigir uma versão só é como a divergência nasce. Ao candidatar, título, resumo e pretensão do perfil são realinhados à vaga quando o portal exige, sem reutilizar valores da candidatura anterior por descuido. Auditoria que apontar divergência entre ficha e perfil vira decisão do dono registrada no histórico, não correção silenciosa: às vezes a divergência é erro, às vezes é escolha (por exemplo, pretensão definida num portal e não em outro), e só o dono distingue os dois casos.
 
 ## Limites, com caso concreto
 
@@ -50,27 +50,29 @@ O mecanismo é **fonte única com propagação conferida**. Um fato existe num l
 
 ## Exemplo preenchido
 
-Valores fictícios, para mostrar o nível de detalhe esperado — não são dados de ninguém:
+Pessoa inteiramente fictícia, de outra área e com outra trajetória, para mostrar o nível de detalhe esperado — nenhum dado abaixo é de uma pessoa real. Ao criar um exemplo assim, confira também a **biografia**: trocar só o nome e manter formação, anos e trajetória de alguém real continua sendo dado pessoal publicado, mesmo rotulado de fictício.
 
 ```markdown
-# Ficha factual — manutenção industrial — atualizada em 2026-01-15
+# Ficha factual — design gráfico para redes sociais — atualizada em 2026-02-10
 
-- Versões derivadas: versão manutenção (frente industrial); versão laboratório (frente química); versão completa
-- Formação comprovável: Técnico em Química, instituição de ensino técnico, 2021–2023; curso profissionalizante de manutenção industrial, 2024–2025
-- Registros reais: registro profissional de nível médio ativo, situação consultável no conselho da categoria
-- Experiência executada: manutenção preventiva e corretiva em oficina industrial como aprendiz; soldagem e oxicorte certificados
-- Apenas observado (não afirmar como prática): caldeiraria pesada — acompanhou a equipe, sem execução produtiva
-- Idiomas com evidência: inglês intermediário, boa leitura técnica; não afirmar acima disso
-- Disponibilidade real: não viajar, não mudar de cidade; escala a avaliar por vaga
-- Pretensão por portal: definida pelo dono em dois portais; nos demais, perguntar antes
-- Perfis livres para alterar: portal A
+- Versões derivadas: versão social media (frente conteúdo digital); versão editorial (frente publicações impressas); versão completa
+- Formação comprovável: curso técnico em design gráfico, escola técnica fictícia, 2015–2017; curso profissionalizante de fotografia de produto, 2019
+- Registros reais: nenhum registro profissional regulamentado — não inventar um; a prova do trabalho é o portfólio
+- Experiência executada: criação de peças para redes sociais e catálogos em agência fictícia, 2018–2022; edição de vídeo curto para campanhas, 2022–2025
+- Apenas observado (não afirmar como prática): animação 3D — acompanhou o time de motion em dois projetos, sem produzir nenhuma peça
+- Idiomas com evidência: espanhol avançado, com certificado fictício de proficiência de 2020; sustenta reunião de briefing nesse idioma
+- Disponibilidade real: aceita viajar para eventos e mudar de cidade por vaga efetiva; horário comercial, segunda a sexta
+- Pretensão por portal: R$ 3.800 definida no portal A; nos demais, não definida — perguntar antes de candidatar
+- Perfis livres para alterar: portal A de vagas criativas
 - Perfis só com permissão expressa: rede profissional principal
-- Histórico de versões: 2026-01-15 — nível de inglês unificado como intermediário em todas as versões, por decisão do dono
+- Histórico de versões: 2026-02-10 — curso de fotografia movido de "formação" para complementar em todas as versões, porque é profissionalizante, não diploma técnico
 ```
+
+Repare na lição que o exemplo carrega: o curso profissionalizante não vira diploma, o registro que não existe não é inventado, a animação só observada não vira experiência e a pretensão só existe onde foi definida. É esse o que-prova/não-prova que a ficha protege, em qualquer área.
 
 ## Regras deste registro
 
 - **Fato nasce na ficha.** Versão de currículo e perfil de portal derivam dela; nenhum dos dois inventa fato próprio.
 - **Executado e observado nunca se misturam.** A separação é a fronteira entre currículo forte e currículo inventado.
 - **Correção propaga para tudo**, com leitura de volta em cada versão e cadastro.
-- **Dado pessoal fora do público.** Documento, número de registro e contato nunca em repositório público; publica-se o modelo, não a ficha.
+- **Dado pessoal fora do público.** Documento, número de registro e contato nunca em repositório público; publica-se o modelo, não a ficha. Biografia também é dado pessoal: exemplo publicado usa pessoa fictícia de outra área, outros anos e outra trajetória, e a varredura antes de publicar procura traços biográficos (formação, anos, função, restrições), não só nome, local e código.

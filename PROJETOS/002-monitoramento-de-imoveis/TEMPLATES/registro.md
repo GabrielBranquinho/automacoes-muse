@@ -17,7 +17,7 @@ Copie a tabela abaixo e acrescente uma linha por anúncio. Abaixo dela, a explic
 ```markdown
 | tipo | bairro | quartos | área | preço | condomínio | IPTU | custo total | mobiliado / novo-usado | publicado em | link | situação | conferido em |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| <aluguel/compra: apartamento/casa/terreno> | <bairro> | <nº ou "não informado"> | <m² ou "não informado"> | <valor anunciado> | <valor ou "não informado"> | <valor ou "não informado"> | <soma, ou "incompleto"> | <sim/não; novo/usado> | <data do anúncio> | <link do anúncio> | <dentro do teto / acima do teto (referência) / fora do ar> | <data da última conferência> |
+| <aluguel/compra: apartamento/casa/terreno> | <bairro> | <nº ou "não informado"> | <m² ou "não informado"> | <valor anunciado> | <valor ou "não informado"> | <valor ou "não informado"> | <soma, ou "incompleto"> | <sim/não; novo/usado> | <data do anúncio> | <link do anúncio> | <dentro do teto / acima do teto (referência) / a confirmar (custo incompleto) / fora do ar> | <data da última conferência> |
 ```
 
 - **tipo**: aluguel ou compra, e a categoria (apartamento, casa, terreno). Aluguel e compra têm regras diferentes neste método: aluguel é filtrado pelo teto de custo total; compra é registrada por categoria, com teto só se você definir um.
@@ -29,7 +29,7 @@ Copie a tabela abaixo e acrescente uma linha por anúncio. Abaixo dela, a explic
 - **mobiliado / novo-usado**: o estado declarado do imóvel, porque muda a comparação entre dois anúncios de mesmo custo.
 - **publicado em**: a data de publicação que o portal mostra. Anúncio antigo com preço baixo é candidato a anúncio expirado mantido no ar.
 - **link**: o endereço do anúncio, para reverificar a cada ciclo e para você abrir direto, sem pesquisar de novo.
-- **situação**: dentro do teto, acima do teto (registrado só como referência de mercado, claramente marcado) ou fora do ar. Anúncio que saiu do ar não é apagado: muda de situação, para a queda ser visível e o mesmo imóvel não ser "descoberto" de novo se republicado.
+- **situação**: dentro do teto, acima do teto (registrado só como referência de mercado, claramente marcado), a confirmar ou fora do ar. "Dentro" e "acima" só se afirmam com o custo total completo: se alguma parcela é "não informado", a situação é **a confirmar (custo incompleto)**, mesmo que a soma conhecida pareça perto do teto — classificar sem a parcela é decisão sem dado. Anúncio que saiu do ar não é apagado: muda de situação, para a queda ser visível e o mesmo imóvel não ser "descoberto" de novo se republicado.
 - **conferido em**: a data em que a linha foi reverificada no portal. Linha sem conferência recente é dado velho e deve ser tratada como tal.
 
 ## O mecanismo por trás do registro (técnico)
@@ -49,9 +49,10 @@ Valores ilustrativos, para mostrar o nível de detalhe esperado — não são da
 ```markdown
 | tipo | bairro | quartos | área | preço | condomínio | IPTU | custo total | mobiliado / novo-usado | publicado em | link | situação | conferido em |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| aluguel: apartamento | Bairro Exemplo | 2 | 55 m² | R$ 600 | R$ 180 | R$ 60 | R$ 840 | não mobiliado; usado | 2026-01-10 | <link do anúncio> | dentro do teto | 2026-01-15 |
-| aluguel: apartamento | Bairro Exemplo | 1 | 40 m² | R$ 500 | R$ 350 | não informado | incompleto | mobiliado; usado | 2026-01-12 | <link do anúncio> | acima do teto (referência) — preço-isca: só o condomínio já leva a R$ 850 | 2026-01-15 |
-| compra: terreno | Bairro Exemplo | — | 250 m² | R$ 80.000 | — | não informado | — | — | 2025-12-20 | <link do anúncio> | fora do ar em 2026-01-15 | 2026-01-15 |
+| aluguel: apartamento | Bairro Exemplo | 2 | 55 m² | R$ 600 | R$ 180 | R$ 60 | R$ 840 | não mobiliado; usado | 2026-01-10 | https://exemplo.invalid/anuncio-1 | dentro do teto | 2026-01-15 |
+| aluguel: apartamento | Bairro Exemplo | 1 | 40 m² | R$ 500 | R$ 350 | R$ 80 | R$ 930 | mobiliado; usado | 2026-01-12 | https://exemplo.invalid/anuncio-2 | acima do teto (referência) — preço-isca: R$ 500 anunciados, R$ 930 de custo total | 2026-01-15 |
+| aluguel: casa | Bairro Exemplo | 3 | 70 m² | R$ 650 | não informado | R$ 50 | incompleto | não mobiliado; usado | 2026-01-13 | https://exemplo.invalid/anuncio-3 | a confirmar (custo incompleto) — soma conhecida R$ 700, condomínio não informado; não classificar sem a parcela | 2026-01-15 |
+| compra: terreno | Bairro Exemplo | — | 250 m² | R$ 80.000 | — | não informado | — | — | 2025-12-20 | https://exemplo.invalid/anuncio-4 | fora do ar em 2026-01-15 | 2026-01-15 |
 ```
 
 ## Regras deste registro
