@@ -16,15 +16,17 @@ Use assim: copie a lista para o registro da sua instalação, marque item a item
   Evidência: lista explícita (diploma que a pessoa não tem, registro profissional ausente, carteira de habilitação exigida, estar cursando, anos de experiência acima do nível). Reprova se: desqualificador for descoberto no meio de uma candidatura, porque aí a decisão já foi contaminada pela vontade de enviar.
 - [ ] **Portões binários definidos e nota separada da decisão.**
   Evidência: regra escrita de que função alinhada, requisitos obrigatórios atendidos de verdade, salário (quando informado) no piso ou acima, local e escala aceitáveis são portões; a nota de 0 a 100, se existir, é só prioridade de leitura. Reprova se: nota alta autorizar candidatura com requisito obrigatório não atendido — o portão manda, a nota não.
-- [ ] **Portais, ordem sequencial e permissões de perfil registrados.**
-  Evidência: lista ordenada de portais (um por vez, nunca dois ao mesmo tempo), quais perfis cadastrados a IA pode alterar e quais nunca, e qual versão de currículo serve para cada tipo de vaga. Reprova se: dois portais rodarem em paralelo disputando o mesmo registro, ou currículo cadastrado for alterado sem confirmação.
+- [ ] **Fontes, ordem sequencial e permissões de perfil registrados.**
+  Evidência: lista ordenada de fontes (uma por vez, nunca duas ao mesmo tempo), quais perfis cadastrados a IA pode alterar e quais nunca, e qual versão de currículo serve para cada tipo de vaga. Reprova se: duas fontes rodarem em paralelo disputando o mesmo registro, ou currículo cadastrado for alterado sem confirmação.
+- [ ] **Comunidade de talentos cadastrada registrada como fonte — ou ausência declarada.**
+  Evidência: para cada empresa onde a pessoa é cadastrada e recebe alertas, empresa, site externo de carreiras, domínio oficial dos alertas, posição na ordem das fontes e se o perfil externo de candidato pode ser alterado; sem cadastro assim, a ausência está escrita na ficha, não presumida. Reprova se: alerta for clicado sem conferir o domínio oficial, decisão sair do resumo do alerta sem abrir o anúncio completo no site de carreiras, ou qualquer passo usar sistema interno de funcionário/ex-funcionário em vez do perfil externo de candidato.
 
 ### Primeira execução
 
 - [ ] **Primeira execução completa registrada no ledger, portal a portal.**
   Evidência: linhas com portal, empresa, função, local, salário informado (ou "não informado"), requisitos conferidos um a um (atende / não atende / não informado), decisão e motivo, currículo usado e etapa. Reprova se: decisão existir sem leitura completa do anúncio — nota preliminar sem ler a descrição inteira é proibida neste método, porque requisito desqualificador costuma morar no fim do texto.
 - [ ] **Deduplicação conferida entre portais.**
-  Evidência: mesma vaga anunciada em dois portais aparece uma vez nas contagens, casada por identificador do anúncio ou por título+empresa+local. Reprova se: total somar a mesma vaga duas vezes e inflar o relatório.
+  Evidência: mesma vaga anunciada em duas fontes — inclusive por alerta de comunidade de talentos e por portal — aparece uma vez nas contagens, casada por identificador do anúncio ou por título+empresa+local, com todas as origens anotadas. Reprova se: total somar a mesma vaga duas vezes e inflar o relatório.
 - [ ] **Leitura de volta feita contra a fonte.**
   Evidência: o que foi gravado no ledger e, havendo candidatura, o que o portal mostra como enviado foram relidos e batem com a decisão registrada. Reprova se: "enviado" for afirmado só porque o botão foi clicado, sem a confirmação do portal.
 - [ ] **Divergências e não verificáveis listados, sem virar "passou".**
@@ -53,7 +55,7 @@ Pessoa, portais e números inventados para mostrar a lista fechada com evidênci
 - [x] Ficha confirmada: pessoa fictícia que aceita funções de atendimento e estoque, recusa vendas externas, mora na cidade fictícia de Vale Claro e aceita bairros vizinhos, declarou que não muda de cidade, piso de R$ 2.200 e salário não informado não bloqueia.
 - [x] Desqualificadores escritos: diploma de enfermagem (não tem), habilitação categoria D (não tem) e experiência acima de 5 anos.
 - [x] Portões definidos; nota só ordena a leitura.
-- [x] Dois portais fictícios em ordem fixa, um por vez; perfil do portal A pode ser atualizado, o do B nunca; currículo "atendimento" e currículo "estoque" mapeados.
+- [x] Dois portais fictícios e a comunidade de talentos fictícia da Empresa Exemplo Ômega em ordem fixa, uma fonte por vez, com domínio oficial dos alertas registrado; perfil do portal A pode ser atualizado, o do B nunca, e o perfil externo de candidato da Ômega só com aviso; currículo "atendimento" e currículo "estoque" mapeados.
 - [x] Primeira execução: 14 anúncios lidos por completo, 3 duplicados entre portais removidos, 11 únicos no ledger; 4 passaram em todos os portões, 5 reprovados com motivo, 2 "a verificar" por descrição vazia. Conta: 4+5+2=11.
 - [x] Leitura de volta: as 4 candidaturas aparecem como enviadas nos portais, com o currículo certo em cada uma.
 - [x] Uma pergunta comportamental virou pergunta exata; a resposta da pessoa foi reescrita, aprovada e só então enviada.
@@ -62,4 +64,4 @@ Pessoa, portais e números inventados para mostrar a lista fechada com evidênci
 
 ## O que esta lista não prova
 
-Lista fechada prova que a instalação passou pelos portões na data da conferência; não prova que haverá entrevista, resposta ou emprego — cobertura é a dos portais configurados e do que estiver acessível sem paywall, como declara [`../LIMITACOES.md`](../LIMITACOES.md). Mudança de ficha (nova formação, novo piso, nova cidade) reabre os itens afetados: confira de novo antes de confiar de novo. E candidatura ampla não é aceitação ampla: numa oferta real, deslocamento, escala, sono e trajetória voltam a ser pesados pela pessoa antes de aceitar.
+Lista fechada prova que a instalação passou pelos portões na data da conferência; não prova que haverá entrevista, resposta ou emprego — cobertura é a das fontes configuradas e do que estiver acessível sem paywall, como declara [`../LIMITACOES.md`](../LIMITACOES.md). Mudança de ficha (nova formação, novo piso, nova cidade) reabre os itens afetados: confira de novo antes de confiar de novo. E candidatura ampla não é aceitação ampla: numa oferta real, deslocamento, escala, sono e trajetória voltam a ser pesados pela pessoa antes de aceitar.

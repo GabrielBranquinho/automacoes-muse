@@ -15,13 +15,13 @@ Preencha uma linha por vaga, inclusive as descartadas e as bloqueadas. Vaga desc
 Copie a tabela abaixo e acrescente uma linha por vaga. Abaixo dela, a explicação de cada coluna.
 
 ```markdown
-| data | portal | id do anúncio | empresa | função | local | salário informado | requisitos conferidos | nota (prioridade) | decisão | motivo | currículo | etapa | evidência |
+| data | fonte | id do anúncio | empresa | função | local | salário informado | requisitos conferidos | nota (prioridade) | decisão | motivo | currículo | etapa | evidência |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| <AAAA-MM-DD> | <portal> | <id ou link> | <empresa> | <função> | <cidade/bairro> | <valor ou "não informado"> | <requisito: atende/não/não informado, um a um> | <0–100 ou "—"> | <candidatado / descartado / segurado / bloqueado> | <motivo curto e verificável> | <versão usada ou "—"> | <etapa atual> | <leitura de volta, confirmação, link> |
+| <AAAA-MM-DD> | <portal ou empresa/comunidade de talentos> | <id ou link> | <empresa> | <função> | <cidade/bairro> | <valor ou "não informado"> | <requisito: atende/não/não informado, um a um> | <0–100 ou "—"> | <candidatado / descartado / segurado / bloqueado> | <motivo curto e verificável> | <versão usada ou "—"> | <etapa atual> | <leitura de volta, confirmação, link> |
 ```
 
 - **data**: o dia em que a vaga foi analisada (não o dia em que o anúncio foi publicado). É o que permite separar "novo nesta checagem" de "já visto".
-- **portal** e **id do anúncio**: onde a vaga foi encontrada e o identificador dela naquele portal. Junto com empresa + função + local, o id é a chave de deduplicação: a mesma vaga em dois portais é uma vaga só, e o registro mostra em qual portal a candidatura foi feita.
+- **fonte** e **id do anúncio**: onde a vaga foi encontrada — portal ou empresa/comunidade de talentos onde a pessoa é cadastrada — e o identificador dela naquela fonte. Na comunidade de talentos, anote também que a vaga chegou por alerta e que a decisão saiu do anúncio completo no site externo de carreiras, nunca do resumo do e-mail. Junto com empresa + função + local, o id é a chave de deduplicação: a mesma vaga em duas fontes é uma vaga só, com todas as origens anotadas, e o registro mostra em qual fonte a candidatura foi feita.
 - **empresa, função, local**: copiados do anúncio, sem embelezar. Empresa confidencial sem detalhe verificável não é inventada: fica "confidencial" e a vaga fica segurada como "a verificar".
 - **salário informado**: o valor exatamente como o anúncio declara, ou "não informado". Nunca estime salário a partir de vagas parecidas: o portão salarial só pode decidir sobre dado que existe. Se a sua regra é "não informado não bloqueia", isso fica visível aqui.
 - **requisitos conferidos**: cada requisito obrigatório do anúncio, um a um, com **atende / não atende / não informado**, conferido contra a sua ficha factual (formação, credenciais e experiência reais — separando o que você executou do que só observou). Requisito apenas desejável é anotado como desejável e não bloqueia.
@@ -34,7 +34,7 @@ Copie a tabela abaixo e acrescente uma linha por vaga. Abaixo dela, a explicaç�
 
 ## O mecanismo por trás do registro (técnico)
 
-O registro funciona porque três regras mecânicas o sustentam. **Deduplicação antes de somar**: toda contagem (vagas novas, candidaturas aguardando) sai das linhas já deduplicadas por id e por título+empresa+local; somar antes de deduplicar é o erro clássico que infla total. **Portões binários antes da nota**: função alinhada, requisitos obrigatórios, salário contra o piso, local e escala são sim/não; a nota só ordena o que passou. **Um portal por vez, com leitura de volta**: cada portal fecha seu registro antes do próximo abrir, para o estado de um não contaminar o outro. Bloqueio (login, 2FA, limite de taxa) para só aquele portal na rodada, sem retry em loop, e fica registrado como bloqueado — os demais portais seguem.
+O registro funciona porque três regras mecânicas o sustentam. **Deduplicação antes de somar**: toda contagem (vagas novas, candidaturas aguardando) sai das linhas já deduplicadas por id e por título+empresa+local; somar antes de deduplicar é o erro clássico que infla total. **Portões binários antes da nota**: função alinhada, requisitos obrigatórios, salário contra o piso, local e escala são sim/não; a nota só ordena o que passou. **Uma fonte por vez, com leitura de volta**: cada fonte fecha seu registro antes da próxima abrir, para o estado de uma não contaminar a outra. Bloqueio (login, 2FA, limite de taxa) para só aquela fonte na rodada, sem retry em loop, e fica registrado como bloqueado — as demais fontes seguem.
 
 ## Limites, com caso concreto
 
@@ -47,16 +47,17 @@ O registro funciona porque três regras mecânicas o sustentam. **Deduplicação
 Valores ilustrativos, para mostrar o nível de detalhe esperado — não são dados de ninguém:
 
 ```markdown
-| data | portal | id do anúncio | empresa | função | local | salário informado | requisitos conferidos | nota (prioridade) | decisão | motivo | currículo | etapa | evidência |
+| data | fonte | id do anúncio | empresa | função | local | salário informado | requisitos conferidos | nota (prioridade) | decisão | motivo | currículo | etapa | evidência |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 2026-01-15 | portal_a | 8841207 | Empresa Exemplo | Técnico de manutenção | Cidade Exemplo | R$ 2.400 | diploma técnico: atende; registro profissional: atende; CNH: não atende (obrigatório) | — | descartado | exige CNH, que não tenho | — | encerrado | leitura completa do anúncio em 2026-01-15 |
 | 2026-01-15 | portal_b | 55231 | Indústria Exemplo | Operador de produção | Cidade Exemplo | não informado | ensino médio: atende; experiência em produção: atende; escala 12x36: atende | 78 | candidatado | todos os portões passaram; salário não informado não bloqueia pela regra definida | versão produção | aguardando retorno | candidatura relida no portal após o envio |
 | 2026-01-15 | portal_c | 9918 | confidencial | Auxiliar técnico | Cidade Exemplo | R$ 1.900 | descrição vazia: não informado | — | segurado | anúncio sem descrição verificável; a verificar na próxima checagem | — | a verificar | anúncio aberto e relido; sem detalhe para conferir requisito |
+| 2026-01-15 | comunidade de talentos (alerta) | CAR-4471 | Empresa Exemplo Ômega | Auxiliar de estoque | Cidade Exemplo | não informado | ensino médio: atende; experiência em estoque: atende; habilitação: não atende (obrigatório, só no anúncio completo) | — | descartado | exige habilitação, que não tenho; resumo do alerta não mostrava o requisito | — | encerrado | anúncio completo lido no site externo de carreiras em 2026-01-15; alerta só apontou a vaga |
 ```
 
 ## Regras deste registro
 
-- **Número só contado na fonte.** Total de vagas, candidaturas e aguardando retorno sai das linhas deduplicadas, com quebra por portal. Sem contagem, escreva "não contado" — nunca complete com o valor plausível.
+- **Número só contado na fonte.** Total de vagas, candidaturas e aguardando retorno sai das linhas deduplicadas, com quebra por fonte. Sem contagem, escreva "não contado" — nunca complete com o valor plausível.
 - **Dado pessoal não entra.** O registro guarda a vaga e a decisão, não documento, telefone, endereço completo nem credencial. Campo de formulário com dado sensível é digitado pelo dono, fora deste arquivo.
 - **Falha também registra.** Portal bloqueado, vaga segurada por pergunta sem resposta e candidatura que não concluiu entram com o motivo exato. É esse dado que mostra onde a triagem está travando.
-- **Consolidação diária a partir das linhas**: totais reconciliados, aguardando retorno, respostas e entrevistas. Divergência entre portal e e-mail é registrada como divergência, nunca maquiada escolhendo o valor mais conveniente.
+- **Consolidação diária a partir das linhas**: totais reconciliados, aguardando retorno, respostas e entrevistas. Divergência entre fontes — portal, alerta e e-mail de recrutador — é registrada como divergência, nunca maquiada escolhendo o valor mais conveniente.

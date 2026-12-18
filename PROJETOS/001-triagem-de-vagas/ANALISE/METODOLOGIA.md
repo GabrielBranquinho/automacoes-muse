@@ -10,9 +10,9 @@ A regra de ouro: **número só medido, com fonte e data**. Sem registro, escreve
 
 ### 1. Cobertura — quantos anúncios únicos foram realmente lidos
 
-**Definição:** anúncios únicos (depois da deduplicação entre portais) com descrição completa lida no período, separados por portal. Anúncio só visto na listagem, sem leitura completa, não conta como lido — conta como coletado e não analisado, que é outro número.
+**Definição:** anúncios únicos (depois da deduplicação entre fontes) com descrição completa lida no período, separados por fonte — portal ou comunidade de talentos. Anúncio só visto na listagem, sem leitura completa, não conta como lido — conta como coletado e não analisado, que é outro número. Alerta de comunidade de talentos recebido também não conta como lido: alerta é ponteiro, e só entra na cobertura depois que o anúncio completo é aberto no site externo de carreiras e lido; alerta suspeito ignorado é contado à parte, como falha da fonte, nunca como vaga.
 
-**Armadilha:** somar portais sem deduplicar infla a cobertura com a mesma vaga contada duas ou três vezes. Todo total exibe a quebra por origem ao lado; total sem quebra não é auditável.
+**Armadilha:** somar fontes sem deduplicar infla a cobertura com a mesma vaga contada duas ou três vezes — a vaga da comunidade de talentos que também está num portal é o caso típico. Todo total exibe a quebra por origem ao lado; total sem quebra não é auditável.
 
 ### 2. Decisões — quantos passaram, reprovaram e ficaram segurados
 
@@ -64,5 +64,5 @@ A operação original deste projeto tem registro histórico próprio (ledger e p
 ## Limites desta metodologia
 
 - **Métrica de processo não prova causa.** Retorno subiu depois de trocar o currículo pode ser o currículo ou pode ser semana com mais vagas; a comparação declara o que mudou junto.
-- **Cobertura é a dos portais configurados** e do acessível sem paywall; vaga fora deles é invisível para esta análise, e isso é declarado, não compensado com estimativa.
+- **Cobertura é a das fontes configuradas** e do acessível sem paywall; vaga fora delas é invisível para esta análise, e isso é declarado, não compensado com estimativa. Na comunidade de talentos, só o divulgado para candidatos externos entra: alerta não mandado não vira estimativa de vaga perdida.
 - **O que não foi registrado não entra.** Ledger incompleto é dado sobre a disciplina de registro, não buraco para preencher com chute. A qualidade da análise é a qualidade do registro que a alimenta.

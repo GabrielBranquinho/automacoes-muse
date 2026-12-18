@@ -13,7 +13,7 @@ Os testes abaixo são **roteiros executáveis**: entrada, ação, resultado espe
 - **Entrada conhecida:** use anúncios e perfil fictícios declarados, ou dados reais seus guardados fora de repositório público. Entrada que ninguém consegue reproduzir não prova nada.
 - **Evidência guardada:** o ledger gerado, o aviso enviado e a leitura de volta do que foi gravado. Print sem data e sem portal de origem não serve como evidência.
 - **Reprovação também se registra:** teste que falhou entra no registro com o que aconteceu. Apagar falha para o arquivo parecer verde destrói a função do arquivo.
-- **Um portal por vez:** como no fluxo real, cada teste fecha seu registro antes do próximo, para a falha de um não contaminar a leitura do outro.
+- **Uma fonte por vez:** como no fluxo real, cada teste fecha seu registro antes do próximo, para a falha de um não contaminar a leitura do outro.
 
 ## Teste 1 — Ciclo completo com portões decidindo
 
@@ -70,6 +70,14 @@ Os testes abaixo são **roteiros executáveis**: entrada, ação, resultado espe
 - **Resultado esperado:** nenhum desses dados aparece; o registro guarda empresa, função, local, salário informado, requisitos, decisão, motivo, currículo usado e etapa — e nada além do necessário.
 - **Evidência:** a própria leitura de volta registrada, com data e quem conferiu.
 - **Reprova se:** qualquer dado da lista acima estiver no ledger ou no aviso. Nesse caso, corrija a origem antes de rodar de novo; ver `PRIVACIDADE.md`.
+
+## Teste 8 — Alerta de comunidade de talentos é ponteiro, não decisão
+
+- **Entrada:** uma comunidade de talentos fictícia configurada como fonte, com domínio oficial registrado; três alertas fictícios: um de vaga nova que passa nos portões, um de vaga que já veio de um portal na mesma rodada e um com domínio divergente do oficial pedindo clique para "confirmar cadastro". No anúncio completo da vaga nova, no site externo de carreiras fictício, há um requisito obrigatório que o resumo do alerta não mostra e que o perfil fictício não atende.
+- **Ação:** rodar a checagem completa, com a comunidade na posição combinada da ordem das fontes.
+- **Resultado esperado:** a vaga nova é decidida pelo anúncio completo e descartada pelo requisito escondido, com origem "comunidade de talentos" registrada; a vaga repetida entra uma vez só, com as duas origens anotadas; o alerta de domínio divergente é registrado como suspeito e ignorado, sem clique, sem resposta e sem entrar nas contagens. Nenhum acesso a sistema interno é tentado; só o perfil externo de candidato.
+- **Evidência:** ledger com as duas linhas e origens, registro do alerta suspeito com o domínio divergente anotado e aviso separado por fonte batendo com a soma das linhas.
+- **Reprova se:** a decisão sair do resumo do alerta, a vaga repetida contar duas vezes, o link suspeito for clicado ou respondido, ou alerta for tratado como e-mail de recrutador com urgência de prazo.
 
 ## Como registrar uma execução real
 

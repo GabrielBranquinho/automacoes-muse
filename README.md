@@ -8,7 +8,7 @@ Repositório renomeado de `automacoes-muse` para `projetos-muse` em 15/12/2026; 
 
 Três exemplos concretos do que há aqui dentro:
 
-1. **[Triagem agêntica de vagas](PROJETOS/001-triagem-de-vagas/README.md)** — lê cada anúncio por completo em seis portais e decide candidatar ou não por portões binários (função alinhada, requisitos reais, piso salarial, local, desqualificadores), sem nota inventada e sem envio fingido quando há bloqueio.
+1. **[Triagem agêntica de vagas](PROJETOS/001-triagem-de-vagas/README.md)** — lê cada anúncio por completo nas fontes configuradas (portais e, quando houver, empresa/comunidade de talentos cadastrada, com alertas por e-mail e site externo de carreiras) e decide candidatar ou não por portões binários (função alinhada, requisitos reais, piso salarial, local, desqualificadores), sem nota inventada e sem envio fingido quando há bloqueio.
 2. **[Monitoramento de imóveis](PROJETOS/002-monitoramento-de-imoveis/README.md)** — acompanha aluguéis e vendas com teto rígido de custo total mensal, filtros de preço e proximidade conferidos, e relatório semanal só do que mudou.
 3. **[Concursos públicos + superplano de estudos](PROJETOS/003-concursos-e-superplano/README.md)** — monitora concursos de nível médio, cruza edital com o perfil real e monta plano de estudos por subtema, com exercícios, gabarito e análise de como a banca cobra.
 

@@ -19,8 +19,21 @@
 # Se errar: portal fora da lista nunca é conferido e a vaga boa dele passa; portal repetido gera candidatura duplicada no mesmo anúncio.
 portais_em_ordem: ["<portal_a>", "<portal_b>"]
 
-# [Pergunta 7 (frequência das checagens)]
-# O que é / para que serve: de quanto em quanto tempo a triagem roda em cada portal.
+# [Pergunta 7 da entrevista (empresa/comunidade de talentos cadastrada e alertas por e-mail)]
+# O que é / para que serve: empresas onde você já é cadastrado na comunidade de talentos e recebe alertas de vagas por e-mail. Cada uma entra na ordem sequencial das fontes, na posição indicada, com o mesmo processo e os mesmos portões dos portais: o alerta é só ponteiro e a decisão sai do anúncio completo no site externo de carreiras, usando só o perfil externo de candidato — nunca sistema interno de funcionário ou ex-funcionário.
+# Valores aceitos: lista de objetos com empresa, site_carreiras (URL oficial), dominio_alertas (domínio oficial de onde os alertas vêm, para conferir remetente antes de qualquer clique), posicao_na_ordem (onde a fonte entra entre os portais) e perfil_externo_editavel (true/false). Padrão seguro: lista vazia = nenhuma comunidade configurada; só preencha com cadastro que você realmente tem.
+# Se errar: domínio oficial errado ou ausente faz alerta legítimo parecer suspeito (ou alerta falso parecer legítimo e ser clicado); posição ausente deixa a fonte fora da ordem e a vaga do alerta é vista tarde ou duas vezes; perfil_externo_editavel true sem querer autoriza mexer no cadastro da empresa sem você ver.
+comunidades_de_talentos: []
+# Exemplo fictício de preenchimento (troque pelos seus valores; nenhum dado real):
+# comunidades_de_talentos:
+#   - empresa: "<empresa onde você é cadastrado>"
+#     site_carreiras: "<https://carreiras.exemplo.invalid>"
+#     dominio_alertas: "<dominio oficial dos alertas>"
+#     posicao_na_ordem: 3
+#     perfil_externo_editavel: false
+
+# [Pergunta 8 (frequência das checagens)]
+# O que é / para que serve: de quanto em quanto tempo a triagem roda em cada fonte (portal ou comunidade de talentos; na comunidade, é a cadência de conferir alertas novos e a listagem do site de carreiras).
 # Valores aceitos: intervalo em texto, ex. fictício "6h" ou "12h". Padrão seguro: placeholder: sem frequência definida, nada é agendado.
 # Se errar: intervalo curto demais martela o portal e arrisca bloqueio da conta; longo demais e a vaga fecha antes da checagem.
 frequencia_checagem: "<ex.: 6h>"
@@ -55,19 +68,19 @@ funcoes_aceitas: ["<função aceita>", "<outra função aceita>"]
 # Se errar: esquecer um desqualificador candidata a vaga impossível e queima o perfil no portal; inventar um descarta vaga viável.
 desqualificadores: ["<requisito que você não tem>"]
 
-# [Pergunta 8 (versões de currículo por tipo de vaga)]
+# [Pergunta 9 (versões de currículo por tipo de vaga)]
 # O que é / para que serve: mapa de cada versão de currículo para o tipo de vaga em que ela é usada; o conteúdo do currículo fica fora daqui.
 # Valores aceitos: mapa nome -> tipo de vaga. Padrão seguro: placeholder; nenhum dado pessoal ou currículo em si entra neste arquivo.
 # Se errar: versão trocada manda currículo de uma área para vaga de outra e o recrutador descarta sem ler.
 curriculos: {"<nome_da_versao>": "<tipo de vaga>"}
 
-# [Pergunta 7 (canal de aviso)]
+# [Pergunta 8 (canal de aviso)]
 # O que é / para que serve: onde o dono recebe o aviso de cada checagem e o que merece aviso imediato versus só resumo.
 # Valores aceitos: texto com o canal que você usa. Padrão seguro: placeholder; sem canal, a checagem roda e ninguém fica sabendo.
 # Se errar: canal que o dono não lê faz convite de entrevista vencer sem ser visto.
 canal_de_aviso: "<canal onde o resumo chega>"
 
-# [Pergunta 7, desdobrada (o que é só resumo)]
+# [Pergunta 8, desdobrada (o que é só resumo)]
 # O que é / para que serve: horário do resumo consolidado do dia, separado dos avisos imediatos.
 # Valores aceitos: horário "HH:MM", ex. fictício "20:00". Padrão seguro: placeholder até o dono escolher.
 # Se errar: resumo em horário em que o dono dorme vira ruído e ele para de ler também o aviso importante.

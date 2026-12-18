@@ -2,14 +2,14 @@
 
 ## Para que serve este arquivo, em linguagem simples
 
-Este arquivo traz um **pedido pronto para colar no seu agente de IA** pedindo a triagem de vagas do seu jeito: o agente confere os portais que você escolher, na ordem que você fixar, lê cada anúncio por completo, aplica os seus critérios de aprovação e reprovação, registra tudo numa lista única sem contar vaga repetida duas vezes e só se candidata ao que passar em todos os critérios. É como entregar ao porteiro a sua lista de regras antes de ele começar a olhar quem entra.
+Este arquivo traz um **pedido pronto para colar no seu agente de IA** pedindo a triagem de vagas do seu jeito: o agente confere as fontes que você escolher — portais de vagas e, se houver, a empresa ou comunidade de talentos onde você já é cadastrado e recebe alertas por e-mail —, na ordem que você fixar, lê cada anúncio por completo, aplica os seus critérios de aprovação e reprovação, registra tudo numa lista única sem contar vaga repetida duas vezes e só se candidata ao que passar em todos os critérios. É como entregar ao porteiro a sua lista de regras antes de ele começar a olhar quem entra.
 
 O prompt já carrega as regras que não podem ficar de fora: leitura completa antes de decidir, portões binários definidos antes da busca, deduplicação entre portais, formulário só com fato conhecido e pergunta exata quando faltar resposta. Você só troca os espaços entre `< >` pelos seus valores. A regra completa está em [`SKILL.md`](SKILL.md); o roteiro de execução, em [`WORKFLOW.md`](WORKFLOW.md).
 
 ## Como usar, passo a passo
 
 1. **Anexe a skill ao agente** (baixe o [`SKILL.md`](SKILL.md) desta pasta e coloque na sua IA) ou cole o prompt abaixo pedindo a entrevista de adaptação primeiro. Sem a entrevista, o agente não tem a sua ficha factual — e sem ficha, ele chuta.
-2. **Troque os placeholders** do bloco abaixo: funções aceitas, piso salarial, cidade, desqualificadores, portais em ordem, frequência e canal de aviso. Placeholder que você não sabe responder fica como pergunta para você; o agente não deve completar com o valor mais plausível como se fosse sua resposta.
+2. **Troque os placeholders** do bloco abaixo: funções aceitas, piso salarial, cidade, desqualificadores, portais em ordem, comunidade de talentos cadastrada (se houver), frequência e canal de aviso. Placeholder que você não sabe responder fica como pergunta para você; o agente não deve completar com o valor mais plausível como se fosse sua resposta.
 3. **Confira o plano e a ficha antes da primeira rodada:** portões escritos, ordem dos portais e quais perfis o agente pode alterar. Candidatura é ação externa em seu nome; a primeira rodada merece sua leitura.
 4. **Leia o aviso de cada checagem** separado por portal, com a conta da deduplicação. Número sem quebra por origem não se confere.
 
@@ -22,6 +22,7 @@ O prompt já carrega as regras que não podem ficar de fora: leitura completa an
 | `<CIDADE_E_RAIO>` | Onde você aceita trabalhar, e se aceita viajar ou mudar de cidade. Sem resposta, o agente pergunta — nunca presume "sim". | só a minha cidade; não viajo nem mudo |
 | `<DESQUALIFICADORES>` | Requisitos que você não tem e que reprovam na hora: diploma, registro, habilitação, estar cursando, experiência acima do seu nível. | exigir curso superior concluído |
 | `<PORTAIS_EM_ORDEM>` | Portais de vagas e a ordem sequencial de conferência, um por vez. Diga quais perfis cadastrados o agente pode alterar e quais nunca. | Portal Alfa, depois Portal Beta; pode alterar os dois cadastros |
+| `<COMUNIDADE_DE_TALENTOS>` | Empresa onde você já é cadastrado na comunidade de talentos e recebe alertas de vagas por e-mail, com o site externo de carreiras, o domínio oficial dos alertas e a posição dela na ordem das fontes. Sem cadastro assim, escreva "nenhuma". | Empresa Exemplo Ômega, alertas do domínio oficial dela, terceira fonte; perfil externo de candidato pode ser atualizado |
 | `<FREQUENCIA_E_CANAL>` | De quanto em quanto tempo conferir e onde o aviso chega, separando aviso imediato de resumo de rotina. | a cada 6 horas, resumo no meu canal de mensagens |
 | `<CURRICULOS>` | Versões de currículo que existem e para que frente de vaga cada uma serve. | versão atendimento e versão administrativo |
 
@@ -45,6 +46,8 @@ Meus critérios de partida (confirme e complete na entrevista):
 - Cidade e raio aceitáveis: <CIDADE_E_RAIO>
 - Desqualificadores absolutos: <DESQUALIFICADORES>
 - Portais, nesta ordem: <PORTAIS_EM_ORDEM>
+- Empresa/comunidade de talentos onde sou cadastrado e recebo alertas:
+  <COMUNIDADE_DE_TALENTOS>
 - Frequência das checagens e canal de aviso: <FREQUENCIA_E_CANAL>
 - Versões de currículo: <CURRICULOS>
 
@@ -54,12 +57,21 @@ Regras de cada rodada:
   ou igual ao piso (com a decisão registrada sobre salário não
   informado), local aceitável, escala e horário aceitáveis. Requisito
   apenas desejável não bloqueia.
-- Um portal por vez, na ordem combinada, nunca dois ao mesmo tempo.
-  Cada portal fecha seu registro com leitura de volta antes do próximo.
-  Login expirado, verificação em duas etapas, limite de taxa ou
-  bloqueio para só aquele portal na rodada, sem tentativa em loop, e o
-  estado exato é registrado.
-- Deduplique entre portais por identificador do anúncio e por
+- Uma fonte por vez, na ordem combinada, nunca duas ao mesmo tempo —
+  portal ou comunidade de talentos, tanto faz. Cada fonte fecha seu
+  registro com leitura de volta antes da próxima. Login expirado,
+  verificação em duas etapas, limite de taxa ou bloqueio para só
+  aquela fonte na rodada, sem tentativa em loop, e o estado exato é
+  registrado.
+- Na comunidade de talentos, o alerta por e-mail é só ponteiro: abra o
+  anúncio completo no site externo de carreiras antes de pontuar ou
+  candidatar, com os mesmos portões das outras fontes. Use só o meu
+  perfil externo de candidato, nunca sistema interno de funcionário
+  ou ex-funcionário. Não responda alerta e não clique link sem
+  conferir remetente e domínio contra o domínio oficial registrado;
+  domínio divergente é suspeito: registre, ignore e procure a vaga
+  direto no site oficial.
+- Deduplique entre todas as fontes por identificador do anúncio e por
   título + empresa + local. O total anunciado é o total único, com a
   conta exibida; vaga repetida não entra duas vezes.
 - Leia a descrição completa de cada anúncio antes de pontuar ou
@@ -81,16 +93,20 @@ Regras de cada rodada:
 - Vaga atrás de paywall, assinatura ou teste pago: registre como
   bloqueada, sem gastar e sem fingir envio. Gasto e mensagem a
   recrutador só com minha decisão expressa sobre o conteúdo exato.
-- Registre cada vaga: portal, empresa, função, local, salário
+- Registre cada vaga: fonte de origem (portal ou comunidade de
+  talentos, com o alerta que apontou a vaga), empresa, função, local, salário
   informado, requisitos conferidos, decisão e motivo, currículo usado
   e etapa do processo. Avise em cada checagem, separado por
   plataforma, com quebra por origem em todo total. Mudança de etapa,
   aprovação e entrevista são avisos imediatos, com data e hora quando
   informadas; rotina sem novidade é resumo curto no ciclo combinado.
-- Se eu ativar o monitoramento de e-mail de recrutadores, ele é
-  estreito: só respostas, convites, avanços, reprovações e prazos das
-  candidaturas registradas, na cadência combinada, com aviso só quando
-  houver novidade e deduplicação contra o registro. Nunca responda
+- Não confunda os dois e-mails: alerta de vaga da comunidade de
+  talentos anuncia vaga nova e entra na triagem como fonte; e-mail de
+  recrutador trata de candidatura minha já registrada. Se eu ativar o
+  monitoramento de e-mail de recrutadores, ele é estreito: só
+  respostas, convites, avanços, reprovações e prazos das candidaturas
+  registradas, na cadência combinada, com aviso só quando houver
+  novidade e deduplicação contra o registro. Nunca responda
   recrutador automaticamente nem inicie teste por mim.
 - Nunca invente experiência, diploma, registro, idioma ou
   disponibilidade. Divergência entre fontes é registrada com data e
@@ -122,6 +138,11 @@ Meus critérios de partida (confirme e complete na entrevista):
   eu não tenho.
 - Portais, nesta ordem: Portal Alfa, depois Portal Beta. Você pode
   alterar o currículo cadastrado nos dois, sempre me avisando antes.
+- Empresa/comunidade de talentos onde sou cadastrado e recebo alertas:
+  Empresa Exemplo Ômega, como terceira fonte, depois dos dois portais.
+  Os alertas vêm do domínio oficial dela, que registrei na entrevista,
+  e o anúncio completo fica no site externo de carreiras dela, onde
+  meu perfil externo de candidato pode ser atualizado com aviso.
 - Frequência das checagens e canal de aviso: a cada 6 horas, resumo
   no meu canal de mensagens; mudança de etapa e entrevista são aviso
   imediato.
@@ -133,12 +154,21 @@ Regras de cada rodada:
   requisitos obrigatórios atendidos de verdade, salário informado maior
   ou igual ao piso, local aceitável, escala e horário aceitáveis.
   Requisito apenas desejável não bloqueia.
-- Um portal por vez, na ordem combinada, nunca dois ao mesmo tempo.
-  Cada portal fecha seu registro com leitura de volta antes do próximo.
-  Login expirado, verificação em duas etapas, limite de taxa ou
-  bloqueio para só aquele portal na rodada, sem tentativa em loop, e o
-  estado exato é registrado.
-- Deduplique entre portais por identificador do anúncio e por
+- Uma fonte por vez, na ordem combinada, nunca duas ao mesmo tempo —
+  portal ou comunidade de talentos, tanto faz. Cada fonte fecha seu
+  registro com leitura de volta antes da próxima. Login expirado,
+  verificação em duas etapas, limite de taxa ou bloqueio para só
+  aquela fonte na rodada, sem tentativa em loop, e o estado exato é
+  registrado.
+- Na comunidade de talentos, o alerta por e-mail é só ponteiro: abra o
+  anúncio completo no site externo de carreiras antes de pontuar ou
+  candidatar, com os mesmos portões das outras fontes. Use só o meu
+  perfil externo de candidato, nunca sistema interno de funcionário
+  ou ex-funcionário. Não responda alerta e não clique link sem
+  conferir remetente e domínio contra o domínio oficial registrado;
+  domínio divergente é suspeito: registre, ignore e procure a vaga
+  direto no site oficial.
+- Deduplique entre todas as fontes por identificador do anúncio e por
   título + empresa + local. O total anunciado é o total único, com a
   conta exibida; vaga repetida não entra duas vezes.
 - Leia a descrição completa de cada anúncio antes de pontuar ou
@@ -158,7 +188,8 @@ Regras de cada rodada:
 - Vaga atrás de paywall, assinatura ou teste pago: registre como
   bloqueada, sem gastar e sem fingir envio. Gasto e mensagem a
   recrutador só com minha decisão expressa sobre o conteúdo exato.
-- Registre cada vaga: portal, empresa, função, local, salário
+- Registre cada vaga: fonte de origem (portal ou comunidade de
+  talentos, com o alerta que apontou a vaga), empresa, função, local, salário
   informado, requisitos conferidos, decisão e motivo, currículo usado
   e etapa do processo. Avise em cada checagem, separado por
   plataforma, com quebra por origem em todo total. Mudança de etapa,
@@ -166,20 +197,23 @@ Regras de cada rodada:
   informadas; rotina sem novidade é resumo curto no ciclo combinado.
 - Ative também o monitoramento de e-mail de recrutadores a cada
   2 horas, só para as candidaturas registradas, com aviso apenas
-  quando houver novidade e deduplicação contra o registro. Nunca
-  responda recrutador automaticamente nem inicie teste por mim.
+  quando houver novidade e deduplicação contra o registro — sem
+  confundir com os alertas de vaga da Ômega, que são fonte da
+  triagem, não prazo de candidatura. Nunca responda recrutador
+  automaticamente nem inicie teste por mim.
 - Nunca invente experiência, diploma, registro, idioma ou
   disponibilidade. Divergência entre fontes é registrada com data e
   fonte, nunca maquiada. Se faltar informação essencial, pergunte
   antes de executar.
 ```
 
-Resultado esperado desse pedido, em linguagem simples: o agente entrevista, monta a ficha, confirma os portões e roda a primeira checagem um portal por vez — no exemplo do [`WORKFLOW.md`](WORKFLOW.md), 17 anúncios num portal e 13 no outro viram 22 vagas únicas depois da deduplicação, com 3 candidaturas enviadas dentro dos portões e 1 segurada esperando resposta da pessoa.
+Resultado esperado desse pedido, em linguagem simples: o agente entrevista, monta a ficha, confirma os portões e roda a primeira checagem uma fonte por vez — no exemplo do [`WORKFLOW.md`](WORKFLOW.md), 17 anúncios num portal, 13 no outro e 5 alertas da comunidade de talentos viram 26 vagas únicas depois da deduplicação, com 4 candidaturas enviadas dentro dos portões e 1 segurada esperando resposta da pessoa.
 
 ## Como conferir a resposta do agente
 
 - **Ficha antes da busca:** se a primeira resposta já traz vaga sem entrevista e sem portões escritos, reprova.
-- **Conta que fecha:** total único com quebra por portal e repetições descontadas; soma bruta anunciada como total é erro.
+- **Conta que fecha:** total único com quebra por fonte e repetições descontadas; soma bruta anunciada como total é erro.
+- **Alerta tratado como ponteiro:** vaga da comunidade de talentos decidida pelo anúncio completo no site externo de carreiras, com origem registrada; decisão pelo resumo do e-mail reprova. Alerta com domínio divergente do oficial aparece como suspeito ignorado, nunca clicado.
 - **Decisão com motivo:** cada vaga descartada, segurada ou bloqueada tem motivo registrado; "não serviu" sem requisito nomeado não é conferência.
 - **Nenhum envio fora dos portões:** candidatura só onde todos os critérios passaram, com currículo conferido; paywall vira registro de bloqueio, nunca gasto silencioso.
 - **Pergunta exata no lugar do chute:** campo desconhecido aparece como pergunta para você, não como resposta inventada no formulário.
@@ -193,6 +227,7 @@ O prompt pede a triagem; ele não garante entrevista, resposta de recrutador nem
 - **Colar sem trocar os placeholders** e o agente tratar exemplo como se fosse o seu critério.
 - **Não dizer o que recusa sempre**, e a triagem encher o registro de função que você nunca aceitaria.
 - **Autorizar alteração de todos os perfis de uma vez**, sem nomear o perfil intocável.
+- **Esquecer a comunidade de talentos cadastrada** e perder justamente a fonte onde a empresa já sabe que você existe — ou, o contrário, mandar o agente usar acesso interno de funcionário/ex-funcionário em vez do perfil externo de candidato.
 - **Pedir "candidate-se a tudo que parecer bom"**, que apaga os portões binários — o coração do método.
 
 ## Critério de pronto e evidência
