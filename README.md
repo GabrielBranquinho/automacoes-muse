@@ -1,6 +1,6 @@
 # Projetos Muse
 
-Biblioteca pública de 23 projetos reais de automação com agentes de IA, cada um em pasta própria com uma `SKILL.md` autossuficiente: baixe o arquivo, coloque na sua IA (Muse, Claude Code ou outra) e reproduza o projeto adaptado à sua realidade, sem buracos.
+Biblioteca pública de 24 projetos reais de automação com agentes de IA, cada um em pasta própria com uma `SKILL.md` autossuficiente: baixe o arquivo, coloque na sua IA (Muse, Claude Code ou outra) e reproduza o projeto adaptado à sua realidade, sem buracos.
 
 Repositório renomeado de `automacoes-muse` para `projetos-muse` em 15/12/2026; a URL antiga redireciona. Licença MIT.
 
@@ -18,7 +18,7 @@ Três exemplos concretos do que há aqui dentro:
 2. Anexe o arquivo ao seu agente de IA — Muse, Claude Code ou outro; a skill é autossuficiente e não depende de um fornecedor específico.
 3. Cole a mensagem do `PROMPT.md` ao lado da skill, trocando cada placeholder `<...>` pelos seus dados e critérios. Placeholder sem resposta conhecida vira pergunta ao dono, nunca invenção.
 
-Quem quiser tudo de uma vez pode baixar a [SKILL-COMPLETA](SKILL-COMPLETA/SKILL.md), um único arquivo com 39 skills (os 23 projetos + as 16 skills da biblioteca).
+Quem quiser tudo de uma vez pode baixar a [SKILL-COMPLETA](SKILL-COMPLETA/SKILL.md), um único arquivo com 40 skills (os 24 projetos + as 16 skills da biblioteca).
 
 
 https://github.com/user-attachments/assets/54fdd1ad-8794-48fb-b255-63b413fd9685
@@ -56,6 +56,7 @@ Este repositório é mantido com o Muse, o agente pessoal de IA da Meta: cada pr
 | 021 | [Sobrecarga de coordenação: escada de correção](PROJETOS/021-sobrecarga-de-coordenacao/README.md) | Governança / método | Publicado em 18/12/2026 | [SKILL.md](PROJETOS/021-sobrecarga-de-coordenacao/SKILL.md) |
 | 022 | [Protocolo de verificação e estado externo](PROJETOS/022-protocolo-de-verificacao/README.md) | Governança / método | Publicado em 18/12/2026 | [SKILL.md](PROJETOS/022-protocolo-de-verificacao/SKILL.md) |
 | 023 | [Superfície nova entra sozinha e auditoria letra por letra](PROJETOS/023-superficie-nova-e-auditoria/README.md) | Governança / método | Publicado em 18/12/2026 | [SKILL.md](PROJETOS/023-superficie-nova-e-auditoria/SKILL.md) |
+| 024 | [Auditoria de padrão perfeito por lotes](PROJETOS/024-auditoria-padrao-perfeito/README.md) | Governança / método | Publicado em 18/12/2026 | [SKILL.md](PROJETOS/024-auditoria-padrao-perfeito/SKILL.md) |
 
 ## Skills baixáveis da biblioteca (16)
 Cada skill própria publicada como arquivo individual sanitizado em `PROJETOS/008-biblioteca-de-skills/SKILLS/` (catálogo em [CATALOGO.md](PROJETOS/008-biblioteca-de-skills/CATALOGO.md)):
@@ -66,7 +67,7 @@ Cada skill própria publicada como arquivo individual sanitizado em `PROJETOS/00
 
 Cada projeto e cada skill da biblioteca tem um `PROMPT.md` ao lado do `SKILL.md`: baixe a skill, anexe ao seu agente de IA e cole a mensagem pronta, trocando os trechos entre colchetes pelos seus dados.
 
-Quem quiser tudo de uma vez baixa [SKILL-COMPLETA/SKILL.md](SKILL-COMPLETA/SKILL.md), um único arquivo com 39 entradas (as skills dos 23 projetos + as 16 da biblioteca 008; as 8 cópias agregadas do projeto 017 ficam fora, porque repetem nomes e método de 8 skills da biblioteca — a relação está declarada no cabeçalho da SKILL-COMPLETA), e usa o [prompt pronto](SKILL-COMPLETA/PROMPT.md) dizendo qual projeto executar primeiro. Arquivo único é conveniência de transporte, não vantagem de execução: para trabalhar, a skill individual do projeto é mais leve de ler e de conferir.
+Quem quiser tudo de uma vez baixa [SKILL-COMPLETA/SKILL.md](SKILL-COMPLETA/SKILL.md), um único arquivo com 40 entradas (as skills dos 24 projetos + as 16 da biblioteca 008; as 8 cópias agregadas do projeto 017 ficam fora, porque repetem nomes e método de 8 skills da biblioteca — a relação está declarada no cabeçalho da SKILL-COMPLETA), e usa o [prompt pronto](SKILL-COMPLETA/PROMPT.md) dizendo qual projeto executar primeiro. Arquivo único é conveniência de transporte, não vantagem de execução: para trabalhar, a skill individual do projeto é mais leve de ler e de conferir.
 
 ## Exemplo de uso preenchido (fictício)
 
@@ -74,7 +75,7 @@ Uma pessoa fictícia, dona de uma papelaria, quer parar de perder encomenda por 
 
 ## Como funciona por dentro (técnico)
 
-Cada projeto é um método documentado, não um programa instalado: a `SKILL.md` é a instrução autossuficiente (entrevista de adaptação, passo a passo, portões de aprovação, exemplo preenchido fictício, limites e privacidade), e os arquivos ao lado detalham o mesmo método por ângulo — `WORKFLOW.md` (fluxo com entrada e saída por etapa), `PROMPT.md` (mensagem pronta com placeholders), `CONFIG.example.yaml` (configuração comentada, só com placeholders e padrões seguros), `TEMPLATES/registro.md` (modelo de registro com exemplo), `CHECKLISTS/pronto-quando.md` (critério verificável item a item), `ANALISE/METODOLOGIA.md` (o que medir, com denominador), `TESTES.md` (roteiro executável, distinto de resultado medido), `LIMITACOES.md` (o que o método não promete, com caso concreto) e `PRIVACIDADE.md` (o que nunca entra em arquivo público). São 11 arquivos por projeto, com extras declarados onde existem: a biblioteca 008 tem catálogo e 16 skills individuais, o projeto 011 tem estudo de caso e medição próprios, o 017 agrega 8 skills individuais, os projetos 019 e 020 trazem um script modelo comentado cada um e os projetos 001 e 002 trazem código executável sanitizado com testes e exemplo fictício (pontuação/dedup/dashboard/gráficos na triagem de vagas; validador de custo total no monitoramento de imóveis), incluindo medição real apenas agregada e datada, sem dado específico de operação. A contagem conferida na árvore do repositório é de 23 pastas de projeto e 312 arquivos dentro delas.
+Cada projeto é um método documentado, não um programa instalado: a `SKILL.md` é a instrução autossuficiente (entrevista de adaptação, passo a passo, portões de aprovação, exemplo preenchido fictício, limites e privacidade), e os arquivos ao lado detalham o mesmo método por ângulo — `WORKFLOW.md` (fluxo com entrada e saída por etapa), `PROMPT.md` (mensagem pronta com placeholders), `CONFIG.example.yaml` (configuração comentada, só com placeholders e padrões seguros), `TEMPLATES/registro.md` (modelo de registro com exemplo), `CHECKLISTS/pronto-quando.md` (critério verificável item a item), `ANALISE/METODOLOGIA.md` (o que medir, com denominador), `TESTES.md` (roteiro executável, distinto de resultado medido), `LIMITACOES.md` (o que o método não promete, com caso concreto) e `PRIVACIDADE.md` (o que nunca entra em arquivo público). São 11 arquivos por projeto, com extras declarados onde existem: a biblioteca 008 tem catálogo e 16 skills individuais, o projeto 011 tem estudo de caso e medição próprios, o 017 agrega 8 skills individuais, os projetos 019 e 020 trazem um script modelo comentado cada um e os projetos 001 e 002 trazem código executável sanitizado com testes e exemplo fictício (pontuação/dedup/dashboard/gráficos na triagem de vagas; validador de custo total no monitoramento de imóveis), incluindo medição real apenas agregada e datada, sem dado específico de operação. A contagem conferida na árvore do repositório é de 24 pastas de projeto e 323 arquivos dentro delas.
 
 O mecanismo de confiança é o mesmo em todos: regra fixa vira conferência mecânica quando dá (contar, comparar, validar estrutura); julgamento fica com o agente e com o dono; ação externa relevante (gastar, publicar, enviar em nome de alguém, apagar) passa por aprovação específica; e quem executa não é quem verifica o próprio trabalho antes de declarar pronto.
 
@@ -86,14 +87,14 @@ O mecanismo de confiança é o mesmo em todos: regra fixa vira conferência mec�
 - O código executável das duas primeiras automações vive hoje, sanitizado e com testes, dentro dos projetos 001 e 002 em `PROJETOS/`; registro real de operação não entra na árvore atual, só medição agregada e datada.
 
 ## Migração em andamento
-- Nenhum: os 10 projetos marcados originalmente foram migrados e, em 16/12/2026, entraram os projetos 011–017 e, em 17/12/2026, os projetos 018 e 019 e, em 18/12/2026, os projetos 020, 021, 022 e 023, totalizando 23 projetos em `PROJETOS/`.
+- Nenhum: os 10 projetos marcados originalmente foram migrados e, em 16/12/2026, entraram os projetos 011–017 e, em 17/12/2026, os projetos 018 e 019 e, em 18/12/2026, os projetos 020, 021, 022, 023 e 024, totalizando 24 projetos em `PROJETOS/`.
 
 ## Estrutura
 - `PROJETOS/NNN-nome/` — cada projeto com `SKILL.md`, README, workflow, prompt, configuração de exemplo, templates, checklists, análise, testes, limitações e privacidade.
 - Código executável com testes dentro de `PROJETOS/001-triagem-de-vagas/scripts/` e `PROJETOS/002-monitoramento-de-imoveis/scripts/`, com dados de exemplo fictícios.
 - `CATÁLOGO.md`, `ÍNDICE.md`, `DASHBOARD.md`, `CHANGELOG.md` — catálogo, navegação, painel e histórico.
 - `CERTIFICADOS/` — projeto reproduzível de organização de certificados e cursos ao longo do tempo, sem dados pessoais.
-- `SKILL-COMPLETA/` — as 39 entradas (23 projetos + 16 skills da biblioteca) num arquivo só, com prompt pronto.
+- `SKILL-COMPLETA/` — as 40 entradas (24 projetos + 16 skills da biblioteca) num arquivo só, com prompt pronto.
 - `CONECTORES/`, `GUIAS/`, `MODELOS/`, `PADRÕES/` — documentação de apoio: como documentar conectores, guias de uso e implementação, modelos de ficha/prompt/testes e padrões de honestidade e privacidade.
 - `scripts/validar_projetos.py` e `.github/workflows/validate.yml` — validador da estrutura de `PROJETOS/` e sua execução na CI (detalhes e evidência datada em [PROJETOS/README.md](PROJETOS/README.md)).
 

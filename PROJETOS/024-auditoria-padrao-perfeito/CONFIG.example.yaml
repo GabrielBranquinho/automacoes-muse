@@ -1,0 +1,151 @@
+# CONFIG.example.yaml — Auditoria de padrão perfeito por lotes
+#
+# O que é este arquivo: a configuração de exemplo do método, com todos os
+# campos comentados e só placeholders e padrões seguros. Ele serve para
+# você declarar, num lugar só, qual é a coleção auditada e o padrão
+# perfeito definido contra o qual cada arquivo é julgado, onde mora a
+# fila externa dividida em lotes, como os lotes se dividem e qual recurso
+# aceita um lote por vez, o que o script conta e confere, qual caminho a
+# CI ou o validador vigia, quem executa e quem verifica de forma
+# independente, onde ficam registro e vitrines com contagens e quais são
+# as exceções permanentes.
+#
+# Como usar: copie para o seu ambiente, troque cada placeholder <...> pelos
+# seus valores e guarde a versão preenchida fora de repositório público —
+# fila real com estado dos lotes, registro de vereditos, contagens reais e
+# propostas ao dono são operação sua. Os campos abaixo são o contrato de
+# adaptação entre você, o agente que executa e o verificador independente,
+# e são exatamente os campos da entrevista e do bloco de configuração da
+# SKILL.md deste projeto, com os mesmos nomes. Nenhum arquivo executável
+# acompanha este projeto e nenhum executável lê este YAML: quem lê esta
+# configuração é o agente, na entrevista e a cada lote, o verificador, ao
+# julgar o publicado contra o padrão, e o dono, ao decidir as exceções.
+# Preencher campo que nenhum script lê não muda comportamento de script
+# nenhum — muda o do agente e o do verificador, e é para isso que ele
+# existe. O script de contagem da sua operação lê a própria configuração
+# dele, não este arquivo, e o julgamento de qualidade continua de quem lê
+# cada arquivo por inteiro.
+#
+# Regras que valem para qualquer preenchimento:
+#   - Credencial nunca entra aqui. Senha ou token de repositório e de CI
+#     mora no cofre ou na variável de ambiente; aqui fica, no máximo, a
+#     referência a onde o segredo mora.
+#   - Padrão perfeito vago não audita nada: o campo precisa dizer, com
+#     concretude que reprova arquivo, o registro fácil (o que é, para que
+#     serve, como usar, exemplo preenchido completo sem placeholder) e o
+#     registro técnico (mecanismo, limites com caso concreto, evidência).
+#     Genérico é adaptável por placeholders, nunca raso.
+#   - A fila externa não é opcional: sem artefato legível com projeto,
+#     arquivo, critério e estado, o estado da auditoria mora na memória de
+#     quem coordena, que é o defeito que o método existe para impedir.
+#   - Um lote por vez no mesmo recurso não é configurável para
+#     paralelismo: o campo declara qual é o recurso e como os lotes se
+#     dividem, nunca uma dispensa de esperar o lote corrente fechar.
+#   - Falha de leitura do script não vira silêncio por configuração: o
+#     destino dela é novidade registrada e leitura manual ou declaração de
+#     não conferido, sempre.
+#   - CI verde sem evidência lida não existe: o campo declara o caminho
+#     vigiado e quem lê o resultado após cada lote; sem rota de leitura, o
+#     registro é pendência nomeada com a publicação exata.
+# O que nunca executa sem decisão do dono, mesmo como efeito colateral de
+# um lote de elevação: gastar qualquer valor e assunto comercial, proposta
+# ou sensível são decisão do dono; apagar histórico, reescrever o passado e
+# mexer em pasta legada só com decisão expressa. Nesses casos, o
+# entregável do mesmo ciclo é proposta exata registrada na fila e aviso.
+# Exemplo preenchido (fictício), para mostrar o formato com valores reais
+# de um caso inventado. Associação, guias e números são fictícios; não
+# copie como se fossem seus:
+#   auditoria:
+#     colecao_e_padrao_perfeito: "biblioteca de 8 guias de cozinha
+#       comunitária no repositório público da associação, 8 arquivos por
+#       guia, denominador de 64 arquivos nas pastas mais 4 vitrines;
+#       padrão: cada arquivo diz o que é, para que serve, como usar e
+#       traz exemplo preenchido completo sem placeholder, mais mecanismo
+#       preciso, limites com caso concreto e evidência; genérico
+#       adaptável, nunca raso"
+#     onde_fila_externa: "arquivo de fila da auditoria no espaço interno
+#       da associação, por guia, arquivo e critério, com estado de cada
+#       lote; a equipe lê, quem executa atualiza no mesmo ciclo"
+#     criterio_lotes_e_recurso_unico: "lotes por tipo de arquivo: A
+#       registros (8), B limites, testes e privacidade (24), C guia
+#       principal e README (16), D configuração e checklist (16),
+#       somando os 64; um lote por vez no repositório da biblioteca, sem
+#       frente paralela"
+#     script_contagem_e_conferencias: "script local conta arquivos,
+#       palavras, placeholders, padrões proibidos e links internos e
+#       compara as contagens das vitrines com a fonte; falha de leitura
+#       vira novidade registrada e leitura manual do arquivo"
+#     caminho_vigiado_ci_e_validador: "CI do repositório vigia a pasta
+#       dos guias; quem executa lê o resultado após cada lote que a
+#       toca; vermelha pausa e corrige antes do próximo lote"
+#     quem_executa_e_quem_verifica: "agente executa cada lote; uma
+#       pessoa da equipe que não executou o lote lê o publicado e aprova
+#       ou reprova arquivo a arquivo"
+#     onde_registro_e_vitrines: "registro da auditoria no mesmo espaço
+#       interno; vitrines são índice, catálogo, painel e histórico da
+#       biblioteca, atualizadas no mesmo ciclo de cada lote fechado"
+#     excecoes_permanentes: "gastar, parceria comercial, assunto
+#       sensível, apagar histórico e a pasta legada de receitas antigas
+#       só com decisão da coordenadora, com proposta exata na fila"
+#
+# Com essa configuração, o caso fictício andou assim: o diagnóstico de
+# 2026-02-02 contou na fonte 64 arquivos e 18.240 palavras (média de 285
+# por arquivo), 41 arquivos abaixo de 400 palavras e 23 com 400 ou mais
+# (41 + 23 = 64), 27 placeholders em 19 arquivos e 6 links quebrados; 1
+# arquivo falhou na leitura do script e foi lido manualmente, com a falha
+# registrada. A amostra de 16 arquivos mostrou 5 fortes e 11 rasos, com 48
+# não lidos declarados não provados. A fila de 2026-02-03 fechou em
+# 8 + 24 + 16 + 16 = 64. O lote A, publicado em 2026-02-09, teve CI
+# vermelha por link quebrado, corrigida com CI verde conferida em
+# 2026-02-10, e veredito de 5 aprovados e 3 reprovados em 2026-02-11; a
+# correção só dos 3, publicada em 2026-02-13, foi aprovada em nova
+# verificação em 2026-02-16, fechando o lote com 8 de 8. Um guia novo de
+# caldos e fundos, aprovado em 2026-02-20, entrou na fila depois do lote
+# D para já nascer no padrão perfeito. O lote B foi aprovado por inteiro,
+# 24 de 24, em 2026-02-24, com o painel atualizado no mesmo ciclo para 32
+# aprovados de 64. O lote C, publicado em 2026-03-09, aguardava
+# verificação e conferência da CI em 2026-03-10, com o estado fechando em
+# 32 aprovados mais 16 aguardando mais 16 não abertos, igual aos 64 do
+# denominador, e 2 de 4 lotes fechados.
+
+auditoria:
+  # A coleção, onde ela mora, o que conta no denominador (itens, arquivos,
+  # vitrines, o que fica fora nomeado) e o padrão perfeito definido:
+  # registro fácil e registro técnico, com concretude que reprova arquivo.
+  colecao_e_padrao_perfeito: "<coleção, onde mora, denominador e padrão fácil + técnico definido>"
+
+  # O artefato legível da fila externa, por projeto, arquivo e critério,
+  # com estado de cada lote; quem pode ler e quem atualiza no mesmo ciclo.
+  onde_fila_externa: "<artefato da fila por projeto, arquivo e critério, com quem lê e atualiza>"
+
+  # Como a fila se divide em lotes (por tipo de arquivo, impacto ou
+  # projeto), o tamanho que cabe em leitura e verificação cuidadosas e
+  # qual recurso aceita um lote por vez, sem frente paralela.
+  criterio_lotes_e_recurso_unico: "<divisão dos lotes por tipo e impacto; um lote por vez em qual recurso>"
+
+  # O que o script conta e confere por regra fixa — arquivos, palavras,
+  # estrutura, placeholders, padrões proibidos, links internos, contagens
+  # das vitrines contra a fonte — e o destino de uma falha de leitura:
+  # novidade registrada, nunca silêncio.
+  script_contagem_e_conferencias: "<o que o script conta e confere; falha de leitura é novidade>"
+
+  # O caminho que dispara a CI ou o validador, quem lê o resultado após
+  # cada lote que o toca e a regra de pausa: vermelha pausa, diagnostica e
+  # corrige antes do próximo lote; verde só com evidência lida.
+  caminho_vigiado_ci_e_validador: "<caminho que dispara CI ou validador; quem lê o resultado após cada lote>"
+
+  # Quem executa cada lote e quem é o verificador independente que lê o
+  # publicado por inteiro e aprova ou reprova arquivo a arquivo, sem ter
+  # executado o lote que julga.
+  quem_executa_e_quem_verifica: "<executor do lote e verificador independente que não executou>"
+
+  # Onde ficam diagnóstico, vereditos, correções e medição agregada, e
+  # quais vitrines exibem contagens da coleção que mudam no mesmo ciclo em
+  # que a contagem muda, recalculadas da fonte.
+  onde_registro_e_vitrines: "<registro de diagnóstico, vereditos e medição; vitrines com contagens>"
+
+  # O que nunca executa por autonomia, nem como efeito colateral de um
+  # lote: gastar qualquer valor, comercial, proposta ou sensível, apagar
+  # histórico, reescrever o passado e pasta legada. Entregável do mesmo
+  # ciclo é proposta exata na fila e aviso ao dono.
+  excecoes_permanentes: "<gastar, comercial, sensível, apagar histórico, pasta legada: decisão do dono>"
