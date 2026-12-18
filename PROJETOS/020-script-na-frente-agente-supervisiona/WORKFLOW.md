@@ -8,7 +8,7 @@ Este arquivo descreve o fluxo completo, etapa por etapa, com entrada e saída de
 superfícies + regras fixas + fonte de verdade
         │
         ▼
-script de coleta (agendado) ── sem novidade ──► silêncio, zero tokens, registro da passagem
+script de coleta (agendado) ── sem novidade ──► silêncio na saída, zero tokens, linha de registro gravada
         │
         ├── novidade/divergência ──► acorda o agente com o fato
         └── falha de leitura ──────► acorda o agente dizendo o que falhou
@@ -18,7 +18,7 @@ script de coleta (agendado) ── sem novidade ──► silêncio, zero tokens
                               age na autonomia combinada ou pede aprovação,
                               registra o desfecho
                                             │
-        superfície nova ──► entra na coleta no mesmo ciclo, com linha de base
+        superfície nova ──► entra na coleta no mesmo ciclo (contagem: linha de base em silêncio; valor esperado: já confere)
         auditoria periódica ──► agente relê as regras contra as superfícies reais
 ```
 
@@ -37,19 +37,19 @@ script de coleta (agendado) ── sem novidade ──► silêncio, zero tokens
 ## Etapa 3 — Script de coleta e modo seco
 
 - **Entrada:** configuração da etapa 2 e o modelo [`TEMPLATES/coleta-modelo.py`](TEMPLATES/coleta-modelo.py).
-- **Trabalho:** adaptar o script aos placeholders (fontes, padrões de extração, arquivo de estado, comando de despertar se houver) e provar as três saídas em modo seco, sobre dados fictícios: silêncio sem mudança, novidade com fato na divergência, falha de leitura tratada como novidade. O autoteste embutido (`--check`) cobre as três; o modo seco sobre a configuração real confirma que nada é gravado nem acordado durante o teste.
+- **Trabalho:** criar a configuração JSON na estrutura documentada no [`CONFIG.example.yaml`](CONFIG.example.yaml) (`coleta.*` com arquivo de estado, arquivo de registro e tempo limite, e `superficies` no topo — o CONFIG traz exemplo JSON preenchido fictício) e provar as três saídas em modo seco, sobre dados fictícios: silêncio sem mudança, novidade com fato na divergência, falha de leitura tratada como novidade. O autoteste embutido (`--check`) cobre as três e ainda a estreia divergente e a configuração ilegível como falha tratada; o modo seco (`--dry-run`) sobre a configuração real não grava estado nem registro, mas imprime os fatos e devolve o código da passagem — ele só não acorda ninguém rodando fora do hook/agendador (ou com o hook ignorando modo seco), porque dentro do hook saída com fato e código 10/20 acordam do mesmo jeito.
 - **Saída:** script adaptado sem placeholder nem credencial, com as três saídas provadas. Script que imprime "tudo bem" em passagem sem novidade reprova nesta etapa.
 
 ## Etapa 4 — Linha de base e agendamento
 
 - **Entrada:** script provado e cadência escolhida por superfície ou para a coleta inteira.
-- **Trabalho:** primeira passagem real registra os valores encontrados como linha de base e sai em silêncio — sem isso, a estreia "descobre" tudo de uma vez e acorda o agente com falso alarme completo. Depois, agendar (hook, cron ou agendador da plataforma) ligando a saída ao despertar: saída vazia não acorda ninguém; saída com fato acorda com o fato anexado; código de saída distingue novidade de falha de leitura.
-- **Saída:** coleta agendada, linha de base registrada e caminho de despertar testado com uma mudança fictícia controlada (mudar um valor de teste e ver o agente acordar com o fato certo; desfazer e ver o silêncio voltar).
+- **Trabalho:** na primeira passagem real, superfície de contagem (`contagem-mudou`) grava o valor encontrado como linha de base e fica em silêncio — ainda não há passagem anterior com que comparar, e sem isso a estreia "descobriria" tudo de uma vez. Superfície com valor esperado (`numero-igual`, `texto-contem`, `no-ar`) já confere desde a estreia: divergência ou falha nela acorda com o fato, e isso é conferência funcionando, não falso alarme. Depois, agendar (hook, cron ou agendador da plataforma) ligando a saída ao despertar: quem acorda o agente é esse hook/agendador, lendo código de saída e saída impressa — o script nunca executa o comando de `como_acorda_agente`, que só documenta qual é o hook; saída vazia não acorda ninguém; saída com fato acorda com o fato anexado; código de saída distingue novidade (10) de falha (20), e havendo os dois na mesma passagem o código é 20, com os dois fatos impressos e registrados.
+- **Saída:** coleta agendada, linha de base das contagens registrada e caminho de despertar testado com uma mudança fictícia controlada (mudar um valor de teste e ver o agente acordar com o fato certo; desfazer e ver o silêncio voltar).
 
 ## Etapa 5 — Passagem silenciosa (o caso comum)
 
 - **Entrada:** disparo do agendamento.
-- **Trabalho:** o script lê cada superfície, compara pela regra e classifica: igual, diferente ou ilegível. Tudo igual: nenhuma saída, nenhum modelo chamado, zero tokens. O registro da passagem (horário, superfícies conferidas, resultado silêncio) fica no arquivo de registro privado — silêncio para o agente não significa ausência de evidência.
+- **Trabalho:** o script lê cada superfície (com o tempo limite de `coleta.tempo_limite_segundos`), compara pela regra e classifica: igual, diferente ou ilegível. Tudo igual: nenhuma saída, nenhum modelo chamado, zero tokens. O próprio script grava a linha da passagem (horário, superfícies conferidas, resultado silêncio) no arquivo de registro privado de `coleta.onde_registro`, no formato do modelo de registro — silêncio para o agente não significa ausência de evidência, e passagem sem linha seria indistinguível de coleta morta. Não conseguir gravar estado ou registro é falha que acorda (código 20), nunca silêncio.
 - **Saída:** registro de passagem em silêncio. É esta etapa, repetida, que paga o desenho: monitoramento mantido sem leitura completa do agente.
 
 ## Etapa 6 — Despertar com fato (novidade, divergência ou falha)
@@ -61,7 +61,7 @@ script de coleta (agendado) ── sem novidade ──► silêncio, zero tokens
 ## Etapa 7 — Superfície nova entra no mesmo ciclo
 
 - **Entrada:** criação de página, perfil, formulário, arquivo ou endpoint novo que importa para o monitoramento.
-- **Trabalho:** quem cria a superfície, no mesmo ciclo da criação: adiciona a superfície à configuração do script com a regra fixa dela, registra a linha de base na primeira coleta e anota no registro. Se a superfície não aceita coleta por script (login interativo, captcha, só imagem), ela entra na lista de superfícies fora da coleta, com caminho alternativo e cadência declarados.
+- **Trabalho:** quem cria a superfície, no mesmo ciclo da criação: adiciona a superfície à configuração do script com a regra fixa dela e anota no registro. Na primeira coleta dela vale a mesma semântica da estreia: regra de contagem grava linha de base em silêncio; regra contra valor esperado já confere, e divergência ou falha acorda com o fato. Se a superfície não aceita coleta por script (login interativo, captcha, só imagem), ela entra na lista de superfícies fora da coleta, com caminho alternativo e cadência declarados.
 - **Saída:** superfície nova sob vigilância desde o nascimento — ou fora dela por declaração explícita, nunca por esquecimento. É nesta etapa que o desenho evita o furo clássico: monitoramento cego justamente para o que acabou de nascer.
 
 ## Etapa 8 — Auditoria periódica dos scripts
@@ -72,7 +72,7 @@ script de coleta (agendado) ── sem novidade ──► silêncio, zero tokens
 
 ## Exemplo do fluxo inteiro (fictício)
 
-Loja, valores e tempos inventados. Uma loja fictícia de bicicletas inventaria quatro superfícies lidas todo dia pelo agente (etapa 1) e classifica as quatro como regra fixa (etapa 2): preço do item "revisão completa" igual a R$ 180 da fonte de verdade local; itens abaixo do estoque mínimo igual a 0; respostas do formulário de pedidos comparadas com a passagem anterior; página de status do fornecedor contendo "operacional". O script adaptado prova as três saídas em modo seco (etapa 3), registra a linha de base em silêncio e entra no agendamento diário das 8h (etapa 4). Num mês fictício de 30 passagens, 26 são silenciosas (etapa 5) e 4 acordam o agente (etapa 6): preço em R$ 195 contra R$ 180 — conferido na página, correção aprovada pelo dono por ser preço público; 2 itens abaixo do mínimo — lista de reposição preparada; 4 pedidos novos — lidos e resumidos; página de status ilegível por tempo limite — conferida pela via oficial e registrada como indisponibilidade, não como "tudo bem". No meio do mês, um perfil novo numa rede social entra na configuração no mesmo ciclo da criação (etapa 7). No fim do mês, a auditoria (etapa 8) confere as cinco regras contra as superfícies reais e registra: nenhuma extração quebrada, uma fonte de verdade atualizada com registro (o preço novo, depois da aprovação), contagem do mês fechando em 26 + 3 + 1 = 30 passagens.
+Loja, valores e tempos inventados. Uma loja fictícia de bicicletas inventaria quatro superfícies lidas todo dia pelo agente (etapa 1) e classifica as quatro como regra fixa (etapa 2): preço do item "revisão completa" igual a R$ 180 da fonte de verdade local; itens abaixo do estoque mínimo igual a 0; respostas do formulário de pedidos comparadas com a passagem anterior; página de status do fornecedor contendo "operacional". O script adaptado prova as três saídas em modo seco (etapa 3) e entra no agendamento diário das 8h (etapa 4): na primeira passagem, o formulário (contagem) grava a linha de base em silêncio e preço, estoque e status já conferem contra o esperado e batem, então a estreia fica em silêncio com a linha de registro gravada. Num mês fictício de 30 passagens, 26 são silenciosas (etapa 5) e 4 acordam o agente (etapa 6): preço em R$ 195 contra R$ 180 — conferido na página, correção aprovada pelo dono por ser preço público; 2 itens abaixo do mínimo — lista de reposição preparada; 4 pedidos novos — lidos e resumidos; página de status ilegível por tempo limite — conferida pela via oficial e registrada como indisponibilidade, não como "tudo bem". No meio do mês, um perfil novo numa rede social entra na configuração no mesmo ciclo da criação, com regra de contagem de publicações cuja primeira coleta grava a linha de base em silêncio (etapa 7). No fim do mês, a auditoria (etapa 8) confere as cinco regras contra as superfícies reais e registra: nenhuma extração quebrada, uma fonte de verdade atualizada com registro (o preço novo, depois da aprovação), contagem do mês fechando em 26 + 3 + 1 = 30 passagens.
 
 ## Limites do fluxo
 

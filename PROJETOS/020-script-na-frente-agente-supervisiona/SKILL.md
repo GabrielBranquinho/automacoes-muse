@@ -19,7 +19,7 @@ Três regras sustentam o desenho inteiro:
 
 1. **Script coleta e compara; sem novidade, silêncio e zero tokens.** Se o script "avisa" todo dia que está tudo bem, ele virou só um mensageiro caro do mesmo desperdício.
 2. **Falha de leitura é novidade, nunca "tudo bem" por omissão.** Página que não respondeu, arquivo que sumiu, formato que mudou: o script acorda o agente dizendo o que não conseguiu ler. O erro mais perigoso de monitoramento é o silêncio que parece saúde.
-3. **Superfície nova entra na coleta no mesmo ciclo em que é criada.** Criou uma página, um perfil, um formulário novo? Ele entra na lista do script no mesmo ciclo, com linha de base registrada — senão o monitoramento fica cego justamente para o que acabou de nascer, que é onde o erro aparece primeiro.
+3. **Superfície nova entra na coleta no mesmo ciclo em que é criada.** Criou uma página, um perfil, um formulário novo? Ele entra na lista do script no mesmo ciclo — regra de contagem grava linha de base em silêncio na primeira coleta; regra contra valor esperado já confere desde a estreia, e divergência nela acorda com o fato. Senão o monitoramento fica cego justamente para o que acabou de nascer, que é onde o erro aparece primeiro.
 
 ## Quando usar / quando não usar
 
@@ -50,44 +50,56 @@ Antes de escrever qualquer script, o agente pergunta e registra as respostas na 
 
 ## Configuração de exemplo (placeholders)
 
+A estrutura abaixo é a mesma do [`CONFIG.example.yaml`](CONFIG.example.yaml) deste projeto, e é ela que o script modelo lê convertida para JSON (`coleta.*` e `superficies` no topo; o CONFIG traz exemplo JSON preenchido fictício com o formato exato aceito):
+
 ```yaml
 coleta:
   cadencia: "<ex.: 1x/dia às 08:00, ou a cada 6 horas>"
-  onde_registro: "<arquivo ou pasta privada onde cada passagem e novidade ficam registradas>"
-  como_acorda_agente: "<comando/hook/agendamento do seu ambiente; vazio = só registra e imprime>"
-  superficies:
-    - nome: "<nome curto da superfície>"
-      tipo: "<texto-contem | numero-igual | contagem-mudou | no-ar>"
-      fonte: "<URL pública ou caminho de arquivo que você pode ler>"
-      esperado: "<valor/texto da fonte de verdade, ou 'passagem anterior'>"
-      fonte_de_verdade: "<onde o valor esperado mora e quem altera>"
-  ao_acordar:
-    agente_pode_sozinho: "<ex.: ler a superfície, comparar, registrar, preparar correção>"
-    exige_aprovacao_do_dono: "<gastar, publicar, responder terceiros, apagar — sempre>"
-  auditoria_dos_scripts:
-    cadencia: "<ex.: mensal, ou junto da revisão geral do sistema>"
-    onde_registra: "<registro privado da auditoria>"
+  onde_registro: "<arquivo privado onde o script grava a linha de cada passagem, inclusive a silenciosa>"
+  arquivo_estado: "<caminho privado do estado da coleta (linhas de base)>"
+  como_acorda_agente: "<hook/agendador do seu ambiente que executa o script e acorda o agente; vazio = ninguém acorda automaticamente, só registra e imprime>"
+  tempo_limite_segundos: 15
+superficies:
+  - nome: "<nome curto da superfície>"
+    tipo: "<texto-contem | numero-igual | contagem-mudou | no-ar>"
+    fonte: "<URL pública ou caminho de arquivo que você pode ler>"
+    padrao: "<padrão que captura o número, para numero-igual e contagem-mudou>"
+    esperado: "<valor/texto da fonte de verdade; em contagem-mudou, a passagem anterior>"
+    fonte_de_verdade: "<onde o valor esperado mora e quem altera>"
+fora_da_coleta:
+  - nome: "<superfície que o script não lê>"
+    motivo: "<julgamento, login interativo, captcha, só imagem...>"
+    caminho_alternativo: "<leitura do agente, conferência do dono...>"
+    cadencia: "<ex.: semanal>"
+ao_acordar:
+  agente_pode_sozinho: "<ex.: ler a superfície, comparar, registrar, preparar correção>"
+  exige_aprovacao_do_dono: "<gastar, publicar, responder terceiros, apagar — sempre>"
+auditoria_dos_scripts:
+  cadencia: "<ex.: mensal, ou junto da revisão geral do sistema>"
+  onde_registra: "<registro privado da auditoria>"
 ```
+
+Quem lê o quê, sem ambiguidade: o script lê `coleta.arquivo_estado`, `coleta.onde_registro`, `coleta.tempo_limite_segundos` e `superficies` (nome, tipo, fonte, padrão, esperado). `coleta.cadencia` é do agendador; `coleta.como_acorda_agente` documenta qual hook/agendador acorda o agente — o script nunca executa esse comando; `fonte_de_verdade`, `fora_da_coleta`, `ao_acordar` e `auditoria_dos_scripts` são do agente e do dono.
 
 ## O desenho, passo a passo
 
 1. **Separe regra fixa de julgamento, superfície por superfície.** Para cada item que hoje o agente lê, escreva a pergunta mecânica exata: "o preço exibido é igual ao da fonte de verdade?", "a contagem aumentou desde ontem?", "o texto 'operacional' está na página?". O que não couber numa pergunta assim continua leitura do agente — e fica declarado, não escondido dentro do script.
 2. **Defina a fonte de verdade de cada comparação.** Valor esperado mora num lugar só (arquivo de configuração, planilha-mestra, registro), com dono e regra de alteração. Divergência é sempre "superfície diz X, fonte diz Y": sem os dois lados, não há fato para acordar ninguém.
-3. **Escreva o script de coleta com três saídas possíveis, e só três.** Silêncio (nada mudou: nenhuma saída, nenhum despertar, custo de modelo zero); novidade ou divergência (saída com o fato coletado: superfície, esperado, encontrado, horário); falha de leitura (saída dizendo o que não foi possível ler e por quê). Qualquer quarta saída — principalmente "tudo bem" diário — quebra o desenho.
-4. **Primeira passagem registra linha de base, sem acordar ninguém.** Na estreia, o script grava os valores encontrados como referência e sai em silêncio. Sem isso, a primeira coleta "descobre" tudo de uma vez e acorda o agente com um falso alarme completo.
-5. **Agende o script na cadência escolhida e ligue a saída ao despertar do agente.** O mecanismo varia por ambiente (hook, cron, agendador da plataforma): o que importa é que saída vazia não acorde ninguém e saída com fato acorde com o fato anexado, não com um aviso genérico.
+3. **Escreva o script de coleta com três saídas possíveis, e só três.** Silêncio (nada mudou: nenhuma saída impressa, nenhum despertar, custo de modelo zero — mas a linha de registro da passagem é gravada); novidade ou divergência (saída com o fato coletado: superfície, esperado, encontrado, horário); falha de leitura (saída dizendo o que não foi possível ler e por quê — incluindo configuração ou estado ilegíveis, que são falha tratada, nunca erro solto fora das três saídas). Havendo novidade e falha na mesma passagem, os dois fatos saem e o código é o da falha: precedência declarada, nenhum fato escondido. Qualquer quarta saída — principalmente "tudo bem" diário — quebra o desenho.
+4. **Estreia: linha de base silenciosa só para contagem.** Na primeira passagem, superfície `contagem-mudou` grava o valor encontrado como linha de base e fica em silêncio — ainda não há passagem anterior com que comparar, e sem isso a estreia "descobriria" tudo de uma vez. Superfície com valor esperado (`numero-igual`, `texto-contem`, `no-ar`) já confere desde a primeira passagem: divergência ou falha na estreia acorda com o fato, e isso é conferência funcionando, não falso alarme.
+5. **Agende o script na cadência escolhida e ligue a saída ao despertar do agente.** Quem acorda o agente é o hook ou agendador que executa o script, lendo o código de saída e a saída impressa; o script nunca executa comando de despertar. O mecanismo varia por ambiente (hook, cron, agendador da plataforma): o que importa é que saída vazia não acorde ninguém e saída com fato acorde com o fato anexado, não com um aviso genérico. Teste em modo seco roda fora do hook: modo seco imprime fatos e devolve o código da passagem sem gravar estado nem registro, e dentro do hook acordaria do mesmo jeito.
 6. **Escreva a instrução de despertar do agente.** Ao acordar, o agente: lê o fato coletado; confere na superfície pela via oficial antes de concluir (o script coletou, quem confirma é o agente); decide o significado; age dentro da autonomia combinada ou pede aprovação; registra o desfecho. Novidade repetida sem desfecho é defeito de processo, não do script.
-7. **Superfície nova entra na coleta no mesmo ciclo.** Criou página, perfil, formulário ou arquivo que importa? No mesmo ciclo da criação: adicionar à configuração do script, registrar linha de base e anotar no registro. Quem cria a superfície é responsável por colocá-la sob vigilância — não o dono, lembrando depois.
+7. **Superfície nova entra na coleta no mesmo ciclo.** Criou página, perfil, formulário ou arquivo que importa? No mesmo ciclo da criação: adicionar à configuração do script e anotar no registro. Na primeira coleta dela vale a semântica da estreia do passo 4: contagem grava linha de base em silêncio; valor esperado já confere, e divergência acorda com o fato. Quem cria a superfície é responsável por colocá-la sob vigilância — não o dono, lembrando depois.
 8. **Agente audita os scripts periodicamente.** Na cadência combinada, o agente relê cada regra contra a superfície real: formato mudou (o script passou a falhar ou a ler o campo errado), valor esperado ficou velho, superfície saiu do ar ou nasceu outra fora da lista. Formato mudou, script corrige — e a correção fica registrada. Script sem auditoria apodrece em silêncio, que é exatamente o defeito que o desenho existe para evitar.
 
 ## Como funciona tecnicamente
 
-O script de coleta é um programa comum, sem modelo de linguagem: para cada superfície da configuração, ele lê a fonte (arquivo local ou requisição HTTP simples, com tempo limite), extrai o valor pela regra declarada (procurar um texto, ler um número, contar itens, conferir resposta) e compara com o esperado ou com a passagem anterior guardada num arquivo de estado. O resultado de cada superfície cai numa de três classes — igual, diferente, ilegível — e a passagem inteira só produz saída se houver pelo menos um "diferente" ou "ilegível". Código de saída distinto por classe (por exemplo: 0 silêncio, 10 novidade, 20 falha de coleta) permite ao agendador ou hook decidir acordar o agente sem interpretar texto.
+O script de coleta é um programa comum, sem modelo de linguagem: ele lê a configuração na estrutura documentada (`coleta.*` e `superficies` no topo, convertida para JSON) e, para cada superfície, lê a fonte (arquivo local ou requisição HTTP simples, com o tempo limite de `coleta.tempo_limite_segundos`), extrai o valor pela regra declarada (procurar um texto, ler um número, contar itens, conferir resposta) e compara com o esperado ou com a passagem anterior guardada num arquivo de estado. O resultado de cada superfície cai numa de três classes — igual, diferente, ilegível — e a passagem inteira só produz saída impressa se houver pelo menos um "diferente" ou "ilegível". Código de saída distinto por classe (0 silêncio, 10 novidade, 20 falha; havendo novidade e falha, 20 com os dois fatos) permite ao hook ou agendador que executou o script decidir acordar o agente sem interpretar texto — quem acorda é o hook/agendador, nunca o script executando comando da configuração. Toda passagem real grava uma linha no arquivo de registro (`coleta.onde_registro`), inclusive a silenciosa; modo seco não grava estado nem registro.
 
 Detalhes que fazem diferença na prática:
 
 - **Estado da passagem anterior é arquivo, não memória.** Contagem que "mudou desde ontem" exige o valor de ontem gravado, com horário. Sem estado persistente, cada passagem compara com o nada. Mudança de contagem já entregue atualiza a linha de base, para não acordar de novo pelo mesmo fato; já a divergência contra valor esperado persiste a cada passagem até o desfecho — corrigir a superfície ou atualizar a fonte de verdade com registro.
-- **Tempo limite e erro de rede são falha, não ausência de novidade.** Requisição que estourou o tempo, página que respondeu erro, arquivo que sumiu: tudo isso acorda o agente como falha de leitura. Tratar exceção como "sem mudança" é o furo clássico.
+- **Tempo limite e erro de rede são falha, não ausência de novidade.** Requisição que estourou o tempo limite declarado na configuração, página que respondeu erro, arquivo que sumiu, configuração ou estado ilegíveis: tudo isso acorda o agente como falha, com código próprio. Tratar exceção como "sem mudança" é o furo clássico.
 - **Extração frágil se declara.** Se o número é extraído de uma página por padrão de texto, mudança de layout quebra a extração — e a quebra aparece como falha (o padrão não casou), nunca como valor inventado. Padrão que não casa é novidade, não zero.
 - **O script imprime fato, não interpretação.** "Preço encontrado: 195; esperado: 180" é fato. "Preço subiu, provavelmente promoção acabou" é interpretação — e interpretação errada do script contamina o julgamento do agente que acorda.
 - **Coleta respeita a superfície.** Cadência razoável, identificação honesta quando a fonte pede, nada de contornar login, captcha ou limite de uso. Superfície que não pode ser lida por script fica fora da lista, declarada, com outro caminho de conferência.
@@ -113,11 +125,11 @@ Loja, valores e tempos abaixo são inventados para mostrar o desenho inteiro fun
 
 **Situação.** Uma loja fictícia de bicicletas tinha um monitoramento diário em que o agente, toda manhã, lia quatro superfícies e quase sempre concluía "nada mudou": a página de preços do site, a planilha de estoque, o formulário de pedidos e a página de status do fornecedor. Trinta leituras completas por mês para, na maioria dos dias, não encontrar nada.
 
-**Desenho aplicado.** Cada superfície virou regra fixa: página de preços — o preço do item "revisão completa" precisa ser igual ao da fonte de verdade local (R$ 180); planilha de estoque — contagem de itens abaixo do estoque mínimo precisa ser 0; formulário de pedidos — total de respostas comparado com a passagem anterior, aumento é novidade; página de status do fornecedor — precisa conter o texto "operacional". O script roda uma vez por dia às 8h; a primeira passagem registrou a linha de base em silêncio.
+**Desenho aplicado.** Cada superfície virou regra fixa: página de preços — o preço do item "revisão completa" precisa ser igual ao da fonte de verdade local (R$ 180); planilha de estoque — contagem de itens abaixo do estoque mínimo precisa ser 0; formulário de pedidos — total de respostas comparado com a passagem anterior, aumento é novidade; página de status do fornecedor — precisa conter o texto "operacional". O script roda uma vez por dia às 8h; na primeira passagem, o formulário (contagem) registrou a linha de base em silêncio, e preço, estoque e status já conferiram contra o esperado e bateram — estreia em silêncio, com a linha de registro gravada.
 
 **Um mês fictício de operação.** Em 30 passagens: 26 em silêncio, com zero tokens de modelo gastos nelas; 3 divergências acordaram o agente com o fato coletado — preço na página em R$ 195 contra R$ 180 da fonte (o agente conferiu na página, confirmou e pediu aprovação do dono antes de corrigir, porque preço público é decisão comercial); estoque com 2 itens abaixo do mínimo (o agente preparou a lista de reposição e registrou); formulário com 4 pedidos novos desde a passagem anterior (o agente leu os pedidos e resumiu para o dono). E 1 falha de leitura: a página de status do fornecedor não respondeu dentro do tempo limite — o script acordou o agente dizendo "não consegui ler", em vez de registrar silêncio; o agente conferiu pela via oficial, a página estava fora do ar, e o fato ficou registrado como indisponibilidade, não como "tudo bem". A conta fecha: 26 + 3 + 1 = 30 passagens, e o agente fez 4 leituras dirigidas em vez de 30 leituras completas.
 
-**Superfície nova.** No meio do mês, a loja criou um perfil numa rede social. No mesmo ciclo da criação, o perfil entrou na configuração do script (regra: contagem de publicações comparada com a passagem anterior), com linha de base registrada na primeira coleta. Ninguém precisou lembrar depois.
+**Superfície nova.** No meio do mês, a loja criou um perfil numa rede social. No mesmo ciclo da criação, o perfil entrou na configuração do script (regra: contagem de publicações comparada com a passagem anterior), com linha de base registrada em silêncio na primeira coleta — regra de contagem não tem passagem anterior na estreia; se a regra fosse contra valor esperado, divergência já na primeira coleta acordaria com o fato. Ninguém precisou lembrar depois.
 
 **Resultado.** O monitoramento continuou diário, mas o custo de modelo caiu para os dias em que havia fato para julgar — e o dia em que a leitura falhou produziu um despertar, não um silêncio falso.
 
@@ -147,4 +159,4 @@ Configuração preenchida com as suas superfícies reais, valores esperados, end
 
 ## Critério de pronto e evidência
 
-A instalação está pronta quando: cada superfície tem regra fixa escrita e fonte de verdade única; o script produz só as três saídas (silêncio, novidade com fato, falha como novidade) e o modo seco provou as três com dados fictícios; a primeira passagem registrou linha de base sem acordar ninguém; saída vazia não acorda o agente e saída com fato acorda com o fato anexado; a instrução de despertar traz conferência pela via oficial, autonomia combinada e exceções permanentes; superfície nova tem caminho de entrada na coleta no mesmo ciclo; e a auditoria periódica dos scripts está agendada e registrada. A evidência é o registro acumulado em [`TEMPLATES/registro.md`](TEMPLATES/registro.md) — passagens, silêncios, despertares, falhas e desfechos contados do uso real, com denominador, não impressão de economia. Conferência item a item em [`CHECKLISTS/pronto-quando.md`](CHECKLISTS/pronto-quando.md).
+A instalação está pronta quando: cada superfície tem regra fixa escrita e fonte de verdade única; o script produz só as três saídas (silêncio, novidade com fato, falha como novidade) e o modo seco provou as três com dados fictícios; a estreia seguiu a semântica declarada (contagem grava linha de base em silêncio; valor esperado já confere desde a primeira passagem, e divergência nela acorda com o fato) e toda passagem real, inclusive a silenciosa, gravou linha de registro; o hook/agendador — não o script — acorda o agente: saída vazia não acorda ninguém e saída com fato acorda com o fato anexado; a instrução de despertar traz conferência pela via oficial, autonomia combinada e exceções permanentes; superfície nova tem caminho de entrada na coleta no mesmo ciclo; e a auditoria periódica dos scripts está agendada e registrada. A evidência é o registro acumulado em [`TEMPLATES/registro.md`](TEMPLATES/registro.md) — passagens, silêncios, despertares, falhas e desfechos contados do uso real, com denominador, não impressão de economia. Conferência item a item em [`CHECKLISTS/pronto-quando.md`](CHECKLISTS/pronto-quando.md).

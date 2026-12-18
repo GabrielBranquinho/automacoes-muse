@@ -10,8 +10,19 @@
 # Como usar: copie para o seu ambiente, troque cada placeholder <...> pelos
 # seus valores e guarde a versão preenchida fora de repositório público —
 # superfície real, endereço, valor esperado e registro de operação são
-# seus. O script modelo (TEMPLATES/coleta-modelo.py) lê a mesma estrutura
-# em JSON; os campos abaixo são o contrato entre você, o script e o agente.
+# seus. O script modelo (TEMPLATES/coleta-modelo.py) lê exatamente esta
+# estrutura convertida para JSON (coleta.* e superficies no topo); no fim
+# deste arquivo há um exemplo JSON preenchido fictício com o formato exato
+# aceito. Os campos abaixo são o contrato entre você, o script e o agente,
+# e cada campo diz quem o lê: o script lê coleta.arquivo_estado,
+# coleta.onde_registro, coleta.tempo_limite_segundos e superficies (nome,
+# tipo, fonte, padrao, esperado); coleta.cadencia é do agendador;
+# coleta.como_acorda_agente documenta o hook/agendador que acorda o agente
+# (o script nunca executa esse comando); fonte_de_verdade,
+# fora_da_coleta, ao_acordar e auditoria_dos_scripts são do agente e do
+# dono. Preencher campo que o script não lê não muda o comportamento do
+# script — muda o do hook, do agente ou do dono, e é para isso que ele
+# existe.
 #
 # Regras que valem para qualquer preenchimento:
 #   - Credencial nunca entra aqui. Se uma fonte exige segredo, ele mora no
@@ -28,37 +39,59 @@
 
 coleta:
   # Cadência da coleta inteira ou por superfície, conforme o seu
-  # agendador. Cadência é compromisso entre atraso aceitável e respeito à
-  # superfície: coletar de minuto em minuto o que muda uma vez por dia é
-  # ruído e pode violar o limite de uso da fonte.
+  # agendador (quem lê este campo é o agendador, não o script). Cadência
+  # é compromisso entre atraso aceitável e respeito à superfície: coletar
+  # de minuto em minuto o que muda uma vez por dia é ruído e pode violar
+  # o limite de uso da fonte.
   cadencia: "<ex.: 1x/dia às 08:00>"
 
-  # Onde cada passagem (inclusive a silenciosa) e cada desfecho ficam
-  # registrados, em arquivo privado seu. Silêncio para o agente não é
-  # ausência de evidência: é o registro que prova que a coleta rodou.
-  onde_registro: "<arquivo ou pasta privada de registro>"
+  # Arquivo privado onde o script grava uma linha por passagem real —
+  # inclusive a silenciosa — no formato do modelo de registro
+  # (TEMPLATES/registro.md). É campo obrigatório do script: vazio ou
+  # ausente é falha de configuração (código 20), porque passagem
+  # silenciosa sem linha é indistinguível de coleta morta. Silêncio para
+  # o agente não é ausência de evidência: é o registro que prova que a
+  # coleta rodou. Desfechos de despertar e auditorias o agente grava no
+  # mesmo arquivo ou em arquivo vizinho, no formato do modelo.
+  onde_registro: "<arquivo privado de registro das passagens>"
 
   # Arquivo de estado com os valores da passagem anterior (contagens e
-  # linhas de base). Sem estado persistente, "mudou desde ontem" não tem
-  # com o que comparar.
+  # linhas de base), lido e gravado pelo script a cada passagem real.
+  # Sem estado persistente, "mudou desde ontem" não tem com o que
+  # comparar. Estado ilegível não é sobrescrito em silêncio: é falha que
+  # acorda (código 20), com o arquivo preservado para decisão.
   arquivo_estado: "<caminho privado do estado da coleta>"
 
-  # Como o agente é acordado quando há fato: comando, hook ou agendamento
-  # que lê a saída do script. Saída vazia não acorda ninguém; saída com
-  # fato acorda com o fato anexado. Vazio aqui = o script só registra e
-  # imprime, e alguém (agente em rotina ou você) lê o registro.
-  como_acorda_agente: "<comando/hook do seu ambiente, ou vazio>"
+  # Quem acorda o agente quando há fato: o hook ou agendador que executa
+  # o script, lendo o código de saída (0 silêncio, 10 novidade, 20 falha;
+  # havendo novidade e falha, 20 com os dois fatos) e a saída impressa.
+  # Este campo só documenta qual é esse hook/agendador no seu ambiente —
+  # o script nunca executa este comando, porque executar comando vindo de
+  # arquivo de configuração seria uma porta de execução desnecessária.
+  # Saída vazia não acorda ninguém; saída com fato acorda com o fato
+  # anexado. Vazio aqui = ninguém acorda automaticamente: o script
+  # registra e imprime, e alguém (agente em rotina ou você) lê o registro.
+  como_acorda_agente: "<hook/agendador do seu ambiente, ou vazio>"
 
-  # Tempo limite de leitura por superfície, em segundos. Estourar o tempo
-  # é falha de leitura e acorda o agente — nunca vira "sem mudança".
+  # Tempo limite de leitura por superfície, em segundos, honrado pelo
+  # script a cada leitura de URL. Estourar o tempo é falha de leitura e
+  # acorda o agente — nunca vira "sem mudança". Valor inválido (zero,
+  # negativo, texto) é falha de configuração tratada (código 20).
   tempo_limite_segundos: 15
 
 # Superfícies vigiadas. Uma entrada por superfície, cada uma com a regra
-# fixa dela. Tipos de regra do modelo:
-#   texto-contem    o texto esperado precisa existir na superfície
-#   numero-igual    o número extraído precisa ser igual ao esperado
-#   contagem-mudou  o número extraído é comparado com a passagem anterior
-#   no-ar           a superfície precisa responder (conteúdo não é julgado)
+# fixa dela. Tipos de regra do modelo e a semântica da estreia de cada um:
+#   texto-contem    o texto esperado precisa existir na superfície;
+#                   confere desde a primeira passagem
+#   numero-igual    o número extraído precisa ser igual ao esperado;
+#                   confere desde a primeira passagem
+#   contagem-mudou  o número extraído é comparado com a passagem anterior;
+#                   na primeira passagem grava a linha de base em silêncio
+#   no-ar           a superfície precisa responder (conteúdo não é julgado);
+#                   confere desde a primeira passagem
+# Divergência ou falha contra valor esperado já na estreia acorda com o
+# fato: linha de base silenciosa é só para contagem-mudou, que ainda não
+# tem passagem anterior com que comparar.
 superficies:
   - nome: "<nome curto e estável da superfície>"
     tipo: "<texto-contem | numero-igual | contagem-mudou | no-ar>"
@@ -73,9 +106,10 @@ superficies:
     # Valor esperado (texto ou número). Para contagem-mudou, o esperado é
     # a passagem anterior guardada no arquivo de estado.
     esperado: "<valor/texto da fonte de verdade>"
-    # Onde o valor esperado mora e quem pode alterá-lo. Divergência é
-    # sempre "superfície diz X, fonte diz Y": sem os dois lados, não há
-    # fato para acordar ninguém.
+    # Onde o valor esperado mora e quem pode alterá-lo (quem lê este
+    # campo é o agente, ao julgar a divergência; o script compara com o
+    # valor de "esperado"). Divergência é sempre "superfície diz X, fonte
+    # diz Y": sem os dois lados, não há fato para acordar ninguém.
     fonte_de_verdade: "<arquivo/planilha/registro e dono da alteração>"
 
 # Exemplo preenchido (fictício) de uma superfície, para mostrar o formato.
@@ -86,6 +120,43 @@ superficies:
 #     padrao: "Revisão completa: R\\$\\s*([\\d.,]+)"
 #     esperado: 180
 #     fonte_de_verdade: "arquivo local de preços, alterado só pelo dono"
+#
+# Exemplo JSON preenchido (fictício) — o formato exato que o script lê,
+# que é esta mesma estrutura convertida para JSON. Caminhos são relativos
+# fictícios; na sua operação, aponte para a sua pasta privada:
+#   {
+#     "coleta": {
+#       "cadencia": "1x/dia às 08:00",
+#       "onde_registro": "registro-privado/registro.md",
+#       "arquivo_estado": "registro-privado/estado.json",
+#       "como_acorda_agente": "hook-do-meu-ambiente",
+#       "tempo_limite_segundos": 15
+#     },
+#     "superficies": [
+#       {
+#         "nome": "pagina-de-precos",
+#         "tipo": "numero-igual",
+#         "fonte": "https://loja-ficticia.exemplo/precos",
+#         "padrao": "Revisão completa: R\\$\\s*([\\d.,]+)",
+#         "esperado": 180,
+#         "fonte_de_verdade": "arquivo local de preços, alterado só pelo dono"
+#       },
+#       {
+#         "nome": "formulario-de-pedidos",
+#         "tipo": "contagem-mudou",
+#         "fonte": "registro-privado/pedidos.txt",
+#         "padrao": "Total de respostas: ([0-9]+)",
+#         "fonte_de_verdade": "passagem anterior no arquivo de estado"
+#       }
+#     ]
+#   }
+# Com essa configuração: a primeira passagem confere o preço contra 180
+# (divergência já na estreia acorda com o fato) e grava a contagem de
+# pedidos como linha de base em silêncio; toda passagem real grava a
+# linha de registro em registro-privado/registro.md, inclusive a
+# silenciosa; modo seco (--dry-run) não grava estado nem registro, mas
+# imprime os fatos e devolve o código da passagem, então ele só não
+# acorda ninguém rodando fora do hook/agendador.
 
 # Superfícies fora da coleta, declaradas. O que o script não lê continua
 # precisando de conferência: aqui fica o caminho alternativo e a cadência
