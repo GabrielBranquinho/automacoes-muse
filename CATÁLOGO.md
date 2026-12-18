@@ -1,10 +1,10 @@
 # Catálogo — Projetos Muse
 
-Este catálogo existe para escolher: 22 projetos em `PROJETOS/` (001–022), mais as 16 skills baixáveis da biblioteca 008, cada um com categoria, dificuldade e status registrado. Quem já sabe o que quer usa o [ÍNDICE.md](ÍNDICE.md) para o caminho exato; quem ainda está decidindo compara aqui.
+Este catálogo existe para escolher: 23 projetos em `PROJETOS/` (001–023), mais as 16 skills baixáveis da biblioteca 008, cada um com categoria, dificuldade e status registrado. Quem já sabe o que quer usa o [ÍNDICE.md](ÍNDICE.md) para o caminho exato; quem ainda está decidindo compara aqui.
 
 ## Como escolher
 
-1. Comece pelo problema, não pela ferramenta: triagem e monitoramento (001–004), conteúdo e vídeo (005, 014), organização e memória (006, 009, 013, 015), governança e método do agente (007, 011, 012, 018, 019, 020, 021, 022), carreira e estudo (003, 010, 016) e bibliotecas de skills (008, 017).
+1. Comece pelo problema, não pela ferramenta: triagem e monitoramento (001–004), conteúdo e vídeo (005, 014), organização e memória (006, 009, 013, 015), governança e método do agente (007, 011, 012, 018, 019, 020, 021, 022, 023), carreira e estudo (003, 010, 016) e bibliotecas de skills (008, 017).
 2. Olhe a dificuldade como custo de adoção, não como nota de qualidade: "alta" costuma significar ação externa em seu nome, prazo oficial, produção com aprovação ou regra que vale para todas as outras tarefas. A dificuldade de cada linha vem do README do próprio projeto.
 3. Abra o README do projeto escolhido e confira o exemplo preenchido e os limites antes de baixar a skill: é lá que está o que o método não promete.
 4. Baixe o `SKILL.md`, anexe ao seu agente e cole o `PROMPT.md` ao lado trocando os placeholders `<...>` pelos seus dados. A entrevista de adaptação da skill vem antes de qualquer execução.
@@ -39,6 +39,7 @@ Limites do catálogo: status é o estado registrado nas vitrines, com data onde 
 | 020 | Script na frente, agente supervisiona | Governança / método | Média | Publicado em 18/12/2026 | [PROJETOS/020-script-na-frente-agente-supervisiona/](PROJETOS/020-script-na-frente-agente-supervisiona/README.md) |
 | 021 | Sobrecarga de coordenação: escada de correção | Governança / método | Média | Publicado em 18/12/2026 | [PROJETOS/021-sobrecarga-de-coordenacao/](PROJETOS/021-sobrecarga-de-coordenacao/README.md) |
 | 022 | Protocolo de verificação e estado externo | Governança / método | Média | Publicado em 18/12/2026 | [PROJETOS/022-protocolo-de-verificacao/](PROJETOS/022-protocolo-de-verificacao/README.md) |
+| 023 | Superfície nova entra sozinha e auditoria letra por letra | Governança / método | Alta | Publicado em 18/12/2026 | [PROJETOS/023-superficie-nova-e-auditoria/](PROJETOS/023-superficie-nova-e-auditoria/README.md) |
 
 ## Skills baixáveis (projeto 008)
 As 16 skills próprias publicadas individualmente (catálogo detalhado em [PROJETOS/008-biblioteca-de-skills/CATALOGO.md](PROJETOS/008-biblioteca-de-skills/CATALOGO.md)):

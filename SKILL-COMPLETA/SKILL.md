@@ -1,11 +1,11 @@
 ---
 name: skill-completa
-description: Arquivo único com as 38 skills deste repositório (22 projetos e 16 skills da biblioteca 008), para instalar tudo de uma vez e executar um projeto por vez seguindo a seção correspondente, com entrevista de adaptação, portões de aprovação e limites de cada skill.
+description: Arquivo único com as 39 skills deste repositório (23 projetos e 16 skills da biblioteca 008), para instalar tudo de uma vez e executar um projeto por vez seguindo a seção correspondente, com entrevista de adaptação, portões de aprovação e limites de cada skill.
 ---
 
 # Skill completa — Todas as automações e projetos
 
-Um único arquivo com as 38 skills deste repositório, para quem quer instalar tudo de uma vez no seu agente de IA: as skills dos 22 projetos (001–022) e as 16 skills individuais da biblioteca do projeto 008. Cada entrada abaixo é o texto vigente da skill na pasta de origem, com o caminho declarado, para o arquivo único não virar uma cópia velha disfarçada de completa.
+Um único arquivo com as 39 skills deste repositório, para quem quer instalar tudo de uma vez no seu agente de IA: as skills dos 23 projetos (001–023) e as 16 skills individuais da biblioteca do projeto 008. Cada entrada abaixo é o texto vigente da skill na pasta de origem, com o caminho declarado, para o arquivo único não virar uma cópia velha disfarçada de completa.
 
 ## Como usar
 
@@ -16,9 +16,9 @@ Um único arquivo com as 38 skills deste repositório, para quem quer instalar t
 
 ## Exemplo de uso preenchido (fictício)
 
-Uma pessoa fictícia dona de uma loja de cerâmica baixa este arquivo e cola o prompt pedindo o projeto 013 (Retenção de conhecimento), com o objetivo "transformar os vídeos de técnica que salvo em cartões de revisão", contexto "loja de cerâmica, estudo 3 vezes por semana" e critério de pronto "primeiros 5 cartões criados, cada um com ideia central, pergunta de recuperação e fonte". O agente lê só a seção do projeto 013, faz a entrevista daquela skill, registra as respostas na configuração dela e cria os cartões. As outras 37 entradas não são executadas nem resumidas: ficam disponíveis para quando ela pedir outro projeto, um por vez.
+Uma pessoa fictícia dona de uma loja de cerâmica baixa este arquivo e cola o prompt pedindo o projeto 013 (Retenção de conhecimento), com o objetivo "transformar os vídeos de técnica que salvo em cartões de revisão", contexto "loja de cerâmica, estudo 3 vezes por semana" e critério de pronto "primeiros 5 cartões criados, cada um com ideia central, pergunta de recuperação e fonte". O agente lê só a seção do projeto 013, faz a entrevista daquela skill, registra as respostas na configuração dela e cria os cartões. As outras 38 entradas não são executadas nem resumidas: ficam disponíveis para quando ela pedir outro projeto, um por vez.
 
-## Índice das 38 entradas
+## Índice das 39 entradas
 
 | # | Nome da skill | Origem | Arquivo fonte |
 |---|---|---|---|
@@ -60,16 +60,17 @@ Uma pessoa fictícia dona de uma loja de cerâmica baixa este arquivo e cola o p
 | 36 | `script-na-frente-agente-supervisiona` | Projeto 020 | [PROJETOS/020-script-na-frente-agente-supervisiona/SKILL.md](../PROJETOS/020-script-na-frente-agente-supervisiona/SKILL.md) |
 | 37 | `sobrecarga-de-coordenacao` | Projeto 021 | [PROJETOS/021-sobrecarga-de-coordenacao/SKILL.md](../PROJETOS/021-sobrecarga-de-coordenacao/SKILL.md) |
 | 38 | `protocolo-de-verificacao` | Projeto 022 | [PROJETOS/022-protocolo-de-verificacao/SKILL.md](../PROJETOS/022-protocolo-de-verificacao/SKILL.md) |
+| 39 | `superficie-nova-e-auditoria` | Projeto 023 | [PROJETOS/023-superficie-nova-e-auditoria/SKILL.md](../PROJETOS/023-superficie-nova-e-auditoria/SKILL.md) |
 
 ## Duplicidade de nome declarada
 
-- Dentro das 38 entradas, um nome se repete: `agente-especificacao` aparece na biblioteca 008 (entrada 10) e como skill do projeto 012 (entrada 28). São duas apresentações do mesmo método de portão de especificação — a da biblioteca como skill individual baixável e a do projeto com a pasta completa ao redor. Nenhuma foi renomeada aqui, porque o nome é o identificador da skill na origem; ao pedir a execução, diga a origem ("a da biblioteca" ou "a do projeto 012") para não haver ambiguidade.
-- Fora deste arquivo, as 8 skills agregadas do projeto 017 (`automacao-n8n`, `conto-narrado`, `design-visual`, `gsap-motion`, `infografico-animado`, `motion-design`, `remotion-video` e `testar-pagina-chrome`) repetem nome e método de 8 skills da biblioteca 008. Elas ficam fora da conta das 38 para o arquivo único não carregar a mesma skill duas vezes; a relação entre as cópias está declarada em cada skill do 017 e na skill roteadora daquele projeto.
+- Dentro das 39 entradas, um nome se repete: `agente-especificacao` aparece na biblioteca 008 (entrada 10) e como skill do projeto 012 (entrada 28). São duas apresentações do mesmo método de portão de especificação — a da biblioteca como skill individual baixável e a do projeto com a pasta completa ao redor. Nenhuma foi renomeada aqui, porque o nome é o identificador da skill na origem; ao pedir a execução, diga a origem ("a da biblioteca" ou "a do projeto 012") para não haver ambiguidade.
+- Fora deste arquivo, as 8 skills agregadas do projeto 017 (`automacao-n8n`, `conto-narrado`, `design-visual`, `gsap-motion`, `infografico-animado`, `motion-design`, `remotion-video` e `testar-pagina-chrome`) repetem nome e método de 8 skills da biblioteca 008. Elas ficam fora da conta das 39 para o arquivo único não carregar a mesma skill duas vezes; a relação entre as cópias está declarada em cada skill do 017 e na skill roteadora daquele projeto.
 - Temas vizinhos com nomes diferentes também existem e não são duplicidade: triagem de vagas como projeto 001 e como skill `job-vacancy-triage` da biblioteca; monitoramento de imóveis como projeto 002 e como skill `monitoramento-imoveis`; vídeo como projeto 014 e como skills `engenharia-reversa-video` e `video-qa-gate`. Projeto traz a pasta completa do método; skill da biblioteca traz o arquivo individual. Escolha pela forma de uso, não pelo nome parecido.
 
 ## Como este arquivo é montado (técnico)
 
-Cada entrada é concatenada a partir do `SKILL.md` vigente na pasta de origem, na ordem do índice acima, precedida de um comentário com o caminho de origem. O frontmatter `name`/`description` de cada skill é mantido dentro da entrada, como registro do identificador original; o frontmatter que vale para este arquivo único é o do topo. Links internos relativos de uma entrada são reescritos para continuarem válidos a partir desta pasta, apontando para o arquivo real na pasta do projeto. Quando uma skill muda na origem, este arquivo precisa ser regenerado no mesmo ciclo e a contagem conferida de novo: 22 projetos + 16 skills da biblioteca = 38 entradas. Entrada cuja origem não existe mais, ou skill nova fora do índice, é defeito de regeneração.
+Cada entrada é concatenada a partir do `SKILL.md` vigente na pasta de origem, na ordem do índice acima, precedida de um comentário com o caminho de origem. O frontmatter `name`/`description` de cada skill é mantido dentro da entrada, como registro do identificador original; o frontmatter que vale para este arquivo único é o do topo. Links internos relativos de uma entrada são reescritos para continuarem válidos a partir desta pasta, apontando para o arquivo real na pasta do projeto. Quando uma skill muda na origem, este arquivo precisa ser regenerado no mesmo ciclo e a contagem conferida de novo: 23 projetos + 16 skills da biblioteca = 39 entradas. Entrada cuja origem não existe mais, ou skill nova fora do índice, é defeito de regeneração.
 
 ## Regras gerais que valem para todas
 
@@ -89,7 +90,7 @@ Cada entrada é concatenada a partir do `SKILL.md` vigente na pasta de origem, n
 
 ---
 
-<!-- Entrada 1 de 38 · Origem: PROJETOS/001-triagem-de-vagas/SKILL.md -->
+<!-- Entrada 1 de 39 · Origem: PROJETOS/001-triagem-de-vagas/SKILL.md -->
 
 ---
 name: triagem-de-vagas
@@ -204,7 +205,7 @@ Além da triagem de vagas, verificar a cada 2 horas apenas e-mails de recrutador
 
 ---
 
-<!-- Entrada 2 de 38 · Origem: PROJETOS/002-monitoramento-de-imoveis/SKILL.md -->
+<!-- Entrada 2 de 39 · Origem: PROJETOS/002-monitoramento-de-imoveis/SKILL.md -->
 
 ---
 name: monitoramento-de-imoveis
@@ -304,7 +305,7 @@ Não garante que o imóvel continua disponível nem que o preço anunciado é o 
 
 ---
 
-<!-- Entrada 3 de 38 · Origem: PROJETOS/003-concursos-e-superplano/SKILL.md -->
+<!-- Entrada 3 de 39 · Origem: PROJETOS/003-concursos-e-superplano/SKILL.md -->
 
 ---
 name: concursos-e-superplano
@@ -406,7 +407,7 @@ Não promete aprovação nem vaga. Edital pode ser retificado; a fonte oficial m
 
 ---
 
-<!-- Entrada 4 de 38 · Origem: PROJETOS/004-central-de-monitoramento/SKILL.md -->
+<!-- Entrada 4 de 39 · Origem: PROJETOS/004-central-de-monitoramento/SKILL.md -->
 
 ---
 name: central-de-monitoramento
@@ -498,7 +499,7 @@ O painel mostra o estado registrado nas fontes; não prova que uma automação e
 
 ---
 
-<!-- Entrada 5 de 38 · Origem: PROJETOS/005-industria-automatica/SKILL.md -->
+<!-- Entrada 5 de 39 · Origem: PROJETOS/005-industria-automatica/SKILL.md -->
 
 ---
 name: industria-automatica
@@ -604,7 +605,7 @@ Não promete seguidores, alcance ou receita. Metas grandes são ambição a vali
 
 ---
 
-<!-- Entrada 6 de 38 · Origem: PROJETOS/006-inventario-de-skills/SKILL.md -->
+<!-- Entrada 6 de 39 · Origem: PROJETOS/006-inventario-de-skills/SKILL.md -->
 
 ---
 name: inventario-de-skills
@@ -694,7 +695,7 @@ O inventário lista o que existe nas fontes consultadas; não garante que uma fe
 
 ---
 
-<!-- Entrada 7 de 38 · Origem: PROJETOS/007-sistema-operacional-do-agente/SKILL.md -->
+<!-- Entrada 7 de 39 · Origem: PROJETOS/007-sistema-operacional-do-agente/SKILL.md -->
 
 ---
 name: sistema-operacional-do-agente
@@ -795,7 +796,7 @@ Método reduz retrabalho de coordenação; não garante resultado externo nem su
 
 ---
 
-<!-- Entrada 8 de 38 · Origem: PROJETOS/008-biblioteca-de-skills/SKILL.md -->
+<!-- Entrada 8 de 39 · Origem: PROJETOS/008-biblioteca-de-skills/SKILL.md -->
 
 ---
 name: biblioteca-de-skills
@@ -885,7 +886,7 @@ Baixar a skill não instala conector nem concede permissão; cada ambiente adapt
 
 ---
 
-<!-- Entrada 9 de 38 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/agente_codigo_opencode/SKILL.md -->
+<!-- Entrada 9 de 39 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/agente_codigo_opencode/SKILL.md -->
 
 ---
 name: agente-codigo-opencode
@@ -994,7 +995,7 @@ O que nunca entra em registro, arquivo ou conversa: valor de credencial, token, 
 
 ---
 
-<!-- Entrada 10 de 38 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/agente_especificacao/SKILL.md -->
+<!-- Entrada 10 de 39 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/agente_especificacao/SKILL.md -->
 
 ---
 name: agente-especificacao
@@ -1138,7 +1139,7 @@ Ficha, análise de risco e registro guardam método e estado da tarefa, não a v
 
 ---
 
-<!-- Entrada 11 de 38 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/automacao_n8n/SKILL.md -->
+<!-- Entrada 11 de 39 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/automacao_n8n/SKILL.md -->
 
 ---
 name: automacao-n8n
@@ -1247,7 +1248,7 @@ O que nunca entra em arquivo versionado, documentação ou conversa: valor de cr
 
 ---
 
-<!-- Entrada 12 de 38 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/conto_narrado/SKILL.md -->
+<!-- Entrada 12 de 39 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/conto_narrado/SKILL.md -->
 
 ---
 name: conto-narrado
@@ -1357,7 +1358,7 @@ Personagens, falas e mundo são inventados; nenhum dado pessoal real entra no ro
 
 ---
 
-<!-- Entrada 13 de 38 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/design_visual/SKILL.md -->
+<!-- Entrada 13 de 39 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/design_visual/SKILL.md -->
 
 ---
 name: design-visual
@@ -1461,7 +1462,7 @@ Peça pública não carrega dado pessoal: nada de telefone, endereço, documento
 
 ---
 
-<!-- Entrada 14 de 38 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/engenharia_reversa_video/SKILL.md -->
+<!-- Entrada 14 de 39 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/engenharia_reversa_video/SKILL.md -->
 
 ---
 name: engenharia-reversa-video
@@ -1562,7 +1563,7 @@ O arquivo analisado é material de terceiro: fica no ambiente de análise, não 
 
 ---
 
-<!-- Entrada 15 de 38 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/gsap_motion/SKILL.md -->
+<!-- Entrada 15 de 39 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/gsap_motion/SKILL.md -->
 
 ---
 name: gsap-motion
@@ -1663,7 +1664,7 @@ A animação carrega só o conteúdo da peça: nenhum dado pessoal em texto, dia
 
 ---
 
-<!-- Entrada 16 de 38 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/infografico_animado/SKILL.md -->
+<!-- Entrada 16 de 39 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/infografico_animado/SKILL.md -->
 
 ---
 name: infografico-animado
@@ -1793,7 +1794,7 @@ Tema, roteiro e gráficos são novos e sem dado pessoal. Efeitos sonoros e fonte
 
 ---
 
-<!-- Entrada 17 de 38 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/job_vacancy_triage/SKILL.md -->
+<!-- Entrada 17 de 39 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/job_vacancy_triage/SKILL.md -->
 
 ---
 name: job-vacancy-triage
@@ -1923,7 +1924,7 @@ Currículo, perfil armazenado e formulário carregam os dados factuais do dono e
 
 ---
 
-<!-- Entrada 18 de 38 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/marketing_conteudo/SKILL.md -->
+<!-- Entrada 18 de 39 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/marketing_conteudo/SKILL.md -->
 
 ---
 name: marketing-conteudo
@@ -2029,7 +2030,7 @@ Conteúdo público não carrega dado pessoal: nada de endereço, telefone, docum
 
 ---
 
-<!-- Entrada 19 de 38 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/monitoramento-imoveis/SKILL.md -->
+<!-- Entrada 19 de 39 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/monitoramento-imoveis/SKILL.md -->
 
 ---
 name: monitoramento-imoveis
@@ -2135,7 +2136,7 @@ Situação fictícia: uma pessoa fictícia acompanha aluguel com teto de custo t
 
 ---
 
-<!-- Entrada 20 de 38 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/motion_design/SKILL.md -->
+<!-- Entrada 20 de 39 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/motion_design/SKILL.md -->
 
 ---
 name: motion-design
@@ -2239,7 +2240,7 @@ A peça carrega só o conteúdo dela: nenhum dado pessoal em texto, imagem ou no
 
 ---
 
-<!-- Entrada 21 de 38 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/produzir_video_dinamico/SKILL.md -->
+<!-- Entrada 21 de 39 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/produzir_video_dinamico/SKILL.md -->
 
 ---
 name: produzir-video-dinamico
@@ -2347,7 +2348,7 @@ Sem pessoa na câmera, o risco muda de lugar: foto de ambiente real pode mostrar
 
 ---
 
-<!-- Entrada 22 de 38 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/remotion_video/SKILL.md -->
+<!-- Entrada 22 de 39 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/remotion_video/SKILL.md -->
 
 ---
 name: remotion-video
@@ -2449,7 +2450,7 @@ A peça carrega só o conteúdo dela: nenhum dado pessoal em texto, imagem ou no
 
 ---
 
-<!-- Entrada 23 de 38 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/testar_pagina_chrome/SKILL.md -->
+<!-- Entrada 23 de 39 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/testar_pagina_chrome/SKILL.md -->
 
 ---
 name: testar-pagina-chrome
@@ -2549,7 +2550,7 @@ A inspeção roda sem perfil pessoal justamente para não tocar em conta, histó
 
 ---
 
-<!-- Entrada 24 de 38 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/video_qa_gate/SKILL.md -->
+<!-- Entrada 24 de 39 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/video_qa_gate/SKILL.md -->
 
 ---
 name: video-qa-gate
@@ -2674,7 +2675,7 @@ O vídeo conferido, os frames amostrados e a transcrição ficam no ambiente de 
 
 ---
 
-<!-- Entrada 25 de 38 · Origem: PROJETOS/009-salvos-do-instagram/SKILL.md -->
+<!-- Entrada 25 de 39 · Origem: PROJETOS/009-salvos-do-instagram/SKILL.md -->
 
 ---
 name: salvos-do-instagram
@@ -2764,7 +2765,7 @@ A API pode não retornar todos os salvos; o restante depende de acesso logado e 
 
 ---
 
-<!-- Entrada 26 de 38 · Origem: PROJETOS/010-curriculos-e-perfis/SKILL.md -->
+<!-- Entrada 26 de 39 · Origem: PROJETOS/010-curriculos-e-perfis/SKILL.md -->
 
 ---
 name: curriculos-e-perfis
@@ -2865,7 +2866,7 @@ Método organiza coerência e verdade do perfil; não promete entrevista nem con
 
 ---
 
-<!-- Entrada 27 de 38 · Origem: PROJETOS/011-eficiencia-de-token/SKILL.md -->
+<!-- Entrada 27 de 39 · Origem: PROJETOS/011-eficiencia-de-token/SKILL.md -->
 
 ---
 name: eficiencia_token
@@ -2993,7 +2994,7 @@ Repare no que o exemplo prova e no que não prova: prova que, naquela janela e n
 
 ---
 
-<!-- Entrada 28 de 38 · Origem: PROJETOS/012-agente-de-especificacao/SKILL.md -->
+<!-- Entrada 28 de 39 · Origem: PROJETOS/012-agente-de-especificacao/SKILL.md -->
 
 ---
 name: agente-especificacao
@@ -3169,7 +3170,7 @@ Fechamento:
 
 ---
 
-<!-- Entrada 29 de 38 · Origem: PROJETOS/013-retencao-de-conhecimento/SKILL.md -->
+<!-- Entrada 29 de 39 · Origem: PROJETOS/013-retencao-de-conhecimento/SKILL.md -->
 
 ---
 name: retencao-de-conhecimento
@@ -3310,7 +3311,7 @@ E o contraste que mantém a fila leve: a lista de "10 plantas fáceis para apart
 
 ---
 
-<!-- Entrada 30 de 38 · Origem: PROJETOS/014-engenharia-reversa-de-video-e-qa/SKILL.md -->
+<!-- Entrada 30 de 39 · Origem: PROJETOS/014-engenharia-reversa-de-video-e-qa/SKILL.md -->
 
 ---
 name: engenharia-reversa-de-video
@@ -3490,7 +3491,7 @@ Repare na conta do medido: 36 cortes em 30 segundos são 1,2 corte por segundo �
 
 ---
 
-<!-- Entrada 31 de 38 · Origem: PROJETOS/015-organizacao-de-conversas/SKILL.md -->
+<!-- Entrada 31 de 39 · Origem: PROJETOS/015-organizacao-de-conversas/SKILL.md -->
 
 ---
 name: organizacao-de-conversas
@@ -3623,7 +3624,7 @@ Exemplo de transbordo com esse mapa: a pessoa pergunta no chat da loja quanto fa
 
 ---
 
-<!-- Entrada 32 de 38 · Origem: PROJETOS/016-academia-de-desenvolvimento/SKILL.md -->
+<!-- Entrada 32 de 39 · Origem: PROJETOS/016-academia-de-desenvolvimento/SKILL.md -->
 
 ---
 name: academia-de-desenvolvimento
@@ -3772,7 +3773,7 @@ E o contraste que mostra o critério fechado funcionando: um curso excelente de 
 
 ---
 
-<!-- Entrada 33 de 38 · Origem: PROJETOS/017-ferramentas-complementares/SKILL.md -->
+<!-- Entrada 33 de 39 · Origem: PROJETOS/017-ferramentas-complementares/SKILL.md -->
 
 ---
 name: ferramentas-complementares
@@ -3919,7 +3920,7 @@ Repare no que o registro torna revisável: se a capa tivesse sido roteada para m
 
 ---
 
-<!-- Entrada 34 de 38 · Origem: PROJETOS/018-checklist-por-projeto/SKILL.md -->
+<!-- Entrada 34 de 39 · Origem: PROJETOS/018-checklist-por-projeto/SKILL.md -->
 
 ---
 name: checklist-por-projeto
@@ -3969,7 +3970,7 @@ O painel não substitui o plano: sem plano completo discriminado, o checklist vi
 
 ---
 
-<!-- Entrada 35 de 38 · Origem: PROJETOS/019-vigia-de-estado/SKILL.md -->
+<!-- Entrada 35 de 39 · Origem: PROJETOS/019-vigia-de-estado/SKILL.md -->
 
 ---
 name: vigia-de-estado
@@ -4133,7 +4134,7 @@ A instalação está pronta quando: a superfície está mapeada com via oficial 
 
 ---
 
-<!-- Entrada 36 de 38 · Origem: PROJETOS/020-script-na-frente-agente-supervisiona/SKILL.md -->
+<!-- Entrada 36 de 39 · Origem: PROJETOS/020-script-na-frente-agente-supervisiona/SKILL.md -->
 
 ---
 name: script-na-frente-agente-supervisiona
@@ -4300,7 +4301,7 @@ A instalação está pronta quando: cada superfície tem regra fixa escrita e fo
 
 ---
 
-<!-- Entrada 37 de 38 · Origem: PROJETOS/021-sobrecarga-de-coordenacao/SKILL.md -->
+<!-- Entrada 37 de 39 · Origem: PROJETOS/021-sobrecarga-de-coordenacao/SKILL.md -->
 
 ---
 name: sobrecarga-de-coordenacao
@@ -4445,7 +4446,7 @@ A correção está pronta quando: o sinal foi nomeado como fato conferível, nã
 
 ---
 
-<!-- Entrada 38 de 38 · Origem: PROJETOS/022-protocolo-de-verificacao/SKILL.md -->
+<!-- Entrada 38 de 39 · Origem: PROJETOS/022-protocolo-de-verificacao/SKILL.md -->
 
 ---
 name: protocolo-de-verificacao
@@ -4569,3 +4570,131 @@ O método é público; a sua operação é privada. Estado externo real, número
 ## Critério de pronto e evidência
 
 Uma afirmação está pronta quando: número, contagem ou status veio de leitura real da fonte neste ciclo, ou saiu rotulado "não conferido"; fato, inferência e proposta estão rotulados como o que são, com pressupostos declarados; dado faltante está declarado como falta, não completado; o estado externo foi atualizado por quem executou, no mesmo ciclo, antes da declaração de pronto; correção do dono virou regra registrada com alcance; frentes paralelas, se existirem, compartilham estado externo comum atualizado; e o que se publica com o próprio nome passou por verificador independente, com veredito registrado dizendo o que foi conferido e o que ficou fora. A evidência é o registro acumulado em [`TEMPLATES/registro.md`](../PROJETOS/022-protocolo-de-verificacao/TEMPLATES/registro.md) — afirmações com fonte e rótulo, atualizações de estado, regras registradas e vereditos —, não a sensação de que "está tudo conferido". Conferência item a item em [`CHECKLISTS/pronto-quando.md`](../PROJETOS/022-protocolo-de-verificacao/CHECKLISTS/pronto-quando.md).
+
+---
+
+<!-- Entrada 39 de 39 · Origem: PROJETOS/023-superficie-nova-e-auditoria/SKILL.md -->
+
+---
+name: superficie-nova-e-auditoria
+description: Método para superfície nova de divulgação ou publicação (página, perfil, artigo, hub, espaço, site, issue) entrar automaticamente, no mesmo ciclo em que é criada e sem o dono precisar lembrar ou pedir, no roteiro da auditoria de coerência periódica e no monitoramento recorrente com leitura leve de comentários, estado e números contra a fonte de verdade; com auditor periódico completo letra por letra em todas as superfícies (script conta e confere primeiro, agente lê e julga, amostragem só declarada com o que ficou fora nomeado), correção no mesmo ciclo de achado fora do ciclo dentro da autonomia, publicação datada preservada como registro e exceções permanentes de gasto, comercial, sensível, histórico e superfície só de leitura.
+---
+
+# Superfície nova entra sozinha e auditoria letra por letra
+
+Arquivo autossuficiente: baixe este `.md`, coloque na sua IA (Muse, Claude Code ou outra) e peça para executar. A IA deve fazer a entrevista de adaptação abaixo antes de começar e nunca presumir os dados do autor original. Genérico aqui significa **adaptável por placeholders**, nunca raso: o método vem completo, com mecanismo, exemplo preenchido e limites; os valores são os seus.
+
+## O que é, em linguagem simples
+
+Imagine um coletivo fictício de trilhas guiadas que publica guias num site, mantém um perfil em rede social, um blog de artigos, uma página de inscrições, um perfil profissional e um espaço interno de roteiros. Um dia alguém cria uma página nova de calendário de trilhas para divulgar as datas. A página nasce bonita, com o número certo — e ninguém a coloca na lista do que é conferido todo dia nem no roteiro da revisão mensal. Três meses depois, uma trilha é encerrada, todas as superfícies antigas são atualizadas, e o calendário esquecido continua anunciando a trilha morta justamente na semana em que um post viraliza e todo mundo cai naquela página. O erro não foi de escrita; foi de registro: a superfície existia para o público e não existia para a vigilância.
+
+Com agente de IA criando página, perfil, artigo, hub, espaço, site e issue em seu nome, esse furo se multiplica na velocidade da criação. Este método fecha o furo com cinco peças:
+
+1. **Superfície nova entra sozinha, no mesmo ciclo, em dois lugares.** Toda superfície nova de divulgação ou publicação — qualquer lugar público novo onde o trabalho aparece — entra automaticamente, no mesmo ciclo em que é criada e sem o dono precisar lembrar ou pedir, em: (a) o **roteiro de superfícies da auditoria de coerência periódica** (mensal, no desenho de referência), que é a lista do que o auditor lê letra por letra; e (b) o **monitoramento recorrente** (diário, no desenho de referência), que faz leitura leve de comentários e estado e confere os números exibidos contra a fonte de verdade. Quem cria a superfície registra a entrada nos dois lugares **antes de declarar pronto**: criar sem registrar é trabalho inacabado, não trabalho pronto com uma pendência simpática.
+2. **Auditor periódico completo, letra por letra.** Na periodicidade combinada, o auditor vê tudo em todas as superfícies: repositório arquivo por arquivo, cada projeto e skill; redes sociais; artigos; perfis; hubs e filas; espaços internos. Confere coerência de números e termos entre superfícies e contra a fonte de verdade, e o padrão de qualidade de cada item: linguagem fácil (o que é, para que serve, como usar, exemplo preenchido) mais linguagem técnica precisa (mecanismo, limites honestos com caso concreto, evidência); genérico adaptável por placeholders, nunca raso — arquivo curto e sem explicação não passa só porque é "genérico". **Script conta e confere primeiro** — inventário, contagens, números e termos extraídos, links — e **o agente lê letra por letra e julga** o que script nenhum julga: significado, qualidade, coerência de verdade. **Amostragem só declarada**, com o que ficou fora nomeado item a item: nunca declarar perfeito, coerente ou auditado o que não foi lido. Superfície só de leitura — um perfil que não se altera sem permissão, por exemplo — gera proposta exata ao dono, não edição.
+3. **A auditoria periódica é rotina de garantia, não fila de espera.** Achou fora do padrão em qualquer momento — no monitoramento recorrente, numa coleta por script, num comentário de leitor, numa leitura do dono —, corrige-se **no mesmo ciclo** dentro da autonomia, um item por vez sem colidir com lote em andamento no mesmo recurso, com leitura de volta do corrigido e aviso ao dono. Esperar a auditoria mensal para consertar erro já visto é deixar o erro exposto justamente até o pico de visibilidade, que é quando ele mata a oportunidade. A auditoria completa existe para garantir que nada escapa; ela não é a fila onde achado conhecido espera a vez.
+4. **Artigo e publicação datada são registro datado.** Não se editam para atualizar números nem para apagar o que foi dito naquela data. A novidade entra em **publicação nova**, e a divergência do texto antigo em relação ao estado atual fica registrada como **exceção consciente** na coerência, para o próximo auditor não "corrigir" o passado nem declarar incoerência o que é história datada.
+5. **Exceções permanentes.** Gastar qualquer valor e assunto comercial, proposta ou sensível são sempre decisão do dono. Apagar histórico, reescrever o passado e editar superfície só de leitura só com decisão expressa. Nesses casos, o método não para: entrega **proposta exata e aviso no mesmo ciclo** em que o achado apareceu. Urgência acelera a proposta; não transfere a decisão.
+
+## Quando usar / quando não usar
+
+Use sempre que o seu trabalho aparece em mais de um lugar público — repositório, site, perfil, rede social, artigo, hub, fila, espaço interno — e esses lugares exibem números, termos ou promessas que precisam continuar coerentes entre si e com a fonte de verdade. Use principalmente quando um agente de IA cria superfícies em seu nome, porque agente cria rápido e esquece rápido: sem a regra do mesmo ciclo, cada superfície nova é uma divergência futura esperando o pico de visibilidade. Use também quando você já sentiu o sintoma: número velho numa página que ninguém lembrava que existia.
+
+Não use como desculpa para auditar tudo com o mesmo rigor o tempo todo: leitura letra por letra é cara, e o desenho é justamente duas velocidades — monitoramento leve e frequente para pegar divergência cedo, auditoria completa e periódica para garantir cobertura. Não use para transformar publicação datada em vitrine viva editável: coerência não é reescrever o passado. E não confunda registro com vigilância: anotar a superfície nos dois lugares sem nunca ler comentários, estado e números é só uma lista bonita do que continua divergindo sem ninguém ver.
+
+## As cinco peças, uma a uma
+
+**Peça 1 — entrada automática nos dois lugares, no mesmo ciclo.** O gatilho é a criação, não a lembrança. Quem cria a superfície — pessoa ou agente —, antes de declarar pronto, registra: (a) no roteiro da auditoria periódica, a superfície nova com o que o auditor deve ler nela (arquivos, páginas, posts, perfil, comentários) e contra qual fonte conferir; (b) no monitoramento recorrente, a superfície nova com a leitura leve combinada (comentários novos, estado no ar, números exibidos contra a fonte de verdade) e o que conta como novidade que acorda o agente. Sem os dois registros, a superfície não está pronta, mesmo que esteja publicada. O dono não precisa lembrar nem pedir: a regra é do processo de criação, e o checklist de pronto de quem cria é onde ela mora. Superfície criada fora do processo — por outra pessoa, por outra ferramenta — é achado do monitoramento ou da auditoria: entra nos dois lugares no ciclo em que for descoberta, com o atraso registrado, não escondido.
+
+**Peça 2 — auditoria completa letra por letra, script antes, julgamento depois.** A auditoria periódica começa pelo inventário: script ou contagem manual registrada lista todas as superfícies do roteiro e todos os itens legíveis de cada uma — arquivos do repositório um a um, cada projeto e skill, posts, artigos, perfis, páginas de hub e fila, itens dos espaços internos — e confere o mecânico: contagens contra a fonte, números e termos repetidos entre superfícies, links internos resolvendo, padrões proibidos. Só então o agente lê letra por letra e julga o que exige julgamento: o texto diz o que é, para que serve e como usar, com exemplo preenchido? O mecanismo está preciso, os limites têm caso concreto, a evidência sustenta o afirmado? O genérico é adaptável por placeholders ou é raso disfarçado? O termo usado numa superfície é o mesmo termo, com o mesmo significado, nas outras? Achado vira correção no mesmo ciclo dentro da autonomia, proposta exata quando é exceção, ou exceção consciente registrada quando é publicação datada. Se o inventário não cabe na leitura completa, amostragem é permitida só declarada: o registro nomeia item a item o que ficou fora, e o veredito cobre só o que foi lido — "perfeito" sobre item não lido é a mentira que este método existe para impedir.
+
+**Peça 3 — correção fora do ciclo, no mesmo ciclo.** Monitoramento, coleta por script, comentário e leitura do dono são fontes de achado tão legítimas quanto a auditoria. Achado conhecido não espera o calendário: corrige-se no mesmo ciclo, dentro da autonomia, um item por vez e sem colidir com lote em andamento no mesmo recurso — se outra frente está editando o mesmo arquivo, página ou perfil, a correção entra na fila daquele recurso e fecha assim que ele libera, ainda registrada como achado do ciclo em que apareceu, com aviso. Toda correção termina com leitura de volta do lugar publicado, conferindo que o que saiu é o que se quis corrigir, e com aviso ao dono do que foi achado e feito. Correção silenciosa não cumpre a garantia: o dono precisa saber que havia erro exposto, onde e por quanto tempo, para julgar o risco que correu.
+
+**Peça 4 — publicação datada é registro, não vitrine.** Artigo, post datado e nota com data descrevem o estado daquela data. Atualizar o número dentro dele reescreve o passado e destrói o valor do registro: quem citou, quem leu e quem decidiu com aquele texto passa a apontar para um texto que nunca existiu. A novidade entra em publicação nova, que pode referenciar a antiga; e a coerência registra a exceção consciente — "o artigo de tal data diz X, certo na data; o estado atual é Y, publicado em tal data" — para nenhum auditor futuro tratar história como erro nem erro como história. O que se corrige em publicação datada é defeito que já era defeito na data (link quebrado, erro factual da época), e mesmo isso com registro do que mudou; número que envelheceu não é defeito, é data.
+
+**Peça 5 — exceções permanentes com proposta exata no mesmo ciclo.** Há achado que a autonomia não corrige: gastar qualquer valor (impulsionar o post corrigido, pagar a ferramenta de monitoramento), comercial, proposta ou sensível (parceria, preço, resposta a reclamação), apagar histórico ou reescrever o passado, e editar superfície só de leitura (perfil que só o dono altera). Nesses casos, o entregável do mesmo ciclo é a proposta exata — texto pronto, lugar exato, custo ou consequência declarados — e o aviso ao dono. Proposta vaga ("o perfil está desatualizado") transfere o trabalho de volta para quem a regra devia poupar; proposta exata ("trocar a linha tal por esta, porque a fonte diz 14") deixa ao dono só a decisão, que é dele.
+
+## Entrevista de adaptação
+
+Antes de aplicar o método às suas superfícies, responda — o agente pergunta, você decide; resposta que você não sabe vira "a definir" registrado, nunca chute:
+
+1. Quais superfícies já existem hoje — repositório, site, perfis, redes sociais, artigos, hubs, filas, espaços internos — e onde esse inventário inicial fica registrado?
+2. Onde mora o roteiro de superfícies da auditoria periódica, quem pode ler e quem registra superfície nova nele?
+3. Onde roda o monitoramento recorrente, com que periodicidade, e qual é a leitura leve combinada (comentários, estado, números) e o que conta como novidade?
+4. Qual é a fonte de verdade contra a qual números e termos exibidos são conferidos, e quem a mantém?
+5. Qual é a periodicidade da auditoria completa e qual é o padrão de qualidade conferido item a item (linguagem fácil, linguagem técnica, exemplo, limites, evidência)?
+6. Quais superfícies são só de leitura — que não se alteram sem permissão — e como a proposta exata chega ao dono?
+7. Qual é a regra das publicações datadas no seu caso: o que é registro datado intocável, o que pode ser corrigido nele e onde a exceção consciente é registrada?
+8. Quem audita, quem corrige dentro da autonomia, onde o registro de achados e cobertura mora, e quais são as exceções permanentes — o que nunca executa sem decisão sua?
+
+Registre as respostas na configuração abaixo. Sem resposta para as perguntas 2, 3 e 4, não há método para aplicar: sem roteiro nomeado, monitoramento nomeado e fonte de verdade apontável, "entra sozinha" não tem onde entrar e "conferir número" não tem contra o quê.
+
+## Configuração de exemplo (placeholders)
+
+```yaml
+auditoria:
+  inventario_inicial_superficies: "<superfícies que já existem e onde o inventário fica>"
+  onde_roteiro_superficies: "<roteiro da auditoria periódica, com quem lê e quem registra>"
+  onde_monitoramento_recorrente: "<monitoramento recorrente e sua periodicidade>"
+  leitura_leve_monitoramento: "<comentários, estado e números contra a fonte; o que é novidade>"
+  fonte_de_verdade: "<onde número e termo exibidos são conferidos>"
+  periodicidade_auditoria: "<mensal, no desenho de referência>"
+  padrao_qualidade: "<linguagem fácil + técnica, exemplo preenchido, limites com caso concreto, evidência>"
+  superficies_so_leitura: "<perfis e lugares que não se alteram sem permissão>"
+  regra_publicacao_datada: "<registro datado não se edita para atualizar; novidade em publicação nova>"
+  onde_registro_achados: "<onde criação, achado, correção, proposta e cobertura são registrados>"
+  quem_audita_e_corrige: "<quem lê letra por letra e quem corrige dentro da autonomia>"
+excecoes_permanentes: "<gastar, comercial, proposta, sensível, apagar histórico, só-leitura: decisão do dono>"
+```
+
+O mesmo contrato, comentado campo a campo, está em [`CONFIG.example.yaml`](../PROJETOS/023-superficie-nova-e-auditoria/CONFIG.example.yaml). Nenhum arquivo executável acompanha este projeto: a configuração é o contrato de adaptação entre você, o agente e quem mais cria e audita superfícies — quem a lê é o agente na entrevista, a cada criação e a cada auditoria, e o dono ao decidir as exceções. Preencher campo que nenhum script lê não muda comportamento de script nenhum; muda o do agente e o de quem cria, e é para isso que ele existe. A contagem mecânica da auditoria pode virar script na sua operação; o script conta e compara, e o julgamento continua do agente que lê.
+
+## Como funciona tecnicamente
+
+O mecanismo tem três peças. **Registro amarrado ao ato de criar:** o único momento em que a existência da superfície é conhecida com certeza é o da criação; transformar a entrada nos dois lugares em parte do critério de pronto de quem cria elimina a dependência de memória que produz superfície esquecida. **Duas velocidades com papéis distintos:** o monitoramento recorrente é leitura leve, frequente e barata — comentários, estado no ar, números contra a fonte — feita para pegar divergência cedo e corrigir no mesmo ciclo; a auditoria periódica é leitura completa, cara e rara, com script contando e comparando o mecânico antes para a leitura letra por letra do agente gastar julgamento onde há significado. Trocar os papéis quebra os dois: monitoramento que tenta ler tudo vira auditoria diária impossível; auditoria que só amostra sem declarar vira carimbo. **Cobertura com denominador:** inventário contado antes da leitura, itens lidos e itens fora nomeados um a um, achados classificados em corrigido, proposta e exceção consciente — é o denominador que torna "auditei" uma afirmação conferível em vez de uma impressão.
+
+A medição do método é agregada e simples de manter: num período declarado, quantas superfícies foram criadas e quantas entraram nos dois lugares no mesmo ciclo; quantas divergências foram achadas fora do ciclo da auditoria e quantas das corrigíveis dentro da autonomia foram corrigidas no mesmo ciclo; e qual foi a cobertura letra por letra da auditoria, itens lidos sobre itens do inventário, com a amostragem declarada. Denominador sempre explícito: percentual sem denominador é número sem fonte. O desenho completo da medição, com contas que precisam fechar, está em [`ANALISE/METODOLOGIA.md`](../PROJETOS/023-superficie-nova-e-auditoria/ANALISE/METODOLOGIA.md).
+
+## Portões de aprovação
+
+- **Declarar superfície pronta:** só depois de registrada no roteiro da auditoria e no monitoramento recorrente, no mesmo ciclo da criação. Publicada sem os dois registros é defeito do processo, não atalho.
+- **Declarar auditoria completa:** só com inventário contado, cobertura declarada e o que ficou fora nomeado item a item. Amostragem escondida reprova o veredito, mesmo que o lido esteja perfeito.
+- **Corrigir achado fora do ciclo:** dentro da autonomia, no mesmo ciclo, um item por vez sem colidir com lote em andamento no mesmo recurso, com leitura de volta e aviso. Esperar a auditoria periódica com erro já visto é proibido pelo método.
+- **Editar superfície só de leitura ou publicação datada:** nunca por autonomia. Só de leitura gera proposta exata; datada preserva o registro e a novidade sai em publicação nova, com exceção consciente registrada.
+- **Exceções permanentes:** gastar qualquer valor, comercial, proposta, sensível e apagar ou reescrever histórico nunca executam como efeito colateral de uma correção de coerência — são decisão do dono, sempre, com proposta exata e aviso no mesmo ciclo.
+
+## Exemplo preenchido (fictício)
+
+Coletivo fictício de trilhas guiadas, com uma coordenadora fictícia como dona do trabalho e guias publicados em seis superfícies: site de guias, perfil em rede social, blog de artigos datados, página de inscrições, perfil profissional só de leitura e espaço interno de roteiros. Fonte de verdade: o registro de trilhas do coletivo, com **14 trilhas ativas**. Roteiro da auditoria mensal e lista do monitoramento diário moram no registro de superfícies do coletivo, que quem cria lê antes de criar.
+
+Em 2026-04-03, a página nova de calendário de trilhas foi criada e, no mesmo ciclo, antes do "pronto", entrou nos dois lugares: no roteiro da auditoria mensal, como sétima superfície, com o que ler nela (3 páginas de datas e número de trilhas); no monitoramento diário, com leitura leve de comentários, estado no ar e número de trilhas contra a fonte. Em 2026-04-20, a página nova de depoimentos entrou do mesmo jeito, como oitava superfície. No mês: 2 superfícies criadas, 2 registradas nos dois lugares no mesmo ciclo — 2 de 2, sem a coordenadora precisar lembrar de nenhuma.
+
+Fora do ciclo, o monitoramento diário de 2026-04-10 achou o perfil em rede social anunciando "12 trilhas" contra as 14 da fonte. Correção no mesmo ciclo, dentro da autonomia: texto do perfil atualizado para 14, leitura de volta do perfil publicado conferindo o número novo no ar e aviso à coordenadora do erro que ficou exposto. Em 2026-04-14, um comentário de leitor apontou um guia do site com o nome antigo do ponto de encontro; como um lote de edição já mexia no site de guias naquele ciclo, a correção entrou um item por vez, logo depois do lote fechar, sem colidir no mesmo recurso — corrigida, relida e avisada ainda no mesmo ciclo do achado. Em 2026-04-16, a leitura da própria coordenadora achou a página de inscrições oferecendo vagas de trilha encerrada: corrigida no mesmo ciclo. E o perfil profissional só de leitura exibia "13 trilhas": achado registrado e proposta exata de texto entregue à coordenadora no mesmo ciclo, sem edição, porque aquele perfil não se altera sem permissão dela. Conta do mês fora da auditoria: 4 divergências achadas — 3 corrigíveis dentro da autonomia, corrigidas no mesmo ciclo (3 de 3), e 1 de superfície só de leitura, virada proposta.
+
+O artigo do blog datado de 2026-03-02 dizia "11 trilhas", certo na data dele. Não foi editado. Em 2026-04-15 saiu publicação nova com as 14 trilhas ativas, e o registro de coerência anotou a exceção consciente: artigo de 2026-03-02 é registro datado de 11 trilhas; estado atual, 14, na publicação de 2026-04-15.
+
+Auditoria mensal de 2026-05-01: o script de contagem listou primeiro as 8 superfícies e os 50 itens legíveis — 18 páginas do site de guias, 9 artigos do blog, 12 posts da rede social, 3 páginas do calendário, 2 da página de inscrições, 1 perfil profissional, 3 roteiros do espaço interno e 2 páginas de depoimentos (18 + 9 + 12 + 3 + 2 + 1 + 3 + 2 = 50) — e comparou números, termos e links com a fonte. Depois, o agente leu letra por letra 46 itens, julgando coerência e padrão de qualidade: cada guia dizendo o que é, para quem serve, como usar e exemplo preenchido, mais mecanismo preciso (distância, desnível, tempo), limites com caso concreto (trecho que alaga, ponto sem sombra) e evidência datada. Ficaram fora da leitura letra por letra 4 artigos datados antigos do blog, nomeados um a um no registro e conferidos só pelo script: cobertura declarada de 46 de 50 itens (92%), sem declarar perfeito nenhum dos 4 não lidos. Achados: 5 divergências — 3 corrigidas no mesmo ciclo (um termo antigo em 2 guias e um link interno quebrado, contados como 3 itens), 1 no perfil só de leitura virada proposta exata e 1 exceção datada consciente, o artigo de 2026-03-02. Números fictícios, de caso inventado: o que se copia é o formato do registro e da cobertura, não os valores.
+
+## Erros comuns
+
+- **Criar e registrar depois.** "Publico agora, coloco na lista depois" é o furo inteiro: depois não tem dono, e a superfície esquecida só aparece com número velho no pico de visibilidade. Registro nos dois lugares é parte do pronto, no mesmo ciclo.
+- **Registrar num lugar só.** Superfície só no roteiro da auditoria fica um mês sem leitura leve; só no monitoramento, nunca é lida letra por letra. São dois lugares porque são duas velocidades de vigilância.
+- **Auditoria que amostra sem declarar.** Ler parte, declarar "tudo coerente" e nomear nada do que ficou fora transforma garantia em carimbo. Amostragem declarada, item a item, ou leitura completa — não há terceira opção honesta.
+- **Script julgando significado.** Script conta, extrai e compara; quem decide se o texto está raso, se o termo mudou de sentido ou se o exemplo ensina é o agente lendo letra por letra. Contagem verde não é coerência provada.
+- **Achado esperando o calendário.** Erro visto no monitoramento, em comentário ou pelo dono e deixado para a auditoria mensal fica exposto até o pior momento. Achou, corrige no mesmo ciclo dentro da autonomia, com leitura de volta e aviso.
+- **Corrigir colidindo.** Duas frentes editando o mesmo arquivo, página ou perfil ao mesmo tempo produzem correção que desfaz correção. Um item por vez no mesmo recurso; o achado espera a fila daquele recurso, registrado, não esquecido.
+- **Reescrever publicação datada.** Atualizar o número dentro do artigo antigo apaga o registro e faz quem citou apontar para texto que nunca existiu. Novidade em publicação nova; exceção consciente registrada.
+- **Editar superfície só de leitura.** Perfil que não se altera sem permissão não vira editável porque o número está errado. Proposta exata e aviso no mesmo ciclo; a decisão é do dono.
+- **Correção silenciosa.** Consertar sem avisar esconde do dono que houve erro exposto, onde e por quanto tempo. Aviso faz parte da correção.
+
+## Limites honestos
+
+O método garante registro no ato da criação, duas velocidades de vigilância e cobertura declarada; não garante fonte de verdade certa — se o registro de trilhas diz 14 e a realidade é 13, todas as superfícies ficarão coerentemente erradas, e só conferência contra a realidade pega isso. Não enxerga superfície criada totalmente fora do processo até o monitoramento ou a auditoria tropeçar nela; a garantia é que, descoberta, ela entra nos dois lugares no mesmo ciclo, com o atraso registrado. Leitura letra por letra custa tempo e cresce com o inventário: quando não couber, a saída é amostragem declarada com o fora nomeado, nunca veredito de perfeição sobre o não lido. Superfície só de leitura continua divergente até o dono decidir, e publicação datada preservada continuará mostrando o número da data para quem chegar por busca. Detalhe de cada limite, com caso concreto, mecanismo e mitigação, em [`LIMITACOES.md`](../PROJETOS/023-superficie-nova-e-auditoria/LIMITACOES.md); roteiro para testar a sua adaptação em [`TESTES.md`](../PROJETOS/023-superficie-nova-e-auditoria/TESTES.md).
+
+## Privacidade
+
+O método é público; a sua operação é privada. Inventário real de superfícies, registro de achados, comentários de leitores, números reais e propostas ao dono ficam fora de arquivo público — o modelo público traz só placeholders e exemplo fictício declarado. Credencial de perfil, site ou hub nunca entra em configuração, registro ou prompt. Exemplo de pessoa ou de operação é fictício, de outra trajetória, e declarado; documento pessoal só aparece mascarado com X, nunca com dígito real nem fictício plausível. Regras completas em [`PRIVACIDADE.md`](../PROJETOS/023-superficie-nova-e-auditoria/PRIVACIDADE.md).
+
+## Critério de pronto e evidência
+
+Uma superfície nova está pronta quando: foi criada e, no mesmo ciclo, registrada no roteiro da auditoria periódica e no monitoramento recorrente, com o que conferir em cada lugar, antes da declaração de pronto. Um achado está fechado quando: foi corrigido no mesmo ciclo dentro da autonomia, um item por vez sem colidir no mesmo recurso, com leitura de volta e aviso — ou virou proposta exata ao dono, quando é exceção ou superfície só de leitura — ou foi registrado como exceção consciente, quando é publicação datada. Uma auditoria está pronta quando: o inventário foi contado antes da leitura, script conferiu o mecânico, o agente leu letra por letra o que declarou ler, a amostragem — se houve — nomeia item a item o que ficou fora, e nenhum veredito de perfeição cobre item não lido. A evidência é o registro acumulado em [`TEMPLATES/registro.md`](../PROJETOS/023-superficie-nova-e-auditoria/TEMPLATES/registro.md) — criações com entrada nos dois lugares, achados com destino, cobertura com denominador —, não a sensação de que "está tudo vigiado". Conferência item a item em [`CHECKLISTS/pronto-quando.md`](../PROJETOS/023-superficie-nova-e-auditoria/CHECKLISTS/pronto-quando.md).
