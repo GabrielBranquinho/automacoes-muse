@@ -68,7 +68,7 @@ Copie o bloco abaixo e preencha. Cada campo tem a explicação em linguagem simp
 
 ## Por que hash, e não só data e tamanho
 
-A primeira versão deste vigia observava só os metadados dos arquivos de estado: data de modificação e tamanho. Um comentário técnico de plugandship no TabNews (17/12/2026) apontou o furo: duas gravações no mesmo segundo, com o mesmo tamanho, passam batido em sistema de arquivos com resolução baixa de data. Trocar um campo de "fazer" para "feito", por exemplo, não muda o tamanho — e o gesto some.
+A primeira versão deste vigia observava só os metadados dos arquivos de estado: data de modificação e tamanho. O furo é concreto: duas gravações no mesmo segundo, com o mesmo tamanho, passam batido para quem só observa metadados, em especial em sistema de arquivos com resolução baixa de data. Trocar um campo de "fazer" para "feito", por exemplo, não muda o tamanho — e o gesto some.
 
 A assinatura por hash sha256 resolve: qualquer byte alterado muda o hash, mesmo com mesmo tamanho e mesmo segundo. O trade-off é declarado: hashear lê os bytes localmente. Só o hash é guardado; o conteúdo não sai do script nem entra neste registro. Se nem ler os bytes for aceitável na sua superfície, metadados são a alternativa — com o furo de mesmo tamanho/mesmo segundo declarado, não escondido.
 
@@ -89,10 +89,11 @@ Valores ilustrativos, para mostrar o nível de detalhe esperado — não são da
 - Latência observada: 18s
 
 ## Como o vigia percebeu (técnico)
-- Pasta de estado observada: <PASTA_DE_ESTADO>
+- Pasta de estado observada: pasta local de estado do checklist fictício,
+  fora de repositório público (caminho inventado para o exemplo)
 - Assinatura: caminho + sha256 de cada arquivo; só o hash guardado
 - Debounce de estabilidade: hash igual em duas passagens confirmado
-- Polling: 5s. Cooldown: 60s.
+- Polling: 15s. Cooldown: 600s.
 - Evento do sistema: não usado — quem acorda o agente é um hook em
   intervalo, sem serviço residente; hash + debounce dentro da arquitetura.
 - Mudança caiu dentro do cooldown? Não.
@@ -108,9 +109,12 @@ Valores ilustrativos, para mostrar o nível de detalhe esperado — não são da
 ## Resultado e evidência
 - Resultado: executado
 - Evidência de conclusão: artigo conferido por leitura de volta na página
-  publicada, link registrado no item do checklist.
-- Custo do despertar: medido na sessão do agente; vigia parado, zero.
-- Ajuste sugerido pelo dado: nenhum; latência dentro do intervalo esperado.
+  publicada fictícia https://exemplo.invalid/artigo-de-atualizacao, com o
+  mesmo link registrado no item do checklist.
+- Custo do despertar: 1.240 tokens medidos na sessão fictícia do agente;
+  vigia parado, zero. Número ilustrativo do exemplo, não medição real.
+- Ajuste sugerido pelo dado: nenhum; latência de 18s dentro do esperado
+  para observação de 15s com confirmação em duas passagens.
 ```
 
 ## Regras deste registro

@@ -1,6 +1,6 @@
 # CONFIG.example.yaml — Vigia de estado
 #
-# O que é: arquivo de exemplo com o script local que detecta mudança de estado por hash sha256 com debounce de estabilidade e acorda o agente, sem ler conteúdo.
+# O que é: arquivo de exemplo da configuração do script local que detecta mudança de estado por hash sha256 com debounce de estabilidade e acorda o agente. O conteúdo é lido localmente só para hashear; só o hash é guardado, e interpretar o estado é trabalho do agente pela via oficial.
 # Como usar: copie para a sua configuração real (fora de repositório público, se houver dado seu),
 # troque tudo que está entre < > pelas suas respostas e confirme com o dono antes da primeira
 # execução. Valor sem < > é padrão seguro do método ou exemplo fictício declarado no comentário
@@ -10,12 +10,12 @@
 # Campo sem resposta fica placeholder e vira pergunta quando necessário — nunca complete
 # com o valor mais plausível apresentando como se fosse a resposta do dono.
 # Coerência com a SKILL.md: a SKILL.md deste projeto usa fluxo de instalação/adaptação numerado em vez de entrevista: cada chave aponta o passo de onde ela vem.
-# Pendência resolvida neste lote: a lista observar trazia data de modificação e tamanho como
-# mecanismo vigente; foram substituídos por hash_sha256_conteudo e
-# debounce_estabilidade_duas_passagens, coerentes com a SKILL.md atual (metadado só aparece aqui
-# explicado como insuficiente, nunca como mecanismo). Chave acrescentada com motivo:
-# comando_que_acorda_o_agente já era placeholder do modelo na SKILL.md (fluxo passo 2) e não
-# tinha destino neste arquivo.
+# Mecanismo vigente: a lista observar traz hash_sha256_conteudo e
+# debounce_estabilidade_duas_passagens, coerentes com a SKILL.md. Data de
+# modificação e tamanho aparecem aqui só explicados como insuficientes
+# (duas gravações no mesmo segundo com o mesmo tamanho passam batido),
+# nunca como mecanismo. A chave comando_que_acorda_o_agente é o placeholder
+# do script modelo citado no fluxo de instalação da SKILL.md.
 # Em cada chave: a pergunta da entrevista (ou a regra) que ela recebe, o que é e para que
 # serve, valores aceitos, padrão seguro e o que acontece se errar, com caso concreto.
 
@@ -50,9 +50,9 @@ canal_de_entrega: "<CANAL_DE_ENTREGA>"
 comando_que_acorda_o_agente: "<COMANDO_QUE_ACORDA_O_AGENTE>"
 
 # [Fluxo passo 3 (intervalo) e seção Latência e ajuste]
-# O que é / para que serve: intervalo do agendador que chama o script (polling): define a latência típica entre o gesto e o despertar; o intervalo é do agendador, não do script.
+# O que é / para que serve: intervalo do agendador que chama o script (polling): define a latência típica entre o gesto e o despertar, que fora do cooldown fica entre um e dois intervalos mais a entrega do comando, porque o debounce confirma na segunda passagem; o intervalo é do agendador, não do script.
 # Valores aceitos: número inteiro de segundos (ex.: 15, 30 ou 60). Padrão seguro: 15s como ponto de partida da SKILL.md (faixa inicial 15-30s); meça e ajuste.
-# Se errar: intervalo longo demais faz a autorização esperar minutos; curto demais sem necessidade só multiplica passagens do script.
+# Se errar: intervalo longo demais faz a autorização esperar minutos (lembre que o debounce soma uma segunda passagem); curto demais sem necessidade só multiplica passagens do script e leitura de bytes para hashear.
 intervalo_observacao_segundos: 15
 
 # [Fluxo passo 3 (cooldown) e seção Latência e ajuste]

@@ -42,11 +42,11 @@ O vigia promete encurtar o caminho entre o gesto já autorizado e a execução: 
 
 ## Limite 5 — Latência nunca é zero, e mudança no cooldown espera a janela
 
-**Caso concreto (fictício):** com observação a cada 30 segundos, a pessoa autoriza um item fictício um instante depois de uma passagem do script: a execução começa até cerca de 30 segundos depois. Se o gesto cai dentro do cooldown de um despertar anterior, ele fica marcado como pendente e só dispara na primeira passagem após o cooldown vencer — espera maior, declarada, em vez de gesto perdido.
+**Caso concreto (fictício):** com observação a cada 30 segundos, a pessoa autoriza um item fictício um instante depois de uma passagem do script: a passagem seguinte, até 30 segundos depois, detecta a assinatura nova, e o debounce de estabilidade confirma o hash igual na passagem posterior — a execução começa entre cerca de 30 e 60 segundos depois do gesto, mais o tempo de o comando entregar a instrução e o agente começar. Se o gesto cai dentro do cooldown de um despertar anterior, ele fica marcado como pendente e só dispara na primeira passagem após o cooldown vencer — espera maior, declarada, em vez de gesto perdido.
 
-**Por que acontece:** polling percebe na próxima olhada, não no instante do gesto; e o cooldown, que existe para não acordar em rajada, necessariamente segura o que chega dentro da janela. Encurtar a observação quase não custa, porque o script é local, mas não zera a espera.
+**Por que acontece:** polling percebe na próxima olhada, não no instante do gesto, e o debounce soma uma segunda passagem de confirmação — é o preço de não acordar no meio de gravação em duas etapas. O cooldown, que existe para não acordar em rajada, necessariamente segura o que chega dentro da janela. Encurtar a observação quase não custa, porque o script é local, mas não zera a espera.
 
-**Mitigação e rede de segurança:** mudança dentro do cooldown grava marca de mudança pendente e atualiza a linha de base: nada se perde, e o despertar dispara na janela seguinte mesmo sem mudança nova. A latência típica é o intervalo de observação, e até o cooldown no pior caso — números declarados na configuração e medidos no teste real, com o tempo até a execução começar registrado, em vez de promessa de instantâneo.
+**Mitigação e rede de segurança:** mudança dentro do cooldown grava marca de mudança pendente e atualiza a linha de base: nada se perde, e o despertar dispara na janela seguinte mesmo sem mudança nova. A latência típica fora do cooldown fica entre um e dois intervalos de observação, mais a entrega do comando, e soma o restante do cooldown quando o gesto cai dentro da janela — números declarados na configuração e medidos no teste real, com o tempo até a execução começar registrado, em vez de promessa de instantâneo.
 
 ## Limite 6 — Reivindicação anti-duplicação não é atômica, e estado só remoto exige adaptação
 
