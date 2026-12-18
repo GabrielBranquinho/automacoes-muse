@@ -21,7 +21,7 @@ Com agente de IA é igual. A pessoa age numa tela — clica em autorizar, aprova
 ## Solução
 Um **script local** (bash, modelo em `TEMPLATES/vigia-modelo.sh`), pequeno e barato, instalado no vértice. Em linguagem simples: ele olha de tempos em tempos se algo mudou e, se mudou, acorda o agente. O detalhe técnico está em "Como funciona tecnicamente" abaixo.
 
-1. **Observa só metadados** dos arquivos de estado da superfície (data de modificação + tamanho), sem ler o conteúdo. Ler o conteúdo continua sendo trabalho do agente, pelas vias oficiais da superfície (ações, API, leitura do painel).
+1. **Assina o conteúdo por hash** (sha256) dos arquivos de estado da superfície: só o hash é guardado, o conteúdo não sai do script nem é registrado. Ler e interpretar o conteúdo continua sendo trabalho do agente, pelas vias oficiais da superfície (ações, API, leitura do painel). A primeira versão observava só metadados (data de modificação + tamanho); um comentário técnico de plugandship no TabNews (17/12/2026) apontou o furo: duas gravações no mesmo segundo com o mesmo tamanho passam batido — trocar "fazer" por "feito" num campo, por exemplo. Hash resolve sem expor conteúdo.
 2. **Compara com a linha de base** registrada na passagem anterior. Sem mudança: silêncio, custo zero.
 3. **Mudou: acorda o agente** no chat/canal do projeto, com uma instrução curta e fixa: ler o estado pela via oficial, procurar o que foi autorizado/alterado e agir.
 4. **Reivindicação anti-duplicação:** antes de executar, o agente marca que pegou o item (ex.: progressão 5% + nota "executando") e relê o estado. Se outro despertar já pegou, encerra em silêncio.
@@ -30,10 +30,10 @@ Um **script local** (bash, modelo em `TEMPLATES/vigia-modelo.sh`), pequeno e bar
 7. **Sem item pendente, encerra em silêncio.** Despertar vazio é esperado (a própria progressão do agente muda o estado) e precisa ser barato e mudo.
 
 ## Como funciona tecnicamente (o script)
-O vigia **é um script** — não é um agente, não chama modelo nenhum e não lê o conteúdo do estado. Passo a passo do que ele faz a cada passagem:
+O vigia **é um script** — não é um agente, não chama modelo nenhum e não expõe o conteúdo do estado (só o hash dele é guardado). Passo a passo do que ele faz a cada passagem:
 
 1. **Polling:** um agendador local (hook, cron ou equivalente) chama o script em intervalo fixo — 15s, 30s, 60s, ajuste seu. O intervalo é do agendador, não do script; é ele que define a latência típica entre o gesto e o despertar.
-2. **Assinatura de metadados:** o script lista os arquivos da pasta de estado e monta uma assinatura textual com caminho + **mtime** (data/hora de modificação) + **tamanho em bytes** de cada arquivo (no modelo: `find ... -printf '%p %T@ %s'`, ordenado). Conteúdo nunca é aberto.
+2. **Assinatura por hash:** o script lista os arquivos da pasta de estado e monta a assinatura com caminho + **sha256 do conteúdo** de cada arquivo (no modelo: `sha256sum`, ordenado). Só o hash é guardado; o conteúdo não sai do script nem é registrado. Metadados (mtime + tamanho) não bastam: duas gravações no mesmo segundo com o mesmo tamanho são invisíveis para eles, e visíveis para o hash. **Debounce de estabilidade:** mudança só confirma quando o hash fica igual em duas passagens seguidas — gravação em duas etapas (arquivo temporário, depois rename) não acorda o agente no meio. **Evento do sistema (inotify/FSEvents):** é a campainha ideal onde existe um serviço residente para escutá-la; onde quem acorda o agente é um hook/agendador que confere em intervalo, inotify literal exige manter esse serviço vivo e não encurta o caminho sozinho — nesse caso, hash + debounce no polling é a solução eficiente dentro da arquitetura. Declare qual caso é o seu.
 3. **Linha de base:** na primeira passagem, a assinatura é gravada num arquivo de controle (`linha-de-base.txt`) e o script sai **sem acordar ninguém e sem iniciar o cooldown** — o primeiro gesto real não espera à toa.
 4. **Comparação:** nas passagens seguintes, a assinatura atual é comparada com a linha de base. Igual e sem pendência: silêncio, saída imediata, custo zero.
 5. **Cooldown e pendente:** se mudou mas o último despertar foi há menos que o cooldown (ex.: 600s), o script grava uma marca de **mudança pendente** (`mudanca-pendente.txt`), atualiza a linha de base e sai. A mudança não se perde: na primeira passagem após o cooldown vencer, ela dispara o despertar mesmo sem mudança nova.
@@ -42,7 +42,7 @@ O vigia **é um script** — não é um agente, não chama modelo nenhum e não 
 8. **Placeholders:** o modelo só tem espaços para preencher — `<PASTA_DE_ESTADO>` (onde o estado mora), `<PASTA_DE_CONTROLE_DO_VIGIA>` (linha de base, último despertar, pendente) e `<COMANDO_QUE_ACORDA_O_AGENTE>` — mais `COOLDOWN_SEGUNDOS` ajustável. Nenhum dado de ninguém vem no modelo.
 9. **Dry-run:** com `DRY_RUN=1`, o script faz tudo igual, mas em vez de executar o comando de despertar só registra que acordaria. É assim que se testa linha de base, silêncio, pendente e despertar antes de habilitar de verdade.
 
-Resumo técnico numa frase: polling de metadados (mtime + tamanho) → assinatura comparada à linha de base → cooldown com marca de pendente → comando de despertar → agente reivindica e executa.
+Resumo técnico numa frase: polling com assinatura por hash sha256 → debounce de estabilidade (hash igual em duas passagens) → comparação com a linha de base → cooldown com marca de pendente → comando de despertar → agente reivindica e executa.
 
 ## Custo
 - Vigia parado: **zero token**. É um script local de milissegundos por passagem; não chama modelo nenhum.
@@ -55,7 +55,7 @@ Resumo técnico numa frase: polling de metadados (mtime + tamanho) → assinatur
 - O cooldown é o outro lado do ajuste: curto demais gera despertares vazios em rajada (token à toa); longo demais atrasa gesto legítimo que caiu dentro da janela. Comece com observação de 15–30s e cooldown de 10 min; meça e ajuste com dado, não com impressão.
 
 ## Regras
-- Vigia observa metadados, nunca conteúdo — conteúdo se lê pela via oficial da superfície, com as permissões dela.
+- Vigia guarda só o hash do conteúdo, nunca o conteúdo — conteúdo se lê e se interpreta pela via oficial da superfície, com as permissões dela. Trade-off declarado: hashear lê os bytes localmente; se nem isso for aceitável na sua superfície, metadados são a alternativa, com o furo de mesmo tamanho/mesmo segundo declarado.
 - Autorização registrada é ordem de execução imediata, com progressão dinâmica; se não puder executar, o agente avisa o motivo exato no mesmo turno, nunca deixa parado sem aviso.
 - Exceções permanentes continuam valendo dentro da instrução do vigia: gastar qualquer valor e comercial/proposta/sensível nunca executam pelo despertar automático — viram proposta para decisão da pessoa.
 - Um vigia por superfície/projeto; superfície nova que nasce com gesto da pessoa ganha vigia equivalente no mesmo ciclo em que é criada.
@@ -80,7 +80,7 @@ Resumo técnico numa frase: polling de metadados (mtime + tamanho) → assinatur
 - Qualquer tela onde o gesto da pessoa é o comando e o agente é quem executa.
 
 ## Limites honestos
-- O vigia detecta **mudança de estado, não o clique em si**. Se a superfície grava de um jeito que não altera metadados observáveis (ex.: checkpoint que reescreve sem mudar tamanho nem data), o gesto pode passar despercebido — por isso as redes de segurança continuam.
+- O vigia detecta **mudança de estado, não o clique em si**. Com hash, gravação que muda qualquer byte é detectada, mesmo com mesmo tamanho e mesmo segundo; o que ainda pode passar é gesto que não grava nada no estado observado — por isso as redes de segurança continuam.
 - Despertares vazios acontecem: a progressão do próprio agente muda o estado e pode acordá-lo de novo. Cooldown + encerrar em silêncio sem item pendente mantêm o custo pequeno, não zero.
 - A reivindicação anti-duplicação **não é atômica**: dois despertares simultâneos podem ler o estado antes da marca um do outro. Cooldown e reler após reivindicar tornam a janela mínima, não inexistente.
 - Latência nunca é zero: é o intervalo de observação, e até o cooldown se o gesto cair dentro da janela.
