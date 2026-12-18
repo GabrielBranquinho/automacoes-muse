@@ -32,7 +32,13 @@ Loja, valores e datas abaixo são inventados para mostrar o método.
 5. **Limite:** gasto zero; uma tentativa de publicação; sem alterar preço após aprovação sem nova aprovação.
 6. **Se bloquear:** plataforma recusar ou pedir verificação — parar, registrar o estado exato e reportar, sem rota alternativa.
 
-**O que acontece.** O risco é médio, então são listados 3 riscos completos, cada um com falha, causa, prevenção, detecção, plano A, plano B e parada: publicar preço diferente do aprovado, alterar item fora do escopo e página ficar fora do ar após publicar. A execução é sequencial, e o fechamento é feito por verificador independente: os quatro itens do "pronto quando" confirmados, 12 de 12 preços iguais, 1 ciclo de revisão usado de até 3. Se um preço tivesse divergido, o fechamento registraria "divergente" com a evidência em vez de declarar pronto.
+**O que acontece.** O risco é médio, então são listados 3 riscos completos, cada um com falha, causa, prevenção, detecção, plano A, plano B e parada:
+
+- **Risco 1 — falha:** publicar preço diferente do aprovado; **causa:** digitação manual divergindo da tabela; **prevenção:** publicar a partir da tabela aprovada, sem redigitar; **detecção:** leitura de volta comparando os 12 itens; **plano A:** corrigir o item divergente e reler; **plano B:** voltar à versão anterior da página e reportar; **parada:** qualquer divergência de preço.
+- **Risco 2 — falha:** alterar item fora do escopo; **causa:** edição em bloco atingindo seção vizinha; **prevenção:** editar só a seção de preços; **detecção:** leitura de volta das seções vizinhas; **plano A:** restaurar a seção atingida; **plano B:** restaurar a página inteira da versão anterior; **parada:** qualquer mudança fora dos 12 itens.
+- **Risco 3 — falha:** página ficar fora do ar após publicar; **causa:** erro de publicação; **prevenção:** publicar em horário de baixo acesso combinado com o dono; **detecção:** abrir a página publicada logo após; **plano A:** republicar a versão anterior; **plano B:** deixar aviso temporário aprovado pelo dono; **parada:** página inacessível por mais de 15 minutos.
+
+A execução é sequencial, e o fechamento é feito por verificador independente: os quatro itens do "pronto quando" confirmados, 12 de 12 preços iguais, 1 ciclo de revisão usado de até 3. Se um preço tivesse divergido, o fechamento registraria "divergente" com a evidência em vez de declarar pronto.
 
 **Resultado entregue.** Página publicada e conferida, escopo novo fora da execução, registro auditável da decisão e do fechamento.
 

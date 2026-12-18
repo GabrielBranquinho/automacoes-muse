@@ -31,7 +31,7 @@ Sem conectores, você fornece os editais e a IA registra, classifica e monta o p
 - Concurso fictício B, cargo de técnico de arquivo: taxa de R$ 110 dentro do orçamento, mas lotação em qualquer unidade do estado. Como a pessoa não muda de cidade, o conflito é sinalizado no ranking em vez de escondido — alinhamento baixo pelo critério dela, mesmo com taxa pagável.
 - Concurso fictício C, anunciado sem edital: entra na lista como "anunciado", sem data de inscrição inventada.
 
-No superplano, um subtópico fictício de português aparece com bandeira vermelha ("quase sempre" cai), material gratuito linkado e exercícios com gabarito; um subtópico raro aparece com bandeira azul ("só a base"). As bandeiras são declaradas como estimativa qualitativa até serem calibradas com provas da banca escolhida.
+No superplano, um subtópico fictício de português aparece com bandeira vermelha ("quase sempre" cai), material gratuito linkado e exercícios com gabarito; um subtópico de base aparece com bandeira verde ("só a base") e um subtópico raro, com bandeira azul ("raro"). As bandeiras são declaradas como estimativa qualitativa até serem calibradas com provas da banca escolhida.
 
 **Resultado entregue.** Lista separada por situação com contagem que bate, ranking com motivo por concurso, aviso dos prazos críticos com antecedência e superplano pronto para ticar.
 
