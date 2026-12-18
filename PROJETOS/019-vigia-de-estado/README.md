@@ -19,4 +19,4 @@ Script local assina os arquivos de estado por hash sha256 (só o hash é guardad
 5. Meça com `ANALISE/METODOLOGIA.md` — latência e despertares vazios com dado observado, sem inventar número.
 
 ## Arquivos
-`SKILL.md` (regra completa), `WORKFLOW.md` (fluxo), `PROMPT.md`, `CONFIG.example.yaml`, `TEMPLATES/vigia-modelo.sh` (script modelo comentado em português, só placeholders), `CHECKLISTS/pronto-quando.md`, `ANALISE/METODOLOGIA.md`, `TESTES.md`, `LIMITACOES.md`, `PRIVACIDADE.md`.
+`SKILL.md` (regra completa), `WORKFLOW.md` (fluxo), `PROMPT.md`, `CONFIG.example.yaml`, `TEMPLATES/vigia-modelo.sh` (script modelo comentado em português, só placeholders), `TEMPLATES/registro.md` (modelo de registro de despertar, linguagem fácil + técnica, com exemplo preenchido), `CHECKLISTS/pronto-quando.md`, `ANALISE/METODOLOGIA.md`, `TESTES.md`, `LIMITACOES.md`, `PRIVACIDADE.md`.
