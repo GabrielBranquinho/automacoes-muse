@@ -56,7 +56,7 @@ jobs:
         run: |
           test -f "PROJETOS/001-triagem-de-vagas/README.md"
           test -f "PROJETOS/001-triagem-de-vagas/SKILL.md"
-          test -f "PROJETOS/001-triagem-de-vagas/_TEMPLATES/preparacao-entrevista.md"
+          test -f "PROJETOS/001-triagem-de-vagas/TEMPLATES/preparacao-entrevista.md"
           test -f "PROJETOS/001-triagem-de-vagas/dados-exemplo/vagas-exemplo.md"
           test -f "PROJETOS/001-triagem-de-vagas/scripts/README.md"
           test -f "PROJETOS/001-triagem-de-vagas/scripts/config-exemplo.json"
