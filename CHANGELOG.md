@@ -12,6 +12,11 @@ Dado pessoal e número de operação pessoal não entram aqui: empresa de candid
 
 A versão 0.4.0 está registrada nos documentos desde 2026-12-05, mas **não foi lançada**: não há tag `v0.4.0` nem release correspondente, e por decisão de 10/12/2026 nenhuma release será criada nesta fase. Os registros históricos abaixo foram mantidos.
 
+### Projeto 021 — Sobrecarga de coordenação: escada de correção (2026-12-18)
+
+- Novo projeto `PROJETOS/021-sobrecarga-de-coordenacao/` no padrão de 11 arquivos, sem extra: método para detectar sobrecarga de coordenação por sinais observáveis — critério de pronto afrouxando, "passou" sem leitura de volta, número copiado em vez de contado na fonte e frentes abertas demais no mesmo recurso — e corrigir por uma escada de seis degraus, um de cada vez e só subindo se o anterior não resolver: externalizar o estado num artefato legível, limitar o trabalho em andamento a uma frente por vez no mesmo recurso, congelar escopo novo na fila, automatizar o mecânico com script ou validador, dividir a coordenação por subdomínio só se persistir e escalar a decisão de prioridade ao dono com o estado da fila como evidência. Correção sempre avisada ao dono, nunca silenciosa.
+- `SKILL-COMPLETA/SKILL.md` ganhou a entrada do projeto 021: 37 entradas no total (21 projetos + 16 skills da biblioteca 008), com a duplicidade de nome `agente-especificacao` e as 8 cópias agregadas do projeto 017 fora da conta, como declarado no cabeçalho do arquivo. Vitrines atualizadas no mesmo ciclo: `README.md`, `ÍNDICE.md`, `CATÁLOGO.md`, `DASHBOARD.md` e `PROJETOS/README.md` com 21 projetos, 290 arquivos dentro das pastas de projeto e 45 `SKILL.md` sob `PROJETOS/`.
+
 ### Projeto 020 — Script na frente, agente supervisiona (2026-12-18)
 
 - Novo projeto `PROJETOS/020-script-na-frente-agente-supervisiona/` no padrão de 11 arquivos, mais script modelo comentado declarado como extra (`TEMPLATES/coleta-modelo.py`, com modo seco e autoteste sobre dados fictícios): desenho de monitoramento em que um script local coleta e compara superfícies por regra fixa e fica em silêncio sem novidade, com zero tokens de modelo na passagem; novidade, divergência ou falha de leitura acordam o agente com o fato coletado; o script nunca decide significado, superfície nova entra na coleta no mesmo ciclo em que é criada e o agente audita os scripts periodicamente.

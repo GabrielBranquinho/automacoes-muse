@@ -1,6 +1,6 @@
 # Projetos Muse
 
-Biblioteca pública de 20 projetos reais de automação com agentes de IA, cada um em pasta própria com uma `SKILL.md` autossuficiente: baixe o arquivo, coloque na sua IA (Muse, Claude Code ou outra) e reproduza o projeto adaptado à sua realidade, sem buracos.
+Biblioteca pública de 21 projetos reais de automação com agentes de IA, cada um em pasta própria com uma `SKILL.md` autossuficiente: baixe o arquivo, coloque na sua IA (Muse, Claude Code ou outra) e reproduza o projeto adaptado à sua realidade, sem buracos.
 
 Repositório renomeado de `automacoes-muse` para `projetos-muse` em 15/12/2026; a URL antiga redireciona. Licença MIT.
 
@@ -18,7 +18,7 @@ Três exemplos concretos do que há aqui dentro:
 2. Anexe o arquivo ao seu agente de IA — Muse, Claude Code ou outro; a skill é autossuficiente e não depende de um fornecedor específico.
 3. Cole a mensagem do `PROMPT.md` ao lado da skill, trocando cada placeholder `<...>` pelos seus dados e critérios. Placeholder sem resposta conhecida vira pergunta ao dono, nunca invenção.
 
-Quem quiser tudo de uma vez pode baixar a [SKILL-COMPLETA](SKILL-COMPLETA/SKILL.md), um único arquivo com 36 skills (os 20 projetos + as 16 skills da biblioteca).
+Quem quiser tudo de uma vez pode baixar a [SKILL-COMPLETA](SKILL-COMPLETA/SKILL.md), um único arquivo com 37 skills (os 21 projetos + as 16 skills da biblioteca).
 
 
 https://github.com/user-attachments/assets/54fdd1ad-8794-48fb-b255-63b413fd9685
@@ -30,7 +30,7 @@ Este repositório é mantido com o Muse, o agente pessoal de IA da Meta: cada pr
 
 *This repository is maintained with Muse, Meta's personal AI agent: every project here was built, tested and documented with it, and tokens are the fuel to keep going — new automations, project maintenance and my studies. If you join Muse, redeem my invite code in Settings **within 48 hours of creating your account**: we both get **1 billion tokens**, under the terms on the invite screen, at no cost to you. It is a way to support this work and still start with plenty of balance to build your own. Join at https://muse.ai/join; in the app, Settings > Redeem referral code; on the web, Settings > General > Usage > Redeem invite code. The code is free: never pay for an invite code.*
 
-## Projetos (20)
+## Projetos (21)
 | # | Projeto | Categoria | Status | Skill |
 |---|---|---|---|---|
 | 001 | [Triagem agêntica de vagas](PROJETOS/001-triagem-de-vagas/README.md) | Automação agêntica | Implementada (em operação; critério binário vigente desde 13/12/2026) | [SKILL.md](PROJETOS/001-triagem-de-vagas/SKILL.md) |
@@ -53,6 +53,7 @@ Este repositório é mantido com o Muse, o agente pessoal de IA da Meta: cada pr
 | 018 | [Checklist por projeto grande](PROJETOS/018-checklist-por-projeto/README.md) | Gestão de projeto / método | Publicado em 17/12/2026 | [SKILL.md](PROJETOS/018-checklist-por-projeto/SKILL.md) |
 | 019 | [Vigia de estado — o vidro no vértice do L](PROJETOS/019-vigia-de-estado/README.md) | Automação local / observabilidade | Publicado em 17/12/2026 | [SKILL.md](PROJETOS/019-vigia-de-estado/SKILL.md) |
 | 020 | [Script na frente, agente supervisiona](PROJETOS/020-script-na-frente-agente-supervisiona/README.md) | Governança / método | Publicado em 18/12/2026 | [SKILL.md](PROJETOS/020-script-na-frente-agente-supervisiona/SKILL.md) |
+| 021 | [Sobrecarga de coordenação: escada de correção](PROJETOS/021-sobrecarga-de-coordenacao/README.md) | Governança / método | Publicado em 18/12/2026 | [SKILL.md](PROJETOS/021-sobrecarga-de-coordenacao/SKILL.md) |
 
 ## Skills baixáveis da biblioteca (16)
 Cada skill própria publicada como arquivo individual sanitizado em `PROJETOS/008-biblioteca-de-skills/SKILLS/` (catálogo em [CATALOGO.md](PROJETOS/008-biblioteca-de-skills/CATALOGO.md)):
@@ -63,7 +64,7 @@ Cada skill própria publicada como arquivo individual sanitizado em `PROJETOS/00
 
 Cada projeto e cada skill da biblioteca tem um `PROMPT.md` ao lado do `SKILL.md`: baixe a skill, anexe ao seu agente de IA e cole a mensagem pronta, trocando os trechos entre colchetes pelos seus dados.
 
-Quem quiser tudo de uma vez baixa [SKILL-COMPLETA/SKILL.md](SKILL-COMPLETA/SKILL.md), um único arquivo com 36 entradas (as skills dos 20 projetos + as 16 da biblioteca 008; as 8 cópias agregadas do projeto 017 ficam fora, porque repetem nomes e método de 8 skills da biblioteca — a relação está declarada no cabeçalho da SKILL-COMPLETA), e usa o [prompt pronto](SKILL-COMPLETA/PROMPT.md) dizendo qual projeto executar primeiro. Arquivo único é conveniência de transporte, não vantagem de execução: para trabalhar, a skill individual do projeto é mais leve de ler e de conferir.
+Quem quiser tudo de uma vez baixa [SKILL-COMPLETA/SKILL.md](SKILL-COMPLETA/SKILL.md), um único arquivo com 37 entradas (as skills dos 21 projetos + as 16 da biblioteca 008; as 8 cópias agregadas do projeto 017 ficam fora, porque repetem nomes e método de 8 skills da biblioteca — a relação está declarada no cabeçalho da SKILL-COMPLETA), e usa o [prompt pronto](SKILL-COMPLETA/PROMPT.md) dizendo qual projeto executar primeiro. Arquivo único é conveniência de transporte, não vantagem de execução: para trabalhar, a skill individual do projeto é mais leve de ler e de conferir.
 
 ## Exemplo de uso preenchido (fictício)
 
@@ -71,7 +72,7 @@ Uma pessoa fictícia, dona de uma papelaria, quer parar de perder encomenda por 
 
 ## Como funciona por dentro (técnico)
 
-Cada projeto é um método documentado, não um programa instalado: a `SKILL.md` é a instrução autossuficiente (entrevista de adaptação, passo a passo, portões de aprovação, exemplo preenchido fictício, limites e privacidade), e os arquivos ao lado detalham o mesmo método por ângulo — `WORKFLOW.md` (fluxo com entrada e saída por etapa), `PROMPT.md` (mensagem pronta com placeholders), `CONFIG.example.yaml` (configuração comentada, só com placeholders e padrões seguros), `TEMPLATES/registro.md` (modelo de registro com exemplo), `CHECKLISTS/pronto-quando.md` (critério verificável item a item), `ANALISE/METODOLOGIA.md` (o que medir, com denominador), `TESTES.md` (roteiro executável, distinto de resultado medido), `LIMITACOES.md` (o que o método não promete, com caso concreto) e `PRIVACIDADE.md` (o que nunca entra em arquivo público). São 11 arquivos por projeto, com extras declarados onde existem: a biblioteca 008 tem catálogo e 16 skills individuais, o projeto 011 tem estudo de caso e medição próprios, o 017 agrega 8 skills individuais, os projetos 019 e 020 trazem um script modelo comentado cada um e os projetos 001 e 002 trazem código executável sanitizado com testes e exemplo fictício (pontuação/dedup/dashboard/gráficos na triagem de vagas; validador de custo total no monitoramento de imóveis), incluindo medição real apenas agregada e datada, sem dado específico de operação. A contagem conferida na árvore do repositório é de 20 pastas de projeto e 279 arquivos dentro delas.
+Cada projeto é um método documentado, não um programa instalado: a `SKILL.md` é a instrução autossuficiente (entrevista de adaptação, passo a passo, portões de aprovação, exemplo preenchido fictício, limites e privacidade), e os arquivos ao lado detalham o mesmo método por ângulo — `WORKFLOW.md` (fluxo com entrada e saída por etapa), `PROMPT.md` (mensagem pronta com placeholders), `CONFIG.example.yaml` (configuração comentada, só com placeholders e padrões seguros), `TEMPLATES/registro.md` (modelo de registro com exemplo), `CHECKLISTS/pronto-quando.md` (critério verificável item a item), `ANALISE/METODOLOGIA.md` (o que medir, com denominador), `TESTES.md` (roteiro executável, distinto de resultado medido), `LIMITACOES.md` (o que o método não promete, com caso concreto) e `PRIVACIDADE.md` (o que nunca entra em arquivo público). São 11 arquivos por projeto, com extras declarados onde existem: a biblioteca 008 tem catálogo e 16 skills individuais, o projeto 011 tem estudo de caso e medição próprios, o 017 agrega 8 skills individuais, os projetos 019 e 020 trazem um script modelo comentado cada um e os projetos 001 e 002 trazem código executável sanitizado com testes e exemplo fictício (pontuação/dedup/dashboard/gráficos na triagem de vagas; validador de custo total no monitoramento de imóveis), incluindo medição real apenas agregada e datada, sem dado específico de operação. A contagem conferida na árvore do repositório é de 21 pastas de projeto e 290 arquivos dentro delas.
 
 O mecanismo de confiança é o mesmo em todos: regra fixa vira conferência mecânica quando dá (contar, comparar, validar estrutura); julgamento fica com o agente e com o dono; ação externa relevante (gastar, publicar, enviar em nome de alguém, apagar) passa por aprovação específica; e quem executa não é quem verifica o próprio trabalho antes de declarar pronto.
 
@@ -83,14 +84,14 @@ O mecanismo de confiança é o mesmo em todos: regra fixa vira conferência mec�
 - O código executável das duas primeiras automações vive hoje, sanitizado e com testes, dentro dos projetos 001 e 002 em `PROJETOS/`; registro real de operação não entra na árvore atual, só medição agregada e datada.
 
 ## Migração em andamento
-- Nenhum: os 10 projetos marcados originalmente foram migrados e, em 16/12/2026, entraram os projetos 011–017 e, em 17/12/2026, os projetos 018 e 019 e, em 18/12/2026, o projeto 020, totalizando 20 projetos em `PROJETOS/`.
+- Nenhum: os 10 projetos marcados originalmente foram migrados e, em 16/12/2026, entraram os projetos 011–017 e, em 17/12/2026, os projetos 018 e 019 e, em 18/12/2026, os projetos 020 e 021, totalizando 21 projetos em `PROJETOS/`.
 
 ## Estrutura
 - `PROJETOS/NNN-nome/` — cada projeto com `SKILL.md`, README, workflow, prompt, configuração de exemplo, templates, checklists, análise, testes, limitações e privacidade.
 - Código executável com testes dentro de `PROJETOS/001-triagem-de-vagas/scripts/` e `PROJETOS/002-monitoramento-de-imoveis/scripts/`, com dados de exemplo fictícios.
 - `CATÁLOGO.md`, `ÍNDICE.md`, `DASHBOARD.md`, `CHANGELOG.md` — catálogo, navegação, painel e histórico.
 - `CERTIFICADOS/` — projeto reproduzível de organização de certificados e cursos ao longo do tempo, sem dados pessoais.
-- `SKILL-COMPLETA/` — as 36 entradas (20 projetos + 16 skills da biblioteca) num arquivo só, com prompt pronto.
+- `SKILL-COMPLETA/` — as 37 entradas (21 projetos + 16 skills da biblioteca) num arquivo só, com prompt pronto.
 - `CONECTORES/`, `GUIAS/`, `MODELOS/`, `PADRÕES/` — documentação de apoio: como documentar conectores, guias de uso e implementação, modelos de ficha/prompt/testes e padrões de honestidade e privacidade.
 - `scripts/validar_projetos.py` e `.github/workflows/validate.yml` — validador da estrutura de `PROJETOS/` e sua execução na CI (detalhes e evidência datada em [PROJETOS/README.md](PROJETOS/README.md)).
 

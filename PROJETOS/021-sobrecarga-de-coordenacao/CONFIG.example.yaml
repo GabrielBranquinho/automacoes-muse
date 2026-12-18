@@ -1,0 +1,150 @@
+# CONFIG.example.yaml — Sobrecarga de coordenação: escada de correção
+#
+# O que é este arquivo: a configuração de exemplo do método, com todos os
+# campos comentados e só placeholders e padrões seguros. Ele serve para você
+# declarar, num lugar só, qual é o recurso disputado pelas frentes, onde o
+# estado externo mora, qual é o critério de pronto escrito, qual é o limite
+# de frentes por recurso, onde o escopo novo espera, qual é a janela de
+# avaliação de cada degrau, como o dono é avisado e quem decide prioridade.
+#
+# Como usar: copie para o seu ambiente, troque cada placeholder <...> pelos
+# seus valores e guarde a versão preenchida fora de repositório público —
+# recurso real, estado real da fila, números reais e decisão de prioridade
+# são operação sua. Os campos abaixo são o contrato de adaptação entre você,
+# o agente e quem mais coordena, e são exatamente os campos da entrevista e
+# do bloco de configuração da SKILL.md deste projeto, com os mesmos nomes.
+# Nenhum arquivo executável acompanha este projeto: quem lê esta
+# configuração é o agente, na entrevista e a cada avaliação de degrau, e o
+# dono, ao decidir. Se um dia o degrau 4 virar script na sua operação, o
+# script lê só os campos da conferência mecânica dele, declarados no próprio
+# script; preencher campo que nenhum script lê não muda comportamento de
+# script nenhum — muda o do agente e o do dono, e é para isso que ele existe.
+#
+# Regras que valem para qualquer preenchimento:
+#   - Credencial nunca entra aqui. Se alguma fonte exige segredo, ele mora
+#     no cofre ou na variável de ambiente; aqui fica, no máximo, a
+#     referência a onde o segredo mora.
+#   - Critério de pronto é texto conferível item a item, incluindo a
+#     leitura de volta ou evidência exigida. Critério que não dá para
+#     conferir não detecta afrouxamento — ele é o afrouxamento.
+#   - Limite de frentes é número, não intenção. O padrão do método é 1
+#     frente por vez no mesmo recurso; outro número precisa de motivo
+#     registrado, e a avaliação remede contra o número declarado.
+#   - Janela de avaliação é declarada antes de aplicar o degrau. Janela
+#     decidida depois vira desculpa para declarar resolvido sem remediar.
+#   - Aviso ao dono não é opcional nem configurável para "não avisar":
+#     correção silenciosa é defeito do método. O que se configura é o canal
+#     e o formato, nunca a existência do aviso.
+
+coordenacao:
+  # O recurso que as frentes disputam: arquivo, repositório, conta,
+  # equipamento ou pessoa que aprova. É contra este recurso que o sinal
+  # "frentes demais" é conferido e o limite do degrau 2 é aplicado. Se há
+  # mais de um recurso disputado, declare um bloco destes por recurso, cada
+  # um com o seu limite — recurso sem nome é disputa sem dono.
+  recurso_compartilhado: "<o recurso que as frentes disputam>"
+
+  # Onde mora o artefato legível do degrau 1: quadro, checklist ou registro
+  # com ordem, progresso e fonte de verdade, que outra pessoa lê sem
+  # perguntar ao coordenador. Declare também quem pode ler e quem atualiza:
+  # estado que só o coordenador enxerga continua sendo cabeça, só que
+  # escrita. Atualização é no mesmo ciclo em que algo muda.
+  onde_estado_externo: "<quadro/checklist/registro legível, com ordem e progresso>"
+
+  # O critério de pronto escrito, item a item, incluindo qual leitura de
+  # volta ou evidência ele exige antes de um item ser declarado pronto. É
+  # contra este texto que o sinal "critério afrouxando" e o sinal "passou
+  # sem leitura de volta" são conferidos. Mudar o critério é decisão
+  # registrada com dono e motivo, nunca deriva da prática.
+  criterio_de_pronto: "<critério escrito item a item, com a leitura de volta exigida>"
+
+  # Limite de frentes ativas disputando o recurso ao mesmo tempo. Padrão
+  # seguro do método: 1 — feche ou pause uma frente, com estado registrado
+  # e ordem de retomada escrita, antes de abrir outra no mesmo recurso.
+  # Número maior só com motivo registrado e avaliação remedindo o sinal de
+  # frentes contra ele.
+  limite_frentes_por_recurso: 1
+
+  # Onde a ideia surgida no meio do trabalho espera sem entrar na execução
+  # corrente (degrau 3). A fila de escopo novo guarda a ideia com o contexto
+  # dela e a condição ou data de revisão: congelar sem revisão vira
+  # cemitério, e a ideia volta como urgência pela porta dos fundos.
+  # Descongelar exige decisão registrada do que entra e do que espera.
+  onde_fila_escopo_novo: "<onde ideia nova espera sem entrar na execução>"
+
+  # Quanto tempo ou quantos itens depois de aplicar um degrau você remede
+  # os mesmos sinais, na mesma fonte e com o mesmo denominador, para
+  # decidir se ele resolveu ou se a escada sobe um degrau. Janela boa é da
+  # ordem de um ciclo de trabalho do seu caso: um dia, uma leva de itens,
+  # uma rodada de conferência.
+  janela_avaliacao_por_degrau: "<tempo ou itens até remediar os sinais>"
+
+  # Canal e formato do aviso de cada correção: sinal detectado como fato,
+  # degrau aplicado e efeito esperado, no mesmo ciclo em que o degrau é
+  # aplicado. O aviso é parte da correção, não cortesia: dono que não sabe
+  # que o critério afrouxou continua confiando no número antigo.
+  como_avisar_o_dono: "<canal e formato do aviso de cada degrau>"
+
+  # Quem decide prioridade quando a escada chega ao degrau 6: o que passa
+  # na frente e o que espera, com o estado da fila como evidência. Sem dono
+  # nomeado, o degrau 6 vira discussão sem decisão e a sobrecarga volta
+  # como fila de urgências.
+  dono_decisao_prioridade: "<quem decide prioridade no degrau 6>"
+
+# Conferências mecânicas candidatas ao degrau 4: regra fixa de contar,
+# comparar ou conferir número contra a fonte, repetida com cadência. Liste
+# as que existem no seu caso, mesmo que ainda sejam feitas à mão — a lista é
+# o inventário do que pode virar script ou validador quando a conferência
+# manual passar a custar caro ou a falhar. Julgamento não entra aqui:
+# decidir significado continua com o agente ou com a pessoa, e falha de
+# leitura de uma conferência automatizada é novidade que acorda quem julga,
+# nunca "tudo bem" por omissão.
+conferencias_mecanicas:
+  - nome: "<nome da conferência de regra fixa>"
+    regra_fixa: "<contar/comparar/conferir o quê, contra qual fonte>"
+    frequencia: "<com que cadência ela roda ou é feita>"
+
+# Subdomínios naturais do trabalho, caso a sobrecarga persista depois dos
+# degraus 1 a 4 e o degrau 5 precise dividir a coordenação. Declarar agora
+# não divide nada: só evita inventar a fronteira no meio da crise. Se o
+# trabalho não se divide naturalmente, declare "nenhum" — dividir à força
+# cria fronteira nova para coordenar e recria a disputa um nível acima.
+subdominios_possiveis: "<subdomínios naturais do trabalho, ou nenhum>"
+
+# O que nunca executa sem decisão do dono, mesmo como efeito colateral de
+# uma correção de coordenação: gastar qualquer valor, compromisso comercial
+# e assunto sensível são o padrão deste método. A escada organiza o
+# trabalho; ela não autoriza o que o dono não autorizou.
+excecoes_permanentes: "<o que nunca executa sem decisão do dono: gastar, comercial, sensível>"
+
+# Exemplo preenchido (fictício), para mostrar o formato com valores reais de
+# um caso inventado. Feira, catálogo e números são fictícios; não copie como
+# se fossem seus:
+#   coordenacao:
+#     recurso_compartilhado: "arquivo único do catálogo digital da feira"
+#     onde_estado_externo: "quadro com pronta conferida, em andamento e na fila"
+#     criterio_de_pronto: "ficha com nome, material, tamanho e preço
+#       conferidos na tabela, mais leitura de volta da ficha publicada"
+#     limite_frentes_por_recurso: 1
+#     onde_fila_escopo_novo: "lista separada de ideias da feira"
+#     janela_avaliacao_por_degrau: "1 dia de trabalho"
+#     como_avisar_o_dono: "mensagem ao dono da feira no fim do dia, com
+#       sinal, degrau aplicado e efeito esperado"
+#     dono_decisao_prioridade: "dono da feira"
+#   conferencias_mecanicas:
+#     - nome: "contagem diária das fichas"
+#       regra_fixa: "contar fichas por coluna do quadro e conferir se
+#         prontas conferidas + em andamento + na fila = 60"
+#       frequencia: "1 vez por dia, no fim do dia de trabalho"
+#   subdominios_possiveis: "cerâmica, tecido, madeira e papel"
+#   excecoes_permanentes: "gastar, compromisso comercial e assunto sensível
+#     só com decisão do dono da feira"
+#
+# Com essa configuração, o caso fictício andou assim: sinal confirmado em
+# 2026-03-02, degrau 1 no mesmo dia contou na fonte 36 fichas prontas
+# conferidas, 12 em andamento e 12 na fila, fechando as 60; a avaliação de
+# 2026-03-03 subiu ao degrau 2 porque as 4 frentes ainda disputavam o
+# catálogo; em 2026-03-04 o degrau 3 congelou a ideia dos vídeos na fila de
+# ideias; e a avaliação de 2026-03-06 contou 45 prontas conferidas, 6 em
+# andamento e 9 na fila, sem sinais — escada parada no degrau 3, com o
+# motivo de não subir registrado.

@@ -1,11 +1,11 @@
 ---
 name: skill-completa
-description: Arquivo único com as 36 skills deste repositório (20 projetos e 16 skills da biblioteca 008), para instalar tudo de uma vez e executar um projeto por vez seguindo a seção correspondente, com entrevista de adaptação, portões de aprovação e limites de cada skill.
+description: Arquivo único com as 37 skills deste repositório (21 projetos e 16 skills da biblioteca 008), para instalar tudo de uma vez e executar um projeto por vez seguindo a seção correspondente, com entrevista de adaptação, portões de aprovação e limites de cada skill.
 ---
 
 # Skill completa — Todas as automações e projetos
 
-Um único arquivo com as 36 skills deste repositório, para quem quer instalar tudo de uma vez no seu agente de IA: as skills dos 20 projetos (001–020) e as 16 skills individuais da biblioteca do projeto 008. Cada entrada abaixo é o texto vigente da skill na pasta de origem, com o caminho declarado, para o arquivo único não virar uma cópia velha disfarçada de completa.
+Um único arquivo com as 37 skills deste repositório, para quem quer instalar tudo de uma vez no seu agente de IA: as skills dos 21 projetos (001–021) e as 16 skills individuais da biblioteca do projeto 008. Cada entrada abaixo é o texto vigente da skill na pasta de origem, com o caminho declarado, para o arquivo único não virar uma cópia velha disfarçada de completa.
 
 ## Como usar
 
@@ -16,9 +16,9 @@ Um único arquivo com as 36 skills deste repositório, para quem quer instalar t
 
 ## Exemplo de uso preenchido (fictício)
 
-Uma pessoa fictícia dona de uma loja de cerâmica baixa este arquivo e cola o prompt pedindo o projeto 013 (Retenção de conhecimento), com o objetivo "transformar os vídeos de técnica que salvo em cartões de revisão", contexto "loja de cerâmica, estudo 3 vezes por semana" e critério de pronto "primeiros 5 cartões criados, cada um com ideia central, pergunta de recuperação e fonte". O agente lê só a seção do projeto 013, faz a entrevista daquela skill, registra as respostas na configuração dela e cria os cartões. As outras 35 entradas não são executadas nem resumidas: ficam disponíveis para quando ela pedir outro projeto, um por vez.
+Uma pessoa fictícia dona de uma loja de cerâmica baixa este arquivo e cola o prompt pedindo o projeto 013 (Retenção de conhecimento), com o objetivo "transformar os vídeos de técnica que salvo em cartões de revisão", contexto "loja de cerâmica, estudo 3 vezes por semana" e critério de pronto "primeiros 5 cartões criados, cada um com ideia central, pergunta de recuperação e fonte". O agente lê só a seção do projeto 013, faz a entrevista daquela skill, registra as respostas na configuração dela e cria os cartões. As outras 36 entradas não são executadas nem resumidas: ficam disponíveis para quando ela pedir outro projeto, um por vez.
 
-## Índice das 36 entradas
+## Índice das 37 entradas
 
 | # | Nome da skill | Origem | Arquivo fonte |
 |---|---|---|---|
@@ -58,16 +58,17 @@ Uma pessoa fictícia dona de uma loja de cerâmica baixa este arquivo e cola o p
 | 34 | `checklist-por-projeto` | Projeto 018 | [PROJETOS/018-checklist-por-projeto/SKILL.md](../PROJETOS/018-checklist-por-projeto/SKILL.md) |
 | 35 | `vigia-de-estado` | Projeto 019 | [PROJETOS/019-vigia-de-estado/SKILL.md](../PROJETOS/019-vigia-de-estado/SKILL.md) |
 | 36 | `script-na-frente-agente-supervisiona` | Projeto 020 | [PROJETOS/020-script-na-frente-agente-supervisiona/SKILL.md](../PROJETOS/020-script-na-frente-agente-supervisiona/SKILL.md) |
+| 37 | `sobrecarga-de-coordenacao` | Projeto 021 | [PROJETOS/021-sobrecarga-de-coordenacao/SKILL.md](../PROJETOS/021-sobrecarga-de-coordenacao/SKILL.md) |
 
 ## Duplicidade de nome declarada
 
-- Dentro das 36 entradas, um nome se repete: `agente-especificacao` aparece na biblioteca 008 (entrada 10) e como skill do projeto 012 (entrada 28). São duas apresentações do mesmo método de portão de especificação — a da biblioteca como skill individual baixável e a do projeto com a pasta completa ao redor. Nenhuma foi renomeada aqui, porque o nome é o identificador da skill na origem; ao pedir a execução, diga a origem ("a da biblioteca" ou "a do projeto 012") para não haver ambiguidade.
-- Fora deste arquivo, as 8 skills agregadas do projeto 017 (`automacao-n8n`, `conto-narrado`, `design-visual`, `gsap-motion`, `infografico-animado`, `motion-design`, `remotion-video` e `testar-pagina-chrome`) repetem nome e método de 8 skills da biblioteca 008. Elas ficam fora da conta das 36 para o arquivo único não carregar a mesma skill duas vezes; a relação entre as cópias está declarada em cada skill do 017 e na skill roteadora daquele projeto.
+- Dentro das 37 entradas, um nome se repete: `agente-especificacao` aparece na biblioteca 008 (entrada 10) e como skill do projeto 012 (entrada 28). São duas apresentações do mesmo método de portão de especificação — a da biblioteca como skill individual baixável e a do projeto com a pasta completa ao redor. Nenhuma foi renomeada aqui, porque o nome é o identificador da skill na origem; ao pedir a execução, diga a origem ("a da biblioteca" ou "a do projeto 012") para não haver ambiguidade.
+- Fora deste arquivo, as 8 skills agregadas do projeto 017 (`automacao-n8n`, `conto-narrado`, `design-visual`, `gsap-motion`, `infografico-animado`, `motion-design`, `remotion-video` e `testar-pagina-chrome`) repetem nome e método de 8 skills da biblioteca 008. Elas ficam fora da conta das 37 para o arquivo único não carregar a mesma skill duas vezes; a relação entre as cópias está declarada em cada skill do 017 e na skill roteadora daquele projeto.
 - Temas vizinhos com nomes diferentes também existem e não são duplicidade: triagem de vagas como projeto 001 e como skill `job-vacancy-triage` da biblioteca; monitoramento de imóveis como projeto 002 e como skill `monitoramento-imoveis`; vídeo como projeto 014 e como skills `engenharia-reversa-video` e `video-qa-gate`. Projeto traz a pasta completa do método; skill da biblioteca traz o arquivo individual. Escolha pela forma de uso, não pelo nome parecido.
 
 ## Como este arquivo é montado (técnico)
 
-Cada entrada é concatenada a partir do `SKILL.md` vigente na pasta de origem, na ordem do índice acima, precedida de um comentário com o caminho de origem. O frontmatter `name`/`description` de cada skill é mantido dentro da entrada, como registro do identificador original; o frontmatter que vale para este arquivo único é o do topo. Links internos relativos de uma entrada são reescritos para continuarem válidos a partir desta pasta, apontando para o arquivo real na pasta do projeto. Quando uma skill muda na origem, este arquivo precisa ser regenerado no mesmo ciclo e a contagem conferida de novo: 20 projetos + 16 skills da biblioteca = 36 entradas. Entrada cuja origem não existe mais, ou skill nova fora do índice, é defeito de regeneração.
+Cada entrada é concatenada a partir do `SKILL.md` vigente na pasta de origem, na ordem do índice acima, precedida de um comentário com o caminho de origem. O frontmatter `name`/`description` de cada skill é mantido dentro da entrada, como registro do identificador original; o frontmatter que vale para este arquivo único é o do topo. Links internos relativos de uma entrada são reescritos para continuarem válidos a partir desta pasta, apontando para o arquivo real na pasta do projeto. Quando uma skill muda na origem, este arquivo precisa ser regenerado no mesmo ciclo e a contagem conferida de novo: 21 projetos + 16 skills da biblioteca = 37 entradas. Entrada cuja origem não existe mais, ou skill nova fora do índice, é defeito de regeneração.
 
 ## Regras gerais que valem para todas
 
@@ -87,7 +88,7 @@ Cada entrada é concatenada a partir do `SKILL.md` vigente na pasta de origem, n
 
 ---
 
-<!-- Entrada 1 de 36 · Origem: PROJETOS/001-triagem-de-vagas/SKILL.md -->
+<!-- Entrada 1 de 37 · Origem: PROJETOS/001-triagem-de-vagas/SKILL.md -->
 
 ---
 name: triagem-de-vagas
@@ -202,7 +203,7 @@ Além da triagem de vagas, verificar a cada 2 horas apenas e-mails de recrutador
 
 ---
 
-<!-- Entrada 2 de 36 · Origem: PROJETOS/002-monitoramento-de-imoveis/SKILL.md -->
+<!-- Entrada 2 de 37 · Origem: PROJETOS/002-monitoramento-de-imoveis/SKILL.md -->
 
 ---
 name: monitoramento-de-imoveis
@@ -302,7 +303,7 @@ Não garante que o imóvel continua disponível nem que o preço anunciado é o 
 
 ---
 
-<!-- Entrada 3 de 36 · Origem: PROJETOS/003-concursos-e-superplano/SKILL.md -->
+<!-- Entrada 3 de 37 · Origem: PROJETOS/003-concursos-e-superplano/SKILL.md -->
 
 ---
 name: concursos-e-superplano
@@ -404,7 +405,7 @@ Não promete aprovação nem vaga. Edital pode ser retificado; a fonte oficial m
 
 ---
 
-<!-- Entrada 4 de 36 · Origem: PROJETOS/004-central-de-monitoramento/SKILL.md -->
+<!-- Entrada 4 de 37 · Origem: PROJETOS/004-central-de-monitoramento/SKILL.md -->
 
 ---
 name: central-de-monitoramento
@@ -496,7 +497,7 @@ O painel mostra o estado registrado nas fontes; não prova que uma automação e
 
 ---
 
-<!-- Entrada 5 de 36 · Origem: PROJETOS/005-industria-automatica/SKILL.md -->
+<!-- Entrada 5 de 37 · Origem: PROJETOS/005-industria-automatica/SKILL.md -->
 
 ---
 name: industria-automatica
@@ -602,7 +603,7 @@ Não promete seguidores, alcance ou receita. Metas grandes são ambição a vali
 
 ---
 
-<!-- Entrada 6 de 36 · Origem: PROJETOS/006-inventario-de-skills/SKILL.md -->
+<!-- Entrada 6 de 37 · Origem: PROJETOS/006-inventario-de-skills/SKILL.md -->
 
 ---
 name: inventario-de-skills
@@ -692,7 +693,7 @@ O inventário lista o que existe nas fontes consultadas; não garante que uma fe
 
 ---
 
-<!-- Entrada 7 de 36 · Origem: PROJETOS/007-sistema-operacional-do-agente/SKILL.md -->
+<!-- Entrada 7 de 37 · Origem: PROJETOS/007-sistema-operacional-do-agente/SKILL.md -->
 
 ---
 name: sistema-operacional-do-agente
@@ -793,7 +794,7 @@ Método reduz retrabalho de coordenação; não garante resultado externo nem su
 
 ---
 
-<!-- Entrada 8 de 36 · Origem: PROJETOS/008-biblioteca-de-skills/SKILL.md -->
+<!-- Entrada 8 de 37 · Origem: PROJETOS/008-biblioteca-de-skills/SKILL.md -->
 
 ---
 name: biblioteca-de-skills
@@ -883,7 +884,7 @@ Baixar a skill não instala conector nem concede permissão; cada ambiente adapt
 
 ---
 
-<!-- Entrada 9 de 36 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/agente_codigo_opencode/SKILL.md -->
+<!-- Entrada 9 de 37 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/agente_codigo_opencode/SKILL.md -->
 
 ---
 name: agente-codigo-opencode
@@ -992,7 +993,7 @@ O que nunca entra em registro, arquivo ou conversa: valor de credencial, token, 
 
 ---
 
-<!-- Entrada 10 de 36 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/agente_especificacao/SKILL.md -->
+<!-- Entrada 10 de 37 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/agente_especificacao/SKILL.md -->
 
 ---
 name: agente-especificacao
@@ -1136,7 +1137,7 @@ Ficha, análise de risco e registro guardam método e estado da tarefa, não a v
 
 ---
 
-<!-- Entrada 11 de 36 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/automacao_n8n/SKILL.md -->
+<!-- Entrada 11 de 37 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/automacao_n8n/SKILL.md -->
 
 ---
 name: automacao-n8n
@@ -1245,7 +1246,7 @@ O que nunca entra em arquivo versionado, documentação ou conversa: valor de cr
 
 ---
 
-<!-- Entrada 12 de 36 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/conto_narrado/SKILL.md -->
+<!-- Entrada 12 de 37 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/conto_narrado/SKILL.md -->
 
 ---
 name: conto-narrado
@@ -1355,7 +1356,7 @@ Personagens, falas e mundo são inventados; nenhum dado pessoal real entra no ro
 
 ---
 
-<!-- Entrada 13 de 36 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/design_visual/SKILL.md -->
+<!-- Entrada 13 de 37 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/design_visual/SKILL.md -->
 
 ---
 name: design-visual
@@ -1459,7 +1460,7 @@ Peça pública não carrega dado pessoal: nada de telefone, endereço, documento
 
 ---
 
-<!-- Entrada 14 de 36 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/engenharia_reversa_video/SKILL.md -->
+<!-- Entrada 14 de 37 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/engenharia_reversa_video/SKILL.md -->
 
 ---
 name: engenharia-reversa-video
@@ -1560,7 +1561,7 @@ O arquivo analisado é material de terceiro: fica no ambiente de análise, não 
 
 ---
 
-<!-- Entrada 15 de 36 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/gsap_motion/SKILL.md -->
+<!-- Entrada 15 de 37 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/gsap_motion/SKILL.md -->
 
 ---
 name: gsap-motion
@@ -1661,7 +1662,7 @@ A animação carrega só o conteúdo da peça: nenhum dado pessoal em texto, dia
 
 ---
 
-<!-- Entrada 16 de 36 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/infografico_animado/SKILL.md -->
+<!-- Entrada 16 de 37 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/infografico_animado/SKILL.md -->
 
 ---
 name: infografico-animado
@@ -1791,7 +1792,7 @@ Tema, roteiro e gráficos são novos e sem dado pessoal. Efeitos sonoros e fonte
 
 ---
 
-<!-- Entrada 17 de 36 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/job_vacancy_triage/SKILL.md -->
+<!-- Entrada 17 de 37 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/job_vacancy_triage/SKILL.md -->
 
 ---
 name: job-vacancy-triage
@@ -1921,7 +1922,7 @@ Currículo, perfil armazenado e formulário carregam os dados factuais do dono e
 
 ---
 
-<!-- Entrada 18 de 36 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/marketing_conteudo/SKILL.md -->
+<!-- Entrada 18 de 37 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/marketing_conteudo/SKILL.md -->
 
 ---
 name: marketing-conteudo
@@ -2027,7 +2028,7 @@ Conteúdo público não carrega dado pessoal: nada de endereço, telefone, docum
 
 ---
 
-<!-- Entrada 19 de 36 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/monitoramento-imoveis/SKILL.md -->
+<!-- Entrada 19 de 37 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/monitoramento-imoveis/SKILL.md -->
 
 ---
 name: monitoramento-imoveis
@@ -2133,7 +2134,7 @@ Situação fictícia: uma pessoa fictícia acompanha aluguel com teto de custo t
 
 ---
 
-<!-- Entrada 20 de 36 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/motion_design/SKILL.md -->
+<!-- Entrada 20 de 37 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/motion_design/SKILL.md -->
 
 ---
 name: motion-design
@@ -2237,7 +2238,7 @@ A peça carrega só o conteúdo dela: nenhum dado pessoal em texto, imagem ou no
 
 ---
 
-<!-- Entrada 21 de 36 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/produzir_video_dinamico/SKILL.md -->
+<!-- Entrada 21 de 37 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/produzir_video_dinamico/SKILL.md -->
 
 ---
 name: produzir-video-dinamico
@@ -2345,7 +2346,7 @@ Sem pessoa na câmera, o risco muda de lugar: foto de ambiente real pode mostrar
 
 ---
 
-<!-- Entrada 22 de 36 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/remotion_video/SKILL.md -->
+<!-- Entrada 22 de 37 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/remotion_video/SKILL.md -->
 
 ---
 name: remotion-video
@@ -2447,7 +2448,7 @@ A peça carrega só o conteúdo dela: nenhum dado pessoal em texto, imagem ou no
 
 ---
 
-<!-- Entrada 23 de 36 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/testar_pagina_chrome/SKILL.md -->
+<!-- Entrada 23 de 37 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/testar_pagina_chrome/SKILL.md -->
 
 ---
 name: testar-pagina-chrome
@@ -2547,7 +2548,7 @@ A inspeção roda sem perfil pessoal justamente para não tocar em conta, histó
 
 ---
 
-<!-- Entrada 24 de 36 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/video_qa_gate/SKILL.md -->
+<!-- Entrada 24 de 37 · Origem: PROJETOS/008-biblioteca-de-skills/SKILLS/video_qa_gate/SKILL.md -->
 
 ---
 name: video-qa-gate
@@ -2672,7 +2673,7 @@ O vídeo conferido, os frames amostrados e a transcrição ficam no ambiente de 
 
 ---
 
-<!-- Entrada 25 de 36 · Origem: PROJETOS/009-salvos-do-instagram/SKILL.md -->
+<!-- Entrada 25 de 37 · Origem: PROJETOS/009-salvos-do-instagram/SKILL.md -->
 
 ---
 name: salvos-do-instagram
@@ -2762,7 +2763,7 @@ A API pode não retornar todos os salvos; o restante depende de acesso logado e 
 
 ---
 
-<!-- Entrada 26 de 36 · Origem: PROJETOS/010-curriculos-e-perfis/SKILL.md -->
+<!-- Entrada 26 de 37 · Origem: PROJETOS/010-curriculos-e-perfis/SKILL.md -->
 
 ---
 name: curriculos-e-perfis
@@ -2863,7 +2864,7 @@ Método organiza coerência e verdade do perfil; não promete entrevista nem con
 
 ---
 
-<!-- Entrada 27 de 36 · Origem: PROJETOS/011-eficiencia-de-token/SKILL.md -->
+<!-- Entrada 27 de 37 · Origem: PROJETOS/011-eficiencia-de-token/SKILL.md -->
 
 ---
 name: eficiencia_token
@@ -2991,7 +2992,7 @@ Repare no que o exemplo prova e no que não prova: prova que, naquela janela e n
 
 ---
 
-<!-- Entrada 28 de 36 · Origem: PROJETOS/012-agente-de-especificacao/SKILL.md -->
+<!-- Entrada 28 de 37 · Origem: PROJETOS/012-agente-de-especificacao/SKILL.md -->
 
 ---
 name: agente-especificacao
@@ -3167,7 +3168,7 @@ Fechamento:
 
 ---
 
-<!-- Entrada 29 de 36 · Origem: PROJETOS/013-retencao-de-conhecimento/SKILL.md -->
+<!-- Entrada 29 de 37 · Origem: PROJETOS/013-retencao-de-conhecimento/SKILL.md -->
 
 ---
 name: retencao-de-conhecimento
@@ -3308,7 +3309,7 @@ E o contraste que mantém a fila leve: a lista de "10 plantas fáceis para apart
 
 ---
 
-<!-- Entrada 30 de 36 · Origem: PROJETOS/014-engenharia-reversa-de-video-e-qa/SKILL.md -->
+<!-- Entrada 30 de 37 · Origem: PROJETOS/014-engenharia-reversa-de-video-e-qa/SKILL.md -->
 
 ---
 name: engenharia-reversa-de-video
@@ -3488,7 +3489,7 @@ Repare na conta do medido: 36 cortes em 30 segundos são 1,2 corte por segundo �
 
 ---
 
-<!-- Entrada 31 de 36 · Origem: PROJETOS/015-organizacao-de-conversas/SKILL.md -->
+<!-- Entrada 31 de 37 · Origem: PROJETOS/015-organizacao-de-conversas/SKILL.md -->
 
 ---
 name: organizacao-de-conversas
@@ -3621,7 +3622,7 @@ Exemplo de transbordo com esse mapa: a pessoa pergunta no chat da loja quanto fa
 
 ---
 
-<!-- Entrada 32 de 36 · Origem: PROJETOS/016-academia-de-desenvolvimento/SKILL.md -->
+<!-- Entrada 32 de 37 · Origem: PROJETOS/016-academia-de-desenvolvimento/SKILL.md -->
 
 ---
 name: academia-de-desenvolvimento
@@ -3770,7 +3771,7 @@ E o contraste que mostra o critério fechado funcionando: um curso excelente de 
 
 ---
 
-<!-- Entrada 33 de 36 · Origem: PROJETOS/017-ferramentas-complementares/SKILL.md -->
+<!-- Entrada 33 de 37 · Origem: PROJETOS/017-ferramentas-complementares/SKILL.md -->
 
 ---
 name: ferramentas-complementares
@@ -3917,7 +3918,7 @@ Repare no que o registro torna revisável: se a capa tivesse sido roteada para m
 
 ---
 
-<!-- Entrada 34 de 36 · Origem: PROJETOS/018-checklist-por-projeto/SKILL.md -->
+<!-- Entrada 34 de 37 · Origem: PROJETOS/018-checklist-por-projeto/SKILL.md -->
 
 ---
 name: checklist-por-projeto
@@ -3967,7 +3968,7 @@ O painel não substitui o plano: sem plano completo discriminado, o checklist vi
 
 ---
 
-<!-- Entrada 35 de 36 · Origem: PROJETOS/019-vigia-de-estado/SKILL.md -->
+<!-- Entrada 35 de 37 · Origem: PROJETOS/019-vigia-de-estado/SKILL.md -->
 
 ---
 name: vigia-de-estado
@@ -4131,7 +4132,7 @@ A instalação está pronta quando: a superfície está mapeada com via oficial 
 
 ---
 
-<!-- Entrada 36 de 36 · Origem: PROJETOS/020-script-na-frente-agente-supervisiona/SKILL.md -->
+<!-- Entrada 36 de 37 · Origem: PROJETOS/020-script-na-frente-agente-supervisiona/SKILL.md -->
 
 ---
 name: script-na-frente-agente-supervisiona
@@ -4295,3 +4296,148 @@ Configuração preenchida com as suas superfícies reais, valores esperados, end
 ## Critério de pronto e evidência
 
 A instalação está pronta quando: cada superfície tem regra fixa escrita e fonte de verdade única; o script produz só as três saídas (silêncio, novidade com fato, falha como novidade) e o modo seco provou as três com dados fictícios; a estreia seguiu a semântica declarada (contagem grava linha de base em silêncio; valor esperado já confere desde a primeira passagem, e divergência nela acorda com o fato) e toda passagem real, inclusive a silenciosa, gravou linha de registro; o hook/agendador — não o script — acorda o agente: saída vazia não acorda ninguém e saída com fato acorda com o fato anexado; a instrução de despertar traz conferência pela via oficial, autonomia combinada e exceções permanentes; superfície nova tem caminho de entrada na coleta no mesmo ciclo; e a auditoria periódica dos scripts está agendada e registrada. A evidência é o registro acumulado em [`TEMPLATES/registro.md`](../PROJETOS/020-script-na-frente-agente-supervisiona/TEMPLATES/registro.md) — passagens, silêncios, despertares, falhas e desfechos contados do uso real, com denominador, não impressão de economia. Conferência item a item em [`CHECKLISTS/pronto-quando.md`](../PROJETOS/020-script-na-frente-agente-supervisiona/CHECKLISTS/pronto-quando.md).
+
+---
+
+<!-- Entrada 37 de 37 · Origem: PROJETOS/021-sobrecarga-de-coordenacao/SKILL.md -->
+
+---
+name: sobrecarga-de-coordenacao
+description: Método para detectar sobrecarga de coordenação por sinais observáveis (critério de pronto afrouxando, "passou" sem leitura de volta, número copiado em vez de contado na fonte, frentes demais no mesmo recurso) e corrigir por uma escada de seis degraus — externalizar o estado, limitar o trabalho em andamento, congelar escopo novo, automatizar o mecânico, dividir a coordenação por subdomínio e escalar a decisão de prioridade ao dono — um degrau por vez, só subindo se o anterior não resolver, sempre com aviso ao dono, nunca em silêncio.
+---
+
+# Sobrecarga de coordenação: escada de correção
+
+Arquivo autossuficiente: baixe este `.md`, coloque na sua IA (Muse, Claude Code ou outra) e peça para executar. A IA deve fazer a entrevista de adaptação abaixo antes de começar e nunca presumir os dados do autor original. Genérico aqui significa **adaptável por placeholders**, nunca raso: o método vem completo, com mecanismo, exemplo preenchido e limites; os valores são os seus.
+
+## O que é, em linguagem simples
+
+Imagine uma pessoa coordenando uma mudança de casa com quatro equipes ao mesmo tempo, todas usando o mesmo caminhão. No começo ela sabe onde cada caixa está. Depois de algumas horas, começa a dizer "essa caixa já foi" sem conferir, o número de caixas "já levadas" é o que ela lembra da última vez que contou, e duas equipes tentam carregar o caminhão ao mesmo tempo. O problema não é preguiça nem falta de esforço: é que a coordenação passou do ponto em que a cabeça dela é uma fonte confiável. Continuar carregando nesse estado não acelera a mudança — mistura as caixas.
+
+Com agente de IA coordenando várias frentes acontece o mesmo, e os sintomas são reconhecíveis: o critério de "pronto" afrouxa sem ninguém decidir afrouxar, itens são declarados concluídos sem leitura de volta, números são copiados do relato anterior em vez de contados na fonte, e frentes demais disputam o mesmo recurso (o mesmo arquivo, o mesmo repositório, a mesma conta, a mesma pessoa que aprova). Isso é **sobrecarga de coordenação**. A correção deste método é uma escada: seis degraus em ordem crescente de custo e de estrutura, subidos **um de cada vez** e só quando o degrau anterior, avaliado com evidência, não resolveu. E toda correção é **avisada** a quem é dono do trabalho — o que foi detectado e o que foi feito — porque corrigir em silêncio esconde justamente a informação de que o critério tinha afrouxado.
+
+## Quando usar / quando não usar
+
+Use quando houver coordenação de verdade para sobrecarregar: várias frentes, itens ou superfícies sob um mesmo coordenador (humano, agente ou os dois), um recurso compartilhado que as frentes disputam e um critério de pronto que deveria valer para todos os itens. Use ao primeiro sinal confirmado, antes de seguir executando: o custo da escada cresce com o atraso, porque cada item "pronto" sem conferência vira retrabalho potencial.
+
+Não use como desculpa para parar trabalho simples: uma frente só, sem recurso disputado e com critério conferido item a item não tem sobrecarga de coordenação para corrigir — aplicar a escada aí é burocracia. Não use para resolver falta de capacidade: se o trabalho não cabe no prazo mesmo bem coordenado, o problema é de escopo, prazo ou recurso, e a escada só ajuda no degrau 6, escalando a decisão de prioridade com evidência. Não use para substituir conferência de qualidade: a escada garante que o critério escrito seja aplicado e o número seja contado na fonte; ela não julga se o critério escrito é o critério certo.
+
+## Os sinais de sobrecarga
+
+Sinal é fato observável e conferível, não sensação de cansaço. Quatro sinais, qualquer um confirmado já manda voltar ao degrau 1 antes de seguir:
+
+1. **Critério de pronto afrouxando.** O critério escrito diz uma coisa ("pronto quando X, Y e Z conferidos") e a prática aceita menos ("parece bom", "depois confere") sem decisão registrada de mudar o critério. Como conferir: pegue os últimos itens marcados prontos e compare, item a item, com o critério escrito.
+2. **"Passou" sem leitura de volta.** Item declarado concluído, publicado ou aprovado sem a evidência de conferência que o critério exige — ninguém releu o arquivo publicado, ninguém recontou, ninguém executou o teste. Como conferir: para cada item "pronto" recente, exija apontar a evidência; item sem evidência apontável é o sinal.
+3. **Número copiado em vez de contado na fonte.** O número relatado (itens prontos, usos restantes, percentual concluído) vem do relato anterior, da memória ou de uma cópia, não de uma contagem feita agora na fonte de verdade. Como conferir: conte na fonte e compare; divergência entre relatado e contado é o sinal, e a diferença costuma ter explicação instrutiva (em andamento contado como pronto, item removido ainda na soma).
+4. **Frentes abertas demais no mesmo recurso.** Mais frentes ativas disputando o mesmo recurso do que o limite combinado — o mesmo arquivo editado por três frentes, o mesmo repositório recebendo mudanças paralelas sem ordem, a mesma pessoa aprovando tudo ao mesmo tempo. Como conferir: liste as frentes ativas e o recurso de cada uma; recurso com frentes acima do limite é o sinal.
+
+Sinal isolado e pequeno não é pânico: é gatilho do degrau 1, que é barato. O erro caro é o oposto — notar o sinal, achar que "dá para seguir mais um pouco" e publicar o erro que a sobrecarga estava anunciando.
+
+## Entrevista de adaptação
+
+Antes de aplicar a escada ao seu trabalho, responda — o agente pergunta, você decide; resposta que você não sabe vira "a definir" registrado, nunca chute:
+
+1. Qual é o recurso compartilhado que as frentes disputam (arquivo, repositório, conta, equipamento, pessoa que aprova)?
+2. Onde o estado externo vai morar — o artefato legível com ordem, progresso e fonte de verdade (quadro, checklist, arquivo de registro)? Quem pode ler e quem atualiza?
+3. Qual é o critério de pronto escrito, item a item, incluindo qual leitura de volta ou evidência ele exige?
+4. Qual é o limite de frentes ativas por recurso? O padrão deste método é 1; se o seu caso comporta mais, qual número e por quê?
+5. Onde mora a fila de escopo novo — o lugar para onde ideia surgida no meio do trabalho vai, sem entrar na execução corrente?
+6. Qual é a janela de avaliação de cada degrau — quanto tempo ou quantos itens depois de aplicar um degrau você remede os sinais para decidir se ele resolveu?
+7. Como o dono é avisado de cada correção (canal e formato), e quem é o dono da decisão de prioridade quando a escada chegar ao degrau 6?
+8. Quais conferências são mecânicas — regra fixa de contar, comparar ou conferir número contra a fonte — e portanto candidatas ao degrau 4? E o trabalho se divide em subdomínios naturais, caso o degrau 5 seja necessário?
+
+Registre as respostas na configuração abaixo. Sem resposta para as perguntas 1 a 3, não há escada para subir: sem recurso nomeado, estado externo e critério escrito, sinal não é conferível e correção não é avaliável.
+
+## Configuração de exemplo (placeholders)
+
+```yaml
+coordenacao:
+  recurso_compartilhado: "<o recurso que as frentes disputam>"
+  onde_estado_externo: "<quadro/checklist/registro legível, com ordem e progresso>"
+  criterio_de_pronto: "<critério escrito item a item, com a leitura de volta exigida>"
+  limite_frentes_por_recurso: 1
+  onde_fila_escopo_novo: "<onde ideia nova espera sem entrar na execução>"
+  janela_avaliacao_por_degrau: "<tempo ou itens até remediar os sinais>"
+  como_avisar_o_dono: "<canal e formato do aviso de cada degrau>"
+  dono_decisao_prioridade: "<quem decide prioridade no degrau 6>"
+conferencias_mecanicas:
+  - nome: "<nome da conferência de regra fixa>"
+    regra_fixa: "<contar/comparar/conferir o quê, contra qual fonte>"
+    frequencia: "<com que cadência ela roda ou é feita>"
+subdominios_possiveis: "<subdomínios naturais do trabalho, ou nenhum>"
+excecoes_permanentes: "<o que nunca executa sem decisão do dono: gastar, comercial, sensível>"
+```
+
+O mesmo contrato, comentado campo a campo, está em [`CONFIG.example.yaml`](../PROJETOS/021-sobrecarga-de-coordenacao/CONFIG.example.yaml). Nenhum arquivo executável acompanha este projeto: a configuração é o contrato de adaptação entre você, o agente e quem mais coordena — quem a lê é o agente na entrevista e a cada avaliação de degrau, e o dono ao decidir. Se um dia o degrau 4 virar script na sua operação, o script lê só os campos da conferência mecânica dele, declarados no próprio script; preencher campo que nenhum script lê não muda comportamento de script nenhum, muda o do agente e o do dono, e é para isso que ele existe.
+
+## A escada, degrau por degrau
+
+Regra geral: um degrau de cada vez; só sobe se a avaliação do degrau atual — remedindo os mesmos sinais, na mesma fonte, depois da janela combinada — mostrar que ele não resolveu. Pular degrau é proibido pelo mesmo motivo que corrigir em silêncio: sem passar pelo degrau barato, você não sabe se o caro era necessário, e sem avaliar, não sabe se resolveu. Em qualquer degrau, avise o dono do que foi detectado e do que foi feito, e registre sinal, degrau, aviso e avaliação (modelo em [`TEMPLATES/registro.md`](../PROJETOS/021-sobrecarga-de-coordenacao/TEMPLATES/registro.md)).
+
+**Degrau 1 — Externalizar o estado.** Tire ordem, progresso e fonte de verdade da cabeça e ponha num artefato legível: quadro, checklist ou registro que qualquer pessoa (ou agente) lê e confere sem perguntar ao coordenador. Conte os números na fonte agora, não copie do relato. Reaplique o critério de pronto escrito aos itens marcados prontos sem evidência; item que não passa volta para em andamento, sem drama e sem esconder. Este degrau resolve quando o problema era só estado escondido: com o estado visível, critério e número voltam a bater. Não resolveu se, mesmo com estado legível, as frentes continuam se atrapalhando no mesmo recurso — aí o problema é concorrência, não memória.
+
+**Degrau 2 — Limitar o trabalho em andamento.** Uma frente por vez no mesmo recurso (ou o limite que a sua configuração declara): feche ou pause as demais, com o estado de cada pausada registrado e a ordem de retomada escrita, antes de abrir outra. Pausar sem registrar estado é só adiar a confusão; frente pausada precisa poder ser retomada por outra pessoa lendo o registro. Resolve quando a disputa pelo recurso era a causa: sem sobrescrita e sem fila de aprovação, o critério volta a ser aplicado item a item. Não resolveu se escopo novo continua tentando entrar como frente nova a cada dia — limitar as frentes existentes não fecha a porta para as novas.
+
+**Degrau 3 — Congelar o escopo novo.** Ideia surgida no meio do trabalho vai para a fila de escopo novo, não entra na execução corrente. Congelar não é recusar: é registrar a ideia com o contexto dela e decidir depois, com o estado da fila na frente. Descongelar exige decisão registrada — o que entra, o que sai ou espera em troca, e quem decidiu. Resolve quando a instabilidade vinha de escopo que muda mais rápido do que a execução fecha itens. Não resolveu se, mesmo com escopo estável e uma frente por vez, a conferência mecânica repetida continua comendo o tempo do coordenador e gerando erro de contagem.
+
+**Degrau 4 — Automatizar o mecânico.** Conferência de regra fixa — contar, comparar, conferir número contra a fonte, verificar presença de campo — vira script ou validador; julgamento continua com o agente ou com a pessoa. O script coleta e compara; sem novidade, silêncio; novidade, divergência ou falha de leitura acordam quem julga, com o fato coletado. Falha de leitura é novidade, nunca "tudo bem" por omissão. Resolve quando o erro vinha de conferência manual repetida. Não resolveu se, mesmo com estado externo, limite de frentes, escopo congelado e conferência automática, a coordenação continua sobrecarregada — o gargalo então é o próprio coordenador único.
+
+**Degrau 5 — Dividir a coordenação por subdomínio.** Só se a sobrecarga persistir depois dos degraus 1 a 4 avaliados: divida o trabalho em subdomínios naturais, cada um com estado externo próprio, critério próprio e um coordenador responsável, e defina como os subdomínios se falam (o que é recurso compartilhado entre eles volta a ter limite de frentes). Dividir antes da hora multiplica o problema: dois coordenadores sem estado externo são duas cabeças não confiáveis em vez de uma. Resolve quando o volume de coordenação, já organizado, excede uma pessoa ou um agente. Não resolveu se o conflito real é de prioridade — tudo organizado, mas não cabe tudo, e alguém precisa decidir o que espera.
+
+**Degrau 6 — Escalar para a decisão de prioridade do dono.** Leve ao dono o estado da fila como evidência: números contados na fonte, o que está pronto, em andamento e esperando, as opções de prioridade e o custo de cada uma (o que atrasa se outra coisa passar na frente). O dono decide; o agente registra a decisão e executa na ordem decidida. Escalar sem evidência é devolver o problema; escalar com evidência é pedir a única decisão que o coordenador não pode tomar sozinho. Este é o último degrau porque decisão de prioridade é do dono por definição — os degraus anteriores existem para que ela só seja pedida quando é mesmo dela, e com os números certos na mesa.
+
+## Como funciona tecnicamente
+
+O mecanismo é um laço de controle simples, e vale nomeá-lo: **sensor** (os quatro sinais, medidos na fonte), **atuador** (o degrau aplicado), **avaliação** (remedir os sinais depois da janela) e **registro** (sinal, degrau, aviso e avaliação gravados fora da cabeça). A ordem dos degraus segue custo e reversibilidade crescentes: escrever estado custa minutos e se desfaz; limitar frentes custa espera; congelar escopo custa adiar ideia boa; automatizar custa escrever e manter script; dividir coordenação custa estrutura; escalar custa atenção do dono. Subir um de cada vez é o que torna a avaliação atribuível: se você externaliza, limita e congela no mesmo dia e melhora, não sabe o que resolveu — e na próxima sobrecarga vai aplicar os três de novo, pagando custo desnecessário, ou nenhum, achando que "da outra vez passou".
+
+Duas propriedades merecem destaque. Primeira: o degrau 1 é pré-condição de todos os outros, porque avaliação sem estado externo é opinião — por isso ele é o destino ao primeiro sinal, mesmo quando o sinal parece ser de outro degrau. Segunda: o aviso ao dono não é etapa burocrática, é parte do sensor: dono avisado de que o critério afrouxou passa a conferir diferente, e correção que ninguém sabe que aconteceu não muda o comportamento de quem depende do trabalho. Correção silenciosa, neste método, é defeito — não discrição.
+
+A janela de avaliação precisa ser declarada antes, na configuração, porque janela decidida depois vira desculpa: curta demais, o degrau não teve tempo de agir; longa demais, a sobrecarga publica erro enquanto você "avalia". Janela boa é da ordem de um ciclo de trabalho do seu caso — um dia, uma leva de itens, uma rodada de conferência — e o registro guarda qual foi usada em cada avaliação.
+
+## Portões de aprovação
+
+- **Correção nunca silenciosa:** todo degrau aplicado gera aviso ao dono com sinal detectado, degrau e efeito esperado, registrado com data. Sem aviso, a correção não está completa, mesmo que tecnicamente aplicada.
+- **Um degrau por vez:** subir dois degraus sem avaliação entre eles exige justificativa registrada de por que a avaliação era impossível — e continua sendo exceção, não atalho.
+- **Decisão de prioridade é do dono:** o degrau 6 escala com evidência; o coordenador não decide sozinho o que espera quando tudo é "urgente", nem disfarça a decisão como organização.
+- **Exceções permanentes intactas:** gastar qualquer valor, compromisso comercial ou assunto sensível nunca executam como efeito colateral de uma correção de coordenação; a escada organiza o trabalho, não autoriza o que o dono não autorizou.
+- **Critério de pronto só muda por decisão registrada:** afrouxar o critério pode ser a decisão certa num caso concreto, mas é decisão — escrita, com motivo e dono — nunca deriva silenciosa da prática.
+
+## Exemplo preenchido (fictício)
+
+Feira de artesanato fictícia, catálogo digital único com 60 fichas de produtos fictícios, 4 frentes abertas sobre o mesmo catálogo (cerâmica, tecido, madeira e papel) e relato de cabeça de 48 fichas prontas. Configuração do exemplo: recurso compartilhado é o arquivo único do catálogo; estado externo é um quadro com as colunas pronta conferida, em andamento e na fila; critério de pronto é ficha com nome, material, tamanho e preço conferidos na tabela, mais leitura de volta da ficha publicada; limite de 1 frente por vez no catálogo; fila de escopo novo é uma lista separada de ideias; janela de avaliação de 1 dia de trabalho por degrau; aviso ao dono fictício da feira no fim do dia, com sinal, degrau e efeito; dono da decisão de prioridade é o dono da feira; conferência mecânica candidata é a contagem diária das fichas por coluna; subdomínios possíveis são as quatro categorias.
+
+Detecção e degrau 1, em 2026-03-02: os quatro sinais estavam presentes — critério virado "a descrição parece boa", 5 fichas prontas sem leitura de volta, número 48 copiado do relato anterior e 4 frentes no mesmo catálogo. Estado externalizado no quadro e contado na fonte: 38 fichas marcadas prontas, 10 em andamento, 12 na fila; 38 + 10 + 12 = 60, e o 48 relatado era 38 + 10, as em andamento contadas como prontas. Conferidas as 5 sem leitura de volta: 3 certas, 2 erradas de volta para em andamento. Estado real: 36 prontas conferidas, 12 em andamento, 12 na fila. Aviso ao dono no mesmo dia, com o número corrigido de 48 para 36 e o motivo.
+
+Avaliação do degrau 1 em 2026-03-03: número e critério voltaram a bater, mas as 4 frentes continuavam editando o mesmo catálogo e se sobrescrevendo — o degrau 1 não resolveu a disputa pelo recurso. Degrau 2 aplicado e avisado: cerâmica ativa, tecido, madeira e papel pausadas com estado registrado e ordem de retomada escrita nessa sequência.
+
+Em 2026-03-04 surgiu a ideia de adicionar vídeos das peças, que viraria uma quinta frente no catálogo. O degrau 2 limita as frentes existentes, mas não impede escopo novo de tentar entrar; avaliação registrada, degrau 3 aplicado e avisado: a ideia dos vídeos foi para a fila de ideias, sem entrar na execução corrente nem nas 60 fichas.
+
+Avaliação final em 2026-03-06, contada na fonte: 45 prontas conferidas, 6 em andamento, 9 na fila; 45 + 6 + 9 = 60. As 9 fichas que ficaram prontas no período tinham leitura de volta registrada em 9 de 9; o número relatado era o da fonte, 45; frentes ativas no catálogo: 1. Sinais ausentes na remedida — a escada parou no degrau 3. Degrau 4 não subido porque a contagem diária das 60 fichas levava cerca de 5 minutos, barata demais para pagar um script ainda, com o critério de subida registrado: se a contagem passar a falhar ou a custar muito mais, automatiza. Degrau 5 não subido porque, com 1 frente ativa, não havia coordenação para dividir. Degrau 6 não subido porque a prioridade já estava decidida pelo dono — cerâmica primeiro — sem conflito para escalar. Cada não-subida também ficou registrada com o motivo: parar a escada é decisão, não esquecimento.
+
+## Erros comuns
+
+- **Tratar sinal como impressão e seguir executando.** "Estou só cansado, amanhã confiro" é como o erro sai publicado hoje. Sinal confirmado manda voltar ao degrau 1 antes de seguir, mesmo que o degrau 1 mostre que estava tudo bem — contar na fonte é barato.
+- **Externalizar o estado e nunca mais atualizar.** Quadro criado no dia da crise e abandonado vira fonte errada com aparência de verdade, pior que a cabeça, porque ninguém desconfia dele. Estado externo atualizado no mesmo ciclo em que algo muda, ou não é estado: é fotografia velha.
+- **Pular degraus por pressa.** Dividir a coordenação ou escalar ao dono sem externalizar e limitar antes leva o problema desorganizado para mais gente. A escada é barata no começo exatamente para o topo ser raro.
+- **Corrigir em silêncio para "não preocupar" o dono.** O dono que não sabe que o critério afrouxou continua confiando no número antigo. Aviso com fato e degrau é parte da correção, não admissão de culpa.
+- **Declarar resolvido sem remediar.** "Apliquei o degrau 2, deve ter resolvido" sem contar de novo na fonte é o sinal 3 disfarçado de conclusão. Avaliação é remedida dos mesmos sinais, com denominador, depois da janela.
+- **Congelar escopo e nunca descongelar.** Fila de ideias sem revisão vira cemitério e as ideias voltam pela porta dos fundos como urgência. Congelar exige data ou condição de revisão registrada.
+
+## Limites honestos
+
+- A escada corrige coordenação, não capacidade: trabalho que não cabe no prazo mesmo bem coordenado continua não cabendo; o degrau 6 escala a decisão, nenhum degrau cria tempo.
+- Sinal detectado tarde pode já ter publicado erro: a correção impede o próximo item errado, mas o que saiu durante a sobrecarga precisa de conferência própria, item a item, contra o critério.
+- Estado externo desatualizado engana com autoridade: número contado na fonte ontem e copiado hoje é o sinal 3 com carimbo de quadro bonito.
+- Limitar frentes atrasa o que pausou: uma frente por vez é troca consciente de paralelismo por confiabilidade, e o custo aparece no prazo das frentes pausadas — por isso a ordem de retomada é escrita e avisada.
+- Automatizar conferência errada automatiza o erro: script do degrau 4 sobre regra mal escrita produz silêncio falso bem comportado, e precisa de auditoria periódica como qualquer conferência.
+- Dividir coordenação cria fronteira nova para coordenar: subdomínios com recurso compartilhado entre si recriam a disputa um nível acima, e o limite de frentes precisa valer também entre subdomínios.
+
+Detalhe de cada limite, com caso concreto, mecanismo e mitigação, em [`LIMITACOES.md`](../PROJETOS/021-sobrecarga-de-coordenacao/LIMITACOES.md); roteiro de testes em [`TESTES.md`](../PROJETOS/021-sobrecarga-de-coordenacao/TESTES.md).
+
+## Privacidade
+
+O método é público; a sua operação é privada. Estado externo real, registro de sinais e degraus, números reais da sua fila, nome do recurso disputado e decisões de prioridade do seu dono ficam fora de arquivo público — o modelo público traz só placeholders e exemplo fictício declarado. Credencial nunca entra em configuração, registro ou prompt. Exemplo de pessoa ou de operação é fictício, de outra trajetória, e declarado; documento pessoal só aparece mascarado com X, nunca com dígito real nem fictício plausível. Regras completas em [`PRIVACIDADE.md`](../PROJETOS/021-sobrecarga-de-coordenacao/PRIVACIDADE.md).
+
+## Critério de pronto e evidência
+
+A correção está pronta quando: o sinal foi nomeado como fato conferível, não impressão; o estado está externalizado e contado na fonte, com os números fechando (prontos + em andamento + fila = total); cada degrau aplicado tem aviso ao dono e avaliação registrada remedindo os mesmos sinais depois da janela; a escada parou onde a evidência mandou, com o motivo de não subir registrado; e o critério de pronto vigente é o escrito, ou a mudança dele é decisão registrada com dono. A evidência é o registro acumulado em [`TEMPLATES/registro.md`](../PROJETOS/021-sobrecarga-de-coordenacao/TEMPLATES/registro.md) — sinais, degraus, avisos e avaliações com números da fonte e denominador, não a sensação de que "agora está organizado". Conferência item a item em [`CHECKLISTS/pronto-quando.md`](../PROJETOS/021-sobrecarga-de-coordenacao/CHECKLISTS/pronto-quando.md).
