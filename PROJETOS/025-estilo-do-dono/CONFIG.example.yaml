@@ -1,0 +1,123 @@
+# CONFIG.example.yaml — Estilo do dono: skill genérica sanitizada
+#
+# O que é este arquivo: a configuração de exemplo do método, com todos os
+# campos comentados e só placeholders e padrões seguros. Ele serve para
+# você declarar, num lugar só, qual é o corpus fornecido pelo dono e a
+# autoria confirmada, para quais tipos de texto a skill escreve e onde
+# cada um sai, quem é o leitor típico, quais são os placeholders de
+# estilo extraídos com evidência contada, onde ficam as fontes de fato,
+# o que nunca pode ser publicado, qual é o critério de teste para
+# autonomia crescer e quais são as exceções permanentes.
+#
+# Como usar: copie para o seu ambiente, troque cada placeholder <...>
+# pelos seus valores e guarde a versão preenchida fora de repositório
+# público — corpus real, fontes de fato, registro de aprovações e
+# propostas ao dono são operação sua. Os campos abaixo são exatamente
+# os campos da entrevista e do bloco de configuração da SKILL.md deste
+# projeto, com os mesmos nomes. Nenhum arquivo executável acompanha
+# este projeto e nenhum executável lê este YAML: quem lê esta
+# configuração é o agente, como contrato de adaptação com o dono.
+#
+# Exemplo fictício de preenchimento, para ver o formato antes de
+# trocar os placeholders: uma arquiteta paisagista autônoma fictícia
+# forneceu 12 textos dela (8 posts curtos, 2 textos longos e 2
+# descrições de serviço, 4.860 palavras), com abertura de cena concreta
+# em 10 de 12 e superlativo sem prova em 0 de 12; critério de teste de
+# 10 textos aprovados com as últimas 4 aprovações sem correção de
+# estilo, liberando só post curto rotineiro com amostragem de 1 em
+# cada 5; gasto e comercial/sensível sempre dela. Valores fictícios:
+# copie o formato, nunca os valores de outra pessoa.
+
+dono:
+  # Corpus entregue pelo dono: quantidade, tipos e período. Sem corpus
+  # do dono não há estilo a extrair; o método para aqui.
+  corpus_fornecido: "<quantos textos, tipos e período, entregues pelo dono>"
+  # Autoria confirmada pelo dono. Texto de terceiro ou gerado sem
+  # edição dele fica fora ou marcado como não autoral.
+  autoria_confirmada: "<sim, todos escritos pelo dono / exceções marcadas>"
+  # Tipos de texto que a skill escreve. Autonomia é liberada por tipo
+  # nomeado, nunca para todos de uma vez.
+  tipos_de_texto: "<post curto, texto longo, descrição, resposta rotineira>"
+  # Destino de cada tipo: canal, página, perfil ou conversa.
+  onde_publica: "<canal ou destino de cada tipo de texto>"
+  # Quem lê e o que já sabe. Leitor que parte do zero não pode receber
+  # texto que pressupõe contexto que ele não tem.
+  leitor_tipico: "<quem lê e o que já sabe; pressupõe contexto ou parte do zero>"
+
+estilo:
+  # Placeholders de estilo extraídos do corpus, cada um com a contagem
+  # de evidência que o sustenta (numerador e denominador no corpus).
+  # Traço sem contagem é impressão e não vira regra.
+  tom: "<tom extraído do corpus, com contagem de evidência>"
+  estrutura: "<estrutura típica por tipo de texto, com contagem>"
+  aberturas: "<aberturas que usa e aberturas que evita>"
+  fechamentos: "<como fecha: convite, pergunta específica, resumo>"
+  tamanho_e_ritmo: "<tamanho típico e ritmo de frase por tipo>"
+  vocabulario: "<termos próprios e termos que traduz em vez de usar crus>"
+  numeros: "<como apresenta número: unidade, contexto, fonte>"
+  # Ausência no corpus só vira regra depois de o dono confirmar que é
+  # escolha, não acaso.
+  nunca_fazer: "<lista do que nunca fazer, confirmada pelo dono>"
+  # Hábito presente no corpus que o dono não quer reproduzir: deslize
+  # marcado não é traço aprendido.
+  nao_aprender: "<hábito do corpus que a skill não deve reproduzir>"
+
+verificacao:
+  # Onde conferir número, data, nome e afirmação antes do estilo.
+  # Estilo nunca conserta fato.
+  fontes_de_fato: "<onde conferir número, data, nome e afirmação>"
+  quem_confirma: "<quem decide quando a fonte não resolve>"
+  # Padrão seguro: remover. Declarar não verificado exige autorização
+  # do dono para aquele texto.
+  sem_fonte: "<remover / declarar não verificado com autorização do dono>"
+
+confidencialidade:
+  # Pessoas, lugares, assuntos e dados que param o texto em qualquer
+  # degrau de autonomia, mesmo sendo verdade.
+  nunca_publicar: "<pessoas, lugares, assuntos e dados proibidos>"
+  # Depoimento, foto e dado de cliente ou terceiro só com autorização
+  # específica da pessoa e do dono.
+  autorizacao_terceiro: "<como depoimento, foto e dado de cliente são autorizados>"
+
+autonomia:
+  # Degrau inicial: o dono aprova texto exato e pacote completo antes
+  # de publicar ou enviar. Aprovação de tema não aprova texto.
+  aprovacao_inicial: "<dono aprova texto exato antes de publicar ou enviar>"
+  # Critério declarado antes do teste, com contagem: textos aprovados
+  # e correções toleradas. Autonomia não sobe por cansaço de aprovar.
+  criterio_de_teste: "<quantos textos aprovados e correções toleradas por degrau>"
+  # O que cada degrau libera, por tipo de texto nomeado, e a condição
+  # de volta ao degrau anterior se a revisão mostrar defeito.
+  degraus: "<o que cada degrau libera, por tipo de texto nomeado>"
+  # Revisão depois da liberação: amostragem e periodicidade. Sem
+  # amostragem, degrau liberado é publicação sem dono.
+  revisao_depois: "<amostragem e periodicidade da revisão do dono>"
+  # Exceções permanentes atravessam todos os degraus: gastar qualquer
+  # valor e comercial, proposta, preço, negociação, reclamação ou
+  # sensível são sempre decisão do dono.
+  excecoes_permanentes: "<gastar e comercial/sensível sempre do dono, mais as dele>"
+  # Onde o agente deixa a proposta exata e para, sem enviar nem pagar.
+  para_onde_encaminha: "<onde o agente deixa proposta exata e para>"
+
+registro:
+  # Estado externo: corpus, tabela de traços, aprovações, correções,
+  # fatos verificados e degrau vigente em arquivo que o dono lê e
+  # outro agente retoma. Modelo em TEMPLATES/registro.md.
+  onde_fica: "<onde ficam corpus, extração, aprovações e correções>"
+
+# Manutenção desta configuração: revise os campos quando o dono
+# fornecer corpus novo, mudar de canal ou de público, acrescentar
+# tipo de texto ou alterar a oferta que gera caso comercial. Traço de
+# estilo alterado volta a ser observado na amostragem seguinte, e
+# lista de nunca publicar e sinais de exceção velhos em operação nova
+# são furo esperando o primeiro caso. Cada revisão entra no registro
+# com data e motivo, sem apagar a versão anterior: é a comparação
+# entre versões que mostra a voz mudando e o portão acompanhando.
+#
+# Erro comum de preenchimento: trocar placeholder por biografia. Os
+# campos de estilo guardam como o dono escreve — tom, estrutura,
+# abertura, fechamento, nunca fazer — e não quem ele é, onde mora,
+# onde trabalhou ou o que planeja. Se um valor de campo identifica a
+# pessoa em vez de descrever a escrita, ele está no arquivo errado:
+# biografia fica fora da skill e da configuração compartilhável, e
+# exemplo continua fictício, de outra área e declarado.
