@@ -1,6 +1,20 @@
 # Catálogo de skills — Biblioteca de skills próprias
 
-As 16 skills próprias publicadas como arquivos individuais baixáveis e sanitizados: baixe o `SKILL.md`, coloque na sua IA e ela fará as perguntas de adaptação antes de executar. Nenhum arquivo contém dado pessoal, caminho local ou credencial do autor.
+## Para que serve, em linguagem simples
+
+Este é o **índice único da biblioteca**: as 16 skills próprias publicadas como arquivos individuais baixáveis e sanitizados. Baixe o `SKILL.md` da skill que você quer, coloque na sua IA e ela fará as perguntas de adaptação antes de executar — cada arquivo é autossuficiente, com entrevista, configuração por placeholders, passo a passo, portões de aprovação, exemplo preenchido fictício, limites e privacidade. Nenhum arquivo contém dado pessoal, caminho local ou credencial do autor; "genérico" aqui significa adaptável para qualquer pessoa, nunca raso.
+
+Ao lado de cada skill há também um `PROMPT.md` na mesma pasta: o texto pronto para copiar e colar na sua IA pedindo a execução daquela skill. Baixar a skill não instala conector nem concede permissão no seu ambiente — pré-requisitos e alternativas sem conector estão declarados dentro de cada arquivo.
+
+## Como escolher
+
+- **Quer controlar como o agente trabalha** (especificação, triagem, monitoramento, QA): comece por Agente de Especificação, Triagem de vagas, Monitoramento de imóveis ou Video QA Gate.
+- **Quer produzir conteúdo** (vídeo, conto, design, marketing): Produzir Vídeo Dinâmico, Engenharia Reversa de Vídeo, Conto Narrado, Design Visual, Marketing de Conteúdo, Motion Design, Motion com GSAP, Infográfico Animado e Vídeo com Remotion cobrem a cadeia do roteiro ao render conferido.
+- **Quer automatizar ou testar**: Automação com n8n para fluxo que roda sozinho, Agente de código OpenCode como executor alternativo isolado e Testar Página no Chrome para inspeção técnica de página.
+
+Se duas skills parecem servir, leia o "quando usar / quando não usar" de cada uma: a fronteira entre elas está escrita no próprio arquivo, não neste índice.
+
+## As 16 skills
 
 | Skill | Finalidade | Arquivo |
 |---|---|---|
@@ -21,4 +35,14 @@ As 16 skills próprias publicadas como arquivos individuais baixáveis e sanitiz
 | Testar Página no Chrome | Inspeção técnica com Chrome DevTools MCP isolado e headless. | [SKILLS/testar_pagina_chrome/SKILL.md](SKILLS/testar_pagina_chrome/SKILL.md) |
 | Video QA Gate | Portão de qualidade de vídeo antes da entrega e da publicação. | [SKILLS/video_qa_gate/SKILL.md](SKILLS/video_qa_gate/SKILL.md) |
 
-Status de todas: em uso no ambiente do autor; versão publicada é a cópia sanitizada e generalizada, sem as regras privadas do ambiente original.
+Status de todas: em uso no ambiente do autor; a versão publicada é a cópia sanitizada e generalizada, sem as regras privadas do ambiente original. Skill nova, alterada ou aposentada entra neste catálogo no mesmo ciclo em que muda, com a contagem conferida contra as pastas — catálogo divergindo da pasta é defeito, não detalhe.
+
+## Exemplo de uso (fictício)
+
+Uma pessoa fictícia quer produzir vídeos curtos de confeitaria sem aparecer na câmera. Ela baixa [Produzir Vídeo Dinâmico](SKILLS/produzir_video_dinamico/SKILL.md), coloca o arquivo na IA dela e pede para executar. A IA faz a entrevista de adaptação (tema, formato, ferramentas, quem aprova o pacote exato), registra as respostas na configuração de placeholders do próprio arquivo e só então produz o primeiro vídeo seguindo o passo a passo, com QA antes da entrega e publicação só após aprovação do pacote exato. Se o vídeo precisar de gráfico explicativo, ela baixa também o Infográfico Animado e repete o mesmo ritual: um arquivo por vez, entrevista antes de executar, nenhum dado do autor original presumido.
+
+## Limites deste catálogo
+
+- **Catálogo é índice, não garantia.** Ele diz o que existe e para que serve; o método, os portões e os limites de cada skill moram no arquivo dela, que deve ser lido antes de executar.
+- **Baixar não instala.** Conector, ferramenta externa e permissão são pré-requisitos do seu ambiente, declarados em cada skill com alternativa quando possível.
+- **Cópia baixada envelhece.** Mudanças são registradas com data no projeto; se a sua cópia é antiga, confira este catálogo antes de confiar nela.
