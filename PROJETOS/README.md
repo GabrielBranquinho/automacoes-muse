@@ -1,6 +1,18 @@
 # Projetos — Projetos Muse
 
-Cada projeto fica em `PROJETOS/NNN-nome/`, com `SKILL.md` autossuficiente, README, workflow, prompt, configuração de exemplo, templates, checklists, análise, testes, limitações e privacidade. Total: 19 projetos (001–019).
+Esta é a vitrine da pasta `PROJETOS/`: os 19 projetos (001–019) em tabela, a estrutura que cada pasta segue e como essa estrutura é validada. Cada projeto é um método de automação com agente de IA documentado para outra pessoa reproduzir adaptado à realidade dela: baixe o `SKILL.md` do projeto, anexe ao seu agente e cole o `PROMPT.md` ao lado trocando os placeholders `<...>` pelos seus dados.
+
+## Estrutura de cada projeto
+
+Cada projeto fica em `PROJETOS/NNN-nome/`, com 11 arquivos: `SKILL.md` autossuficiente (entrevista de adaptação, passo a passo, portões, exemplo preenchido fictício, limites e privacidade), `README.md` (apresentação com exemplo de uso e resultado), `WORKFLOW.md` (fluxo com entrada e saída por etapa), `PROMPT.md` (mensagem pronta com placeholders), `CONFIG.example.yaml` (configuração comentada só com placeholders e padrões seguros), `TEMPLATES/registro.md` (modelo de registro com exemplo), `CHECKLISTS/pronto-quando.md` (critério verificável item a item), `ANALISE/METODOLOGIA.md` (o que medir, com denominador e contas que precisam fechar), `TESTES.md` (roteiro executável, distinto de resultado medido), `LIMITACOES.md` (o que o método não promete, com caso concreto) e `PRIVACIDADE.md` (o que nunca entra em arquivo público).
+
+Extras existem onde o projeto pede, declarados no README dele: a biblioteca 008 tem `CATALOGO.md` e 16 skills individuais em `SKILLS/`; o projeto 011 tem estudo de caso, medição e estimativa próprios; o 017 agrega 8 skills individuais em `skills/`; o 019 traz `TEMPLATES/vigia-modelo.sh`, script modelo comentado. A contagem conferida na árvore em 2026-12-18 é de 254 arquivos dentro das 19 pastas, incluindo 43 `SKILL.md` (19 de projeto + 16 da biblioteca + 8 agregadas do 017).
+
+Exemplo de uso preenchido (fictício): uma pessoa que perde prazo de edital escolhe o projeto 003, lê o README, baixa a skill e cola o prompt com os dados dela — estado, nível, formação real e orçamento de taxa. O agente faz a entrevista antes de monitorar qualquer coisa, confirma cada concurso no edital oficial e monta o plano de estudos; inscrição e pagamento de taxa continuam decisão dela, nunca da automação.
+
+Limite desta vitrine: a tabela resume status registrado, não operação ao vivo. O que cada projeto promete e não promete está no `LIMITACOES.md` dele, e o resultado de cada execução fica no registro de quem opera.
+
+## Projetos
 
 | # | Projeto | Status |
 |---|---|---|
@@ -22,7 +34,7 @@ Cada projeto fica em `PROJETOS/NNN-nome/`, com `SKILL.md` autossuficiente, READM
 | 016 | [Academia de Desenvolvimento](016-academia-de-desenvolvimento/README.md) | Implementada (curadoria com revisão mensal) |
 | 017 | [Ferramentas complementares](017-ferramentas-complementares/README.md) | Implementada (8 skills agregadas) |
 | 018 | [Checklist por projeto grande](018-checklist-por-projeto/README.md) | Implementada (painel em uso) |
-| 019 | [Vigia de estado — o vidro no vértice do L](019-vigia-de-estado/README.md) | Implementada (vigia em uso; teste de clique real pendente) |
+| 019 | [Vigia de estado — o vidro no vértice do L](019-vigia-de-estado/README.md) | Implementada (vigia em uso; teste de clique real pendente no registro de 17/12/2026) |
 
 ## Validação da estrutura
 
@@ -32,7 +44,7 @@ O script `scripts/validar_projetos.py` (somente biblioteca padrão do Python) co
 python3 scripts/validar_projetos.py --check
 ```
 
-Saída registrada em 2026-12-15, na publicação do validador:
+Saída registrada em 2026-12-15, na publicação do validador (registro datado, com os 10 projetos da época — não é a contagem atual):
 
 ```text
 Projetos conferidos: 10
@@ -41,6 +53,8 @@ SKILL.md com frontmatter conferido: 26
 Links internos conferidos: 83
 OK: estrutura de PROJETOS válida, sem padrões proibidos.
 ```
+
+Contagem atual conferida na árvore em 2026-12-18, sem executar o validador nesta conferência: 19 projetos, 254 arquivos dentro das pastas de projeto e 43 `SKILL.md` sob `PROJETOS/`. O número de links internos conferidos só existe como saída do validador executado; sem execução registrada com data, ele não é afirmado aqui.
 
 A CI roda o mesmo validador: o workflow `.github/workflows/validate.yml` inclui `PROJETOS/**` e `scripts/validar_projetos.py` nos `paths` de `push` e `pull_request` e o passo final:
 
@@ -51,3 +65,10 @@ A CI roda o mesmo validador: o workflow `.github/workflows/validate.yml` inclui 
 ```
 
 Histórico honesto da ampliação: a tentativa de aplicá-la pela integração do GitHub em 2026-12-15 foi recusada com erro 403 (sem permissão para workflows). A ampliação foi então aplicada pela interface web do GitHub (commits `43e81fa`, `686cc99` e `7e3a463`); as execuções #37 e #38 do GitHub Actions falharam por indentação YAML do novo passo e foram corrigidas em seguida. A CI de `PROJETOS` está **ativa**, com evidência na [execução #39](https://github.com/GabrielBranquinho/projetos-muse/actions/runs/49457460547), que passou incluindo o passo "Validar estrutura de PROJETOS" com saída OK (10 projetos, 128 arquivos, 26 `SKILL.md`, 83 links internos). O workflow vigente cobre as Automações 001 e 002 e a estrutura de `PROJETOS/`.
+
+## Como conferir esta vitrine
+
+1. Conte as pastas `PROJETOS/NNN-*/`: precisam ser 19, de 001 a 019, sem buraco de numeração.
+2. Abra um projeto qualquer e confira os 11 arquivos da estrutura; extra sem declaração no README do projeto é defeito.
+3. Rode o validador localmente com o comando acima e compare a saída com a contagem da árvore; divergência vira correção na vitrine ou na estrutura, nunca ajuste silencioso do número.
+4. Status que não bate com o README do projeto se corrige na tabela, com a data da conferência registrada no [DASHBOARD.md](../DASHBOARD.md).

@@ -2,9 +2,23 @@
 
 Histórico de alterações do projeto, em ordem cronológica inversa. Versionamento semântico: MAJOR (mudança incompatível), MINOR (nova funcionalidade), PATCH (correção).
 
+## Como ler este registro
+
+Cada entrada descreve o estado na data dela, não o estado atual: mecanismo, contagem e regra citados numa entrada antiga podem ter sido substituídos depois, e a substituição aparece numa entrada mais nova ou numa nota de correção, sem apagar o registro original. Exemplo de leitura: a entrada do projeto 019, de 2026-12-17, descreve o vigia observando metadados de estado; a entrada de 2026-12-18 abaixo registra a troca para assinatura de conteúdo com espera de estabilidade, que é o mecanismo vigente. Quem quer o estado atual lê a pasta do projeto; quem quer saber quando e por que algo mudou lê este arquivo de cima para baixo.
+
+Dado pessoal e número de operação pessoal não entram aqui: empresa de candidatura, bairro de busca, conta e identificador ficam nos registros privados de quem opera. Quando uma entrada antiga trazia esse tipo de detalhe, ele foi generalizado sem mudar a data nem o fato registrado.
+
 ## [Não lançado] — 0.4.0 em desenvolvimento (sem tag/release)
 
 A versão 0.4.0 está registrada nos documentos desde 2026-12-05, mas **não foi lançada**: não há tag `v0.4.0` nem release correspondente, e por decisão de 10/12/2026 nenhuma release será criada nesta fase. Os registros históricos abaixo foram mantidos.
+
+### Padronização completa da documentação (2026-12-18)
+
+- Todos os arquivos dos 19 projetos foram elevados, lote a lote com verificação independente nos lotes fechados até esta entrada (a elevação das vitrines e pastas de apoio registrada abaixo aguarda a verificação independente do lote dela), ao mesmo padrão: linguagem fácil (o que é, para que serve, como usar, exemplo preenchido fictício declarado) e linguagem técnica (mecanismo, limites com caso concreto, evidência), com placeholders para qualquer pessoa adaptar e sem dado pessoal nem biografia nos exemplos. Entraram nesse trabalho registros, skills, limitações, testes, privacidade, configurações de exemplo, READMEs, as 16 skills da biblioteca 008, as 8 skills agregadas do projeto 017, workflows, prompts, checklists e análises.
+- Projeto 019: o mecanismo vigente do vigia é assinatura sha256 do conteúdo com debounce de estabilidade (hash igual em duas passagens), não mais data de modificação e tamanho, que ficaram registrados só como o furo que a troca corrige — troca de conteúdo com mesmo tamanho dentro do mesmo segundo passava despercebida. O limite de evento literal sem serviço residente continua declarado no projeto.
+- `SKILL-COMPLETA/SKILL.md` regenerada a partir das skills vigentes: 35 entradas (19 projetos + 16 skills da biblioteca 008), com a duplicidade de nome `agente-especificacao` declarada (biblioteca 008 e projeto 012) e as 8 cópias agregadas do projeto 017 fora da conta, porque repetem nomes e método de 8 skills da biblioteca.
+- Vitrines (README principal, ÍNDICE, CATÁLOGO, DASHBOARD e PROJETOS/README) e pastas de apoio (CONECTORES, GUIAS, MODELOS, PADRÕES) elevadas ao mesmo padrão, com contagens conferidas na árvore: 19 projetos, 16 skills da biblioteca, 35 entradas na SKILL-COMPLETA e 254 arquivos dentro das pastas de projeto.
+- A pasta legada `AUTOMAÇÕES/` não foi apagada nem reescrita nesta padronização; qualquer decisão sobre ela continua pendente de decisão expressa do responsável.
 
 ### Projeto 019 — Vigia de estado, o vidro no vértice do L (2026-12-17)
 
@@ -75,7 +89,7 @@ A versão 0.4.0 está registrada nos documentos desde 2026-12-05, mas **não foi
 
 ### Fase D — 2026-12-10
 
-- `CONTRIBUTING.md` alinhado à regra vigente de autorização (autonomia total desde 05/12/2026, exceção: pasta MINHA VIDA do Drive), removendo a contradição com o `README.md`.
+- `CONTRIBUTING.md` alinhado à regra vigente de autorização (autonomia total desde 05/12/2026, exceção: pasta pessoal do Drive indicada pelo responsável), removendo a contradição com o `README.md`.
 - README raiz ganhou a seção "Verificar em 5 minutos" com os comandos `--check` reais dos scripts e o aviso de que coleta de vagas e candidatura são agênticas e externas ao repositório.
 - CI `.github/workflows/validate.yml`: a ampliação para cobrir também a Automação 002 (`validar_imoveis.py --check`), `gerar_graficos.py --check` e os testes unittest da 001 foi preparada e validada localmente, mas **não foi aplicada**: a escrita foi recusada com erro 403 da integração do GitHub (sem permissão para workflows). O workflow vigente continua cobrindo somente a 001 (`pontuacao.py --check` e `gerar_dashboard.py --check`), e o comentário de cabeçalho desatualizado permanece até a escrita ser possível. A execução no GitHub Actions não foi afirmada sem evidência verificável pelas ferramentas disponíveis.
 - Testes unittest (somente biblioteca padrão) adicionados em `AUTOMAÇÕES/AUTOMACAO_001/scripts/test_pontuacao.py`, com execução registrada em `AUTOMAÇÕES/AUTOMACAO_001/TESTES.md`.
@@ -98,12 +112,12 @@ A versão 0.4.0 está registrada nos documentos desde 2026-12-05, mas **não foi
 
 ### Adicionado
 
-- Automação 002 — Monitoramento de imóveis — aluguel e compra em Santa Cruz: monitoramento semanal (sábado ~15h58, agendamento `alugueis-atualizacao-semanal`) de aluguéis até R$ 600/mês de custo total e de compra sem teto de preço (apartamentos, casas e terrenos) em Santa Cruz, Sepetiba, Paciência, Cosmos, Inhoaíba, Campo Grande e Bangu. Documentação em `AUTOMAÇÕES/AUTOMACAO_002/`.
+- Automação 002 — Monitoramento de imóveis — aluguel e compra na região configurada: monitoramento semanal de aluguéis até um teto de custo total mensal e de compra sem teto de preço (apartamentos, casas e terrenos) nos bairros configurados. Documentação em `AUTOMAÇÕES/AUTOMACAO_002/`.
 - Pesquisa inicial de 05/12/2026 registrada em `AUTOMAÇÕES/AUTOMACAO_002/dados/imoveis.md`: 8 achados de aluguel dentro do teto, 35 apartamentos, 46 casas e 20 terrenos (109 achados), todos com preço, bairro, link e data — nenhum valor inventado; dado ausente registrado como "não informado".
 - Script de validação `AUTOMAÇÕES/AUTOMACAO_002/scripts/validar_imoveis.py` (Python 3.12, somente biblioteca padrão): confere contagens por categoria, preço e link em cada achado e ausência de valores bloqueados. Executado de verdade em 2026-12-05, exit 0 (109 achados: 8 + 35 + 46 + 20); saída registrada em `TESTES.md`.
 - Configuração da Automação 002 em `config.yaml` (região, teto de aluguel, categorias de compra, portais, frequência semanal, Space slug, cron) e `requirements.txt` (só biblioteca padrão Python 3.12).
 - `DASHBOARD.md` e `ANALISE/RESULTADOS.md` da Automação 002 com o snapshot e as faixas da pesquisa inicial, incluindo financiamento (MCMV Faixas 1–4, Caixa SBPE) e custos de fechamento (~4%–6%, ITBI 3%).
-- Página Space criada em 05/12/2026 (slug `alugueis-ate-r-600-santa-cruz-e-arredores`, 5 abas: Aluguel, Comprar apartamento, Comprar casa, Comprar terreno, Financiamento e custos), com filtros de preço e de proximidade.
+- Página Space criada em 05/12/2026 (5 abas: Aluguel, Comprar apartamento, Comprar casa, Comprar terreno, Financiamento e custos), com filtros de preço e de proximidade.
 
 ### Corrigido
 
@@ -128,17 +142,17 @@ A versão 0.4.0 está registrada nos documentos desde 2026-12-05, mas **não foi
 ### Corrigido
 
 - README geral: quantidade de automações 0 → 1, categorias e última atualização 2026-12-05.
-- Regra de autorização no README geral: substituída pela regra vigente (autonomia total, exceto a pasta MINHA VIDA no Drive).
+- Regra de autorização no README geral: substituída pela regra vigente (autonomia total, exceto a pasta pessoal do Drive indicada pelo responsável).
 - Limite de 3 candidaturas por dia removido em 5 de dezembro de 2026: nota 80+ inscreve, sem limite diário, até a contratação. A menção ao limite em `0.2.0` fica como registro histórico da regra então vigente.
 - `PROMPT.md` da Automação 001: nome completo removido (privacidade) e limite diário atualizado.
-- Divergências D1, D2 e D4: D1 (Notion SILIMED desatualizado) corrigido — tarefa Em andamento, enviada, Etapa 1/3; D2 (pré-monitoramento só no ledger) — 3 linhas registradas na aba VAGAS; D4 (versão "rascunho" na aba EXECUÇÕES) — corrigida para 1.0.0. D3 (unicidade) segue NÃO VERIFICÁVEL: colunas de jk/CV/motivo/decisão adicionadas à aba VAGAS, mas as linhas antigas sem jk seguem sem prova de unicidade.
+- Divergências D1, D2 e D4: D1 (tarefa de candidatura desatualizada no Notion) corrigido — tarefa Em andamento, enviada, Etapa 1/3; D2 (pré-monitoramento só no ledger) — 3 linhas registradas na aba VAGAS; D4 (versão "rascunho" na aba EXECUÇÕES) — corrigida para 1.0.0. D3 (unicidade) segue NÃO VERIFICÁVEL: colunas de jk/CV/motivo/decisão adicionadas à aba VAGAS, mas as linhas antigas sem jk seguem sem prova de unicidade.
 
 ## [0.2.0] — 2026-12-05
 
 ### Adicionado
 
 - Automação 001 — Triagem agêntica de vagas industriais: triagem no Indeed com pontuação de 0 a 100, auto-candidatura para nota 80 ou mais (máximo 3 por dia), monitoramento a cada 6 horas e acompanhamento da etapa do processo seletivo. Documentação em `AUTOMAÇÕES/AUTOMACAO_001/`.
-- Primeira candidatura enviada em 2026-12-05: SILIMED, Auxiliar de Controle de Qualidade, nota 83, currículo A, etapa 1/3 na Sólides.
+- Primeira candidatura enviada em 2026-12-05, registrada no ledger da automação (empresa, cargo e nota ficam no registro operacional, não na vitrine).
 - Validação de 1 semana somente no Indeed, até 12 de dezembro de 2026.
 
 ## [0.1.0] — 2026-12-03

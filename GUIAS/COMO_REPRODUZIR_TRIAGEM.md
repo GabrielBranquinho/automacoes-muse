@@ -1,17 +1,17 @@
-# Como reproduzir a triagem — Automação 001
+# Como reproduzir a triagem localmente — parte executável da Automação 001
 
-Reprodução local da pontuação e do dashboard da Automação 001, sem acesso ao Indeed, ao Gmail ou a qualquer API.
+Este guia reproduz, na sua máquina e sem conta nenhuma, a parte executável histórica da triagem de vagas: a pontuação de anúncios já registrados num ledger e a geração do dashboard a partir dele. Ele não busca vaga, não lê e-mail e não envia candidatura — coleta e candidatura são agênticas, externas ao repositório e dependem da conta e da autorização de quem opera. O que dá para conferir aqui é a conta: dado o ledger, a pontuação e os totais são determinísticos e qualquer pessoa pode refazer.
 
 ## Pré-requisitos
 
-- Python 3.12 (só biblioteca padrão; ver `AUTOMAÇÕES/AUTOMACAO_001/requirements.txt`).
-- O ledger em `AUTOMAÇÕES/AUTOMACAO_001/dados/vagas-avaliadas.md` (cópia do ledger de dedup, sem dados bloqueados).
-- `AUTOMAÇÕES/AUTOMACAO_001/config.yaml` com fonte, região, piso, corte e currículos.
+- Python 3.12, somente biblioteca padrão (ver `AUTOMAÇÕES/AUTOMACAO_001/requirements.txt`).
+- O ledger em `AUTOMAÇÕES/AUTOMACAO_001/dados/vagas-avaliadas.md`, cópia sanitizada do registro de deduplicação.
+- `AUTOMAÇÕES/AUTOMACAO_001/config.yaml` com fonte, região, piso, corte e currículos da época do registro. São valores históricos daquele desenho; o critério vigente da triagem é o método do [projeto 001](../PROJETOS/001-triagem-de-vagas/README.md), por portões binários e leitura completa de cada anúncio.
 
 ## Passos
 
-1. Ver a pontuação e a classificação de uma vaga:
-   `python3 scripts/pontuacao.py --check` (a partir de `AUTOMAÇÕES/AUTOMACAO_001/`).
+1. Conferir pontuação e classificação sem escrever nada, a partir de `AUTOMAÇÕES/AUTOMACAO_001/`:
+   `python3 scripts/pontuacao.py --check`
 2. Conferir os números do dashboard sem escrever nada:
    `python3 scripts/gerar_dashboard.py --check`
 3. Regenerar o dashboard a partir do ledger:
@@ -19,31 +19,18 @@ Reprodução local da pontuação e do dashboard da Automação 001, sem acesso 
 4. Regenerar os gráficos em SVG:
    `python3 scripts/gerar_graficos.py`
 
-## O que é verificado
+O modo `--check` é o padrão de conferência: ele recalcula e compara com o esperado registrado, sem alterar arquivo. Rodar sem `--check` escreve resultado derivado; faça isso numa cópia se a intenção é só conferir.
 
-Os números vigentes são os calculados a partir do ledger pelos scripts
-(`--check`) e registrados, com data de corte, no
-`AUTOMAÇÕES/AUTOMACAO_001/DASHBOARD.md` gerado — este guia não crava
-contagens em tempo presente, porque elas mudam a cada consolidação.
+## Como ler o resultado
 
-- Corte de 2026-12-09, 20h04 (consolidação diária): 122 linhas avaliadas
-  em 21 checagens (+ 3 de pré-monitoramento), 2 com nota 80+, 9 entre
-  70–79, 111 descartadas, 2 candidaturas enviadas e 1 resposta de
-  recrutador. Distribuição: 80–89: 2; 70–79: 9; 60–69: 37; 50–59: 49;
-  40–49: 18; 30–39: 6; 20–29: 1.
-- Unicidade NÃO VERIFICÁVEL (D3): o texto do ledger tem 5 linhas como
-  "sem jk capturado" (checagem de 2026-12-05 08h32), mas 2 tiveram o jk
-  recuperado depois, em 2026-12-07 08h32 (Mecânico de Manutenção —
-  Atento Brasil, nota 71; Ajudante Geral — Cordovil, nota 79), de modo
-  que o efetivo documentado sem jk é 3 (Guerbet, Radix e Brava
-  Energia). Há ainda 1 duplicata contada 2 vezes (El Misti/V&D).
-- Registro histórico (primeiras 3 checagens, até 2026-12-05 08h32):
-  26 linhas avaliadas (9 + 5 + 12), 1 com 80+ (SILIMED, 83), 5 entre
-  70–79, 0 respostas; distribuição 80–89: 1; 70–79: 5; 60–69: 10;
-  50–59: 7; 40–49: 2; 30–39: 1.
+Os números vigentes de uma reprodução são os que o `--check` calcula a partir do ledger presente, com a data de corte do próprio ledger. Este guia não crava contagem em tempo presente, porque ela muda a cada consolidação do registro — número copiado para guia envelhece e passa a mentir com cara de fato.
+
+Exemplo de leitura preenchido (fictício): um ledger de teste com 10 anúncios avaliados, 2 acima do corte histórico, 3 na faixa intermediária e 5 descartados, fecha a conta 2 + 3 + 5 = 10, e o dashboard gerado precisa mostrar exatamente esses três números e o total. Se o dashboard mostrar 11, há linha duplicada ou critério de entrada divergente, e a reprodução reprovou — o defeito está no registro ou no script, nunca se "ajusta" o total na mão para fechar.
+
+Duas limitações conhecidas deste desenho histórico, declaradas para ninguém repetir sem saber: a unicidade de anúncio depende do identificador capturado na coleta, e linha sem identificador não prova que é única; e nota de aderência mede encaixe com o perfil configurado, não probabilidade de contratação. O método atual do projeto 001 troca o corte por nota por portões binários justamente para não decidir candidatura por um número só.
 
 ## O que este guia não faz
 
-- Não busca vagas no Indeed nem lê o Gmail: a coleta depende do agendamento do Muse a cada 6 horas.
-- Não envia candidaturas: a candidatura exige o navegador, login no cofre e, quando houver questionário obrigatório, autorização expressa.
-- Não afirma taxa de conversão, previsão ou economia de tempo: com o volume de envios registrado no dashboard, nada disso é calculável.
+- Não busca vagas em portal nenhum nem lê e-mail: coleta depende de agendamento e conta de quem opera.
+- Não envia candidatura: candidatura exige leitura completa do anúncio, critério cumprido e respostas aprovadas pela pessoa.
+- Não afirma taxa de conversão, previsão ou economia de tempo: com volume pequeno de envios, nada disso é calculável, e o guia declara em vez de estimar.

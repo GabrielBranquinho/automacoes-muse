@@ -1,6 +1,19 @@
 # Catálogo — Projetos Muse
 
-19 projetos em `PROJETOS/` (001–019), mais as 16 skills baixáveis da biblioteca 008.
+Este catálogo existe para escolher: 19 projetos em `PROJETOS/` (001–019), mais as 16 skills baixáveis da biblioteca 008, cada um com categoria, dificuldade e status registrado. Quem já sabe o que quer usa o [ÍNDICE.md](ÍNDICE.md) para o caminho exato; quem ainda está decidindo compara aqui.
+
+## Como escolher
+
+1. Comece pelo problema, não pela ferramenta: triagem e monitoramento (001–004), conteúdo e vídeo (005, 014), organização e memória (006, 009, 013, 015), governança e método do agente (007, 011, 012, 018, 019), carreira e estudo (003, 010, 016) e bibliotecas de skills (008, 017).
+2. Olhe a dificuldade como custo de adoção, não como nota de qualidade: "alta" costuma significar ação externa em seu nome, prazo oficial, produção com aprovação ou regra que vale para todas as outras tarefas. A dificuldade de cada linha vem do README do próprio projeto.
+3. Abra o README do projeto escolhido e confira o exemplo preenchido e os limites antes de baixar a skill: é lá que está o que o método não promete.
+4. Baixe o `SKILL.md`, anexe ao seu agente e cole o `PROMPT.md` ao lado trocando os placeholders `<...>` pelos seus dados. A entrevista de adaptação da skill vem antes de qualquer execução.
+
+Exemplo de escolha preenchido (fictício): uma pessoa com três automações rodando e medo de falha silenciosa compara 004 (painel de observabilidade, dificuldade média) com 007 (governança do agente, dificuldade alta). O problema dela é enxergar estado, não criar regra nova, então ela escolhe o 004 primeiro e deixa o 007 para quando o painel mostrar onde a regra faz falta. Escolher pelo problema evita adotar governança pesada para resolver falta de visibilidade.
+
+Limites do catálogo: status é o estado registrado nas vitrines, com data onde ela importa — não é telemetria ao vivo nem promessa de resultado para quem reproduzir. Dificuldade é estimativa de adoção de quem documentou, não medida. E projeto fora da tabela não existe neste repositório: candidato futuro só entra aqui depois de publicado em `PROJETOS/`, com as contagens atualizadas no mesmo ciclo.
+
+## Projetos
 
 | # | Projeto | Categoria | Dificuldade | Status | Documentação |
 |---|---|---|---|---|---|
@@ -14,15 +27,15 @@
 | 008 | Biblioteca de skills próprias | Biblioteca | Média | Implementada (16 skills próprias publicadas em arquivos individuais baixáveis) | [PROJETOS/008-biblioteca-de-skills/](PROJETOS/008-biblioteca-de-skills/README.md) |
 | 009 | Organização dos salvos do Instagram | Organização / redes sociais | Média | Implementada parcialmente (maioria classificada via API; restante exige navegador logado) | [PROJETOS/009-salvos-do-instagram/](PROJETOS/009-salvos-do-instagram/README.md) |
 | 010 | Currículos e perfis profissionais (template anonimizado) | Carreira / método | Média | Método implementado (documentos pessoais fora do repositório) | [PROJETOS/010-curriculos-e-perfis/](PROJETOS/010-curriculos-e-perfis/README.md) |
-| 011 | Eficiência de token e validação | Método / economia de contexto | — | Publicado em 16/12/2026 | [PROJETOS/011-eficiencia-de-token/](PROJETOS/011-eficiencia-de-token/README.md) |
-| 012 | Agente de Especificação | Governança / método | — | Publicado em 16/12/2026 (em medição) | [PROJETOS/012-agente-de-especificacao/](PROJETOS/012-agente-de-especificacao/README.md) |
-| 013 | Retenção de conhecimento | Aprendizagem / revisão espaçada | — | Publicado em 16/12/2026 | [PROJETOS/013-retencao-de-conhecimento/](PROJETOS/013-retencao-de-conhecimento/README.md) |
-| 014 | Engenharia reversa de vídeo + QA gate | Conteúdo / vídeo | — | Publicado em 16/12/2026 | [PROJETOS/014-engenharia-reversa-de-video-e-qa/](PROJETOS/014-engenharia-reversa-de-video-e-qa/README.md) |
-| 015 | Organização de conversas por frente | Organização / método | — | Publicado em 16/12/2026 | [PROJETOS/015-organizacao-de-conversas/](PROJETOS/015-organizacao-de-conversas/README.md) |
-| 016 | Academia de Desenvolvimento | Educação / curadoria | — | Publicado em 16/12/2026 | [PROJETOS/016-academia-de-desenvolvimento/](PROJETOS/016-academia-de-desenvolvimento/README.md) |
-| 017 | Ferramentas complementares | Biblioteca / ferramentas | — | Publicado em 16/12/2026 | [PROJETOS/017-ferramentas-complementares/](PROJETOS/017-ferramentas-complementares/README.md) |
-| 018 | Checklist por projeto grande | Produtividade / método | — | Publicado em 17/12/2026 | [PROJETOS/018-checklist-por-projeto/](PROJETOS/018-checklist-por-projeto/README.md) |
-| 019 | Vigia de estado — o vidro no vértice do L | Produtividade / método | — | Publicado em 17/12/2026 | [PROJETOS/019-vigia-de-estado/](PROJETOS/019-vigia-de-estado/README.md) |
+| 011 | Eficiência de token e validação | Método / medição | Média | Publicado em 16/12/2026 | [PROJETOS/011-eficiencia-de-token/](PROJETOS/011-eficiencia-de-token/README.md) |
+| 012 | Agente de Especificação | Governança / método | Média | Publicado em 16/12/2026 (em medição) | [PROJETOS/012-agente-de-especificacao/](PROJETOS/012-agente-de-especificacao/README.md) |
+| 013 | Retenção de conhecimento | Aprendizagem / memória | Média | Publicado em 16/12/2026 | [PROJETOS/013-retencao-de-conhecimento/](PROJETOS/013-retencao-de-conhecimento/README.md) |
+| 014 | Engenharia reversa de vídeo + QA gate | Vídeo / qualidade | Alta | Publicado em 16/12/2026 | [PROJETOS/014-engenharia-reversa-de-video-e-qa/](PROJETOS/014-engenharia-reversa-de-video-e-qa/README.md) |
+| 015 | Organização de conversas por frente | Organização / método | Média | Publicado em 16/12/2026 | [PROJETOS/015-organizacao-de-conversas/](PROJETOS/015-organizacao-de-conversas/README.md) |
+| 016 | Academia de Desenvolvimento | Curadoria / educação | Média | Publicado em 16/12/2026 | [PROJETOS/016-academia-de-desenvolvimento/](PROJETOS/016-academia-de-desenvolvimento/README.md) |
+| 017 | Ferramentas complementares | Agregador / roteamento | Média | Publicado em 16/12/2026 | [PROJETOS/017-ferramentas-complementares/](PROJETOS/017-ferramentas-complementares/README.md) |
+| 018 | Checklist por projeto grande | Gestão de projeto / método | Média | Publicado em 17/12/2026 | [PROJETOS/018-checklist-por-projeto/](PROJETOS/018-checklist-por-projeto/README.md) |
+| 019 | Vigia de estado — o vidro no vértice do L | Automação local / observabilidade | Alta | Publicado em 17/12/2026 | [PROJETOS/019-vigia-de-estado/](PROJETOS/019-vigia-de-estado/README.md) |
 
 ## Skills baixáveis (projeto 008)
 As 16 skills próprias publicadas individualmente (catálogo detalhado em [PROJETOS/008-biblioteca-de-skills/CATALOGO.md](PROJETOS/008-biblioteca-de-skills/CATALOGO.md)):
@@ -37,4 +50,4 @@ As 16 skills próprias publicadas individualmente (catálogo detalhado em [PROJE
 
 Nota de correção: descrições antigas da Automação 001 citavam corte de nota 80+ e fonte única; o critério vigente desde 13/12/2026 é o binário descrito em [PROJETOS/001-triagem-de-vagas/](PROJETOS/001-triagem-de-vagas/README.md), com seis portais em sequência e nota apenas como prioridade interna.
 
-Status permitidos: Planejada, Desenvolvida, Implementada, Testada, Validada, Experimental, Indisponível, Descontinuada. Validada só após teste aprovado e confirmação do responsável.
+Status permitidos: Planejada, Desenvolvida, Implementada, Testada, Validada, Experimental, Indisponível, Descontinuada. Validada só após teste aprovado e confirmação do responsável. Na prática das linhas acima, "Implementada" descreve o método em uso por quem opera e "Publicado em" registra a data em que o projeto entrou no repositório; nenhum dos dois promete o mesmo resultado para quem reproduzir, porque conta, conector e critério são de cada um.

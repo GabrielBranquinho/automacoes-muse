@@ -1,11 +1,29 @@
 # Índice — Projetos Muse
 
+Este é o mapa de navegação do repositório: cada linha aponta para um arquivo ou pasta que existe na árvore, com uma frase dizendo o que a pessoa encontra lá. Serve para quem chegou agora e não sabe por onde começar, e para quem já conhece e quer o caminho exato sem caçar pasta por pasta.
+
+## Como usar
+
+1. Quer a apresentação e a lista de projetos com status? Comece pelo [README.md](README.md).
+2. Quer escolher projeto por categoria e dificuldade? Vá ao [CATÁLOGO.md](CATÁLOGO.md).
+3. Quer o painel de contagens e pendências? Vá ao [DASHBOARD.md](DASHBOARD.md).
+4. Quer reproduzir um projeto? Abra o README dele na lista abaixo, baixe o `SKILL.md` e cole o `PROMPT.md` ao lado, trocando os placeholders `<...>` pelos seus dados.
+5. Quer tudo num arquivo só? Baixe a [SKILL-COMPLETA](SKILL-COMPLETA/SKILL.md) (35 entradas: 19 projetos + 16 skills da biblioteca) e use o [prompt pronto](SKILL-COMPLETA/PROMPT.md) dizendo qual projeto executar primeiro.
+
+Exemplo de navegação preenchido (fictício): uma pessoa que organiza encomendas de uma confeitaria quer um painel das automações dela. No índice, ela lê a linha do projeto 004, abre `PROJETOS/004-central-de-monitoramento/README.md`, confere categoria, dificuldade e exemplo, baixa a skill e segue o prompt. Se o problema fosse "não sei qual projeto resolve o meu caso", o caminho seria o catálogo, não este índice: índice responde "onde fica", catálogo responde "qual serve para mim".
+
+Limite deste arquivo: o índice prova existência e caminho, não estado vivo. Status, contagem e data moram nas vitrines próprias (README, catálogo, dashboard) e o resultado de cada execução mora no registro de quem opera. Link quebrado aqui é defeito: a conferência de links internos faz parte da validação da estrutura descrita em [PROJETOS/README.md](PROJETOS/README.md).
+
+## Arquivos e pastas
+
 - [README.md](README.md) — apresentação e lista de projetos.
 - [CATÁLOGO.md](CATÁLOGO.md) — catálogo central.
 - [DASHBOARD.md](DASHBOARD.md) — painel de acompanhamento.
 - [CHANGELOG.md](CHANGELOG.md) — histórico de alterações.
 - [SECURITY.md](SECURITY.md) — política de segurança.
 - [CONTRIBUTING.md](CONTRIBUTING.md) — como contribuir.
+- [PROJETOS/README.md](PROJETOS/README.md) — os 19 projetos em tabela, estrutura de 11 arquivos por projeto e validação.
+- [LICENSE](LICENSE) — licença MIT.
 - [PROJETOS/001-triagem-de-vagas/](PROJETOS/001-triagem-de-vagas/README.md) — Triagem agêntica de vagas ([SKILL.md](PROJETOS/001-triagem-de-vagas/SKILL.md)).
 - [PROJETOS/002-monitoramento-de-imoveis/](PROJETOS/002-monitoramento-de-imoveis/README.md) — Monitoramento de imóveis ([SKILL.md](PROJETOS/002-monitoramento-de-imoveis/SKILL.md)).
 - [PROJETOS/003-concursos-e-superplano/](PROJETOS/003-concursos-e-superplano/README.md) — Concursos públicos + superplano de estudos ([SKILL.md](PROJETOS/003-concursos-e-superplano/SKILL.md)).
@@ -29,9 +47,9 @@
 - [SKILL-COMPLETA/SKILL.md](SKILL-COMPLETA/SKILL.md) — todas as 35 skills (19 projetos + 16 da biblioteca) em um único arquivo, com [PROMPT.md](SKILL-COMPLETA/PROMPT.md) pronto para colar no agente. Cada projeto e skill também tem seu próprio `PROMPT.md` ao lado do `SKILL.md`.
 - [CERTIFICADOS/README.md](CERTIFICADOS/README.md) — projeto reproduzível de organização de certificados e cursos: vitrine, registro, arquivo privado, ciclo de vida e regras de entrada e saída ao longo do tempo, sem dados pessoais de ninguém.
 - [AUTOMAÇÕES/](AUTOMAÇÕES/) — legado histórico e código das Automações 001 e 002.
-- [CONECTORES/](CONECTORES/) — documentação de conectores.
-- [GUIAS/](GUIAS/) — guias de implementação e uso.
-- [MODELOS/](MODELOS/) — modelos.
-- [PADRÕES/](PADRÕES/) — padrões de documentação, honestidade e privacidade.
+- [CONECTORES/README.md](CONECTORES/README.md) — como documentar cada conector (missão, capacidades verificadas, limites, segurança), com uma ficha por conector.
+- [GUIAS/README.md](GUIAS/README.md) — guias de implementação, utilização, reprodução local e solução de problemas.
+- [MODELOS/README.md](MODELOS/README.md) — modelos de ficha de automação, prompt reproduzível e testes, com exemplo preenchido.
+- [PADRÕES/README.md](PADRÕES/README.md) — padrões de documentação, honestidade e privacidade.
 - [scripts/validar_projetos.py](scripts/validar_projetos.py) — validador da estrutura de `PROJETOS/` (11 arquivos por projeto, frontmatter, links internos, padrões proibidos).
 - [.github/workflows/validate.yml](.github/workflows/validate.yml) — validação do legado executável (001 e 002) e da estrutura de `PROJETOS/`; a ampliação foi recusada com 403 pela integração em 2026-12-15, aplicada pela interface web e confirmada na [execução #39 do GitHub Actions](https://github.com/GabrielBranquinho/projetos-muse/actions/runs/49457460547), que passou (detalhes em `PROJETOS/README.md`).

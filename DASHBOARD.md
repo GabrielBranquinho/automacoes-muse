@@ -1,15 +1,26 @@
 # Dashboard — Projetos Muse
 
+Painel de contagens do repositório: quantos projetos existem, quantas skills baixáveis, o que está pendente de migração e quando estes números foram conferidos. Serve para responder "qual é o tamanho disto hoje?" com número contado na árvore, não com lembrança. Para escolher projeto, use o [CATÁLOGO.md](CATÁLOGO.md); para o caminho exato de cada arquivo, o [ÍNDICE.md](ÍNDICE.md).
+
+## Números conferidos
+
 - Projetos marcados para migração: 10
 - Projetos migrados e verificados: 10
 - Projetos publicados em 2026-12-16 (011–017): 7
 - Projetos publicados em 2026-12-17 (018–019): 2
-- Total de projetos em `PROJETOS/`: 19
+- Total de projetos em `PROJETOS/`: 19 (10 migrados + 7 + 2 = 19)
+- Skills baixáveis da biblioteca 008: 16
+- Entradas da [SKILL-COMPLETA](SKILL-COMPLETA/SKILL.md): 35 (19 projetos + 16 skills da biblioteca; as 8 cópias agregadas do projeto 017 repetem nomes da biblioteca e ficam fora dessa conta, com a relação declarada no cabeçalho do arquivo)
+- Arquivos dentro das pastas de projeto: 254, incluindo 43 `SKILL.md` (19 de projeto + 16 da biblioteca + 8 agregadas do 017)
 - Migração pendente: 0
-- Última atualização: 2026-12-17
+- Última atualização: 2026-12-18 (contagens conferidas na árvore do repositório nesta data)
 - Versão do repositório: 0.4.0 — não lançada / em desenvolvimento, sem tag nem release nesta fase
 
-## Migrados
+Como ler: cada número acima tem denominador explícito. "35 skills" não significa 35 arquivos `SKILL.md` no repositório (são 43 sob `PROJETOS/`), e sim 35 entradas do arquivo único. Exemplo de leitura preenchido (fictício): uma pessoa avaliando se vale baixar tudo vê 19 projetos e 35 entradas, percebe que o arquivo único é grande e decide baixar só a skill do projeto que resolve o problema dela hoje, deixando a SKILL-COMPLETA como biblioteca de consulta. O painel cumpriu o papel se a decisão saiu de número contado, não de impressão de tamanho.
+
+Limite do painel: ele conta estrutura publicada, não operação. Quantas vagas foram triadas, quantos imóveis mudaram de preço ou quantas visualizações um vídeo teve são números vivos de cada projeto e ficam nos registros de quem opera — este dashboard não inventa estatística nem copia número pessoal de operação para a vitrine.
+
+## Projetos
 | 001 | [Triagem agêntica de vagas](PROJETOS/001-triagem-de-vagas/README.md) | Automação agêntica | Implementada (em operação; critério binário vigente desde 13/12/2026) | [SKILL.md](PROJETOS/001-triagem-de-vagas/SKILL.md) |
 | 002 | [Monitoramento de imóveis](PROJETOS/002-monitoramento-de-imoveis/README.md) | Monitoramento | Implementada (atualização semanal) | [SKILL.md](PROJETOS/002-monitoramento-de-imoveis/SKILL.md) |
 | 003 | [Concursos públicos + superplano de estudos](PROJETOS/003-concursos-e-superplano/README.md) | Monitoramento + educação | Implementada (monitoramento e plano em uso; nenhuma inscrição feita pela automação) | [SKILL.md](PROJETOS/003-concursos-e-superplano/SKILL.md) |
@@ -34,6 +45,5 @@
 [Agente de código OpenCode](PROJETOS/008-biblioteca-de-skills/SKILLS/agente_codigo_opencode/SKILL.md) · [Agente de Especificação](PROJETOS/008-biblioteca-de-skills/SKILLS/agente_especificacao/SKILL.md) · [Automação com n8n](PROJETOS/008-biblioteca-de-skills/SKILLS/automacao_n8n/SKILL.md) · [Conto Narrado](PROJETOS/008-biblioteca-de-skills/SKILLS/conto_narrado/SKILL.md) · [Design Visual](PROJETOS/008-biblioteca-de-skills/SKILLS/design_visual/SKILL.md) · [Engenharia Reversa de Vídeo](PROJETOS/008-biblioteca-de-skills/SKILLS/engenharia_reversa_video/SKILL.md) · [Motion com GSAP](PROJETOS/008-biblioteca-de-skills/SKILLS/gsap_motion/SKILL.md) · [Infográfico Animado](PROJETOS/008-biblioteca-de-skills/SKILLS/infografico_animado/SKILL.md) · [Triagem de vagas](PROJETOS/008-biblioteca-de-skills/SKILLS/job_vacancy_triage/SKILL.md) · [Marketing de Conteúdo](PROJETOS/008-biblioteca-de-skills/SKILLS/marketing_conteudo/SKILL.md) · [Monitoramento de imóveis](PROJETOS/008-biblioteca-de-skills/SKILLS/monitoramento-imoveis/SKILL.md) · [Motion Design](PROJETOS/008-biblioteca-de-skills/SKILLS/motion_design/SKILL.md) · [Produzir Vídeo Dinâmico](PROJETOS/008-biblioteca-de-skills/SKILLS/produzir_video_dinamico/SKILL.md) · [Vídeo com Remotion](PROJETOS/008-biblioteca-de-skills/SKILLS/remotion_video/SKILL.md) · [Testar Página no Chrome](PROJETOS/008-biblioteca-de-skills/SKILLS/testar_pagina_chrome/SKILL.md) · [Video QA Gate](PROJETOS/008-biblioteca-de-skills/SKILLS/video_qa_gate/SKILL.md)
 
 ## Pendentes
-- Nenhum: os 10 projetos marcados foram migrados e os projetos 011–017 foram publicados em 2026-12-16, e os projetos 018–019 foram publicados em 2026-12-17, totalizando 19 projetos.
-
-Números operacionais vivos de cada projeto ficam nos registros próprios (ledger, painel ou página do projeto); este dashboard não inventa estatística.
+- Nenhum de migração: os 10 projetos marcados foram migrados e os projetos 011–017 foram publicados em 2026-12-16, e os projetos 018–019 foram publicados em 2026-12-17, totalizando 19 projetos.
+- A pasta `AUTOMAÇÕES/` permanece como legado histórico e código executável das duas primeiras automações; qualquer decisão sobre ela é registrada à parte, não neste painel.
