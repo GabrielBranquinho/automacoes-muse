@@ -7,7 +7,9 @@ Quero instalar um vigia de estado (o vidro no vértice do L) para a superfície
 <NOME_DA_SUPERFICIE>, cujo estado mora em <PASTA_DE_ESTADO>.
 
 Regras:
-- O vigia observa só metadados (data de modificação + tamanho), sem ler conteúdo.
+- O vigia assina os arquivos de estado por hash sha256 (só o hash é guardado;
+  o conteúdo não sai do script nem é registrado), com debounce de estabilidade:
+  mudança só confirma com o hash igual em duas passagens seguidas.
 - Mudou o estado, ele acorda você neste canal: <CANAL_DE_ENTREGA>.
 - Ao acordar, leia o estado pela via oficial, procure item autorizado/alterado,
   reivindique antes de executar (marque que pegou e releia), execute com
