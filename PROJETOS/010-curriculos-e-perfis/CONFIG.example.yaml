@@ -1,5 +1,44 @@
-frentes: []
-versoes: {}
-perfis_livres: []
-perfis_so_com_permissao: []
-pretensao_por_portal: {}
+# CONFIG.example.yaml — Currículos e perfis coerentes
+#
+# O que é: arquivo de exemplo com as frentes de vaga, as versões de currículo e quais perfis o agente pode alterar — sem nenhum dado pessoal neste exemplo.
+# Como usar: copie para a sua configuração real (fora de repositório público, se houver dado seu),
+# troque tudo que está entre < > pelas suas respostas e confirme com o dono antes da primeira
+# execução. Valor sem < > é padrão seguro do método ou exemplo fictício declarado no comentário
+# da própria chave — confira um a um antes de usar; nenhum valor aqui é dado real de ninguém.
+# Segredo nunca entra aqui: senha, token e chave ficam no cofre/variável do seu ambiente;
+# neste arquivo, no máximo a referência a onde o segredo mora.
+# Campo sem resposta fica placeholder e vira pergunta quando necessário — nunca complete
+# com o valor mais plausível apresentando como se fosse a resposta do dono.
+# Coerência com a SKILL.md: as perguntas 2, 3 e 4 (formação real, registros, o que executou versus apenas observou) NÃO têm chave e nunca entram neste arquivo: são biografia, ficam na ficha privada do dono; aqui só a estrutura.
+# Em cada chave: a pergunta da entrevista (ou a regra) que ela recebe, o que é e para que
+# serve, valores aceitos, padrão seguro e o que acontece se errar, com caso concreto.
+
+# [Pergunta 1 (quais frentes de vaga persegue)]
+# O que é / para que serve: frentes de vaga perseguidas; cada frente tem sua versão de currículo e seu critério.
+# Valores aceitos: lista de frentes em texto. Padrão seguro: placeholder com formato fictício; troque pelas suas.
+# Se errar: frente genérica demais mistura áreas e nenhuma versão de currículo serve bem a nenhuma.
+frentes: ["<frente de vaga>"]
+
+# [Pergunta 1 (que versão serve a cada frente)]
+# O que é / para que serve: mapa versão -> frente; o conteúdo do currículo (formação, datas, registro) fica fora daqui, na ficha privada.
+# Valores aceitos: mapa nome -> frente. Padrão seguro: placeholder; nenhum currículo em PDF nem dado pessoal neste exemplo público.
+# Se errar: versão trocada manda currículo de uma área para vaga de outra.
+versoes: {"<nome_da_versao>": "<frente que ela serve>"}
+
+# [Pergunta 5 (perfis que a IA pode alterar livremente)]
+# O que é / para que serve: portais cujo perfil cadastrado o agente pode atualizar sem pedir a cada vez.
+# Valores aceitos: lista de portais em texto. Padrão seguro: placeholder; portal só entra aqui com decisão expressa do dono.
+# Se errar: portal nesta lista sem decisão faz o agente reescrever perfil que o dono queria intocado.
+perfis_livres: ["<portal que o agente pode alterar>"]
+
+# [Pergunta 5 (perfis só com permissão expressa)]
+# O que é / para que serve: portais que o agente nunca altera sem permissão expressa naquela vez, mesmo com autonomia ampla no resto.
+# Valores aceitos: lista de portais em texto. Padrão seguro: placeholder; na dúvida entre as duas listas, o portal fica nesta.
+# Se errar: perfil alterado sem permissão promete o que o dono não prova e ele descobre pelo recrutador.
+perfis_so_com_permissao: ["<portal que exige permissão expressa>"]
+
+# [Pergunta 6 (pretensão por portal e disponibilidade real)]
+# O que é / para que serve: pretensão salarial declarada em cada portal; disponibilidade (viajar, mudar, escala) fica na ficha privada e precisa bater com o que o perfil diz.
+# Valores aceitos: mapa portal -> valor/faixa em texto. Padrão seguro: placeholder; valor real de pretensão é dado do dono, não deste exemplo.
+# Se errar: pretensão divergente entre portais faz o mesmo recrutador ver dois preços para a mesma pessoa.
+pretensao_por_portal: {"<portal>": "<valor ou faixa>"}

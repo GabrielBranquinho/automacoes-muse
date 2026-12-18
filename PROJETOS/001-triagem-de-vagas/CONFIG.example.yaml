@@ -1,10 +1,74 @@
-portais_em_ordem: []        # ex.: [portal_a, portal_b]
-frequencia_checagem: "6h"
-piso_salarial: null          # valor mínimo aceitável
+# CONFIG.example.yaml — Triagem de vagas
+#
+# O que é: arquivo de exemplo com as respostas da entrevista de adaptação da SKILL.md que viram portões binários de elegibilidade: vaga só avança se passar em todos.
+# Como usar: copie para a sua configuração real (fora de repositório público, se houver dado seu),
+# troque tudo que está entre < > pelas suas respostas e confirme com o dono antes da primeira
+# execução. Valor sem < > é padrão seguro do método ou exemplo fictício declarado no comentário
+# da própria chave — confira um a um antes de usar; nenhum valor aqui é dado real de ninguém.
+# Segredo nunca entra aqui: senha, token e chave ficam no cofre/variável do seu ambiente;
+# neste arquivo, no máximo a referência a onde o segredo mora.
+# Campo sem resposta fica placeholder e vira pergunta quando necessário — nunca complete
+# com o valor mais plausível apresentando como se fosse a resposta do dono.
+# Coerência com a SKILL.md: a pergunta 2 (formação e credenciais reais) não tem chave própria: ela alimenta funcoes_aceitas/desqualificadores e fica na ficha privada do dono, nunca neste exemplo público.
+# Em cada chave: a pergunta da entrevista (ou a regra) que ela recebe, o que é e para que
+# serve, valores aceitos, padrão seguro e o que acontece se errar, com caso concreto.
+
+# [Pergunta 6 da entrevista (quais portais e em que ordem)]
+# O que é / para que serve: lista dos portais de vagas conferidos um por vez, nesta ordem; a ordem fixa evita pular portal e duplicar candidatura.
+# Valores aceitos: lista de nomes de portal que você realmente usa. Padrão seguro: placeholder até você listar os seus; lista vazia = nenhuma checagem roda.
+# Se errar: portal fora da lista nunca é conferido e a vaga boa dele passa; portal repetido gera candidatura duplicada no mesmo anúncio.
+portais_em_ordem: ["<portal_a>", "<portal_b>"]
+
+# [Pergunta 7 (frequência das checagens)]
+# O que é / para que serve: de quanto em quanto tempo a triagem roda em cada portal.
+# Valores aceitos: intervalo em texto, ex. fictício "6h" ou "12h". Padrão seguro: placeholder: sem frequência definida, nada é agendado.
+# Se errar: intervalo curto demais martela o portal e arrisca bloqueio da conta; longo demais e a vaga fecha antes da checagem.
+frequencia_checagem: "<ex.: 6h>"
+
+# [Pergunta 4 (piso salarial)]
+# O que é / para que serve: valor mínimo aceitável; vaga com salário informado abaixo dele é descartada no portão, sem julgamento caso a caso.
+# Valores aceitos: número na sua moeda ou null. Padrão seguro: null = piso ainda não definido: pergunte ao dono, não invente um valor plausível.
+# Se errar: piso chutado alto demais descarta vaga que o dono aceitaria; baixo demais enche a fila de vaga que ele recusaria.
+piso_salarial: null
+
+# [Pergunta 4 (salário não informado bloqueia ou não)]
+# O que é / para que serve: decide se anúncio sem salário passa no portão salarial ou é descartado.
+# Valores aceitos: true ou false. Padrão seguro: false (não bloqueia): salário omitido é comum e descartar tudo esvazia a triagem; o dono confirma na entrevista.
+# Se errar: true sem querer descarta a maioria dos anúncios; false sem querer candidata a vaga que depois se revela abaixo do piso.
 salario_nao_informado_bloqueia: false
-cidade_e_raio: ""
-funcoes_aceitas: []
-desqualificadores: []
-curriculos: {}               # nome -> tipo de vaga
-canal_de_aviso: ""
-consolidacao_diaria: "20:00"
+
+# [Pergunta 3 (cidade, raio, mudar/viajar)]
+# O que é / para que serve: área geográfica aceitável e limites de deslocamento/mudança que o portão de localização aplica.
+# Valores aceitos: texto livre com cidade, raio ou bairros e se aceita mudar/viajar. Padrão seguro: placeholder; sem isso, vaga de qualquer lugar passaria.
+# Se errar: raio vago faz o agente candidatar a vaga a 3 horas de ônibus que o dono nunca aceitaria — candidatura ampla não é aceitação ampla.
+cidade_e_raio: "<cidade e raio/bairros aceitáveis>"
+
+# [Pergunta 1 (funções que aceita e recusa)]
+# O que é / para que serve: funções que o dono aceita hoje; anúncio fora da lista é descartado mesmo com salário bom.
+# Valores aceitos: lista de funções em texto. Padrão seguro: placeholder com exemplos fictícios de formato; troque pelas suas.
+# Se errar: função aceita escrita de forma genérica demais ("ajudante") deixa passar vaga de área que o dono não quer.
+funcoes_aceitas: ["<função aceita>", "<outra função aceita>"]
+
+# [Pergunta 5 (desqualificadores absolutos), alimentada pela pergunta 2]
+# O que é / para que serve: requisitos obrigatórios que o dono não cumpre (diploma que não tem, registro, CNH, estar cursando, experiência acima do nível); se o anúncio exige um deles, descarta.
+# Valores aceitos: lista de requisitos em texto. Padrão seguro: placeholder; lista vazia só se o dono confirmar que não há desqualificador.
+# Se errar: esquecer um desqualificador candidata a vaga impossível e queima o perfil no portal; inventar um descarta vaga viável.
+desqualificadores: ["<requisito que você não tem>"]
+
+# [Pergunta 8 (versões de currículo por tipo de vaga)]
+# O que é / para que serve: mapa de cada versão de currículo para o tipo de vaga em que ela é usada; o conteúdo do currículo fica fora daqui.
+# Valores aceitos: mapa nome -> tipo de vaga. Padrão seguro: placeholder; nenhum dado pessoal ou currículo em si entra neste arquivo.
+# Se errar: versão trocada manda currículo de uma área para vaga de outra e o recrutador descarta sem ler.
+curriculos: {"<nome_da_versao>": "<tipo de vaga>"}
+
+# [Pergunta 7 (canal de aviso)]
+# O que é / para que serve: onde o dono recebe o aviso de cada checagem e o que merece aviso imediato versus só resumo.
+# Valores aceitos: texto com o canal que você usa. Padrão seguro: placeholder; sem canal, a checagem roda e ninguém fica sabendo.
+# Se errar: canal que o dono não lê faz convite de entrevista vencer sem ser visto.
+canal_de_aviso: "<canal onde o resumo chega>"
+
+# [Pergunta 7, desdobrada (o que é só resumo)]
+# O que é / para que serve: horário do resumo consolidado do dia, separado dos avisos imediatos.
+# Valores aceitos: horário "HH:MM", ex. fictício "20:00". Padrão seguro: placeholder até o dono escolher.
+# Se errar: resumo em horário em que o dono dorme vira ruído e ele para de ler também o aviso importante.
+consolidacao_diaria: "<ex.: 20:00>"

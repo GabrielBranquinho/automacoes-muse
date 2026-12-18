@@ -1,7 +1,56 @@
-tema: ""
+# CONFIG.example.yaml — Conta de conteúdo técnico
+#
+# O que é: arquivo de exemplo com a operação da conta: tema, câmera, ritmo, rota de publicação e a trava de aprovação do pacote exato.
+# Como usar: copie para a sua configuração real (fora de repositório público, se houver dado seu),
+# troque tudo que está entre < > pelas suas respostas e confirme com o dono antes da primeira
+# execução. Valor sem < > é padrão seguro do método ou exemplo fictício declarado no comentário
+# da própria chave — confira um a um antes de usar; nenhum valor aqui é dado real de ninguém.
+# Segredo nunca entra aqui: senha, token e chave ficam no cofre/variável do seu ambiente;
+# neste arquivo, no máximo a referência a onde o segredo mora.
+# Campo sem resposta fica placeholder e vira pergunta quando necessário — nunca complete
+# com o valor mais plausível apresentando como se fosse a resposta do dono.
+# Coerência com a SKILL.md: a pergunta 5 (contas de referência e o que copiar é proibido) e a pergunta 6 (meta de longo prazo) não têm chave própria: ficam na ficha do dono; meta é alvo a validar, nunca previsão.
+# Em cada chave: a pergunta da entrevista (ou a regra) que ela recebe, o que é e para que
+# serve, valores aceitos, padrão seguro e o que acontece se errar, com caso concreto.
+
+# [Pergunta 1 (tema; o que domina e o que não pode afirmar)]
+# O que é / para que serve: tema e posicionamento; o que o dono não domina de verdade não vira afirmação no vídeo.
+# Valores aceitos: texto curto. Padrão seguro: placeholder.
+# Se errar: tema vago gera vídeo genérico que não fala com ninguém; tema além do domínio gera afirmação errada publicada com o nome da conta.
+tema: "<tema e posicionamento da conta>"
+
+# [Pergunta 2 (aparece na câmera ou não; voz)]
+# O que é / para que serve: se o dono aparece na câmera; false = produção sem rosto (narração, texto, tela), conforme a ficha.
+# Valores aceitos: true ou false. Padrão seguro: false até o dono decidir aparecer: exposição de imagem não se presume.
+# Se errar: true presumido expõe o dono contra a decisão dele; false esquecido trava formato que ele já aprovou.
 dono_aparece_na_camera: false
+
+# [Pergunta 3 (frequência de publicação)]
+# O que é / para que serve: ritmo de publicação da conta.
+# Valores aceitos: diaria, semanal ou outro ritmo em texto. Padrão seguro: diaria é o ritmo do método, mas só vale com produção e QA cabendo no dia do dono.
+# Se errar: frequência maior que a capacidade de produzir com QA publica vídeo ruim para cumprir calendário.
 frequencia: diaria
-horario_producao: "15:00"
-horario_publicacao: "19:00"
+
+# [Pergunta 3, desdobrada (produzir antes de publicar)]
+# O que é / para que serve: horário de produzir e analisar o vídeo anterior antes do próximo.
+# Valores aceitos: horário "HH:MM", ex. fictício "15:00". Padrão seguro: placeholder até o dono escolher.
+# Se errar: produzir em cima da publicação elimina o tempo de QA e o erro vai ao ar.
+horario_producao: "<ex.: 15:00>"
+
+# [Pergunta 3 (horário de publicação)]
+# O que é / para que serve: horário em que o vídeo aprovado vai ao ar.
+# Valores aceitos: horário "HH:MM", ex. fictício "19:00". Padrão seguro: placeholder até o dono escolher.
+# Se errar: horário sem relação com quando a audiência está ativa desperdiça o vídeo aprovado.
+horario_publicacao: "<ex.: 19:00>"
+
+# [Pergunta 4, desdobrada (por onde publica)]
+# O que é / para que serve: rota de publicação: conector oficial da plataforma ou aplicativo do dono; navegador automatizado fica fora quando a plataforma pune automação.
+# Valores aceitos: conector_oficial_ou_app (regra do método). Padrão seguro: a rota oficial: é a que não arrisca suspensão da conta.
+# Se errar: publicar por automação não oficial pode suspender a conta inteira por um vídeo.
 rota_publicacao: conector_oficial_ou_app
+
+# [Pergunta 4 (quem aprova antes de publicar)]
+# O que é / para que serve: nada publica sem aprovação do pacote exato (vídeo, legenda e conta); aprovação de um vídeo não cobre o próximo.
+# Valores aceitos: true ou false. Padrão seguro: true, sempre: é a trava central do método.
+# Se errar: false publica vídeo com áudio cortado ou marca de terceiro que o QA não viu.
 aprovacao_obrigatoria: true

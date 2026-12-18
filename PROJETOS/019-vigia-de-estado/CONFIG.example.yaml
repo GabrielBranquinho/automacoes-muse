@@ -1,24 +1,128 @@
-# Configuração de exemplo do vigia de estado — ajuste aos seus limites.
-# Nenhum valor aqui é dado real; são pontos de partida para medir e ajustar.
+# CONFIG.example.yaml — Vigia de estado
+#
+# O que é: arquivo de exemplo com o script local que detecta mudança de estado por hash sha256 com debounce de estabilidade e acorda o agente, sem ler conteúdo.
+# Como usar: copie para a sua configuração real (fora de repositório público, se houver dado seu),
+# troque tudo que está entre < > pelas suas respostas e confirme com o dono antes da primeira
+# execução. Valor sem < > é padrão seguro do método ou exemplo fictício declarado no comentário
+# da própria chave — confira um a um antes de usar; nenhum valor aqui é dado real de ninguém.
+# Segredo nunca entra aqui: senha, token e chave ficam no cofre/variável do seu ambiente;
+# neste arquivo, no máximo a referência a onde o segredo mora.
+# Campo sem resposta fica placeholder e vira pergunta quando necessário — nunca complete
+# com o valor mais plausível apresentando como se fosse a resposta do dono.
+# Coerência com a SKILL.md: a SKILL.md deste projeto usa fluxo de instalação/adaptação numerado em vez de entrevista: cada chave aponta o passo de onde ela vem.
+# Pendência resolvida neste lote: a lista observar trazia data de modificação e tamanho como
+# mecanismo vigente; foram substituídos por hash_sha256_conteudo e
+# debounce_estabilidade_duas_passagens, coerentes com a SKILL.md atual (metadado só aparece aqui
+# explicado como insuficiente, nunca como mecanismo). Chave acrescentada com motivo:
+# comando_que_acorda_o_agente já era placeholder do modelo na SKILL.md (fluxo passo 2) e não
+# tinha destino neste arquivo.
+# Em cada chave: a pergunta da entrevista (ou a regra) que ela recebe, o que é e para que
+# serve, valores aceitos, padrão seguro e o que acontece se errar, com caso concreto.
 
-superficie: "<NOME_DA_SUPERFICIE>"        # ex.: checklist do projeto X
-pasta_de_estado: "<PASTA_DE_ESTADO>"      # onde os arquivos de estado moram
-pasta_de_controle: "<PASTA_DE_CONTROLE_DO_VIGIA>"  # linha de base + último despertar
-canal_de_entrega: "<CANAL_DE_ENTREGA>"    # chat/canal onde o agente acorda
+# [Fluxo de instalação, passo 1 (identifique a superfície)]
+# O que é / para que serve: nome da superfície observada (checklist, fila de aprovações, formulário, status); um vigia por superfície.
+# Valores aceitos: texto com o nome. Padrão seguro: placeholder; nenhum nome real neste exemplo.
+# Se errar: vigia sem superfície nomeada acorda o agente sem dizer onde o gesto aconteceu.
+superficie: "<NOME_DA_SUPERFICIE>"
 
-intervalo_observacao_segundos: 15         # espera típica ≈ este valor (15, 30 ou 60)
-cooldown_despertar_segundos: 600          # 10 min entre despertares; mudança na janela fica pendente
+# [Fluxo passo 1 (onde o estado mora) e passo 2 (placeholder do modelo)]
+# O que é / para que serve: pasta onde os arquivos de estado da superfície moram; o script só hasheia os bytes, não interpreta conteúdo.
+# Valores aceitos: texto com o caminho. Padrão seguro: placeholder; caminho pessoal real nunca entra neste exemplo.
+# Se errar: pasta errada observa arquivo que nunca muda e o clique real passa despercebido para sempre.
+pasta_de_estado: "<PASTA_DE_ESTADO>"
 
-observar:                                 # só metadados, nunca conteúdo
-  - data_de_modificacao
-  - tamanho
+# [Fluxo passo 2 (placeholder do modelo)]
+# O que é / para que serve: pasta do vigia: linha de base (hash), último despertar e marca de mudança pendente.
+# Valores aceitos: texto com o caminho. Padrão seguro: placeholder, separada da pasta de estado.
+# Se errar: controle dentro da pasta de estado faz o próprio vigia detectar a própria escrita e acordar em loop.
+pasta_de_controle: "<PASTA_DE_CONTROLE_DO_VIGIA>"
 
+# [Fluxo passo 3 (ajuste o CONFIG aos seus limites)]
+# O que é / para que serve: chat/canal do projeto onde o agente acorda com a instrução fixa de ler o estado pela via oficial e agir.
+# Valores aceitos: texto com o canal. Padrão seguro: placeholder.
+# Se errar: despertar entregue no canal errado executa no contexto de outro projeto.
+canal_de_entrega: "<CANAL_DE_ENTREGA>"
+
+# [Fluxo passo 2 (placeholder do modelo)]
+# O que é / para que serve: comando local (hook, CLI ou webhook local) que acorda o agente; é referência ao mecanismo do seu ambiente, nunca segredo ou token escrito aqui — credencial, se houver, fica no cofre/variável do ambiente.
+# Valores aceitos: texto com o comando ou referência a ele. Padrão seguro: placeholder.
+# Se errar: comando com token colado neste arquivo vaza a credencial junto com qualquer cópia do exemplo.
+comando_que_acorda_o_agente: "<COMANDO_QUE_ACORDA_O_AGENTE>"
+
+# [Fluxo passo 3 (intervalo) e seção Latência e ajuste]
+# O que é / para que serve: intervalo do agendador que chama o script (polling): define a latência típica entre o gesto e o despertar; o intervalo é do agendador, não do script.
+# Valores aceitos: número inteiro de segundos (ex.: 15, 30 ou 60). Padrão seguro: 15s como ponto de partida da SKILL.md (faixa inicial 15-30s); meça e ajuste.
+# Se errar: intervalo longo demais faz a autorização esperar minutos; curto demais sem necessidade só multiplica passagens do script.
+intervalo_observacao_segundos: 15
+
+# [Fluxo passo 3 (cooldown) e seção Latência e ajuste]
+# O que é / para que serve: tempo mínimo entre despertares: mudança dentro da janela grava marca de pendente e dispara na janela seguinte, sem se perder e sem rajada.
+# Valores aceitos: número inteiro de segundos. Padrão seguro: 600s (10 min), o ponto de partida da SKILL.md; ajuste com dado medido.
+# Se errar: cooldown curto demais gera despertares vazios em rajada (token à toa); longo demais atrasa gesto legítimo que caiu na janela.
+cooldown_despertar_segundos: 600
+
+# [Mecanismo vigente da SKILL.md (Como funciona tecnicamente, passo 2)]
+# O que é / para que serve: o que o script observa para detectar mudança: assinatura por hash do conteúdo com debounce de estabilidade; metadado sozinho não basta.
+# Valores aceitos: lista com os dois itens abaixo. Padrão seguro: hash + debounce, o mecanismo atual do método.
+# Se errar: observar só metadado perde a troca de mesmo tamanho no mesmo segundo (ex.: "fazer" virando "feito") e a autorização não acorda ninguém.
+observar:
+
+  # [SKILL.md, Solução item 1 e Como funciona passo 2]
+  # O que é / para que serve: assinatura sha256 do conteúdo de cada arquivo de estado (caminho + hash, ordenado); só o hash é guardado, o conteúdo não sai do script nem é registrado.
+  # Valores aceitos: item fixo da lista observar. Padrão seguro: hash_sha256_conteudo, sempre.
+  # Se errar: guardar conteúdo em vez de hash expõe o estado inteiro num arquivo de controle que era para ser só assinatura.
+  - hash_sha256_conteudo
+
+  # [SKILL.md, Como funciona passo 2 (debounce de estabilidade)]
+  # O que é / para que serve: mudança só confirma quando o hash fica igual em duas passagens seguidas, para gravação em duas etapas (temporário, depois rename) não acordar o agente no meio.
+  # Valores aceitos: item fixo da lista observar. Padrão seguro: debounce de duas passagens, sempre.
+  # Se errar: sem debounce, o agente acorda no meio da gravação, lê estado pela metade e encerra achando que não há item pendente.
+  - debounce_estabilidade_duas_passagens
+
+# [Grupo: regras do despertar]
+# O que é / para que serve: regras de como o agente age ao acordar; despertar sem item pendente não vira trabalho inventado.
+# Valores aceitos: mapa (grupo de chaves). Padrão seguro: grupo do método.
+# Se errar: regra do despertar fora do grupo faz o agente acordar sem saber como agir.
 ao_acordar:
+
+  # [SKILL.md, Solução itens 1 e 3]
+  # O que é / para que serve: ao acordar, o agente lê e interpreta o estado pela via oficial da superfície (ações, API, leitura do painel), nunca pelo hash.
+  # Valores aceitos: true ou false. Padrão seguro: true, sempre.
+  # Se errar: tentar interpretar o hash é impossível por desenho; ler por fora da via oficial ignora as permissões da superfície.
   ler_pela_via_oficial: true
-  reivindicar_antes_de_executar: true     # marcar + reler (anti-duplicação)
+
+  # [SKILL.md, Solução item 4 (reivindicação anti-duplicação)]
+  # O que é / para que serve: antes de executar, o agente marca que pegou o item (ex.: progressão 5% + nota) e relê o estado; se outro despertar já pegou, encerra em silêncio — a reivindicação não é atômica, a janela é mínima, não inexistente.
+  # Valores aceitos: true ou false. Padrão seguro: true, sempre.
+  # Se errar: sem reivindicação, dois despertares executam o mesmo item autorizado duas vezes.
+  reivindicar_antes_de_executar: true
+
+  # [SKILL.md, Solução item 5 (progressão visível)]
+  # O que é / para que serve: progressão atualizada durante a execução, não só no fim: a pessoa vê no painel que o gesto dela foi visto.
+  # Valores aceitos: true ou false. Padrão seguro: true, sempre.
+  # Se errar: progressão só no fim deixa o item parado em 0% na tela e a pessoa reclama achando que nada aconteceu.
   progressao_visivel: true
+
+  # [SKILL.md, Solução item 7]
+  # O que é / para que serve: despertar sem item pendente (esperado: a própria progressão do agente muda o estado) encerra em silêncio, barato e mudo.
+  # Valores aceitos: encerrar_em_silencio (regra do método). Padrão seguro: a regra do método.
+  # Se errar: despertar vazio que avisa vira ruído e a pessoa para de ler também o despertar de verdade.
   sem_item_pendente: encerrar_em_silencio
 
-excecoes_permanentes:                     # nunca executam pelo vigia
+# [Fluxo passo 3 (exceções) e SKILL.md, Regras]
+# O que é / para que serve: o que nunca executa pelo despertar automático, mesmo autorizado no painel: vira proposta para decisão da pessoa.
+# Valores aceitos: lista com as duas exceções abaixo. Padrão seguro: as duas exceções do método.
+# Se errar: exceção fora da lista faz gasto ou proposta comercial executar pelo clique comum.
+excecoes_permanentes:
+
+  # [SKILL.md, Regras (exceções permanentes)]
+  # O que é / para que serve: gastar qualquer valor é sempre decisão da pessoa, nunca do vigia.
+  # Valores aceitos: item fixo da lista. Padrão seguro: gastar_qualquer_valor, sempre.
+  # Se errar: vigia executando gasto transforma autorização de tarefa em autorização de compra.
   - gastar_qualquer_valor
+
+  # [SKILL.md, Regras (exceções permanentes)]
+  # O que é / para que serve: comercial, proposta e sensível são sempre decisão da pessoa, nunca do vigia.
+  # Valores aceitos: item fixo da lista. Padrão seguro: comercial_proposta_sensivel, sempre.
+  # Se errar: proposta enviada pelo despertar automático compromete a pessoa sem ela ter lido o texto.
   - comercial_proposta_sensivel

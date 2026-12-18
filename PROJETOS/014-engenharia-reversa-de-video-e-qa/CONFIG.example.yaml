@@ -1,6 +1,103 @@
+# CONFIG.example.yaml — Engenharia reversa de vídeo e QA
+#
+# O que é: arquivo de exemplo com o formato dos vídeos, as ferramentas de análise e as travas de QA antes de publicar.
+# Como usar: copie para a sua configuração real (fora de repositório público, se houver dado seu),
+# troque tudo que está entre < > pelas suas respostas e confirme com o dono antes da primeira
+# execução. Valor sem < > é padrão seguro do método ou exemplo fictício declarado no comentário
+# da própria chave — confira um a um antes de usar; nenhum valor aqui é dado real de ninguém.
+# Segredo nunca entra aqui: senha, token e chave ficam no cofre/variável do seu ambiente;
+# neste arquivo, no máximo a referência a onde o segredo mora.
+# Campo sem resposta fica placeholder e vira pergunta quando necessário — nunca complete
+# com o valor mais plausível apresentando como se fosse a resposta do dono.
+# Coerência com a SKILL.md: nenhuma pergunta fica sem destino: formato_videos, ferramentas_extracao, rota_transcricao, onde_analises_e_registros_qa, elementos_identidade, padroes_legenda, quem_aprova_pacote_exato e canal_oficial_publicacao vêm do bloco de configuração da SKILL.md e foram acrescentadas aqui; as chaves originais foram mantidas.
+# Chaves acrescentadas neste lote, com motivo: formato_videos, ferramentas_extracao,
+# rota_transcricao, onde_analises_e_registros_qa, elementos_identidade, padroes_legenda,
+# quem_aprova_pacote_exato e canal_oficial_publicacao já existiam no bloco de configuração da
+# SKILL.md; sem elas, as respostas da entrevista não tinham destino neste arquivo. Nenhuma chave
+# original foi removida.
+# Em cada chave: a pergunta da entrevista (ou a regra) que ela recebe, o que é e para que
+# serve, valores aceitos, padrão seguro e o que acontece se errar, com caso concreto.
+
+# [Pergunta 1 (formato dos vídeos)]
+# O que é / para que serve: formato alvo: proporção, duração e plataforma; a análise de referência mede contra este formato.
+# Valores aceitos: texto com o formato, ex. fictício no placeholder. Padrão seguro: placeholder até o dono definir.
+# Se errar: analisar referência de formato diferente extrai regra de ritmo que não cabe no vídeo do dono.
+formato_videos: "<ex.: vertical 9:16, duração alvo, plataforma>"
+
+# [Grupo: análise de referência]
+# O que é / para que serve: agrupa saídas, ferramentas e rota de transcrição.
+# Valores aceitos: mapa (grupo de chaves). Padrão seguro: grupo do método.
+# Se errar: chave de análise fora do grupo se perde e a análise sai incompleta.
 analise:
+
+  # [Sem pergunta direta: regra do método]
+  # O que é / para que serve: saídas de cada análise: dados estruturados (json), leitura humana (markdown) e frames para conferir identidade.
+  # Valores aceitos: subconjunto de json/markdown/frames. Padrão seguro: as três saídas do método.
+  # Se errar: só markdown vira opinião sem dado; só json ninguém lê para decidir regra de edição.
   saidas: [json, markdown, frames]
+
+  # [Pergunta 2 (ferramentas de extração que você tem)]
+  # O que é / para que serve: ferramentas disponíveis no ambiente para extrair timeline, cortes e frames; ferramenta ausente é declarada, não fingida.
+  # Valores aceitos: texto com as ferramentas. Padrão seguro: placeholder.
+  # Se errar: prometer análise de frames sem ferramenta de extração entrega chute com cara de medição.
+  ferramentas_extracao: "<ex.: FFmpeg/FFprobe ou equivalente>"
+
+  # [Pergunta 2, desdobrada (rota de transcrição)]
+  # O que é / para que serve: rota verificável para transcrever o áudio, ou "nenhuma" declarada.
+  # Valores aceitos: texto com a rota ou nenhuma. Padrão seguro: placeholder; "nenhuma" é resposta válida e honesta.
+  # Se errar: transcrição inventada a partir do título do vídeo vira regra de roteiro sobre fala que ninguém ouviu.
+  rota_transcricao: "<rota verificável de transcrição, ou nenhuma>"
+
+  # [Pergunta 2, como trava]
+  # O que é / para que serve: só transcreve com rota verificável; sem rota, declara a ausência em vez de completar a fala.
+  # Valores aceitos: true ou false. Padrão seguro: true, sempre.
+  # Se errar: false preenche lacuna de áudio com o texto mais plausível e a análise passa a citar fala inexistente.
   transcrever_so_com_rota_verificavel: true
+
+  # [Pergunta 6 (onde análises e registros ficam)]
+  # O que é / para que serve: onde JSON/timeline e registros de QA são guardados para conferir depois.
+  # Valores aceitos: texto com o lugar. Padrão seguro: placeholder.
+  # Se errar: análise sem lugar fixo some e a próxima produção repete o erro já diagnosticado.
+  onde_analises_e_registros_qa: "<pasta/espaço das análises e registros de QA>"
+
+# [Grupo: portão de QA]
+# O que é / para que serve: agrupa dimensões conferidas e a trava de aprovação.
+# Valores aceitos: mapa (grupo de chaves). Padrão seguro: grupo do método.
+# Se errar: dimensão de QA fora do grupo deixa de ser conferida antes de publicar.
 qa:
+
+  # [Sem pergunta direta: regra do método]
+  # O que é / para que serve: dimensões conferidas em todo vídeo antes de entregar: técnica, legenda, identidade, fundo/transições, ritmo e afirmações.
+  # Valores aceitos: lista de dimensões em texto. Padrão seguro: as seis dimensões do método.
+  # Se errar: dimensão fora da lista é defeito que só aparece depois de publicado, na frente da audiência.
   dimensoes: [tecnica, legenda, identidade, fundo_transicoes, ritmo, afirmacoes]
+
+  # [Pergunta 3 (elementos de identidade conferidos em frames)]
+  # O que é / para que serve: elementos de identidade visual conferidos frame a frame no vídeo inteiro, não só na capa.
+  # Valores aceitos: lista de elementos em texto. Padrão seguro: placeholder.
+  # Se errar: identidade conferida só no primeiro frame deixa marca de terceiro aparecer no meio do vídeo.
+  elementos_identidade: ["<avatar, fundo, cores, logo conferidos em frames>"]
+
+  # [Pergunta 4 (padrões de legenda)]
+  # O que é / para que serve: padrões mensuráveis de legenda: zona segura, velocidade de leitura e atraso máximo em relação à fala.
+  # Valores aceitos: texto com os padrões. Padrão seguro: placeholder até o dono definir os números dele.
+  # Se errar: legenda sem padrão numérico passa no QA no olho e chega atrasada para quem assiste sem som.
+  padroes_legenda: "<zona segura, caracteres por segundo, atraso máximo>"
+
+  # [Pergunta 5 (quem aprova o pacote exato)]
+  # O que é / para que serve: quem aprova vídeo, legenda e conta exatos antes de publicar; aprovação de um pacote não cobre outro.
+  # Valores aceitos: texto com o papel/pessoa. Padrão seguro: placeholder; por padrão, o dono.
+  # Se errar: aprovação genérica ("pode publicar os vídeos") publica o vídeo que o dono nunca viu.
+  quem_aprova_pacote_exato: "<dono que aprova vídeo, legenda e conta exatos>"
+
+  # [Pergunta 5, desdobrada (por qual canal oficial)]
+  # O que é / para que serve: canal oficial de publicação da plataforma; rota não oficial que arrisca a conta fica fora.
+  # Valores aceitos: texto com o canal. Padrão seguro: placeholder.
+  # Se errar: publicar por automação não oficial pode suspender a conta por um vídeo.
+  canal_oficial_publicacao: "<canal oficial da plataforma>"
+
+  # [Pergunta 5, como trava]
+  # O que é / para que serve: nada publica sem aprovação do pacote exato.
+  # Valores aceitos: true ou false. Padrão seguro: true, sempre: é a trava central do QA.
+  # Se errar: false publica vídeo com áudio cortado mudando a fala que o QA tinha barrado.
   publicar_so_com_aprovacao_exata: true

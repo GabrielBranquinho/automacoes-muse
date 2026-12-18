@@ -1,5 +1,79 @@
+# CONFIG.example.yaml — Organização de conversas
+#
+# O que é: arquivo de exemplo com o mapa de um chat por frente: frentes ativas, rotinas, o que fica no principal e quem altera o mapa.
+# Como usar: copie para a sua configuração real (fora de repositório público, se houver dado seu),
+# troque tudo que está entre < > pelas suas respostas e confirme com o dono antes da primeira
+# execução. Valor sem < > é padrão seguro do método ou exemplo fictício declarado no comentário
+# da própria chave — confira um a um antes de usar; nenhum valor aqui é dado real de ninguém.
+# Segredo nunca entra aqui: senha, token e chave ficam no cofre/variável do seu ambiente;
+# neste arquivo, no máximo a referência a onde o segredo mora.
+# Campo sem resposta fica placeholder e vira pergunta quando necessário — nunca complete
+# com o valor mais plausível apresentando como se fosse a resposta do dono.
+# Coerência com a SKILL.md: nenhuma pergunta fica sem destino: frentes_ativas, rotinas_por_frente, pontuais_para_arquivar, onde_mapa_registrado e quem_altera_mapa vêm do bloco de configuração da SKILL.md e foram acrescentadas aqui; as chaves originais foram mantidas.
+# Chaves acrescentadas neste lote, com motivo: frentes_ativas, rotinas_por_frente,
+# pontuais_para_arquivar, onde_mapa_registrado e quem_altera_mapa já existiam no bloco de
+# configuração da SKILL.md; sem elas, as respostas da entrevista não tinham destino neste
+# arquivo. O valor de principal virou placeholder (o valor original do método está citado no
+# comentário da chave). Nenhuma chave original foi removida.
+# Em cada chave: a pergunta da entrevista (ou a regra) que ela recebe, o que é e para que
+# serve, valores aceitos, padrão seguro e o que acontece se errar, com caso concreto.
+
+# [Grupo: mapa de conversas]
+# O que é / para que serve: agrupa frentes, rotinas e regras do chat principal.
+# Valores aceitos: mapa (grupo de chaves). Padrão seguro: grupo do método.
+# Se errar: regra fora do grupo faz o mapa deixar de ser a fonte única de onde cada assunto vive.
 conversas:
+
+  # [Sem pergunta direta: regra do método]
+  # O que é / para que serve: cada frente de trabalho tem seu chat; assunto de uma frente não mora no chat de outra.
+  # Valores aceitos: true ou false. Padrão seguro: true: é a regra central do método.
+  # Se errar: false mistura contextos e a retomada de cada frente custa reler conversa alheia.
   um_chat_por_frente: true
-  principal: decisoes_e_sem_dono
+
+  # [Pergunta 1 (frentes ativas reais hoje)]
+  # O que é / para que serve: frentes com atividade real hoje; frente sem atividade não entra no mapa.
+  # Valores aceitos: lista de frentes em texto. Padrão seguro: placeholder; lista curta e verdadeira.
+  # Se errar: frente inventada no mapa cria chat vazio que ninguém usa e fragmenta o contexto de verdade.
+  frentes_ativas: ["<frente ativa real>"]
+
+  # [Pergunta 2 (rotinas e onde cada uma entrega)]
+  # O que é / para que serve: rotinas agendadas e a frente em que cada uma entrega o resultado.
+  # Valores aceitos: lista rotina -> frente em texto. Padrão seguro: placeholder.
+  # Se errar: rotina entregando no chat errado enterra o aviso no meio de outro assunto.
+  rotinas_por_frente: ["<rotina agendada -> frente onde ela entrega>"]
+
+  # [Pergunta 3 (o que fica no chat principal)]
+  # O que é / para que serve: o que mora no chat principal: decisões que cruzam frentes, pessoal e assunto sem dono (valor original do método: decisoes_e_sem_dono).
+  # Valores aceitos: texto com o critério. Padrão seguro: placeholder até o dono definir o critério dele.
+  # Se errar: principal sem critério vira depósito de tudo e as frentes perdem o sentido.
+  principal: "<o que fica no chat principal>"
+
+  # [Sem pergunta direta: regra do método]
+  # O que é / para que serve: assunto que chega no chat errado: responde o mínimo ali e continua no chat certo, com aviso de roteio curto.
+  # Valores aceitos: responder_e_continuar_no_certo (regra do método). Padrão seguro: a regra do método.
+  # Se errar: continuar no chat errado por comodidade mistura o contexto das duas frentes para sempre.
   transbordo: responder_e_continuar_no_certo
+
+  # [Pergunta 4 (chats pontuais encerrados para arquivar)]
+  # O que é / para que serve: chats pontuais já encerrados, candidatos a arquivar para não poluir a lista.
+  # Valores aceitos: lista de chats em texto. Padrão seguro: placeholder; arquivar só com o encerramento confirmado.
+  # Se errar: arquivar chat ainda ativo esconde frente viva; nunca arquivar enterra as frentes na lista.
+  pontuais_para_arquivar: ["<chat pontual encerrado>"]
+
+  # [Pergunta 4, como trava]
+  # O que é / para que serve: pontual encerrado é arquivado, não fica competindo com frente ativa na lista.
+  # Valores aceitos: true ou false. Padrão seguro: true, com encerramento confirmado.
+  # Se errar: false acumula chat morto e o dono para de confiar na lista de conversas.
   arquivar_pontuais_encerrados: true
+
+  # [Pergunta 5 (onde o mapa fica registrado)]
+  # O que é / para que serve: onde o mapa de frentes mora como estado externo consultável.
+  # Valores aceitos: texto com o lugar. Padrão seguro: placeholder.
+  # Se errar: mapa só na cabeça do agente muda a cada sessão e o roteio vira chute.
+  onde_mapa_registrado: "<arquivo/espaço do mapa>"
+
+  # [Pergunta 5, desdobrada (quem pode alterar o mapa)]
+  # O que é / para que serve: quem pode alterar o mapa; criar/aposentar frente é decisão do dono, não do agente sozinho.
+  # Valores aceitos: texto com o papel/pessoa. Padrão seguro: placeholder; por padrão, o dono aprova.
+  # Se errar: agente criando frente sozinho fragmenta conversa que o dono queria junta.
+  quem_altera_mapa: "<quem pode alterar; dono aprova mudança de frente>"

@@ -1,6 +1,84 @@
+# CONFIG.example.yaml — Academia de desenvolvimento (curadoria de cursos)
+#
+# O que é: arquivo de exemplo com a especialização da trilha, os filtros de gratuidade e idioma e a cadência de revisão.
+# Como usar: copie para a sua configuração real (fora de repositório público, se houver dado seu),
+# troque tudo que está entre < > pelas suas respostas e confirme com o dono antes da primeira
+# execução. Valor sem < > é padrão seguro do método ou exemplo fictício declarado no comentário
+# da própria chave — confira um a um antes de usar; nenhum valor aqui é dado real de ninguém.
+# Segredo nunca entra aqui: senha, token e chave ficam no cofre/variável do seu ambiente;
+# neste arquivo, no máximo a referência a onde o segredo mora.
+# Campo sem resposta fica placeholder e vira pergunta quando necessário — nunca complete
+# com o valor mais plausível apresentando como se fosse a resposta do dono.
+# Coerência com a SKILL.md: nenhuma pergunta fica sem destino: especializacao, projetos_que_destrava, outro_idioma_aceitavel, certificado e onde_trilha_e_cartoes vêm do bloco de configuração da SKILL.md e foram acrescentadas aqui; as chaves originais foram mantidas.
+# Chaves acrescentadas neste lote, com motivo: especializacao, projetos_que_destrava,
+# outro_idioma_aceitavel, certificado e onde_trilha_e_cartoes já existiam no bloco de
+# configuração da SKILL.md; sem elas, as respostas da entrevista não tinham destino neste
+# arquivo. Nenhuma chave original foi removida.
+# Em cada chave: a pergunta da entrevista (ou a regra) que ela recebe, o que é e para que
+# serve, valores aceitos, padrão seguro e o que acontece se errar, com caso concreto.
+
+# [Grupo: curadoria da trilha]
+# O que é / para que serve: agrupa especialização, filtros e revisão dos cursos.
+# Valores aceitos: mapa (grupo de chaves). Padrão seguro: grupo do método.
+# Se errar: filtro fora do grupo deixa curso fora do critério entrar na trilha.
 curadoria:
+
+  # [Pergunta 1 (qual a especialização)]
+  # O que é / para que serve: especialização que a trilha serve; especialização muda, trilha inteira é refeita.
+  # Valores aceitos: texto curto. Padrão seguro: placeholder.
+  # Se errar: trilha sem especialização definida vira coleção de curso solto sem ordem nem destino.
+  especializacao: "<especialização>"
+
+  # [Pergunta 1, desdobrada (projetos que ela destrava)]
+  # O que é / para que serve: projetos reais que a especialização destrava; é o critério para um curso entrar ou não.
+  # Valores aceitos: lista de projetos em texto. Padrão seguro: placeholder.
+  # Se errar: curso que não destrava projeto nenhum entra por parecer interessante e rouba tempo do que destrava.
+  projetos_que_destrava: ["<projeto real que a especialização destrava>"]
+
+  # [Sem pergunta direta: regra do método]
+  # O que é / para que serve: só curso gratuito entra na trilha; gratuidade é conferida na página oficial e datada, porque pode mudar.
+  # Valores aceitos: true ou false. Padrão seguro: true: é o filtro central da curadoria.
+  # Se errar: false enche a trilha de curso pago que o dono não decidiu comprar — gastar é sempre decisão dele.
   somente_gratuitos: true
+
+  # [Sem pergunta direta: regra do método]
+  # O que é / para que serve: só plataforma oficial do curso; link verificado na página oficial, não em agregador.
+  # Valores aceitos: true ou false. Padrão seguro: true, sempre.
+  # Se errar: agregador lista curso encerrado ou pago como gratuito e o cartão nasce errado.
   somente_plataformas_oficiais: true
+
+  # [Pergunta 2 (idioma de preferência)]
+  # O que é / para que serve: idioma preferido dos cursos da trilha.
+  # Valores aceitos: nome do idioma em texto. Padrão seguro: portugues como exemplo do método; troque pelo seu.
+  # Se errar: trilha em idioma que o dono lê mal vira lista que ele não estuda.
   idioma_preferido: portugues
+
+  # [Pergunta 2, desdobrada (quando outro idioma é aceitável)]
+  # O que é / para que serve: quando curso em outro idioma entra: por exemplo, só sem equivalente no idioma de preferência, com versão em português ou narrada quando possível.
+  # Valores aceitos: texto com o critério, ex. fictício no placeholder. Padrão seguro: placeholder até o dono definir.
+  # Se errar: sem critério, a trilha mistura idioma e o dono trava no primeiro curso difícil.
+  outro_idioma_aceitavel: "<ex.: inglês só sem equivalente no idioma de preferência>"
+
+  # [Pergunta 3 (certificado importa, e de que tipo)]
+  # O que é / para que serve: se certificado importa e de que tipo: selo de conclusão não é certificação, e o cartão declara qual é.
+  # Valores aceitos: texto com a escolha. Padrão seguro: placeholder; selo nunca é apresentado como certificação.
+  # Se errar: confundir selo com certificação faz o dono prometer credencial que não tem.
+  certificado: "<selo de conclusão basta / precisa certificação / não importa>"
+
+  # [Pergunta 4 (onde trilha e cartões ficam)]
+  # O que é / para que serve: onde a trilha ordenada e os cartões de curso ficam registrados; certificado pessoal nunca vai para repositório público.
+  # Valores aceitos: texto com o lugar. Padrão seguro: placeholder.
+  # Se errar: trilha espalhada em conversa some e a curadoria recomeça do zero a cada revisão.
+  onde_trilha_e_cartoes: "<espaço/arquivo da trilha e dos cartões>"
+
+  # [Pergunta 5 (cadência de revisão da trilha)]
+  # O que é / para que serve: cadência de revisar a trilha: link vivo, gratuidade atual, ordem ainda faz sentido.
+  # Valores aceitos: mensal ou outro ritmo em texto. Padrão seguro: mensal, o padrão do método, sem cronograma imposto de estudo.
+  # Se errar: sem revisão, curso que virou pago continua na trilha como gratuito.
   revisao: mensal
+
+# [Sem pergunta direta: estados do cartão]
+# O que é / para que serve: estados possíveis de cada curso na trilha, sem percentual inventado.
+# Valores aceitos: lista nao_iniciado/em_andamento/concluido. Padrão seguro: os três estados do método.
+# Se errar: estado vago ("quase lá") não diz se o curso foi concluído nem o que falta.
 progresso: [nao_iniciado, em_andamento, concluido]

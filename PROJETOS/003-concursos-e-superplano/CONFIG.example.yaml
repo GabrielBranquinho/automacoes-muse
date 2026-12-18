@@ -1,8 +1,62 @@
-estado: ""
-nivel: ""
-cargos_alvo: []
+# CONFIG.example.yaml — Concursos e superplano de estudos
+#
+# O que é: arquivo de exemplo com o recorte do monitoramento de concursos (estado, nível, cargos) e o ritmo de estudo que alimenta o superplano.
+# Como usar: copie para a sua configuração real (fora de repositório público, se houver dado seu),
+# troque tudo que está entre < > pelas suas respostas e confirme com o dono antes da primeira
+# execução. Valor sem < > é padrão seguro do método ou exemplo fictício declarado no comentário
+# da própria chave — confira um a um antes de usar; nenhum valor aqui é dado real de ninguém.
+# Segredo nunca entra aqui: senha, token e chave ficam no cofre/variável do seu ambiente;
+# neste arquivo, no máximo a referência a onde o segredo mora.
+# Campo sem resposta fica placeholder e vira pergunta quando necessário — nunca complete
+# com o valor mais plausível apresentando como se fosse a resposta do dono.
+# Coerência com a SKILL.md: a pergunta 4 (orçamento de taxa e isenção) e a pergunta 6 (disciplinas fortes/fracas) não têm chave própria: ficam na ficha privada do candidato e no superplano, não neste exemplo.
+# Em cada chave: a pergunta da entrevista (ou a regra) que ela recebe, o que é e para que
+# serve, valores aceitos, padrão seguro e o que acontece se errar, com caso concreto.
+
+# [Pergunta 1 (estado/região dos concursos)]
+# O que é / para que serve: estado ou região cujos concursos são monitorados.
+# Valores aceitos: sigla ou nome da região em texto. Padrão seguro: placeholder; sem recorte, a lista mistura o país inteiro.
+# Se errar: estado errado monitora edital onde o candidato não vai prestar prova e esconde o do estado dele.
+estado: "<UF ou região>"
+
+# [Pergunta 1 (nível de escolaridade)]
+# O que é / para que serve: nível dos cargos monitorados (ex. fictício: médio, superior).
+# Valores aceitos: texto curto. Padrão seguro: placeholder.
+# Se errar: nível acima do diploma do candidato enche a lista de cargo que ele não pode assumir.
+nivel: "<nível de escolaridade>"
+
+# [Pergunta 2 (cargos para sua formação real)]
+# O que é / para que serve: cargos que fazem sentido para a formação e experiência reais; o resto é ruído.
+# Valores aceitos: lista de cargos em texto. Padrão seguro: placeholder.
+# Se errar: cargo aspiracional sem requisito cumprido vira plano de estudo para prova que o candidato nem pode fazer.
+cargos_alvo: ["<cargo que faz sentido para sua formação>"]
+
+# [Pergunta 3 (aceita lotação em outra cidade)]
+# O que é / para que serve: se lotação fora da cidade do candidato é aceitável; edital com lotação em qualquer município do estado conflita com false e precisa ser nomeado, não escondido.
+# Valores aceitos: true ou false. Padrão seguro: false até o candidato dizer o contrário: não presumir mudança de domicílio.
+# Se errar: true presumido aprova concurso cuja lotação pode cair a 400 km; false esquecido descarta o concurso vizinho que ele aceitaria.
 aceita_outra_cidade: false
+
+# [Sem pergunta direta: regra do método]
+# O que é / para que serve: fontes da lista: agregador para descobrir, edital oficial para confirmar data, taxa e requisito; agregador sozinho nunca é prova.
+# Valores aceitos: lista com agregador e edital_oficial. Padrão seguro: as duas fontes do método, nesta ordem de uso.
+# Se errar: só agregador: data errada de prova copiada de site de terceiros faz o candidato perder a inscrição.
 fontes: [agregador, edital_oficial]
-frequencia_atualizacao: "4 dias"
+
+# [Pergunta 7 (frequência da atualização da lista)]
+# O que é / para que serve: de quanto em quanto tempo a lista de concursos é atualizada.
+# Valores aceitos: intervalo em texto, ex. fictício "4 dias". Padrão seguro: placeholder até o candidato escolher.
+# Se errar: intervalo longo demais e o prazo de inscrição fecha entre duas atualizações.
+frequencia_atualizacao: "<ex.: 4 dias>"
+
+# [Pergunta 5 (horas de estudo por dia e dias)]
+# O que é / para que serve: horas de estudo por dia que o superplano pode pressupor; plano maior que o tempo real vira culpa, não estudo.
+# Valores aceitos: número ou null. Padrão seguro: null = ainda não definido: pergunte, não monte plano sobre chute.
+# Se errar: plano de 6h/dia para quem tem 2h atrasa todo dia e o candidato abandona o superplano inteiro.
 horas_estudo_dia: null
-canal_de_aviso: ""
+
+# [Pergunta 7 (canal de aviso de prazos)]
+# O que é / para que serve: onde chegam avisos de prazo (inscrição, taxa, prova).
+# Valores aceitos: texto com o canal que você usa. Padrão seguro: placeholder.
+# Se errar: prazo avisado em canal não lido é prazo perdido: taxa não paga, inscrição indeferida.
+canal_de_aviso: "<canal de aviso de prazos>"

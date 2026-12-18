@@ -1,4 +1,38 @@
+# CONFIG.example.yaml — Sistema operacional do agente
+#
+# O que é: arquivo de exemplo com os disparos do portão de especificação, a fonte única de cada registro e a janela de medição do método.
+# Como usar: copie para a sua configuração real (fora de repositório público, se houver dado seu),
+# troque tudo que está entre < > pelas suas respostas e confirme com o dono antes da primeira
+# execução. Valor sem < > é padrão seguro do método ou exemplo fictício declarado no comentário
+# da própria chave — confira um a um antes de usar; nenhum valor aqui é dado real de ninguém.
+# Segredo nunca entra aqui: senha, token e chave ficam no cofre/variável do seu ambiente;
+# neste arquivo, no máximo a referência a onde o segredo mora.
+# Campo sem resposta fica placeholder e vira pergunta quando necessário — nunca complete
+# com o valor mais plausível apresentando como se fosse a resposta do dono.
+# Coerência com a SKILL.md: a pergunta 2 (quem verifica o trabalho de quem) e a pergunta 4 (o que nunca fazer sem aprovação específica) não têm chave própria: ficam na ficha do dono, com as exceções permanentes nomeadas.
+# Em cada chave: a pergunta da entrevista (ou a regra) que ela recebe, o que é e para que
+# serve, valores aceitos, padrão seguro e o que acontece se errar, com caso concreto.
+
+# [Pergunta 1 (quais ações disparam o portão)]
+# O que é / para que serve: ações que exigem ficha de especificação antes de executar: delegar, escrever fora, abrir várias frentes, critério de pronto vago.
+# Valores aceitos: lista de disparos em texto. Padrão seguro: os quatro disparos do método.
+# Se errar: disparo fora da lista deixa escrita externa sair sem ficha e sem verificador.
 dispara_portao: [delegacao, escrita_externa, multiplas_frentes, criterio_vago]
-fonte_unica: {codigo: "", arquivos: "", gestao: "", registros: ""}
+
+# [Pergunta 3 (fonte única de cada tipo de registro)]
+# O que é / para que serve: onde mora a verdade de cada tipo: código, arquivos, gestão e registros; cópia em outro lugar é vista, não fonte.
+# Valores aceitos: mapa tipo -> lugar em texto. Padrão seguro: placeholder em cada tipo; nenhum caminho pessoal real neste exemplo.
+# Se errar: duas fontes para o mesmo registro divergem e ninguém sabe qual número é o verdadeiro.
+fonte_unica: {codigo: "<onde>", arquivos: "<onde>", gestao: "<onde>", registros: "<onde>"}
+
+# [Pergunta 5 (como medir se o método ajuda)]
+# O que é / para que serve: janela em dias para medir se o portão ajuda ou vira burocracia (retrabalho, correções, tempo).
+# Valores aceitos: número inteiro de dias. Padrão seguro: 7 dias, o ponto de partida do método; ajuste com dado medido.
+# Se errar: janela curta demais julga o método por um dia atípico e aposenta o que funcionava.
 janela_medicao_dias: 7
-revisao_em: ""
+
+# [Pergunta 5 (quando revisar)]
+# O que é / para que serve: data marcada para revisar a medição e decidir manter, simplificar ou aposentar o portão.
+# Valores aceitos: data no formato AAAA-MM-DD. Padrão seguro: placeholder: sem data, a revisão nunca acontece.
+# Se errar: sem data, método que virou burocracia fica para sempre porque ninguém marcou de olhar.
+revisao_em: "<AAAA-MM-DD>"

@@ -1,4 +1,84 @@
+# CONFIG.example.yaml — Ferramentas complementares (roteadora)
+#
+# O que é: arquivo de exemplo com quais ferramentas a roteadora mantém, quais estão instaladas e as regras comuns a todas.
+# Como usar: copie para a sua configuração real (fora de repositório público, se houver dado seu),
+# troque tudo que está entre < > pelas suas respostas e confirme com o dono antes da primeira
+# execução. Valor sem < > é padrão seguro do método ou exemplo fictício declarado no comentário
+# da própria chave — confira um a um antes de usar; nenhum valor aqui é dado real de ninguém.
+# Segredo nunca entra aqui: senha, token e chave ficam no cofre/variável do seu ambiente;
+# neste arquivo, no máximo a referência a onde o segredo mora.
+# Campo sem resposta fica placeholder e vira pergunta quando necessário — nunca complete
+# com o valor mais plausível apresentando como se fosse a resposta do dono.
+# Coerência com a SKILL.md: nenhuma pergunta fica sem destino: ferramentas_mantidas, onde_skills_individuais, ferramentas_instaladas, ferramentas_ausentes, regras_comuns, onde_registros_de_uso e criterio_virar_projeto_proprio vêm do bloco de configuração da SKILL.md e foram acrescentadas aqui; as chaves originais foram mantidas.
+# Chaves acrescentadas neste lote, com motivo: ferramentas_mantidas, onde_skills_individuais,
+# ferramentas_instaladas, ferramentas_ausentes, regras_comuns, onde_registros_de_uso e
+# criterio_virar_projeto_proprio já existiam no bloco de configuração da SKILL.md; sem elas, as
+# respostas da entrevista não tinham destino neste arquivo. Nenhuma chave original foi removida.
+# Em cada chave: a pergunta da entrevista (ou a regra) que ela recebe, o que é e para que
+# serve, valores aceitos, padrão seguro e o que acontece se errar, com caso concreto.
+
+# [Grupo: skill roteadora]
+# O que é / para que serve: agrupa inventário de ferramentas e regras de escolha.
+# Valores aceitos: mapa (grupo de chaves). Padrão seguro: grupo do método.
+# Se errar: regra fora do grupo faz a roteadora escolher ferramenta sem o critério registrado.
 roteadora:
+
+  # [Pergunta 1 (ferramentas que você mantém)]
+  # O que é / para que serve: ferramentas complementares mantidas pelo dono e que a roteadora pode escolher.
+  # Valores aceitos: lista de ferramentas em texto. Padrão seguro: placeholder.
+  # Se errar: ferramenta fora da lista nunca é escolhida; ferramenta abandonada na lista é escolhida e falha.
+  ferramentas_mantidas: ["<ferramenta complementar>"]
+
+  # [Pergunta 1, desdobrada (onde ficam as skills)]
+  # O que é / para que serve: pasta onde as skills individuais de cada ferramenta moram.
+  # Valores aceitos: texto com o lugar. Padrão seguro: placeholder; nenhum caminho pessoal real neste exemplo.
+  # Se errar: skill em lugar desconhecido não é carregada e a roteadora anuncia ferramenta que não abre.
+  onde_skills_individuais: "<pasta onde ficam as skills individuais>"
+
+  # [Pergunta 2 (ferramentas instaladas no ambiente)]
+  # O que é / para que serve: ferramentas realmente instaladas e utilizáveis neste ambiente.
+  # Valores aceitos: lista em texto. Padrão seguro: placeholder; só entra o que foi conferido no ambiente.
+  # Se errar: ferramenta listada sem estar instalada faz a roteadora prometer saída que o ambiente não produz.
+  ferramentas_instaladas: ["<instalada no seu ambiente>"]
+
+  # [Pergunta 2, desdobrada (ferramentas ausentes)]
+  # O que é / para que serve: ferramentas conhecidas mas ausentes aqui: declaradas ausentes, nunca fingidas como disponíveis.
+  # Valores aceitos: lista em texto. Padrão seguro: placeholder.
+  # Se errar: ausência escondida vira falha no meio da tarefa em vez de escolha de outra rota no início.
+  ferramentas_ausentes: ["<ausente no seu ambiente>"]
+
+  # [Sem pergunta direta: regra do método]
+  # O que é / para que serve: cada saída usa uma ferramenta escolhida e anunciada, não mistura de várias sem dono.
+  # Valores aceitos: true ou false. Padrão seguro: true: saída com uma ferramenta tem responsável e conferência claros.
+  # Se errar: misturar ferramentas na mesma saída esconde qual delas gerou o defeito.
   uma_ferramenta_por_saida: true
+
+  # [Pergunta 3 (regras comuns), como trava]
+  # O que é / para que serve: a roteadora anuncia qual ferramenta vai usar antes de usar.
+  # Valores aceitos: true ou false. Padrão seguro: true, sempre.
+  # Se errar: ferramenta silenciosa troca o formato da saída e o dono só descobre no resultado.
   anunciar_ferramenta: true
+
+  # [Pergunta 3, como trava]
+  # O que é / para que serve: o artefato final é conferido (render, arquivo, saída) antes de declarar pronto.
+  # Valores aceitos: true ou false. Padrão seguro: true, sempre.
+  # Se errar: declarar pronto sem conferir entrega arquivo que não abre ou render quebrado.
   conferir_resultado_final: true
+
+  # [Pergunta 3 (regras comuns a todas)]
+  # O que é / para que serve: regras que valem para todas as ferramentas do agregador.
+  # Valores aceitos: lista de regras em texto. Padrão seguro: placeholder com exemplos de formato.
+  # Se errar: regra comum só na cabeça é aplicada numa ferramenta e esquecida na seguinte.
+  regras_comuns: ["<anunciar, conferir artefato, não publicar sem aprovação>"]
+
+  # [Pergunta 4 (onde os registros de uso ficam)]
+  # O que é / para que serve: onde cada uso (ferramenta escolhida, saída, conferência) é registrado.
+  # Valores aceitos: texto com o lugar. Padrão seguro: placeholder.
+  # Se errar: sem registro, ninguém sabe qual ferramenta funciona e qual só promete.
+  onde_registros_de_uso: "<arquivo/espaço dos registros de uso>"
+
+  # [Pergunta 5 (o que faz virar projeto próprio)]
+  # O que é / para que serve: o que faz uma skill sair do agregador e virar projeto próprio: operação e métrica próprias.
+  # Valores aceitos: texto com o critério. Padrão seguro: placeholder até o dono definir.
+  # Se errar: sem critério, ferramenta grande fica escondida no agregador sem checklist nem medição próprios.
+  criterio_virar_projeto_proprio: "<operação e métrica próprias>"

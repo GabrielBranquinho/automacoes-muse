@@ -1,7 +1,56 @@
-regiao_em_ordem_de_proximidade: []
+# CONFIG.example.yaml — Monitoramento de imóveis
+#
+# O que é: arquivo de exemplo com os limites da pesquisa de aluguel e compra: teto de custo total, região em ordem de proximidade e portais.
+# Como usar: copie para a sua configuração real (fora de repositório público, se houver dado seu),
+# troque tudo que está entre < > pelas suas respostas e confirme com o dono antes da primeira
+# execução. Valor sem < > é padrão seguro do método ou exemplo fictício declarado no comentário
+# da própria chave — confira um a um antes de usar; nenhum valor aqui é dado real de ninguém.
+# Segredo nunca entra aqui: senha, token e chave ficam no cofre/variável do seu ambiente;
+# neste arquivo, no máximo a referência a onde o segredo mora.
+# Campo sem resposta fica placeholder e vira pergunta quando necessário — nunca complete
+# com o valor mais plausível apresentando como se fosse a resposta do dono.
+# Coerência com a SKILL.md: a pergunta 1 (aluguel, compra ou os dois) se lê das chaves de teto preenchidas e a pergunta 7 (o que merece aviso) fica na ficha do dono; nenhuma das duas tem chave própria.
+# Em cada chave: a pergunta da entrevista (ou a regra) que ela recebe, o que é e para que
+# serve, valores aceitos, padrão seguro e o que acontece se errar, com caso concreto.
+
+# [Pergunta 3 (região e ordem de proximidade)]
+# O que é / para que serve: bairros/região pesquisados, do mais perto para o mais longe; a ordem prioriza o aviso, não só filtra.
+# Valores aceitos: lista de bairros em texto. Padrão seguro: placeholder; sem região definida, a pesquisa varre a cidade inteira e o aviso perde sentido.
+# Se errar: bairro fora da lista nunca aparece, mesmo com preço bom a duas ruas da divisa que o dono aceitaria.
+regiao_em_ordem_de_proximidade: ["<bairro_mais_perto>", "<bairro_seguinte>"]
+
+# [Pergunta 2 (teto é custo total ou só aluguel)]
+# O que é / para que serve: teto do custo total mensal: aluguel + condomínio + IPTU somados; anúncio só entra se a soma couber (custo incompleto não é classificado como dentro nem fora).
+# Valores aceitos: número na sua moeda ou null. Padrão seguro: null = teto não definido: pergunte, não chute.
+# Se errar: comparar só o aluguel com o teto deixa passar o preço-isca: aluguel baixo, condomínio alto, custo real acima do teto.
 teto_aluguel_custo_total: null
+
+# [Pergunta 4 (categorias de compra)]
+# O que é / para que serve: tipos de imóvel de compra pesquisados.
+# Valores aceitos: subconjunto de apartamento/casa/terreno. Padrão seguro: as três categorias do método; remova a que você não quer.
+# Se errar: categoria esquecida na lista faz o terreno barato que o dono queria nunca ser avisado.
 categorias_compra: [apartamento, casa, terreno]
+
+# [Pergunta 4 (teto de compra, se houver)]
+# O que é / para que serve: valor máximo de compra; acima dele o anúncio não entra no aviso.
+# Valores aceitos: número ou null. Padrão seguro: null = sem teto definido (compra só por categoria/região) ou compra desligada, conforme a ficha do dono.
+# Se errar: teto chutado baixo demais esconde tudo; sem teto e sem intenção de compra, o aviso enche de anúncio caro inútil.
 teto_compra: null
-portais: []
+
+# [Pergunta 5 (quais portais; login que não quer usar)]
+# O que é / para que serve: portais pesquisados; portal que exige login que o dono não quer usar fica fora, declarado.
+# Valores aceitos: lista de nomes de portal. Padrão seguro: placeholder; nenhum login ou senha entra aqui — credencial fica no cofre do ambiente.
+# Se errar: portal fora da lista é ponto cego; portal com login não autorizado trava a coleta ou expõe a conta.
+portais: ["<portal_a>", "<portal_b>"]
+
+# [Pergunta 6 (frequência da atualização)]
+# O que é / para que serve: ritmo da pesquisa e do aviso só do que mudou.
+# Valores aceitos: semanal, diaria ou outro ritmo em texto. Padrão seguro: semanal, o ritmo do método: imóvel não muda de hora em hora.
+# Se errar: diária sem necessidade gasta coleta e gera aviso repetido; mensal perde o anúncio que sai do ar em dias.
 frequencia: semanal
-canal_de_aviso: ""
+
+# [Pergunta 6 (canal de aviso)]
+# O que é / para que serve: onde chega o aviso do que mudou (achado novo, queda de preço, anúncio que saiu).
+# Valores aceitos: texto com o canal que você usa. Padrão seguro: placeholder.
+# Se errar: canal errado ou não lido: o imóvel dentro do teto é alugado antes de o dono ver.
+canal_de_aviso: "<canal onde o aviso chega>"

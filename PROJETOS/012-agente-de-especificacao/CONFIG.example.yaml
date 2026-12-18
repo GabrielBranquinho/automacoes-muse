@@ -1,7 +1,84 @@
+# CONFIG.example.yaml — Agente de especificação (portão)
+#
+# O que é: arquivo de exemplo com os disparos e limites do portão antes de delegar, escrever fora ou abrir várias frentes.
+# Como usar: copie para a sua configuração real (fora de repositório público, se houver dado seu),
+# troque tudo que está entre < > pelas suas respostas e confirme com o dono antes da primeira
+# execução. Valor sem < > é padrão seguro do método ou exemplo fictício declarado no comentário
+# da própria chave — confira um a um antes de usar; nenhum valor aqui é dado real de ninguém.
+# Segredo nunca entra aqui: senha, token e chave ficam no cofre/variável do seu ambiente;
+# neste arquivo, no máximo a referência a onde o segredo mora.
+# Campo sem resposta fica placeholder e vira pergunta quando necessário — nunca complete
+# com o valor mais plausível apresentando como se fosse a resposta do dono.
+# Coerência com a SKILL.md: nenhuma pergunta fica sem destino: recursos_sem_paralelo, risco_alto_alem_do_padrao, verificador_independente e onde_fichas_e_fila vêm do bloco de configuração da SKILL.md e foram acrescentadas aqui; as chaves originais foram mantidas.
+# Chaves acrescentadas neste lote, com motivo: recursos_sem_paralelo, risco_alto_alem_do_padrao,
+# verificador_independente e onde_fichas_e_fila já existiam no bloco de configuração da
+# SKILL.md; sem elas, as respostas das perguntas 1, 2, 4 e 5 não tinham destino neste arquivo.
+# Nenhuma chave original foi removida.
+# Em cada chave: a pergunta da entrevista (ou a regra) que ela recebe, o que é e para que
+# serve, valores aceitos, padrão seguro e o que acontece se errar, com caso concreto.
+
+# [Grupo: o portão de especificação]
+# O que é / para que serve: agrupa disparos, limites e responsáveis do portão.
+# Valores aceitos: mapa (grupo de chaves). Padrão seguro: grupo do método.
+# Se errar: chave do portão fora do grupo se perde na leitura e o limite deixa de ser aplicado.
 portao:
+
+  # [Sem pergunta direta: regra do método]
+  # O que é / para que serve: ações que exigem ficha antes de executar, incluindo escopo novo surgido no meio de validação.
+  # Valores aceitos: lista de disparos em texto. Padrão seguro: os cinco disparos do método.
+  # Se errar: disparo fora da lista deixa delegação sair sem ficha, sem critério de pronto e sem verificador.
   disparos: [delegacao, escrita_externa, multiplas_frentes, criterio_vago, escopo_novo_em_validacao]
+
+  # [Pergunta 1 (recursos que não podem ser disputados em paralelo)]
+  # O que é / para que serve: recursos em que duas frentes ao mesmo tempo geram conflito; neles, uma frente por vez.
+  # Valores aceitos: lista de recursos em texto. Padrão seguro: placeholder.
+  # Se errar: duas frentes no mesmo repositório publicam uma por cima da outra e o estado externo deixa de bater.
+  recursos_sem_paralelo: ["<repositório/conta/arquivo que não pode ser disputado>"]
+
+  # [Pergunta 2 (risco alto além do padrão)]
+  # O que é / para que serve: o que é risco alto no contexto do dono, além de dinheiro, publicação, exclusão, credenciais e dado pessoal.
+  # Valores aceitos: lista em texto. Padrão seguro: placeholder; o padrão (dinheiro/publicação/exclusão/credencial/dado pessoal) vale mesmo com a lista vazia.
+  # Se errar: risco alto local fora da lista é tratado como médio e executa sem a trava que o dono queria.
+  risco_alto_alem_do_padrao: ["<o que é risco alto no seu contexto>"]
+
+  # [Pergunta 3 (limite de ciclos de revisão)]
+  # O que é / para que serve: teto de ciclos executar-analisar-corrigir antes de escalar para decisão do dono.
+  # Valores aceitos: número inteiro. Padrão seguro: 3, o padrão do método.
+  # Se errar: sem teto, o agente gira corrigindo para sempre; teto baixo demais entrega sem fechar o critério.
   ciclos_revisao_max: 3
+
+  # [Sem pergunta direta: regra do método]
+  # O que é / para que serve: faixa de riscos nomeados que uma ficha de risco médio precisa listar, cada um com prevenção, detecção, plano A, plano B e parada.
+  # Valores aceitos: lista [mínimo, máximo] de inteiros. Padrão seguro: 3 a 5 riscos, a faixa do método.
+  # Se errar: ficha média com 1 risco só finge análise de risco e o plano B não existe quando falha.
   risco_medio_riscos: [3, 5]
+
+  # [Pergunta 4 (quem verifica)]
+  # O que é / para que serve: quem exerce a verificação independente: nunca quem implementou.
+  # Valores aceitos: texto com o papel/pessoa. Padrão seguro: placeholder; verificador igual ao implementador não é verificação.
+  # Se errar: quem faz verificar o próprio trabalho declara "passou" sem leitura de volta.
+  verificador_independente: "<agente/pessoa diferente do implementador>"
+
+  # [Pergunta 5 (onde fichas e fila ficam)]
+  # O que é / para que serve: onde as fichas de especificação e a fila de escopo novo são registradas (estado externo, não na cabeça do coordenador).
+  # Valores aceitos: texto com o lugar. Padrão seguro: placeholder.
+  # Se errar: ficha só na conversa some e a próxima frente reabre escopo já decidido.
+  onde_fichas_e_fila: "<arquivo/espaço das fichas e da fila>"
+
+# [Grupo: medição do portão]
+# O que é / para que serve: agrupa janela e decisão de manter/simplificar/aposentar.
+# Valores aceitos: mapa (grupo de chaves). Padrão seguro: grupo do método.
+# Se errar: medição sem grupo vira número solto sem decisão associada.
 medicao:
+
+  # [Pergunta 6 (janela de medição)]
+  # O que é / para que serve: janela para medir se o portão ajuda ou vira burocracia.
+  # Valores aceitos: número inteiro de dias. Padrão seguro: 7 dias, ponto de partida do método.
+  # Se errar: janela curta demais aposenta o portão por uma semana atípica.
   janela_dias: 7
+
+  # [Pergunta 6, desdobrada (decisão ao fim da janela)]
+  # O que é / para que serve: decisão tomada com a medição: manter, simplificar ou aposentar o portão.
+  # Valores aceitos: manter_simplificar_ou_aposentar (regra do método). Padrão seguro: a decisão é do dono, com a medição como evidência.
+  # Se errar: sem decisão marcada, portão que virou burocracia continua cobrando ficha de tudo.
   revisao: manter_simplificar_ou_aposentar

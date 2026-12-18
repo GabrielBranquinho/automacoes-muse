@@ -1,6 +1,90 @@
+# CONFIG.example.yaml — Retenção de conhecimento
+#
+# O que é: arquivo de exemplo com onde os cartões vivem, o ritmo de revisão espaçada e a separação entre retenção ativa e referência.
+# Como usar: copie para a sua configuração real (fora de repositório público, se houver dado seu),
+# troque tudo que está entre < > pelas suas respostas e confirme com o dono antes da primeira
+# execução. Valor sem < > é padrão seguro do método ou exemplo fictício declarado no comentário
+# da própria chave — confira um a um antes de usar; nenhum valor aqui é dado real de ninguém.
+# Segredo nunca entra aqui: senha, token e chave ficam no cofre/variável do seu ambiente;
+# neste arquivo, no máximo a referência a onde o segredo mora.
+# Campo sem resposta fica placeholder e vira pergunta quando necessário — nunca complete
+# com o valor mais plausível apresentando como se fosse a resposta do dono.
+# Coerência com a SKILL.md: nenhuma pergunta fica sem destino: onde_cartoes, onde_colecao_referencias, temas_sintese_semanal, ritmo_revisao, criterio_retencao_ativa e gatilho_lembrar_quando vêm do bloco de configuração da SKILL.md e foram acrescentadas aqui; as chaves originais foram mantidas.
+# Chaves acrescentadas neste lote, com motivo: onde_cartoes, onde_colecao_referencias,
+# temas_sintese_semanal, ritmo_revisao, criterio_retencao_ativa e gatilho_lembrar_quando já
+# existiam no bloco de configuração da SKILL.md; sem elas, as respostas da entrevista não tinham
+# destino neste arquivo. Nenhuma chave original foi removida.
+# Em cada chave: a pergunta da entrevista (ou a regra) que ela recebe, o que é e para que
+# serve, valores aceitos, padrão seguro e o que acontece se errar, com caso concreto.
+
+# [Grupo: retenção ativa]
+# O que é / para que serve: agrupa cartões, síntese e critério de entrada na fila de revisão.
+# Valores aceitos: mapa (grupo de chaves). Padrão seguro: grupo do método.
+# Se errar: chave fora do grupo mistura retenção com referência e a fila de revisão enche de lista.
 retencao:
+
+  # [Pergunta 1 (onde os cartões vivem)]
+  # O que é / para que serve: onde os cartões de ideia central + pergunta de recuperação ficam guardados.
+  # Valores aceitos: texto com o lugar. Padrão seguro: placeholder.
+  # Se errar: cartão espalhado em três lugares nunca vence revisão porque ninguém sabe onde olhar.
+  onde_cartoes: "<espaço/arquivo/aplicativo dos cartões>"
+
+  # [Pergunta 1, desdobrada (onde vive a coleção de referências)]
+  # O que é / para que serve: coleção separada, sem vencimento, para listas e referências que não entram na revisão ativa.
+  # Valores aceitos: texto com o lugar. Padrão seguro: placeholder; separada dos cartões, sempre.
+  # Se errar: referência dentro da fila de revisão cobra releitura de lista que era só para consultar.
+  onde_colecao_referencias: "<coleção separada de listas e referências>"
+
+  # [Sem pergunta direta: regra do método]
+  # O que é / para que serve: uma ideia central por item salvo; item com duas ideias vira dois cartões ou é referência.
+  # Valores aceitos: número inteiro. Padrão seguro: 1, a regra do método.
+  # Se errar: cartão com três ideias não tem pergunta de recuperação que funcione e a revisão vira releitura.
   ideias_por_item: 1
+
+  # [Pergunta 2 (temas da síntese semanal)]
+  # O que é / para que serve: temas agrupados para a síntese semanal conectar cartões do mesmo assunto.
+  # Valores aceitos: lista de temas em texto. Padrão seguro: placeholder.
+  # Se errar: síntese sem tema definido vira resumo solto que não conecta nada.
+  temas_sintese_semanal: ["<tema>"]
+
+  # [Pergunta 3, desdobrada (ritmo da síntese)]
+  # O que é / para que serve: cadência da síntese que junta os cartões da semana.
+  # Valores aceitos: semanal ou outro ritmo em texto. Padrão seguro: semanal, o ritmo do método.
+  # Se errar: síntese diária vira obrigação e é abandonada; mensal perde a conexão entre cartões recentes.
   sintese: semanal
+
+  # [Pergunta 4 (retenção ativa versus só referência), como trava]
+  # O que é / para que serve: listas e referências ficam fora da fila de revisão ativa.
+  # Valores aceitos: true ou false. Padrão seguro: true, sempre: é a separação central do método.
+  # Se errar: false mistura lista de links com cartão de recuperação e a revisão vira faxina.
   separar_referencias: true
+
+  # [Pergunta 3 (ritmo de revisão que cabe na rotina)]
+  # O que é / para que serve: ritmo de revisão espaçada que cabe na rotina real do dono.
+  # Valores aceitos: texto com o ritmo, ex. fictício no placeholder. Padrão seguro: placeholder até o dono definir.
+  # Se errar: ritmo maior que a rotina acumula cartão vencido e o dono abandona a fila inteira.
+  ritmo_revisao: "<ex.: cartões vencidos uma vez ao dia>"
+
+  # [Pergunta 4 (critério de retenção ativa)]
+  # O que é / para que serve: que tipo de conteúdo vira cartão de recuperação e que tipo é só referência.
+  # Valores aceitos: texto com o critério do dono. Padrão seguro: placeholder; sem critério, tudo vira cartão.
+  # Se errar: tudo como retenção ativa transforma cada link salvo em dívida de revisão.
+  criterio_retencao_ativa: "<o que entra como retenção ativa>"
+
+  # [Pergunta 5 (gatilho 'lembrar quando...')]
+  # O que é / para que serve: se itens devem ressurgir num contexto de uso futuro, e em quais contextos.
+  # Valores aceitos: texto com sim/não e exemplos. Padrão seguro: placeholder.
+  # Se errar: gatilho sem contexto concreto nunca dispara; gatilho genérico dispara sempre e vira ruído.
+  gatilho_lembrar_quando: "<sim/não; exemplos de contexto de uso>"
+
+# [Grupo: revisão]
+# O que é / para que serve: agrupa as regras de como a revisão é apresentada.
+# Valores aceitos: mapa (grupo de chaves). Padrão seguro: grupo do método.
+# Se errar: regra de revisão fora do grupo é esquecida na hora de montar a sessão.
 revisao:
+
+  # [Sem pergunta direta: regra do método]
+  # O que é / para que serve: a revisão mostra a pergunta de recuperação antes da resposta: recuperar de memória é o mecanismo, reler não é.
+  # Valores aceitos: true ou false. Padrão seguro: true, sempre.
+  # Se errar: false mostra pergunta e resposta juntas e a revisão vira releitura com sensação de aprendizado.
   mostrar_pergunta_antes_da_resposta: true

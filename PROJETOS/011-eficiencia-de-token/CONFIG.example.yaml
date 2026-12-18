@@ -1,3 +1,66 @@
+# CONFIG.example.yaml — Eficiência de token e validação
+#
+# O que é: arquivo de exemplo com a regra enxuta permanente, quando a skill entra e como o ganho é medido sem inventar número.
+# Como usar: copie para a sua configuração real (fora de repositório público, se houver dado seu),
+# troque tudo que está entre < > pelas suas respostas e confirme com o dono antes da primeira
+# execução. Valor sem < > é padrão seguro do método ou exemplo fictício declarado no comentário
+# da própria chave — confira um a um antes de usar; nenhum valor aqui é dado real de ninguém.
+# Segredo nunca entra aqui: senha, token e chave ficam no cofre/variável do seu ambiente;
+# neste arquivo, no máximo a referência a onde o segredo mora.
+# Campo sem resposta fica placeholder e vira pergunta quando necessário — nunca complete
+# com o valor mais plausível apresentando como se fosse a resposta do dono.
+# Coerência com a SKILL.md: nenhuma pergunta fica sem destino: as chaves regra_permanente/criterio/unidade/janela/tarefas_nunca_enxutadas vêm do bloco de configuração da SKILL.md e foram acrescentadas aqui para a entrevista ter onde registrar; as três chaves booleanas originais foram mantidas.
+# Chaves acrescentadas neste lote, com motivo: regra_permanente, criterio_tarefa_media_grande,
+# unidade_de_medicao, janela_de_medicao e tarefas_nunca_enxutadas já existiam no bloco de
+# configuração da SKILL.md; sem elas, as respostas da entrevista não tinham destino neste
+# arquivo. Nenhuma chave original foi removida.
+# Em cada chave: a pergunta da entrevista (ou a regra) que ela recebe, o que é e para que
+# serve, valores aceitos, padrão seguro e o que acontece se errar, com caso concreto.
+
+# [Pergunta 3 (onde a regra enxuta fica gravada), como trava]
+# O que é / para que serve: resposta enxuta é regra permanente das instruções do agente, não decisão por conversa.
+# Valores aceitos: true ou false. Padrão seguro: true: pergunta simples não paga leitura de skill nem textão.
+# Se errar: false faz cada pergunta simples virar relatório e o custo de token sobe sem ganho.
 regra_enxuta_permanente: true
+
+# [Pergunta 2 (o que conta como tarefa média/grande), como trava]
+# O que é / para que serve: a skill de eficiência só é lida em tarefa média/grande; em tarefa pequena vale só responder enxuto.
+# Valores aceitos: true ou false. Padrão seguro: true: ler a skill para pergunta simples gasta mais do que economiza.
+# Se errar: false (skill sempre) cobra o custo da leitura em toda conversa trivial.
 skill_somente_tarefa_media_grande: true
+
+# [Sem pergunta direta: regra do método]
+# O que é / para que serve: código só é declarado pronto com prova de resultado (execução, teste, leitura de volta), nunca por ter sido escrito.
+# Valores aceitos: true ou false. Padrão seguro: true, sempre.
+# Se errar: false declara "pronto" código que nunca rodou e o erro aparece na mão do dono.
 codigo_exige_prova_de_resultado: true
+
+# [Pergunta 3 (onde a regra fica gravada)]
+# O que é / para que serve: arquivo/campo das instruções do agente onde a regra enxuta permanente mora.
+# Valores aceitos: texto com o lugar. Padrão seguro: placeholder; regra só na conversa some na próxima sessão.
+# Se errar: regra gravada em lugar que o agente não relê é regra que não existe.
+regra_permanente: "<onde a regra enxuta está gravada>"
+
+# [Pergunta 2 (critério de tarefa média/grande)]
+# O que é / para que serve: o que, no uso do dono, conta como tarefa média/grande e dispara a skill.
+# Valores aceitos: texto com o critério, ex. fictício no placeholder. Padrão seguro: placeholder até o dono definir o critério dele.
+# Se errar: critério vago faz o agente ler a skill em pergunta simples e pular em tarefa grande.
+criterio_tarefa_media_grande: "<ex.: múltiplas frentes, código, documento longo>"
+
+# [Perguntas 1 e 4 (limite/custo e como mede retrabalho)]
+# O que é / para que serve: unidade em que o ganho é medido; se token real não é observável, declara-se o proxy (ex.: palavras por resposta) em vez de inventar token.
+# Valores aceitos: texto com a unidade ou proxy declarado. Padrão seguro: placeholder; número sem unidade declarada não é medição.
+# Se errar: proxy escondido apresenta queda de palavras como economia de token medida, o que ela não prova sozinha.
+unidade_de_medicao: "<tokens observáveis | palavras por resposta | outro proxy declarado>"
+
+# [Pergunta 4 (janela de medição)]
+# O que é / para que serve: período de tarefas comparáveis para comparar antes/depois (tamanho e correções pedidas).
+# Valores aceitos: texto com a janela, ex. fictício no placeholder. Padrão seguro: placeholder.
+# Se errar: janela com tarefas incomparáveis (semana de pergunta simples contra semana de projeto) inventa ganho ou perda.
+janela_de_medicao: "<ex.: 7 dias de tarefas comparáveis>"
+
+# [Pergunta 5 (tarefas que nunca podem ser enxutadas)]
+# O que é / para que serve: tarefas em que enxutar custa mais que economiza (ex.: conferência de número que o dono publica com o próprio nome).
+# Valores aceitos: lista de tarefas em texto. Padrão seguro: placeholder; lista vazia só com decisão do dono.
+# Se errar: enxutar a conferência final publica número errado para economizar uma resposta curta.
+tarefas_nunca_enxutadas: ["<tarefa que nunca pode ser enxutada>"]

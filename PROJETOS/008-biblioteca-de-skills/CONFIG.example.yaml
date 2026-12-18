@@ -1,4 +1,38 @@
-licenca: MIT
+# CONFIG.example.yaml — Biblioteca de skills
+#
+# O que é: arquivo de exemplo com as regras de publicação da coleção: licença, padrão de cada skill, versionamento e catálogo.
+# Como usar: copie para a sua configuração real (fora de repositório público, se houver dado seu),
+# troque tudo que está entre < > pelas suas respostas e confirme com o dono antes da primeira
+# execução. Valor sem < > é padrão seguro do método ou exemplo fictício declarado no comentário
+# da própria chave — confira um a um antes de usar; nenhum valor aqui é dado real de ninguém.
+# Segredo nunca entra aqui: senha, token e chave ficam no cofre/variável do seu ambiente;
+# neste arquivo, no máximo a referência a onde o segredo mora.
+# Campo sem resposta fica placeholder e vira pergunta quando necessário — nunca complete
+# com o valor mais plausível apresentando como se fosse a resposta do dono.
+# Coerência com a SKILL.md: a pergunta 1 (quais skills publicar) se lê do catálogo e a pergunta 2 (citar nome/cidade ou totalmente genérica) é regra de escrita de cada skill; nenhuma tem chave própria — o padrão seguro é genérica, sem dado pessoal.
+# Em cada chave: a pergunta da entrevista (ou a regra) que ela recebe, o que é e para que
+# serve, valores aceitos, padrão seguro e o que acontece se errar, com caso concreto.
+
+# [Pergunta 3 (licença de uso para quem baixar)]
+# O que é / para que serve: licença sob a qual outra pessoa pode baixar, adaptar e usar as skills.
+# Valores aceitos: nome de licença em texto, ex. fictício MIT. Padrão seguro: placeholder: sem licença definida e conferida, não publique — quem baixa não sabe o que pode fazer.
+# Se errar: licença presumida errada autoriza uso que o dono não queria, ou assusta quem usaria de boa-fé.
+licenca: "<ex.: MIT>"
+
+# [Sem pergunta direta: regra do método (responde à pergunta 2 na prática)]
+# O que é / para que serve: cada skill é um arquivo autossuficiente: quem baixa só o .md consegue adaptar e usar, com placeholders no lugar de dado pessoal; genérico significa adaptável, nunca raso.
+# Valores aceitos: skill_autossuficiente (regra do método). Padrão seguro: o padrão do método.
+# Se errar: skill que depende de contexto escondido do autor não roda na IA de quem baixou e a biblioteca perde a promessa.
 padrao: skill_autossuficiente
+
+# [Pergunta 4 (como versionar)]
+# O que é / para que serve: como cada skill é versionada para quem baixou saber se a cópia dele está velha.
+# Valores aceitos: semver_ou_data (versão semântica ou data, com changelog). Padrão seguro: o esquema do método; escolha um e use em todas.
+# Se errar: sem versionamento, correção de segurança numa skill nunca chega a quem já baixou.
 versionamento: semver_ou_data
+
+# [Pergunta 1, desdobrada (onde a lista vive)]
+# O que é / para que serve: arquivo-índice da coleção: quais skills existem, para que servem e onde baixar.
+# Valores aceitos: nome de arquivo em texto. Padrão seguro: CATALOGO.md, nome genérico do método.
+# Se errar: catálogo desatualizado lista skill removida e esconde a nova.
 catalogo: CATALOGO.md

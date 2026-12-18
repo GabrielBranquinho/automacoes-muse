@@ -1,4 +1,38 @@
-itens_monitorados: []
+# CONFIG.example.yaml — Central de monitoramento
+#
+# O que é: arquivo de exemplo com o que o painel único mostra, com que ritmo ele atualiza e o que vira alerta imediato.
+# Como usar: copie para a sua configuração real (fora de repositório público, se houver dado seu),
+# troque tudo que está entre < > pelas suas respostas e confirme com o dono antes da primeira
+# execução. Valor sem < > é padrão seguro do método ou exemplo fictício declarado no comentário
+# da própria chave — confira um a um antes de usar; nenhum valor aqui é dado real de ninguém.
+# Segredo nunca entra aqui: senha, token e chave ficam no cofre/variável do seu ambiente;
+# neste arquivo, no máximo a referência a onde o segredo mora.
+# Campo sem resposta fica placeholder e vira pergunta quando necessário — nunca complete
+# com o valor mais plausível apresentando como se fosse a resposta do dono.
+# Coerência com a SKILL.md: a pergunta 2 (intervalo de cada item) e a pergunta 3 (conexões e agendamentos) detalham itens_monitorados na ficha do dono; não têm chave própria.
+# Em cada chave: a pergunta da entrevista (ou a regra) que ela recebe, o que é e para que
+# serve, valores aceitos, padrão seguro e o que acontece se errar, com caso concreto.
+
+# [Pergunta 1 (o que o painel mostra), detalhada pelas perguntas 2 e 3]
+# O que é / para que serve: automações, projetos, conexões e agendamentos que o painel exibe, cada um com seu intervalo na ficha.
+# Valores aceitos: lista de nomes em texto. Padrão seguro: placeholder; item sem intervalo conhecido entra declarado como tal, não com intervalo inventado.
+# Se errar: automação fora da lista falha em silêncio por dias porque o painel nunca a mostrou.
+itens_monitorados: ["<automação ou projeto>"]
+
+# [Pergunta 2 (intervalo de atualização)]
+# O que é / para que serve: o painel atualiza no menor intervalo entre os itens monitorados, para nenhum dado ficar mais velho que o item mais rápido.
+# Valores aceitos: menor_intervalo_entre_itens (regra do método). Padrão seguro: a regra do método; intervalo fixo maior que o menor item mostra dado vencido como se fosse atual.
+# Se errar: refresh lento mostra "tudo bem" de uma automação que já falhou há uma hora.
 regra_refresh: menor_intervalo_entre_itens
+
+# [Pergunta 4 (quem pode ver o painel; o que nunca aparece)]
+# O que é / para que serve: quem vê o painel e, por consequência, que dado pode aparecer nele.
+# Valores aceitos: privado ou publico. Padrão seguro: privado: painel mostra estado de contas e automações; público só com decisão expressa e varredura do que aparece.
+# Se errar: painel público com nome de conta, horário de rotina e falha aberta entrega mapa do sistema para qualquer um.
 visibilidade: privado
+
+# [Pergunta 5 (alerta imediato versus só registro)]
+# O que é / para que serve: eventos que avisam na hora; o resto é só registro no painel, para alerta não virar ruído.
+# Valores aceitos: lista de tipos de evento. Padrão seguro: falha crítica e incidente de segurança, os dois do método.
+# Se errar: tudo como alerta imediato faz o dono ignorar o canal — inclusive no dia da falha de verdade.
 alertas_imediatos: [falha_critica, incidente_de_seguranca]

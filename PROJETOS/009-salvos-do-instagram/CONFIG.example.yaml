@@ -1,4 +1,38 @@
-colecoes: []
+# CONFIG.example.yaml — Salvos do Instagram classificados
+#
+# O que é: arquivo de exemplo com as coleções temáticas, a regra de nunca remover sem decisão e a rota de acesso à conta.
+# Como usar: copie para a sua configuração real (fora de repositório público, se houver dado seu),
+# troque tudo que está entre < > pelas suas respostas e confirme com o dono antes da primeira
+# execução. Valor sem < > é padrão seguro do método ou exemplo fictício declarado no comentário
+# da própria chave — confira um a um antes de usar; nenhum valor aqui é dado real de ninguém.
+# Segredo nunca entra aqui: senha, token e chave ficam no cofre/variável do seu ambiente;
+# neste arquivo, no máximo a referência a onde o segredo mora.
+# Campo sem resposta fica placeholder e vira pergunta quando necessário — nunca complete
+# com o valor mais plausível apresentando como se fosse a resposta do dono.
+# Coerência com a SKILL.md: a pergunta 4 (post ambíguo: coleção 'revisar' ou decisão caso a caso) não tem chave própria: o padrão do método é coleção 'revisar', declarado na ficha do dono.
+# Em cada chave: a pergunta da entrevista (ou a regra) que ela recebe, o que é e para que
+# serve, valores aceitos, padrão seguro e o que acontece se errar, com caso concreto.
+
+# [Pergunta 1 (quantas coleções e quais temas)]
+# O que é / para que serve: coleções temáticas em que os salvos são agrupados; post ambíguo vai para 'revisar', não para a coleção mais plausível.
+# Valores aceitos: lista de nomes de coleção. Padrão seguro: placeholder; coleção demais fragmenta, de menos mistura tudo.
+# Se errar: coleção inventada pelo agente sem o dono aprovar reorganiza os salvos num mapa que só o agente entende.
+colecoes: ["<coleção temática>", "<outra coleção>"]
+
+# [Pergunta 2 (pode remover depois de classificar)]
+# O que é / para que serve: se classificar pode remover o post dos salvos; false = classifica e mantém tudo onde estava.
+# Valores aceitos: true ou false. Padrão seguro: false, sempre até decisão expressa: remover é irreversível na prática.
+# Se errar: true presumido apaga anos de salvos que o dono só queria organizar.
 remover_dos_salvos: false
+
+# [Pergunta 3 (conta pessoal ou de marca; quem faz login)]
+# O que é / para que serve: ordem de acesso: API/conector oficial primeiro; navegador só onde a API não alcança, com o dono fazendo login — senha nunca entra neste arquivo, fica no cofre do ambiente.
+# Valores aceitos: api_oficial_depois_navegador (regra do método). Padrão seguro: a rota oficial primeiro: é a que declara o que não alcança em vez de fingir.
+# Se errar: automação fora da rota oficial arrisca a conta e ainda esconde quantos itens ficaram de fora.
 rota: api_oficial_depois_navegador
-canal_de_aviso: ""
+
+# [Sem pergunta direta: destino do relatório]
+# O que é / para que serve: onde chega o relatório da classificação, incluindo quantos itens a API não alcançou.
+# Valores aceitos: texto com o canal que você usa. Padrão seguro: placeholder.
+# Se errar: relatório sem canal faz o dono achar que classificou tudo, inclusive a parte inacessível.
+canal_de_aviso: "<canal onde o resultado chega>"

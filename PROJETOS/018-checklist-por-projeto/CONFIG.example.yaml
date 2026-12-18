@@ -1,9 +1,68 @@
+# CONFIG.example.yaml — Checklist por projeto grande
+#
+# O que é: arquivo de exemplo com as regras do painel: quatro colunas, custo por item, critério de manutenção e exceções permanentes.
+# Como usar: copie para a sua configuração real (fora de repositório público, se houver dado seu),
+# troque tudo que está entre < > pelas suas respostas e confirme com o dono antes da primeira
+# execução. Valor sem < > é padrão seguro do método ou exemplo fictício declarado no comentário
+# da própria chave — confira um a um antes de usar; nenhum valor aqui é dado real de ninguém.
+# Segredo nunca entra aqui: senha, token e chave ficam no cofre/variável do seu ambiente;
+# neste arquivo, no máximo a referência a onde o segredo mora.
+# Campo sem resposta fica placeholder e vira pergunta quando necessário — nunca complete
+# com o valor mais plausível apresentando como se fosse a resposta do dono.
+# Coerência com a SKILL.md: a SKILL.md deste projeto não tem entrevista numerada: cada chave aponta a seção de Regras/Fluxo da SKILL.md de onde ela vem.
+# Em cada chave: a pergunta da entrevista (ou a regra) que ela recebe, o que é e para que
+# serve, valores aceitos, padrão seguro e o que acontece se errar, com caso concreto.
+
+# [Grupo: o painel]
+# O que é / para que serve: agrupa colunas e regras de autorização do painel.
+# Valores aceitos: mapa (grupo de chaves). Padrão seguro: grupo do método.
+# Se errar: regra do painel fora do grupo deixa de ser aplicada na hora de montar as colunas.
 checklist:
+
+  # [SKILL.md, Regras (um painel por projeto grande)]
+  # O que é / para que serve: projeto grande ganha um painel único derivado do plano completo; projeto pequeno não ganha painel.
+  # Valores aceitos: true ou false. Padrão seguro: true: painel em projeto pequeno custa mais manter do que ajuda.
+  # Se errar: dois painéis para o mesmo projeto divergem e ninguém sabe qual item já foi autorizado.
   um_painel_por_projeto_grande: true
+
+  # [SKILL.md, Solução (as quatro colunas)]
+  # O que é / para que serve: colunas do painel: Feito (com verificação), Fazer agora (dono clica para autorizar), Rotina (roda sozinha, sem clique) e Não mexer ainda (bloqueado, com razão).
+  # Valores aceitos: lista com as quatro colunas. Padrão seguro: as quatro colunas do método, nesta ordem.
+  # Se errar: coluna a mais ou a menos mistura rotina com autorização e o dono passa a clicar no que devia rodar sozinho.
   colunas: [feito, fazer_agora, rotina, nao_mexer_ainda]
+
+  # [SKILL.md, Regras (bloqueado com razão resumida)]
+  # O que é / para que serve: item em Não mexer ainda exige a razão resumida escrita embaixo (regra da plataforma, dependência, data, decisão pendente).
+  # Valores aceitos: true ou false. Padrão seguro: true, sempre.
+  # Se errar: bloqueado sem razão vira esquecimento ou retrabalho quando alguém tenta de novo sem saber por que parou.
   bloqueado_exige_razao: true
+
+  # [SKILL.md, Regras (rotina nunca pede clique)]
+  # O que é / para que serve: rotina roda sozinha no ritmo definido e só aparece no relatório; se passa a exigir decisão toda vez, vira item de Fazer agora ou é redesenhada.
+  # Valores aceitos: true ou false. Padrão seguro: false, sempre.
+  # Se errar: rotina pedindo clique para de rodar no dia em que o dono não clica, sem ninguém perceber.
   rotina_pede_clique: false
+
+  # [SKILL.md, Solução e Regras (custo estimado por item)]
+  # O que é / para que serve: cada item mostra custo estimado (tokens, tempo do dono ou dinheiro — o recurso escasso), rotulado como estimativa e conferido contra o consumo real.
+  # Valores aceitos: true ou false. Padrão seguro: true, com estimativa rotulada como estimativa.
+  # Se errar: custo sem rótulo vira promessa: item "barato" consome o dobro e o orçamento do dono estoura sem aviso.
   custo_estimado_por_item: true
+
+# [Grupo: taxa de manutenção]
+# O que é / para que serve: agrupa o critério de declarar manutenção e as exceções permanentes.
+# Valores aceitos: mapa (grupo de chaves). Padrão seguro: grupo do método.
+# Se errar: critério de manutenção fora do grupo é esquecido e o desenho nunca congela.
 manutencao:
+
+  # [SKILL.md, Regras e Fluxo passo 8 (critério objetivo de manutenção)]
+  # O que é / para que serve: semanas seguidas de rotina estável (critério objetivo escrito no painel) para declarar manutenção e congelar o desenho.
+  # Valores aceitos: número inteiro de semanas. Padrão seguro: 2 como ponto de partida de exemplo; o critério completo fica escrito no painel.
+  # Se errar: declarar manutenção cedo demais congela desenho ainda instável; tarde demais mantém validação extra para sempre.
   semanas_estaveis_para_declarar: 2
+
+  # [SKILL.md, Regras (exceções permanentes visíveis no painel)]
+  # O que é / para que serve: o que sempre é decisão do dono, mesmo após teste aprovado ampliar a autonomia: gastar qualquer valor e comercial/proposta/sensível.
+  # Valores aceitos: lista com as duas exceções. Padrão seguro: as duas exceções do método, visíveis no painel.
+  # Se errar: exceção fora da lista faz item de gasto ser executado pelo clique de autorização comum.
   excecoes_permanentes: [gastar_qualquer_valor, comercial_proposta_sensivel]
