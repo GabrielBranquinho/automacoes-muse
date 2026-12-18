@@ -1,19 +1,22 @@
 # Validação das Automações 001 e 002
 #
-# Em push e pull request que toquem as pastas das Automações 001/002
+# Em push e pull request que toquem os projetos 001/002 em PROJETOS/
 # (ou este workflow), verifica que os arquivos obrigatórios existem e
 # roda as verificações locais (stdlib Python 3.12, sem dependências).
 #
 # O que é validado:
-# - existência dos arquivos obrigatórios da 001 e da 002;
-# - 001: scripts/pontuacao.py --check (ledger confere com os valores
-#   vigentes de ESPERADO em pontuacao.py e a soma dos componentes de
-#   cada vaga bate com a nota registrada);
-# - 001: scripts/gerar_dashboard.py --check (dashboard regenerado a
-#   partir do ledger é idêntico ao DASHBOARD.md commitado);
-# - 001: scripts/gerar_graficos.py --check (valores dos gráficos);
+# - existência dos arquivos obrigatórios do 001 e do 002 no endereço
+#   novo (PROJETOS/001-triagem-de-vagas e
+#   PROJETOS/002-monitoramento-de-imoveis), na estrutura sanitizada;
+# - compilação (py_compile) dos scripts do 001 e do 002;
+# - 001: scripts/pontuacao.py --check, scripts/gerar_dashboard.py
+#   --check e scripts/gerar_graficos.py --check sobre os dados de
+#   exemplo fictícios;
 # - 001: testes unittest em scripts/test_pontuacao.py;
-# - 002: scripts/validar_imoveis.py --check (contagens, preço, link).
+# - 002: scripts/validar_imoveis.py --check sobre os dados de exemplo;
+# - 002: testes unittest em scripts/test_validar_imoveis.py;
+# - estrutura de PROJETOS/ e padrões proibidos
+#   (scripts/validar_projetos.py --check).
 #
 # Não há integração com API do Indeed, do Gmail ou de qualquer outro
 # serviço neste workflow: ele valida apenas os arquivos do repositório.
@@ -24,15 +27,15 @@ name: Validar Automações 001 e 002
 on:
   push:
     paths:
-      - "AUTOMAÇÕES/AUTOMACAO_001/**"
-      - "AUTOMAÇÕES/AUTOMACAO_002/**"
+      - "PROJETOS/001-triagem-de-vagas/**"
+      - "PROJETOS/002-monitoramento-de-imoveis/**"
       - ".github/workflows/validate.yml"
       - "PROJETOS/**"
       - "scripts/validar_projetos.py"
   pull_request:
     paths:
-      - "AUTOMAÇÕES/AUTOMACAO_002/**"
-      - "AUTOMAÇÕES/AUTOMACAO_001/**"
+      - "PROJETOS/001-triagem-de-vagas/**"
+      - "PROJETOS/002-monitoramento-de-imoveis/**"
       - ".github/workflows/validate.yml"
       - "PROJETOS/**"
       - "scripts/validar_projetos.py"
@@ -49,51 +52,57 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Verificar arquivos obrigatórios da 001
+      - name: Verificar arquivos obrigatórios do 001
         run: |
-          test -f "AUTOMAÇÕES/AUTOMACAO_001/README.md"
-          test -f "AUTOMAÇÕES/AUTOMACAO_001/FUNCIONAMENTO.md"
-          test -f "AUTOMAÇÕES/AUTOMACAO_001/IMPLEMENTAÇÃO.md"
-          test -f "AUTOMAÇÕES/AUTOMACAO_001/TESTES.md"
-          test -f "AUTOMAÇÕES/AUTOMACAO_001/LIMITAÇÕES.md"
-          test -f "AUTOMAÇÕES/AUTOMACAO_001/DASHBOARD.md"
-          test -f "AUTOMAÇÕES/AUTOMACAO_001/config.yaml"
-          test -f "AUTOMAÇÕES/AUTOMACAO_001/requirements.txt"
-          test -f "AUTOMAÇÕES/AUTOMACAO_001/dados/vagas-avaliadas.md"
-          test -f "AUTOMAÇÕES/AUTOMACAO_001/scripts/pontuacao.py"
-          test -f "AUTOMAÇÕES/AUTOMACAO_001/scripts/gerar_dashboard.py"
-          test -f "AUTOMAÇÕES/AUTOMACAO_001/scripts/gerar_graficos.py"
-          test -f "AUTOMAÇÕES/AUTOMACAO_001/IMAGENS/distribuicao-notas.svg"
-          test -f "AUTOMAÇÕES/AUTOMACAO_001/IMAGENS/funil.svg"
-          test -f "AUTOMAÇÕES/AUTOMACAO_001/IMAGENS/linha-temporal.svg"
-          echo "Todos os arquivos obrigatórios existem."
+          test -f "PROJETOS/001-triagem-de-vagas/README.md"
+          test -f "PROJETOS/001-triagem-de-vagas/SKILL.md"
+          test -f "PROJETOS/001-triagem-de-vagas/_TEMPLATES/preparacao-entrevista.md"
+          test -f "PROJETOS/001-triagem-de-vagas/dados-exemplo/vagas-exemplo.md"
+          test -f "PROJETOS/001-triagem-de-vagas/scripts/README.md"
+          test -f "PROJETOS/001-triagem-de-vagas/scripts/config-exemplo.json"
+          test -f "PROJETOS/001-triagem-de-vagas/scripts/pontuacao.py"
+          test -f "PROJETOS/001-triagem-de-vagas/scripts/gerar_dashboard.py"
+          test -f "PROJETOS/001-triagem-de-vagas/scripts/gerar_graficos.py"
+          test -f "PROJETOS/001-triagem-de-vagas/scripts/test_pontuacao.py"
+          echo "Todos os arquivos obrigatórios do 001 existem."
 
-      - name: Verificar arquivos obrigatórios da 002
+      - name: Verificar arquivos obrigatórios do 002
         run: |
-          test -f "AUTOMAÇÕES/AUTOMACAO_002/README.md"
-          test -f "AUTOMAÇÕES/AUTOMACAO_002/TESTES.md"
-          test -f "AUTOMAÇÕES/AUTOMACAO_002/DASHBOARD.md"
-          test -f "AUTOMAÇÕES/AUTOMACAO_002/config.yaml"
-          test -f "AUTOMAÇÕES/AUTOMACAO_002/requirements.txt"
-          test -f "AUTOMAÇÕES/AUTOMACAO_002/dados/imoveis.md"
-          test -f "AUTOMAÇÕES/AUTOMACAO_002/scripts/validar_imoveis.py"
-          echo "Todos os arquivos obrigatórios da 002 existem."
+          test -f "PROJETOS/002-monitoramento-de-imoveis/README.md"
+          test -f "PROJETOS/002-monitoramento-de-imoveis/SKILL.md"
+          test -f "PROJETOS/002-monitoramento-de-imoveis/dados-exemplo/imoveis-exemplo.md"
+          test -f "PROJETOS/002-monitoramento-de-imoveis/scripts/README.md"
+          test -f "PROJETOS/002-monitoramento-de-imoveis/scripts/config-exemplo.json"
+          test -f "PROJETOS/002-monitoramento-de-imoveis/scripts/validar_imoveis.py"
+          test -f "PROJETOS/002-monitoramento-de-imoveis/scripts/test_validar_imoveis.py"
+          echo "Todos os arquivos obrigatórios do 002 existem."
 
-      - name: Verificar pontuação, dashboard e gráficos da 001
-        working-directory: "AUTOMAÇÕES/AUTOMACAO_001"
+      - name: Compilar scripts do 001 e do 002
+        run: |
+          python3 -m py_compile \
+            "PROJETOS/001-triagem-de-vagas/scripts/pontuacao.py" \
+            "PROJETOS/001-triagem-de-vagas/scripts/gerar_dashboard.py" \
+            "PROJETOS/001-triagem-de-vagas/scripts/gerar_graficos.py" \
+            "PROJETOS/001-triagem-de-vagas/scripts/test_pontuacao.py" \
+            "PROJETOS/002-monitoramento-de-imoveis/scripts/validar_imoveis.py" \
+            "PROJETOS/002-monitoramento-de-imoveis/scripts/test_validar_imoveis.py"
+
+      - name: Verificar pontuação, dashboard e gráficos do 001
+        working-directory: "PROJETOS/001-triagem-de-vagas"
         run: |
           python3 scripts/pontuacao.py --check
           python3 scripts/gerar_dashboard.py --check
           python3 scripts/gerar_graficos.py --check
 
-      - name: Testes unittest da 001
-        run: |
-          python3 -m unittest discover -s "AUTOMAÇÕES/AUTOMACAO_001/scripts" -p "test_*.py" -v
+      - name: Testes unittest do 001
+        run: python3 -m unittest discover -s "PROJETOS/001-triagem-de-vagas/scripts" -p "test_*.py" -v
 
-      - name: Verificar dados da 002
-        working-directory: "AUTOMAÇÕES/AUTOMACAO_002"
-        run: |
-          python3 scripts/validar_imoveis.py --check
+      - name: Verificar dados de exemplo do 002
+        working-directory: "PROJETOS/002-monitoramento-de-imoveis"
+        run: python3 scripts/validar_imoveis.py --check
+
+      - name: Testes unittest do 002
+        run: python3 -m unittest discover -s "PROJETOS/002-monitoramento-de-imoveis/scripts" -p "test_*.py" -v
+
       - name: Validar estrutura de PROJETOS
-        run: |
-          python3 scripts/validar_projetos.py --check
+        run: python3 scripts/validar_projetos.py --check
