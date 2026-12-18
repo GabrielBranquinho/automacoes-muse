@@ -1,56 +1,194 @@
-# CONFIG.example.yaml — Conta de conteúdo técnico
+# CONFIG.example.yaml — Marca de conteúdo sem aparecer na câmera, em 3 plataformas
 #
-# O que é: arquivo de exemplo com a operação da conta: tema, câmera, ritmo, rota de publicação e a trava de aprovação do pacote exato.
-# Como usar: copie para a sua configuração real (fora de repositório público, se houver dado seu),
-# troque tudo que está entre < > pelas suas respostas e confirme com o dono antes da primeira
-# execução. Valor sem < > é padrão seguro do método ou exemplo fictício declarado no comentário
-# da própria chave — confira um a um antes de usar; nenhum valor aqui é dado real de ninguém.
-# Segredo nunca entra aqui: senha, token e chave ficam no cofre/variável do seu ambiente;
-# neste arquivo, no máximo a referência a onde o segredo mora.
-# Campo sem resposta fica placeholder e vira pergunta quando necessário — nunca complete
-# com o valor mais plausível apresentando como se fosse a resposta do dono.
-# Coerência com a SKILL.md: a pergunta 5 (contas de referência e o que copiar é proibido) e a pergunta 6 (meta de longo prazo) não têm chave própria: ficam na ficha do dono; meta é alvo a validar, nunca previsão.
-# Em cada chave: a pergunta da entrevista (ou a regra) que ela recebe, o que é e para que
-# serve, valores aceitos, padrão seguro e o que acontece se errar, com caso concreto.
+# O que é: arquivo de exemplo com a operação da marca: tema, câmera e voz, ritmo,
+# contas exatas e rota oficial em Instagram, YouTube Shorts e TikTok, a trava de
+# aprovação do pacote exato cobrindo as três plataformas, tetos de interação genuína
+# e medição por plataforma em 24 horas e 7 dias.
+# Como usar: copie para a sua configuração real (fora de repositório público, se houver
+# dado seu), troque tudo que está entre < > pelas suas respostas à entrevista da
+# SKILL.md e confirme com o dono antes da primeira execução.
+# Coerência com a SKILL.md: as chaves aqui são as mesmas do bloco de configuração da
+# SKILL, na mesma ordem, e cada pergunta da entrevista tem campo que recebe a resposta.
+# Nenhum executável lê este YAML: ele é a ficha de configuração que o agente e o dono
+# conferem, não um arquivo que um programa carrega sozinho.
+# Valor sem < > é padrão seguro do método ou valor do exemplo fictício declarado no
+# comentário da própria chave — confira um a um antes de usar; nenhum valor aqui é
+# dado real de ninguém, e conta de exemplo é fictícia declarada.
+# Segredo nunca entra aqui: senha, token e chave de qualquer plataforma ficam no
+# cofre/variável do seu ambiente; neste arquivo, no máximo a referência a onde o
+# segredo mora. Em exemplo, dado proibido só como máscara: documento XXX.XXX.XXX-XX,
+# telefone (00) 90000-XXXX, nunca com dígito real.
+# Campo sem resposta fica placeholder e vira pergunta quando necessário — nunca
+# complete com o valor mais plausível apresentando como se fosse a resposta do dono.
+# Em cada chave: a pergunta da entrevista (ou a regra) que ela recebe, o que é e para
+# que serve, valores aceitos, padrão seguro e o que acontece se errar, com caso concreto.
 
-# [Pergunta 1 (tema; o que domina e o que não pode afirmar)]
-# O que é / para que serve: tema e posicionamento; o que o dono não domina de verdade não vira afirmação no vídeo.
+# [Pergunta 1 (tema e posicionamento)]
+# O que é / para que serve: tema da marca e para quem ela fala; é o que decide pauta.
 # Valores aceitos: texto curto. Padrão seguro: placeholder.
-# Se errar: tema vago gera vídeo genérico que não fala com ninguém; tema além do domínio gera afirmação errada publicada com o nome da conta.
-tema: "<tema e posicionamento da conta>"
+# Se errar: tema vago gera vídeo genérico que não fala com ninguém; tema além do
+# domínio gera afirmação errada publicada com o nome da marca nas três plataformas.
+tema: "<tema e posicionamento da marca>"
 
-# [Pergunta 2 (aparece na câmera ou não; voz)]
-# O que é / para que serve: se o dono aparece na câmera; false = produção sem rosto (narração, texto, tela), conforme a ficha.
-# Valores aceitos: true ou false. Padrão seguro: false até o dono decidir aparecer: exposição de imagem não se presume.
-# Se errar: true presumido expõe o dono contra a decisão dele; false esquecido trava formato que ele já aprovou.
+# [Pergunta 1, desdobrada (o que nunca afirmar sem prova)]
+# O que é / para que serve: experiência, cliente e resultado que a marca não pode
+# afirmar sem prova; fica escrito com o mesmo peso do tema.
+# Valores aceitos: texto curto. Padrão seguro: placeholder.
+# Se errar: sem esta lista, roteiro inventa cliente ou resultado e a audiência percebe
+# na primeira pergunta de comentário — nas três plataformas ao mesmo tempo.
+nao_afirmar_sem_prova: "<o que a marca nunca afirma sem prova: experiência, cliente, resultado>"
+
+# [Pergunta 2 (aparece na câmera ou não)]
+# O que é / para que serve: se o dono aparece na câmera; false = produção sem rosto
+# (narração, texto, tela), conforme a ficha.
+# Valores aceitos: true ou false. Padrão seguro: false até o dono decidir aparecer:
+# exposição de imagem não se presume.
+# Se errar: true presumido expõe o dono contra a decisão dele; false esquecido trava
+# formato que ele já aprovou.
 dono_aparece_na_camera: false
 
+# [Pergunta 2, desdobrada (voz)]
+# O que é / para que serve: voz própria, narração gerada ou só texto; narração gerada
+# liga o rótulo de IA do pacote.
+# Valores aceitos: texto curto. Padrão seguro: placeholder.
+# Se errar: narração gerada sem rótulo de IA quebra regra de plataforma e de
+# honestidade com quem assiste.
+voz: "<voz própria, narração gerada ou só texto>"
+
 # [Pergunta 3 (frequência de publicação)]
-# O que é / para que serve: ritmo de publicação da conta.
-# Valores aceitos: diaria, semanal ou outro ritmo em texto. Padrão seguro: diaria é o ritmo do método, mas só vale com produção e QA cabendo no dia do dono.
-# Se errar: frequência maior que a capacidade de produzir com QA publica vídeo ruim para cumprir calendário.
-frequencia: diaria
+# O que é / para que serve: ritmo de publicação cruzada nas três plataformas.
+# Valores aceitos: texto curto, ex.: diária, semanal. Padrão seguro: placeholder;
+# ritmo só vale com produção, QA e aprovação cabendo no dia do dono.
+# Se errar: frequência maior que a capacidade de produzir com QA publica vídeo ruim
+# para cumprir calendário — em três plataformas de uma vez.
+frequencia: "<diária, semanal ou outro ritmo>"
 
 # [Pergunta 3, desdobrada (produzir antes de publicar)]
-# O que é / para que serve: horário de produzir e analisar o vídeo anterior antes do próximo.
-# Valores aceitos: horário "HH:MM", ex. fictício "15:00". Padrão seguro: placeholder até o dono escolher.
-# Se errar: produzir em cima da publicação elimina o tempo de QA e o erro vai ao ar.
-horario_producao: "<ex.: 15:00>"
+# O que é / para que serve: horário de produzir e analisar o vídeo anterior antes do
+# próximo, com antecedência para QA e aprovação.
+# Valores aceitos: horário "HH:MM", ex. fictício "16:00". Padrão seguro: placeholder.
+# Se errar: produzir em cima da publicação elimina o tempo de QA e de aprovação, e o
+# erro vai ao ar ou o horário se perde.
+horario_producao: "<ex.: 16:00>"
 
 # [Pergunta 3 (horário de publicação)]
-# O que é / para que serve: horário em que o vídeo aprovado vai ao ar.
-# Valores aceitos: horário "HH:MM", ex. fictício "19:00". Padrão seguro: placeholder até o dono escolher.
-# Se errar: horário sem relação com quando a audiência está ativa desperdiça o vídeo aprovado.
-horario_publicacao: "<ex.: 19:00>"
+# O que é / para que serve: horário em que o pacote aprovado vai ao ar nas três
+# plataformas listadas.
+# Valores aceitos: horário "HH:MM", ex. fictício "19:30". Padrão seguro: placeholder.
+# Se errar: horário sem relação com quando a audiência está ativa desperdiça o vídeo
+# aprovado nas três plataformas.
+horario_publicacao: "<ex.: 19:30>"
 
-# [Pergunta 4, desdobrada (por onde publica)]
-# O que é / para que serve: rota de publicação: conector oficial da plataforma ou aplicativo do dono; navegador automatizado fica fora quando a plataforma pune automação.
-# Valores aceitos: conector_oficial_ou_app (regra do método). Padrão seguro: a rota oficial: é a que não arrisca suspensão da conta.
-# Se errar: publicar por automação não oficial pode suspender a conta inteira por um vídeo.
-rota_publicacao: conector_oficial_ou_app
+# [Pergunta 4 (contas exatas e rota oficial em cada plataforma)]
+# O que é / para que serve: a conta exata e a rota oficial de publicação de cada
+# plataforma do cross-post. Uma aprovação do pacote cobre as contas listadas aqui e
+# no pacote; plataforma fora da lista não está aprovada. Rota oficial é conector
+# oficial da plataforma ou aplicativo do dono; navegador automatizado com login salvo
+# fica fora onde isso já suspendeu conta neste tipo de operação.
+# Valores aceitos: conta exata em texto; rota nomeada por plataforma. Padrão seguro:
+# placeholder até o dono nomear conta e rota de cada uma.
+# Se errar: conta errada publica no perfil pessoal; rota automatizada indevida pode
+# suspender a conta inteira por um vídeo — e o cross-post repete o risco três vezes.
+plataformas:
+  instagram:
+    conta: "<conta exata no Instagram>"
+    rota: "<conector oficial ou aplicativo do dono>"
+  youtube_shorts:
+    conta: "<conta exata no YouTube>"
+    rota: "<conector oficial ou aplicativo do dono>"
+  tiktok:
+    conta: "<conta exata no TikTok>"
+    rota: "<conector oficial ou aplicativo do dono>"
 
-# [Pergunta 4 (quem aprova antes de publicar)]
-# O que é / para que serve: nada publica sem aprovação do pacote exato (vídeo, legenda e conta); aprovação de um vídeo não cobre o próximo.
-# Valores aceitos: true ou false. Padrão seguro: true, sempre: é a trava central do método.
-# Se errar: false publica vídeo com áudio cortado ou marca de terceiro que o QA não viu.
-aprovacao_obrigatoria: true
+# [Pergunta 5 (quem aprova o pacote exato)]
+# O que é / para que serve: quem aprova vídeo, capa, legenda, primeiro comentário,
+# contas e rotas antes de publicar, e por qual canal o pacote chega para aprovação.
+# Valores aceitos: texto curto. Padrão seguro: placeholder.
+# Se errar: pacote aprovado por quem não manda na marca, ou aprovado "mais ou menos",
+# publica texto que o dono nunca viu.
+pacote:
+  quem_aprova: "<quem aprova o pacote exato e por qual canal>"
+
+  # [Regra do método (trava de aprovação)]
+  # O que é / para que serve: nada publica sem aprovação expressa do pacote exato;
+  # uma aprovação cobre as três contas listadas, e troca de peça reabre a aprovação.
+  # Valores aceitos: true ou false. Padrão seguro: true, sempre: é a trava central.
+  # Se errar: false publica vídeo com áudio cortado, legenda trocada ou marca de
+  # terceiro que o QA não viu, nas três plataformas.
+  aprovacao_obrigatoria: true
+
+  # [Pergunta 5, desdobrada (primeiro comentário do dono)]
+  # O que é / para que serve: o primeiro comentário, parte do pacote exato, é postado
+  # pelo dono logo após publicar, falando com quem vive o assunto do conteúdo.
+  # Valores aceitos: true ou false. Padrão seguro: true.
+  # Se errar: comentário automático fingindo ser o dono quebra a confiança que o
+  # primeiro comentário existe para criar.
+  primeiro_comentario_do_dono: true
+
+  # [Pergunta 2/5 (rótulo de IA)]
+  # O que é / para que serve: conteúdo gerado leva rótulo de IA em cada plataforma
+  # onde ele é exigido ou aplicável; a decisão fica explícita no pacote.
+  # Valores aceitos: true ou false. Padrão seguro: true quando o conteúdo é gerado.
+  # Se errar: esquecer o rótulo quebra regra de plataforma e honestidade com a audiência.
+  rotulo_ia_quando_gerado: true
+
+# [Pergunta 6 (tetos de interação genuína)]
+# O que é / para que serve: tetos por dia e por plataforma para seguir contas do
+# nicho, curtir e comentar em contas do nicho — interação genuína com limite, nunca
+# em massa. Os valores de exemplo (5, 10, 5) são os do exemplo fictício desta pasta;
+# os seus são decisão do dono.
+# Valores aceitos: número inteiro por teto. Padrão seguro: placeholder até o dono
+# combinar; sem teto combinado, não interagir por automação.
+# Se errar: teto furado ou interação em massa vira comportamento de spam, com risco
+# de aviso, limitação ou suspensão nas três contas.
+interacao_genuina:
+  seguir_contas_do_nicho_por_dia_e_plataforma: "<teto, ex.: 5>"
+  curtir_por_dia_e_plataforma: "<teto, ex.: 10>"
+  comentar_em_contas_do_nicho_por_dia_e_plataforma: "<teto, ex.: 5>"
+
+  # [Regra do método (parar a qualquer aviso)]
+  # O que é / para que serve: qualquer aviso, limitação ou bloqueio da plataforma para
+  # a interação naquela plataforma, registra o estado e só retoma pela rota oficial.
+  # Valores aceitos: true ou false. Padrão seguro: true, sempre.
+  # Se errar: insistir depois do aviso transforma limitação temporária em suspensão.
+  parar_a_qualquer_aviso: true
+
+# [Pergunta 7 (medição por plataforma)]
+# O que é / para que serve: janelas fixas de medição após publicar, sempre separadas
+# por plataforma — o mesmo vídeo em três plataformas são três distribuições, não uma
+# média. Métrica que a plataforma não expõe é "não medido", nunca estimada.
+# Valores aceitos: texto das janelas; por_plataforma true ou false. Padrão seguro:
+# 24 horas e 7 dias, por plataforma.
+# Se errar: média das três esconde onde a distribuição mora e a decisão de formato
+# sai de número que não diz onde investir o esforço.
+medicao:
+  janelas: "24 horas e 7 dias após publicar"
+  por_plataforma: true
+
+# [Pergunta 7, desdobrada (escalação do sensível)]
+# O que é / para que serve: comercial, reclamação e assunto sensível são decisão do
+# dono, escalados antes de qualquer resposta, pelo canal combinado.
+# Valores aceitos: texto curto com o canal. Padrão seguro: placeholder.
+# Se errar: preço, proposta ou promessa respondidos pela automação criam compromisso
+# comercial e crise de reputação em nome da marca.
+escalacao:
+  comercial_reclamacao_sensivel: "<decisão do dono; canal de escalação>"
+
+# [Pergunta 8 (referências e o que copiar é proibido)]
+# O que é / para que serve: contas ou vídeos de referência para engenharia reversa
+# (estrutura, ritmo de cortes, gancho, legendas, payoff, chamada) e a lista do que
+# não se copia.
+# Valores aceitos: texto curto. Padrão seguro: placeholder para as referências;
+# proibido_copiar é regra do método.
+# Se errar: sem a lista, "inspiração" vira cópia de roteiro e identidade de terceiro.
+referencias:
+  o_que_analisar: "<contas ou vídeos de referência>"
+  proibido_copiar: "roteiro, texto e identidade de terceiro"
+
+# [Pergunta 8, desdobrada (meta de longo prazo)]
+# O que é / para que serve: meta de seguidores, audiência ou receita registrada como
+# ambição a validar com conteúdo publicado e medido, nunca como previsão.
+# Valores aceitos: texto curto. Padrão seguro: placeholder.
+# Se errar: meta tratada como previsão vira promessa que o método não faz e decisão
+# de gasto sem validação.
+meta_a_validar: "<meta de longo prazo, registrada como ambição a validar, nunca previsão>"

@@ -28,7 +28,7 @@ Limite deste arquivo: o índice prova existência e caminho, não estado vivo. S
 - [PROJETOS/002-monitoramento-de-imoveis/](PROJETOS/002-monitoramento-de-imoveis/README.md) — Monitoramento de imóveis ([SKILL.md](PROJETOS/002-monitoramento-de-imoveis/SKILL.md)).
 - [PROJETOS/003-concursos-e-superplano/](PROJETOS/003-concursos-e-superplano/README.md) — Concursos públicos + superplano de estudos ([SKILL.md](PROJETOS/003-concursos-e-superplano/SKILL.md)).
 - [PROJETOS/004-central-de-monitoramento/](PROJETOS/004-central-de-monitoramento/README.md) — Central de Monitoramento ([SKILL.md](PROJETOS/004-central-de-monitoramento/SKILL.md)).
-- [PROJETOS/005-industria-automatica/](PROJETOS/005-industria-automatica/README.md) — Marca de conteúdo sem aparecer na câmera ([SKILL.md](PROJETOS/005-industria-automatica/SKILL.md)).
+- [PROJETOS/005-industria-automatica/](PROJETOS/005-industria-automatica/README.md) — Marca de conteúdo sem aparecer na câmera, com publicação cruzada em Instagram, YouTube Shorts e TikTok ([SKILL.md](PROJETOS/005-industria-automatica/SKILL.md)).
 - [PROJETOS/006-inventario-de-skills/](PROJETOS/006-inventario-de-skills/README.md) — Inventário de skills, ferramentas e plugins ([SKILL.md](PROJETOS/006-inventario-de-skills/SKILL.md)).
 - [PROJETOS/007-sistema-operacional-do-agente/](PROJETOS/007-sistema-operacional-do-agente/README.md) — Sistema operacional do agente ([SKILL.md](PROJETOS/007-sistema-operacional-do-agente/SKILL.md)).
 - [PROJETOS/008-biblioteca-de-skills/](PROJETOS/008-biblioteca-de-skills/README.md) — Biblioteca de skills próprias ([SKILL.md](PROJETOS/008-biblioteca-de-skills/SKILL.md)).
