@@ -79,13 +79,20 @@ jobs:
 
       - name: Compilar scripts do 001 e do 002
         run: |
-          python3 -m py_compile \
-            "PROJETOS/001-triagem-de-vagas/scripts/pontuacao.py" \
-            "PROJETOS/001-triagem-de-vagas/scripts/gerar_dashboard.py" \
-            "PROJETOS/001-triagem-de-vagas/scripts/gerar_graficos.py" \
-            "PROJETOS/001-triagem-de-vagas/scripts/test_pontuacao.py" \
-            "PROJETOS/002-monitoramento-de-imoveis/scripts/validar_imoveis.py" \
-            "PROJETOS/002-monitoramento-de-imoveis/scripts/test_validar_imoveis.py"
+          python3 - <<'PY'
+          import os, py_compile
+          arquivos = [
+              "PROJETOS/001-triagem-de-vagas/scripts/pontuacao.py",
+              "PROJETOS/001-triagem-de-vagas/scripts/gerar_dashboard.py",
+              "PROJETOS/001-triagem-de-vagas/scripts/gerar_graficos.py",
+              "PROJETOS/001-triagem-de-vagas/scripts/test_pontuacao.py",
+              "PROJETOS/002-monitoramento-de-imoveis/scripts/validar_imoveis.py",
+              "PROJETOS/002-monitoramento-de-imoveis/scripts/test_validar_imoveis.py",
+          ]
+          for arquivo in arquivos:
+              py_compile.compile(arquivo, cfile="/tmp/" + os.path.basename(arquivo) + ".pyc", doraise=True)
+          print("Scripts compilados para /tmp, sem __pycache__ no repositório.")
+          PY
 
       - name: Verificar pontuação, dashboard e gráficos do 001
         working-directory: "PROJETOS/001-triagem-de-vagas"
