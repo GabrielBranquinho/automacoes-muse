@@ -53,7 +53,7 @@ Período, tarefas e números inventados para mostrar as contas fechando; não s�
 
 **Prova de validação:** 7 tentativas de código registradas na janela atual: 6 entregues com saída mostrada e antes/depois, 1 descartada por não provar ganho. Conta: 6+1=7. Nenhuma entrega sem prova.
 
-**Custo fixo:** rotinas fictícias somavam 28 acordadas por dia e passaram a cerca de 10 (conta detalhada no exemplo de [`ESTIMATIVA_ECONOMIA.md`](ESTIMATIVA_ECONOMIA.md)); contexto fixo de 38.000 para 35.500 bytes por turno, queda de 2.500 bytes, cerca de 6,6%. Declarado como proxy, não como token.
+**Custo fixo:** rotinas fictícias somavam 27,14 acordadas por dia e passaram a 9,28, queda de cerca de 66% (conta detalhada no exemplo de [`ESTIMATIVA_ECONOMIA.md`](ESTIMATIVA_ECONOMIA.md)); contexto fixo de 38.000 para 35.500 bytes por turno, queda de 2.500 bytes, cerca de 6,6%. Declarado como proxy, não como token.
 
 **Decisão registrada do exemplo:** manter regra e critério; remedir em 7 dias com o mesmo desenho; se correções passarem de 2 a cada 10 respostas, afrouxar a regra nos relatórios e registrar.
 

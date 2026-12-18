@@ -32,10 +32,10 @@ Rotinas, arquivos e números inventados para mostrar as contas fechando; não s�
 | Respostas a comentários da loja | 8 | 2 | Duas vezes ao dia, uma delas fundida na rotina que já existia |
 | Inventário de produtos | 1 | ~0,14 | Diário vira semanal: catálogo quase não muda de um dia para outro |
 | Conferência de preços | 2 | 0 | Fundida no painel diário, que já lê a mesma fonte |
-| Relatório semanal de vendas | 1 | 1 | Sem mudança: é a rotina que produz a decisão da semana |
-| **Total destas rotinas** | **28** | **~10** | **queda de cerca de 18 acordadas por dia** |
+| Relatório semanal de vendas | ~0,14 | ~0,14 | Sem mudança: semanal é cerca de 0,14 por dia, e é a rotina que produz a decisão da semana |
+| **Total destas rotinas** | **27,14** | **9,28** | **queda de cerca de 17,9 acordadas por dia** |
 
-Conta, somando só as linhas de rotina (a linha de buscas reais é detalhe da vistoria e não entra na soma): antes, 4+12+8+1+2+1 = **28 acordadas por dia**; depois, 1+6+2+0,14+0+1 = **10,14, cerca de 10 por dia**. A queda é de cerca de 18 acordadas por dia, ou seja, cerca de 64% das acordadas do conjunto listado (18 de 28). Percentual de acordadas, não de tokens.
+Conta, somando só as linhas de rotina (a linha de buscas reais é detalhe da vistoria e não entra na soma): antes, 4+12+8+1+2+0,14 = **27,14 acordadas por dia**; depois, 1+6+2+0,14+0+0,14 = **9,28 acordadas por dia**. A queda é de 17,86 acordadas por dia, cerca de 17,9, ou seja, cerca de 66% das acordadas do conjunto listado (17,86 de 27,14). Percentual de acordadas, não de tokens.
 
 Ressalva das vistorias que pulam a busca: a acordada ainda acontece, mas encerra sem buscar nem ler e-mail — custa só a leitura das instruções, não a análise. Por isso a tabela separa acordadas (6) de buscas reais (4).
 
@@ -52,7 +52,7 @@ Conta: 12.000+6.000+20.000 = 38.000; 12.000+4.500+19.000 = 35.500; 2.500 de 38.0
 
 ### O que não foi cortado no exemplo, e por quê
 
-- **Relatório semanal de vendas:** é a rotina que produz a decisão principal da papelaria fictícia. Baratear por dentro (ler só o que mudou, relatar só com evento) sim; cortar cadência, não.
+- **Relatório semanal de vendas (~0,14 acordada por dia nos dois lados):** é a rotina que produz a decisão principal da papelaria fictícia. Baratear por dentro (ler só o que mudou, relatar só com evento) sim; cortar cadência, não.
 - **Conferência independente separada do painel:** fundir economizaria reler as mesmas fontes, mas a mesma execução passaria a conferir o próprio trabalho. Independência de verificação vale mais que a releitura; o meio-termo é a conferência ler o retrato salvo pelo painel e só voltar às fontes onde houver divergência.
 
 ### Perdas aceitas no exemplo
