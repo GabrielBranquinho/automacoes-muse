@@ -26,15 +26,17 @@ Limite desta vitrine: a tabela resume status registrado, não operação ao vivo
 | 008 | [Biblioteca de skills próprias](008-biblioteca-de-skills/README.md) | Implementada (16 skills próprias publicadas em arquivos individuais baixáveis) |
 | 009 | [Organização dos salvos do Instagram](009-salvos-do-instagram/README.md) | Implementada parcialmente (maioria classificada via API; restante exige navegador logado) |
 | 010 | [Currículos e perfis profissionais (template anonimizado)](010-curriculos-e-perfis/README.md) | Método implementado (documentos pessoais fora do repositório) |
-| 011 | [Eficiência de token e validação](011-eficiencia-de-token/README.md) | Estudo de caso em medição |
-| 012 | [Agente de Especificação](012-agente-de-especificacao/README.md) | Implementada (em medição com revisão datada) |
-| 013 | [Retenção de conhecimento](013-retencao-de-conhecimento/README.md) | Implementada (espaço em uso) |
-| 014 | [Engenharia reversa de vídeo + QA gate](014-engenharia-reversa-de-video-e-qa/README.md) | Implementada (regras em uso na produção) |
-| 015 | [Organização de conversas por frente](015-organizacao-de-conversas/README.md) | Implementada (mapa de chats em uso) |
-| 016 | [Academia de Desenvolvimento](016-academia-de-desenvolvimento/README.md) | Implementada (curadoria com revisão mensal) |
-| 017 | [Ferramentas complementares](017-ferramentas-complementares/README.md) | Implementada (8 skills agregadas) |
-| 018 | [Checklist por projeto grande](018-checklist-por-projeto/README.md) | Implementada (painel em uso) |
-| 019 | [Vigia de estado — o vidro no vértice do L](019-vigia-de-estado/README.md) | Implementada (vigia em uso; teste de clique real pendente no registro de 17/12/2026) |
+| 011 | [Eficiência de token e validação](011-eficiencia-de-token/README.md) | Publicado em 16/12/2026 |
+| 012 | [Agente de Especificação](012-agente-de-especificacao/README.md) | Publicado em 16/12/2026 (em medição) |
+| 013 | [Retenção de conhecimento](013-retencao-de-conhecimento/README.md) | Publicado em 16/12/2026 |
+| 014 | [Engenharia reversa de vídeo + QA gate](014-engenharia-reversa-de-video-e-qa/README.md) | Publicado em 16/12/2026 |
+| 015 | [Organização de conversas por frente](015-organizacao-de-conversas/README.md) | Publicado em 16/12/2026 |
+| 016 | [Academia de Desenvolvimento](016-academia-de-desenvolvimento/README.md) | Publicado em 16/12/2026 |
+| 017 | [Ferramentas complementares](017-ferramentas-complementares/README.md) | Publicado em 16/12/2026 |
+| 018 | [Checklist por projeto grande](018-checklist-por-projeto/README.md) | Publicado em 17/12/2026 |
+| 019 | [Vigia de estado — o vidro no vértice do L](019-vigia-de-estado/README.md) | Publicado em 17/12/2026 |
+
+Na tabela, "Implementada" descreve o método em uso por quem opera e "Publicado em" registra a data em que o projeto entrou no repositório — o mesmo termo, com a mesma data, nas quatro vitrines (README principal, CATÁLOGO, DASHBOARD e esta). Nenhum dos dois promete o mesmo resultado para quem reproduzir, porque conta, conector e critério são de cada um.
 
 ## Validação da estrutura
 

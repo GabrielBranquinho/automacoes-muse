@@ -13,6 +13,7 @@ Prompt reproduzível é a mensagem pronta que outra pessoa cola no agente dela p
 
 | Placeholder | O que entra | Exemplo fictício de valor |
 |---|---|---|
+| `<nome_da_skill>` | Nome da skill anexada, como está no arquivo dela | Organização de pedidos por prazo |
 | `<objetivo>` | Resultado em uma frase | Organizar os pedidos da semana por prazo |
 | `<contexto>` | Quem é a pessoa, área, ferramentas e contas envolvidas | Papelaria com pedidos por formulário e planilha |
 | `<dados>` | Arquivos, links ou informações fornecidos | Planilha de pedidos exportada em 2026-02-10 |
