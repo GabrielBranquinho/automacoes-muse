@@ -4465,7 +4465,7 @@ coordenacao:
   criterio_de_pronto: "<critério escrito item a item, com a leitura de volta exigida>"
   limite_frentes_por_recurso: 1
   onde_fila_escopo_novo: "<onde ideia nova espera sem entrar na execução>"
-  janela_avaliacao_por_degrau: "<tempo ou itens até remedir os sinais>"
+  janela_avaliacao_por_degrau: "<tempo ou itens até remediar os sinais>"
   como_avisar_o_dono: "<canal e formato do aviso de cada degrau>"
   dono_decisao_prioridade: "<quem decide prioridade no degrau 6>"
 conferencias_mecanicas:
@@ -4528,7 +4528,7 @@ Avaliação final em 2026-03-06, contada na fonte: 45 prontas conferidas, 6 em a
 - **Externalizar o estado e nunca mais atualizar.** Quadro criado no dia da crise e abandonado vira fonte errada com aparência de verdade, pior que a cabeça, porque ninguém desconfia dele. Estado externo atualizado no mesmo ciclo em que algo muda, ou não é estado: é fotografia velha.
 - **Pular degraus por pressa.** Dividir a coordenação ou escalar ao dono sem externalizar e limitar antes leva o problema desorganizado para mais gente. A escada é barata no começo exatamente para o topo ser raro.
 - **Corrigir em silêncio para "não preocupar" o dono.** O dono que não sabe que o critério afrouxou continua confiando no número antigo. Aviso com fato e degrau é parte da correção, não admissão de culpa.
-- **Declarar resolvido sem remedir.** "Apliquei o degrau 2, deve ter resolvido" sem contar de novo na fonte é o sinal 3 disfarçado de conclusão. Avaliação é remedida dos mesmos sinais, com denominador, depois da janela.
+- **Declarar resolvido sem remediar.** "Apliquei o degrau 2, deve ter resolvido" sem contar de novo na fonte é o sinal 3 disfarçado de conclusão. Avaliação é remedida dos mesmos sinais, com denominador, depois da janela.
 - **Congelar escopo e nunca descongelar.** Fila de ideias sem revisão vira cemitério e as ideias voltam pela porta dos fundos como urgência. Congelar exige data ou condição de revisão registrada.
 
 ## Limites honestos
