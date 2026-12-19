@@ -32,7 +32,7 @@ Todos os nomes, empresas e valores abaixo são inventados para mostrar o método
 - 5 vagas ficam "a verificar": descrição vazia ou empresa confidencial sem detalhe conferível. Nenhuma candidatura é enviada para elas.
 - 2 vagas estão atrás de paywall: registradas como bloqueadas, sem gasto e sem fingir envio.
 
-4 + 10 + 5 + 2 = 21, que bate com o total deduplicado. Na extensão de e-mail, uma mensagem fictícia de recrutador libera uma etapa com prazo de 24 horas para uma das 3 candidaturas; o monitoramento na cadência configurada (neste exemplo, a cada 2 horas) registra etapa, empresa, vaga e prazo e avisa com destaque — sem responder o recrutador e sem iniciar teste, porque resposta e teste são da pessoa.
+4 + 10 + 5 + 2 = 21, que bate com o total deduplicado. Na extensão de e-mail, uma mensagem fictícia de recrutador libera uma etapa com prazo de 24 horas para uma das 4 candidaturas; o monitoramento na cadência configurada (neste exemplo, a cada 2 horas) registra etapa, empresa, vaga e prazo e avisa com destaque — sem responder o recrutador e sem iniciar teste, porque resposta e teste são da pessoa.
 
 **Resultado entregue.** Aviso separado por fonte com os números acima, registro atualizado linha a linha e nenhum envio fora dos portões.
 
