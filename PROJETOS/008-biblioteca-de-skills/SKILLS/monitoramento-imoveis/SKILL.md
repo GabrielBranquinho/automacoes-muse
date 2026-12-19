@@ -5,7 +5,7 @@ description: Ponte de referência (desde 18/12/2026) para a fonte única de Moni
 
 # Monitoramento de imóveis — ponte para a fonte única
 
-Este arquivo é uma **ponte curta**, não a skill. Desde **18/12/2026**, o método de Monitoramento de imóveis tem **fonte única** em [`PROJETOS/002-monitoramento-de-imoveis/SKILL.md`](../../002-monitoramento-de-imoveis/SKILL.md): baixe aquele `SKILL.md`, coloque na sua IA e siga a entrevista de adaptação dele.
+Este arquivo é uma **ponte curta**, não a skill. Desde **18/12/2026**, o método de Monitoramento de imóveis tem **fonte única** em [`PROJETOS/002-monitoramento-de-imoveis/SKILL.md`](../../../002-monitoramento-de-imoveis/SKILL.md): baixe aquele `SKILL.md`, coloque na sua IA e siga a entrevista de adaptação dele.
 
 **Motivo da ponte:** o método é o projeto 002, com pasta completa e código de validação de custo total. Antes, a biblioteca guardava uma cópia integral ao lado da fonte, e duas cópias do mesmo método divergem com o tempo — quem baixava a cópia velha executava regra vencida sem saber. A ponte mantém o caminho antigo resolvendo e o catálogo completo, sem duplicar o texto. O `PROMPT.md` que acompanhava a cópia foi removido na mesma data pelo mesmo motivo; o prompt vigente mora ao lado da fonte única.
 

@@ -5,7 +5,7 @@ description: Ponte de referência (desde 18/12/2026) para a fonte única de Agen
 
 # Agente de Especificação — ponte para a fonte única
 
-Este arquivo é uma **ponte curta**, não a skill. Desde **18/12/2026**, o método de Agente de Especificação tem **fonte única** em [`PROJETOS/012-agente-de-especificacao/SKILL.md`](../../012-agente-de-especificacao/SKILL.md): baixe aquele `SKILL.md`, coloque na sua IA e siga a entrevista de adaptação dele.
+Este arquivo é uma **ponte curta**, não a skill. Desde **18/12/2026**, o método de Agente de Especificação tem **fonte única** em [`PROJETOS/012-agente-de-especificacao/SKILL.md`](../../../012-agente-de-especificacao/SKILL.md): baixe aquele `SKILL.md`, coloque na sua IA e siga a entrevista de adaptação dele.
 
 **Motivo da ponte:** o método virou projeto próprio (012), com pasta completa; manter a cópia integral aqui duplicava a fonte. Antes, a biblioteca guardava uma cópia integral ao lado da fonte, e duas cópias do mesmo método divergem com o tempo — quem baixava a cópia velha executava regra vencida sem saber. A ponte mantém o caminho antigo resolvendo e o catálogo completo, sem duplicar o texto. O `PROMPT.md` que acompanhava a cópia foi removido na mesma data pelo mesmo motivo; o prompt vigente mora ao lado da fonte única.
 

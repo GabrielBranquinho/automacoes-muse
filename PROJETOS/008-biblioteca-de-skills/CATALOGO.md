@@ -32,23 +32,23 @@ Motivo comum: o método já tinha fonte única em projeto próprio ou no agregad
 
 | Ponte | Fonte única (destino) | Motivo |
 |---|---|---|
-| [Agente de Especificação](SKILLS/agente_especificacao/SKILL.md) | [Projeto 012](../../012-agente-de-especificacao/SKILL.md) | método virou projeto próprio com pasta completa |
-| [Automação com n8n](SKILLS/automacao_n8n/SKILL.md) | [Agregador 017](../../017-ferramentas-complementares/skills/automacao-n8n/SKILL.md) | skill individual carregada pela roteadora do 017 |
-| [Conto Narrado](SKILLS/conto_narrado/SKILL.md) | [Agregador 017](../../017-ferramentas-complementares/skills/conto-narrado/SKILL.md) | skill individual carregada pela roteadora do 017 |
-| [Design Visual](SKILLS/design_visual/SKILL.md) | [Agregador 017](../../017-ferramentas-complementares/skills/design-visual/SKILL.md) | skill individual carregada pela roteadora do 017 |
-| [Engenharia Reversa de Vídeo](SKILLS/engenharia_reversa_video/SKILL.md) | [Projeto 014](../../014-engenharia-reversa-de-video-e-qa/SKILL.md) | método virou projeto próprio com o QA de vídeos curtos |
-| [Motion com GSAP](SKILLS/gsap_motion/SKILL.md) | [Agregador 017](../../017-ferramentas-complementares/skills/gsap-motion/SKILL.md) | skill individual carregada pela roteadora do 017 |
-| [Infográfico Animado](SKILLS/infografico_animado/SKILL.md) | [Agregador 017](../../017-ferramentas-complementares/skills/infografico-animado/SKILL.md) | skill individual carregada pela roteadora do 017 |
-| [Triagem de vagas](SKILLS/job_vacancy_triage/SKILL.md) | [Projeto 001](../../001-triagem-de-vagas/SKILL.md) (produto auto-apply-jobs-agent) | método é o projeto 001; cópia duplicava a fonte |
-| [Monitoramento de imóveis](SKILLS/monitoramento-imoveis/SKILL.md) | [Projeto 002](../../002-monitoramento-de-imoveis/SKILL.md) | método é o projeto 002 com pasta completa |
-| [Motion Design](SKILLS/motion_design/SKILL.md) | [Agregador 017](../../017-ferramentas-complementares/skills/motion-design/SKILL.md) | skill individual carregada pela roteadora do 017 |
-| [Vídeo com Remotion](SKILLS/remotion_video/SKILL.md) | [Agregador 017](../../017-ferramentas-complementares/skills/remotion-video/SKILL.md) | skill individual carregada pela roteadora do 017 |
-| [Testar Página no Chrome](SKILLS/testar_pagina_chrome/SKILL.md) | [Agregador 017](../../017-ferramentas-complementares/skills/testar-pagina-chrome/SKILL.md) | skill individual carregada pela roteadora do 017 |
-| [Video QA Gate](SKILLS/video_qa_gate/SKILL.md) | [Projeto 014](../../014-engenharia-reversa-de-video-e-qa/SKILL.md) | QA de vídeo mora no projeto 014 |
+| [Agente de Especificação](SKILLS/agente_especificacao/SKILL.md) | [Projeto 012](../012-agente-de-especificacao/SKILL.md) | método virou projeto próprio com pasta completa |
+| [Automação com n8n](SKILLS/automacao_n8n/SKILL.md) | [Agregador 017](../017-ferramentas-complementares/skills/automacao-n8n/SKILL.md) | skill individual carregada pela roteadora do 017 |
+| [Conto Narrado](SKILLS/conto_narrado/SKILL.md) | [Agregador 017](../017-ferramentas-complementares/skills/conto-narrado/SKILL.md) | skill individual carregada pela roteadora do 017 |
+| [Design Visual](SKILLS/design_visual/SKILL.md) | [Agregador 017](../017-ferramentas-complementares/skills/design-visual/SKILL.md) | skill individual carregada pela roteadora do 017 |
+| [Engenharia Reversa de Vídeo](SKILLS/engenharia_reversa_video/SKILL.md) | [Projeto 014](../014-engenharia-reversa-de-video-e-qa/SKILL.md) | método virou projeto próprio com o QA de vídeos curtos |
+| [Motion com GSAP](SKILLS/gsap_motion/SKILL.md) | [Agregador 017](../017-ferramentas-complementares/skills/gsap-motion/SKILL.md) | skill individual carregada pela roteadora do 017 |
+| [Infográfico Animado](SKILLS/infografico_animado/SKILL.md) | [Agregador 017](../017-ferramentas-complementares/skills/infografico-animado/SKILL.md) | skill individual carregada pela roteadora do 017 |
+| [Triagem de vagas](SKILLS/job_vacancy_triage/SKILL.md) | [Projeto 001](../001-triagem-de-vagas/SKILL.md) (produto auto-apply-jobs-agent) | método é o projeto 001; cópia duplicava a fonte |
+| [Monitoramento de imóveis](SKILLS/monitoramento-imoveis/SKILL.md) | [Projeto 002](../002-monitoramento-de-imoveis/SKILL.md) | método é o projeto 002 com pasta completa |
+| [Motion Design](SKILLS/motion_design/SKILL.md) | [Agregador 017](../017-ferramentas-complementares/skills/motion-design/SKILL.md) | skill individual carregada pela roteadora do 017 |
+| [Vídeo com Remotion](SKILLS/remotion_video/SKILL.md) | [Agregador 017](../017-ferramentas-complementares/skills/remotion-video/SKILL.md) | skill individual carregada pela roteadora do 017 |
+| [Testar Página no Chrome](SKILLS/testar_pagina_chrome/SKILL.md) | [Agregador 017](../017-ferramentas-complementares/skills/testar-pagina-chrome/SKILL.md) | skill individual carregada pela roteadora do 017 |
+| [Video QA Gate](SKILLS/video_qa_gate/SKILL.md) | [Projeto 014](../014-engenharia-reversa-de-video-e-qa/SKILL.md) | QA de vídeo mora no projeto 014 |
 
 ## Conjunto de redes sociais (fronteiras)
 
-Marketing de conteúdo e produção de vídeo formam um conjunto só, sem sobreposição: **Marketing de Conteúdo** (integral aqui) decide roteiro, gancho e CTA; **Produzir Vídeo Dinâmico** (integral aqui) produz o vídeo curto sem aparecer na câmera; o **[projeto 005](../../005-industria-automatica/README.md)** opera a marca e a publicação cruzada em Instagram, YouTube e TikTok; o **[projeto 009](../../009-salvos-do-instagram/README.md)** organiza os posts salvos do Instagram em coleções (consumo e referência, não publicação); o **[projeto 014](../../014-engenharia-reversa-de-video-e-qa/README.md)** analisa vídeo de referência e faz o controle de qualidade antes da entrega; o **[projeto 017](../../017-ferramentas-complementares/README.md)** reúne as ferramentas complementares de produção (motion, infográfico, conto, design, Remotion, GSAP); e o **[projeto 025](../../025-estilo-do-dono/README.md)** cuida do estilo de escrita do dono nos textos que saem em nome dele. Cada um dono do seu método; o conjunto se usa em cadeia, um arquivo por vez.
+Marketing de conteúdo e produção de vídeo formam um conjunto só, sem sobreposição: **Marketing de Conteúdo** (integral aqui) decide roteiro, gancho e CTA; **Produzir Vídeo Dinâmico** (integral aqui) produz o vídeo curto sem aparecer na câmera; o **[projeto 005](../005-industria-automatica/README.md)** opera a marca e a publicação cruzada em Instagram, YouTube e TikTok; o **[projeto 009](../009-salvos-do-instagram/README.md)** organiza os posts salvos do Instagram em coleções (consumo e referência, não publicação); o **[projeto 014](../014-engenharia-reversa-de-video-e-qa/README.md)** analisa vídeo de referência e faz o controle de qualidade antes da entrega; o **[projeto 017](../017-ferramentas-complementares/README.md)** reúne as ferramentas complementares de produção (motion, infográfico, conto, design, Remotion, GSAP); e o **[projeto 025](../025-estilo-do-dono/README.md)** cuida do estilo de escrita do dono nos textos que saem em nome dele. Cada um dono do seu método; o conjunto se usa em cadeia, um arquivo por vez.
 
 ## Exemplo de uso (fictício)
 
