@@ -25,13 +25,63 @@ Em linguagem simples: além dos portais onde qualquer pessoa procura vaga, muita
 2. Qual é o piso salarial? Salário não informado no anúncio passa ou bloqueia?
 3. Qual região aceita (cidade, bairros, distância) e qual escala/horário aceita?
 4. Quais requisitos obrigatórios você atende de verdade (diploma, registro, licença, experiência) e quais não atende?
-5. Quais portais usar, em qual ordem, e onde ficam os currículos (anexo ou perfil armazenado em cada portal)?
+5. Plataformas: a IA apresenta a lista indicada da seção "Plataformas indicadas" (Brasil primeiro se você busca no Brasil; internacional primeiro se busca fora ou remoto para fora) e você só marca quais usar, na ordem sugerida ou reordenada — pode acrescentar fonte própria. Onde ficam os currículos (anexo ou perfil armazenado em cada plataforma)?
 6. Há empresa ou comunidade de talentos onde você já é cadastrado e recebe alertas de vagas por e-mail? Qual é o site externo de carreiras dela e o domínio oficial dos alertas? Em que posição da ordem essa fonte entra? O perfil externo de candidato pode ser alterado (quais campos) ou é intocável sem permissão expressa?
 7. Em quais portais a IA pode atualizar perfil/currículo armazenado, e em quais nunca pode tocar sem permissão expressa?
 8. Pretensão salarial definida? Disponibilidade para viajar ou mudar de domicílio?
 9. Como e onde avisar cada checagem, candidatura e mudança de etapa?
 
 Registre as respostas na configuração abaixo como os portões vigentes da execução. Regra substituída está morta em todo lugar, inclusive em nota antiga; nunca a reviva porque um anúncio pontuou perto dela.
+
+## Plataformas indicadas — a skill apresenta a lista, você só escolhe
+
+Quem chega não precisa saber de cabeça onde procurar vaga: na entrevista de adaptação, a IA **apresenta esta lista** e a pessoa só marca o que quer usar (e pode acrescentar fonte própria). Se a pessoa busca no Brasil, a lista brasileira vem primeiro; se busca fora do Brasil ou trabalho remoto para empresa de fora, a lista internacional vem primeiro. A ordem sequencial sugerida é a ordem das tabelas — agregador geral primeiro, depois rede profissional, depois os portais de cadastro e os nichos da área da pessoa — e a pessoa pode reordenar; o que não muda é o método: uma fonte por vez, leitura completa, mesmos portões binários e deduplicação entre todas.
+
+Em linguagem simples: **agregador** é site que junta anúncio de muitos lugares num lugar só (por isso a mesma vaga aparece repetida entre fontes — a deduplicação existe para isso); **ATS** é o sistema que a empresa usa para receber e organizar candidaturas (a candidatura acontece no site da empresa, dentro desse sistema); **portal de nicho** só tem vaga de uma área, com menos volume e mais aderência para quem é daquela área.
+
+### No Brasil
+
+| Plataforma | O que é | Para quem serve |
+|---|---|---|
+| Indeed Brasil | Agregador geral: junta anúncios de empresas e de outros sites | Começo para qualquer área; volume alto, duplicata frequente |
+| LinkedIn | Rede profissional com vagas e candidatura simplificada | Quem já tem perfil; vaga de empresa média/grande e contato profissional |
+| Gupy | ATS usado por muitas empresas brasileiras; a candidatura é no site da empresa, via Gupy | Quem mira empresa específica que recruta por esse sistema |
+| Vagas.com | Portal de empresas médias e grandes, com cadastro próprio | Administrativo, industrial e áreas corporativas |
+| InfoJobs | Portal de volume, com currículo cadastrado | Operacional e administrativo; muito anúncio |
+| Catho | Portal de volume; assinatura paga pode limitar candidatura e visibilidade | Operacional e administrativo; conferir o que o plano gratuito permite antes |
+| Trabalha Brasil | Portal brasileiro de volume | Operacional e serviços |
+| Emprega Brasil / SINE | Serviço público de emprego (gov.br), com vagas do SINE | Quem busca vaga operacional e quer a fonte pública, sem custo |
+| Glassdoor | Vagas mais avaliações de empresa feitas por funcionários | Conferir a empresa antes de candidatar, além de buscar vaga |
+| Jooble | Agregador que junta anúncio de vários sites | Cobertura extra; duplicata frequente, dedup manda |
+| BNE (Banco Nacional de Empregos) | Portal brasileiro com currículo cadastrado | Volume geral |
+| Empregos.com.br | Portal brasileiro com currículo cadastrado | Volume geral |
+
+Nichos no Brasil: **GeekHunter, Revelo, Programathor e Coodesh** (tecnologia — Programathor e Coodesh também têm teste técnico no processo), **Trampos** (criativo e comunicação), **99jobs** (jovem, estágio e primeiro emprego) e **Remotar** (vaga remota brasileira).
+
+### Fora do Brasil
+
+| Plataforma | O que é | Para quem serve |
+|---|---|---|
+| LinkedIn e Indeed | Globais: mesma conta, busca por país | Base de qualquer busca internacional |
+| Glassdoor | Vagas e avaliações de empresa, vários países | Conferir empresa de fora antes de candidatar |
+| ZipRecruiter | Portal forte nos Estados Unidos | Busca nos EUA em geral |
+| Dice | Portal de tecnologia nos Estados Unidos | Quem é de tecnologia e busca nos EUA |
+| Monster e CareerBuilder | Portais tradicionais dos Estados Unidos | Cobertura extra nos EUA |
+| StepStone | Portal forte na Europa | Busca em países europeus |
+| Reed | Portal do Reino Unido | Busca no Reino Unido |
+| Seek | Portal da Austrália e da Nova Zelândia | Busca nesses dois países |
+| Naukri | Portal forte na Índia | Busca na Índia |
+| Wellfound | Vagas em startups (antigo AngelList Talent) | Quem quer startup, inclusive remota |
+
+Remoto global: **RemoteOK, We Work Remotely, Himalayas e Jobspresso** — quadros só de vaga remota, em geral para empresa de fora contratando de qualquer lugar. E, como no Brasil, a **página de carreiras da própria empresa**: muitas rodam sobre um ATS (Greenhouse, Lever, Workday, Ashby, SmartRecruiters são os mais comuns) e a candidatura é ali, no perfil externo de candidato — a mesma fonte empresa/comunidade de talentos desta skill, com alerta por e-mail quando a pessoa é cadastrada.
+
+### Avisos honestos antes de marcar
+
+- **Conta e currículo cadastrado:** várias plataformas exigem conta e currículo/perfil guardado nelas para candidatar; esse cadastro é conferido antes do envio e só muda com permissão da pessoa, como manda o método.
+- **Agregador duplica:** Indeed, Jooble e afins repetem anúncio de outro lugar; a mesma vaga em três fontes é uma vaga só no registro, com as origens anotadas.
+- **A regra de cada plataforma manda:** limite de candidatura, assinatura, teste e formato de currículo variam por plataforma e mudam com o tempo; a lista indica onde procurar, não garante que a candidatura é gratuita ou ilimitada em cada uma. Vaga atrás de assinatura paga é registrada como bloqueada, sem gasto.
+- **Bloqueio é só daquela fonte:** login expirado, verificação em duas etapas, limite de taxa ou bloqueio param só aquela plataforma na rodada, sem tentativa repetida em loop; as demais seguem na ordem.
+- **Lista é ponto de partida, não teto:** plataforma regional, de sindicato, de conselho profissional ou da empresa dos sonhos entra na mesma ordem sequencial, com os mesmos portões. E plataforma que não serve para a área da pessoa simplesmente não é marcada — marcar tudo gera volume sem aderência e checagem longa.
 
 ## Configuração de exemplo (placeholders)
 
@@ -43,7 +93,7 @@ triagem:
   piso_salarial: "<valor do piso; salario nao informado passa ou bloqueia>"
   regiao_e_escala: "<cidade, bairros ou distancia aceitos; escala e horario aceitos>"
   requisitos_reais: "<requisitos obrigatorios que o dono atende de verdade e quais nao atende>"
-  portais_e_curriculos: "<portais na ordem de prioridade; curriculo anexado ou perfil armazenado em cada um>"
+  portais_e_curriculos: "<plataformas marcadas da lista indicada, na ordem de prioridade; curriculo anexado ou perfil armazenado em cada uma>" # marque da seção "Plataformas indicadas"; ex. fictício: indeed-brasil, linkedin, infojobs
   comunidades_de_talentos: "<nenhuma, ou lista de: empresa onde ja e cadastrado e recebe alertas por e-mail; site externo de carreiras oficial; dominio oficial dos alertas; posicao na ordem das fontes; perfil externo de candidato editavel nos campos nomeados ou intocavel sem permissao expressa>"
   permissao_perfil: "<onde a IA pode atualizar perfil ou curriculo armazenado, campos nomeados, e onde nunca toca sem permissao expressa>"
   pretensao_e_disponibilidade: "<pretensao salarial definida ou indefinida; viajar e mudar de domicilio, sim ou nao>"
@@ -52,7 +102,7 @@ triagem:
 
 ## Rode as fontes uma por vez
 
-- Trabalhe as fontes em sequência, na ordem combinada — portais e, quando houver, empresa ou comunidade de talentos na posição registrada na configuração —, nunca duas checagens ao mesmo tempo.
+- Trabalhe as fontes em sequência, na ordem combinada — plataformas marcadas da lista indicada e, quando houver, empresa ou comunidade de talentos na posição registrada na configuração —, nunca duas checagens ao mesmo tempo.
 - Feche cada fonte com o registro escrito e lido de volta antes de começar a próxima.
 - Na fonte empresa/comunidade de talentos, colete os alertas de vagas por e-mail desde a última checagem e confira também a listagem do site externo de carreiras: alerta é só ponteiro, não é o anúncio — o resumo do e-mail costuma omitir requisito, salário e local exatos, e decidir pelo resumo é decidir sem ler.
 - Rode cada checagem até o fim; nunca invente corte de tempo que trunque a cobertura.
@@ -121,7 +171,7 @@ triagem:
 
 ## Limites honestos
 
-Triagem bem feita não garante resposta, entrevista ou contratação. Cobertura é a das fontes configuradas — portais e comunidades de talentos cadastradas — e do que cada uma mostra para a conta e a busca usadas; alerta que a empresa não mandou e vaga que ela não publicou no site externo de carreiras não são vistas. Declare o que não foi lido.
+Triagem bem feita não garante resposta, entrevista ou contratação. A lista de plataformas é indicação de onde procurar, não garantia: cada plataforma manda na própria regra de conta, limite, assinatura e teste, e muda sem avisar esta skill. Cobertura é a das fontes configuradas — plataformas marcadas e comunidades de talentos cadastradas — e do que cada uma mostra para a conta e a busca usadas; alerta que a empresa não mandou e vaga que ela não publicou no site externo de carreiras não são vistas. Declare o que não foi lido.
 
 ## Exemplo preenchido (fictício, completo)
 

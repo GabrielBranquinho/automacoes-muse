@@ -26,7 +26,7 @@ Se duas skills parecem servir, leia o "quando usar / quando não usar" de cada u
 | Engenharia Reversa de Vídeo | Análise mensurável de vídeo de referência e regras de edição. | [SKILLS/engenharia_reversa_video/SKILL.md](SKILLS/engenharia_reversa_video/SKILL.md) |
 | Motion com GSAP | Animação curta e legível com GSAP local e conferência de frames. | [SKILLS/gsap_motion/SKILL.md](SKILLS/gsap_motion/SKILL.md) |
 | Infográfico Animado | Vídeo vertical explicativo com gráfico do mecanismo em 4 batidas. | [SKILLS/infografico_animado/SKILL.md](SKILLS/infografico_animado/SKILL.md) |
-| Triagem de vagas | Candidatura por portões binários após leitura completa do anúncio. | [SKILLS/job_vacancy_triage/SKILL.md](SKILLS/job_vacancy_triage/SKILL.md) |
+| Triagem de vagas | Candidatura por portões binários após leitura completa do anúncio; a skill indica as plataformas no Brasil e fora e a pessoa só escolhe. | [SKILLS/job_vacancy_triage/SKILL.md](SKILLS/job_vacancy_triage/SKILL.md) |
 | Marketing de Conteúdo | Roteiros e ganchos com promessa cumprida e CTA único. | [SKILLS/marketing_conteudo/SKILL.md](SKILLS/marketing_conteudo/SKILL.md) |
 | Monitoramento de imóveis | Aluguel com teto de custo total verificado e compra por categoria. | [SKILLS/monitoramento-imoveis/SKILL.md](SKILLS/monitoramento-imoveis/SKILL.md) |
 | Motion Design | Direção de motion com storyboard, folha de estilo e grade fixa. | [SKILLS/motion_design/SKILL.md](SKILLS/motion_design/SKILL.md) |

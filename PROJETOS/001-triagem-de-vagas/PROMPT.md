@@ -9,7 +9,7 @@ O prompt já carrega as regras que não podem ficar de fora: leitura completa an
 ## Como usar, passo a passo
 
 1. **Anexe a skill ao agente** (baixe o [`SKILL.md`](SKILL.md) desta pasta e coloque na sua IA) ou cole o prompt abaixo pedindo a entrevista de adaptação primeiro. Sem a entrevista, o agente não tem a sua ficha factual — e sem ficha, ele chuta.
-2. **Troque os placeholders** do bloco abaixo: funções aceitas, piso salarial, cidade, desqualificadores, portais em ordem, comunidade de talentos cadastrada (se houver), frequência e canal de aviso. Placeholder que você não sabe responder fica como pergunta para você; o agente não deve completar com o valor mais plausível como se fosse sua resposta.
+2. **Troque os placeholders** do bloco abaixo: funções aceitas, piso salarial, cidade, desqualificadores, plataformas em ordem (marcadas da lista indicada da SKILL — ou deixe "apresente a lista e eu escolho"), comunidade de talentos cadastrada (se houver), frequência e canal de aviso. Placeholder que você não sabe responder fica como pergunta para você; o agente não deve completar com o valor mais plausível como se fosse sua resposta.
 3. **Confira o plano e a ficha antes da primeira rodada:** portões escritos, ordem dos portais e quais perfis o agente pode alterar. Candidatura é ação externa em seu nome; a primeira rodada merece sua leitura.
 4. **Leia o aviso de cada checagem** separado por portal, com a conta da deduplicação. Número sem quebra por origem não se confere.
 
@@ -21,7 +21,7 @@ O prompt já carrega as regras que não podem ficar de fora: leitura completa an
 | `<PISO_SALARIAL>` | Salário informado abaixo disso reprova a vaga. Diga também se salário não informado bloqueia ou não. | R$ 2.100; não informado não bloqueia |
 | `<CIDADE_E_RAIO>` | Onde você aceita trabalhar, e se aceita viajar ou mudar de cidade. Sem resposta, o agente pergunta — nunca presume "sim". | só a minha cidade; não viajo nem mudo |
 | `<DESQUALIFICADORES>` | Requisitos que você não tem e que reprovam na hora: diploma, registro, habilitação, estar cursando, experiência acima do seu nível. | exigir curso superior concluído |
-| `<PORTAIS_EM_ORDEM>` | Portais de vagas e a ordem sequencial de conferência, um por vez. Diga quais perfis cadastrados o agente pode alterar e quais nunca. | Portal Alfa, depois Portal Beta; pode alterar os dois cadastros |
+| `<PORTAIS_EM_ORDEM>` | Plataformas marcadas da lista indicada da SKILL (seção "Plataformas indicadas": Brasil — Indeed Brasil, LinkedIn, Gupy, Vagas.com, InfoJobs, Catho, Trabalha Brasil, Emprega Brasil/SINE, Glassdoor, Jooble, BNE, Empregos.com.br e nichos; fora — LinkedIn/Indeed globais, Glassdoor, ZipRecruiter, Dice, Monster, CareerBuilder, StepStone, Reed, Seek, Naukri, Wellfound e remotos globais) e a ordem sequencial de conferência, um por vez. Não sabe quais marcar? Escreva "apresente a lista e eu escolho" — o agente apresenta, você marca. Diga quais perfis cadastrados o agente pode alterar e quais nunca. | Indeed Brasil, depois LinkedIn, depois InfoJobs; pode alterar os três cadastros |
 | `<COMUNIDADE_DE_TALENTOS>` | Empresa onde você já é cadastrado na comunidade de talentos e recebe alertas de vagas por e-mail, com o site externo de carreiras, o domínio oficial dos alertas e a posição dela na ordem das fontes. Sem cadastro assim, escreva "nenhuma". | Empresa Exemplo Ômega, alertas do domínio oficial dela, terceira fonte; perfil externo de candidato pode ser atualizado |
 | `<FREQUENCIA_E_CANAL>` | De quanto em quanto tempo conferir e onde o aviso chega, separando aviso imediato de resumo de rotina. | a cada 6 horas, resumo no meu canal de mensagens |
 | `<CURRICULOS>` | Versões de currículo que existem e para que frente de vaga cada uma serve. | versão atendimento e versão administrativo |
@@ -45,7 +45,7 @@ Meus critérios de partida (confirme e complete na entrevista):
 - Piso salarial: <PISO_SALARIAL>
 - Cidade e raio aceitáveis: <CIDADE_E_RAIO>
 - Desqualificadores absolutos: <DESQUALIFICADORES>
-- Portais, nesta ordem: <PORTAIS_EM_ORDEM>
+- Plataformas, nesta ordem: <PORTAIS_EM_ORDEM> (se eu não tiver marcado nenhuma, apresente a lista indicada da SKILL — Brasil primeiro se busco no Brasil, internacional primeiro se busco fora ou remoto para fora — e eu só escolho; nunca me pergunte a lista do zero)
 - Empresa/comunidade de talentos onde sou cadastrado e recebo alertas:
   <COMUNIDADE_DE_TALENTOS>
 - Frequência das checagens e canal de aviso: <FREQUENCIA_E_CANAL>

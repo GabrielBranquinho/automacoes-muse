@@ -19,6 +19,7 @@ A triagem de vagas lida, por natureza, com a sua vida profissional inteira: onde
 ## O que pode entrar
 
 - O método: portões, ordem das fontes como placeholders (`portal_a`, `portal_b`, comunidade de talentos genérica), frequência de checagem e formato do ledger.
+- A lista indicada de plataformas da SKILL: nome de plataforma pública (Indeed Brasil, LinkedIn, Gupy e afins) é informação pública, não dado seu. O que é seu — e fica fora de arquivo público — é quais você marcou, com que conta, currículo cadastrado e pretensão em cada uma.
 - Exemplos fictícios declarados como fictícios, com empresa, função, salário e cidade inventados para ensinar o preenchimento.
 - Regras genéricas de decisão ("salário não informado não bloqueia, se assim decidir") sem os seus valores reais.
 - Contagens agregadas sem identificação, quando forem necessárias para explicar o método — e só se não revelarem sua situação atual. Na dúvida, não entra.

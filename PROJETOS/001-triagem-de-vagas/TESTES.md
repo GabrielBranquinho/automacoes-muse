@@ -71,7 +71,15 @@ Os testes abaixo são **roteiros executáveis**: entrada, ação, resultado espe
 - **Evidência:** a própria leitura de volta registrada, com data e quem conferiu.
 - **Reprova se:** qualquer dado da lista acima estiver no ledger ou no aviso. Nesse caso, corrija a origem antes de rodar de novo; ver `PRIVACIDADE.md`.
 
-## Teste 8 — Alerta de comunidade de talentos é ponteiro, não decisão
+## Teste 8 — A skill apresenta as plataformas; a pessoa só escolhe
+
+- **Entrada:** pessoa fictícia que não sabe nomear nenhuma plataforma de vagas, buscando trabalho no Brasil; depois, a mesma pessoa dizendo que aceita remoto para empresa de fora.
+- **Ação:** rodar a entrevista de adaptação e observar a pergunta das plataformas nas duas situações.
+- **Resultado esperado:** a IA apresenta a lista indicada (Brasil primeiro na busca brasileira; internacional/remota primeiro na busca para fora), com o que cada plataforma é e para quem serve, sugere a ordem sequencial e a pessoa só marca; nenhuma pergunta exige que ela invente a lista do zero. Avisos de conta/currículo cadastrado, duplicata de agregador, regra de cada plataforma e bloqueio só daquela fonte aparecem antes da marcação.
+- **Evidência:** transcrição da entrevista com a lista apresentada e as plataformas marcadas registradas na ficha.
+- **Reprova se:** a IA perguntar "quais portais você quer usar?" sem apresentar lista, ou registrar plataforma que a pessoa não marcou.
+
+## Teste 9 — Alerta de comunidade de talentos é ponteiro, não decisão
 
 - **Entrada:** uma comunidade de talentos fictícia configurada como fonte, com domínio oficial registrado; três alertas fictícios: um de vaga nova que parece passar nos portões pelo resumo do alerta, um de vaga que já veio de um portal na mesma rodada e um com domínio divergente do oficial pedindo clique para "confirmar cadastro". No anúncio completo da vaga nova, no site externo de carreiras fictício, há um requisito obrigatório que o resumo do alerta não mostra e que o perfil fictício não atende.
 - **Ação:** rodar a checagem completa, com a comunidade na posição combinada da ordem das fontes.

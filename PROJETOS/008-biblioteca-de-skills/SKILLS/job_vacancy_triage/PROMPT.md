@@ -21,7 +21,7 @@ O prompt já carrega as regras que não podem ficar de fora: fontes uma por vez,
 | `<PISO_SALARIAL>` | Seu piso salarial e se salário não informado no anúncio passa ou bloqueia. | piso de R$ 2.200,00; salário não informado bloqueia, não passa |
 | `<REGIAO_E_ESCALA>` | Região aceita e escala ou horário aceitos. | a cidade onde moro e as vizinhas até 15 km; aceito escala de segunda a sábado em horário comercial |
 | `<REQUISITOS_REAIS>` | Quais requisitos obrigatórios você atende de verdade e quais não atende. | atendo ensino médio completo e experiência com atendimento ao público; não atendo diploma superior nem licença de motorista profissional |
-| `<PORTAIS_E_CURRICULOS>` | Quais portais usar, em qual ordem, e onde ficam os currículos. | dois portais de vagas, um por vez na ordem que eu indicar, com currículo anexado em um e perfil armazenado no outro |
+| `<PORTAIS_E_CURRICULOS>` | Plataformas marcadas da lista indicada da SKILL (seção "Plataformas indicadas": Brasil — Indeed Brasil, LinkedIn, Gupy, Vagas.com, InfoJobs, Catho, Trabalha Brasil, Emprega Brasil/SINE, Glassdoor, Jooble, BNE, Empregos.com.br e nichos; fora — LinkedIn/Indeed globais, Glassdoor, ZipRecruiter, Dice, Monster, CareerBuilder, StepStone, Reed, Seek, Naukri, Wellfound e remotos globais), em qual ordem, e onde ficam os currículos. Não sabe quais marcar? Escreva "apresente a lista e eu escolho". | Indeed Brasil, depois LinkedIn, depois InfoJobs, um por vez nessa ordem, com currículo anexado em um e perfil armazenado nos outros |
 | `<COMUNIDADES_DE_TALENTOS>` | Empresa ou comunidade de talentos onde você já é cadastrado e recebe alertas por e-mail, site externo de carreiras, domínio oficial dos alertas, posição na ordem e se o perfil externo pode ser alterado. | cadastro na comunidade de talentos da Empresa Exemplo Ômega, com alertas por e-mail; site externo de carreiras e domínio oficial dos alertas registrados na entrevista; fonte entra depois do segundo portal; perfil externo de candidato intocável sem permissão expressa |
 | `<PERMISSAO_PERFIL>` | Em quais portais a IA pode atualizar perfil ou currículo armazenado, e em quais nunca pode tocar. | pode atualizar o perfil do segundo portal nos campos que eu nomear; no primeiro, nunca toca sem minha permissão expressa |
 | `<PRETENSAO_E_DISPONIBILIDADE>` | Pretensão salarial definida e disponibilidade para viajar ou mudar de domicílio. | pretensão de R$ 2.400,00; aceito viajar a trabalho e aceito mudar de cidade por uma vaga que compense |
@@ -44,7 +44,7 @@ Meu ponto de partida (confirme e complete na entrevista):
 - Piso salarial: <PISO_SALARIAL>
 - Região e escala: <REGIAO_E_ESCALA>
 - Requisitos reais: <REQUISITOS_REAIS>
-- Portais e currículos: <PORTAIS_E_CURRICULOS>
+- Plataformas e currículos: <PORTAIS_E_CURRICULOS> (se eu não tiver marcado nenhuma, apresente a lista indicada da SKILL — Brasil primeiro se busco no Brasil, internacional primeiro se busco fora ou remoto para fora — e eu só escolho; nunca me pergunte a lista do zero)
 - Comunidades de talentos: <COMUNIDADES_DE_TALENTOS>
 - Permissão de perfil: <PERMISSAO_PERFIL>
 - Pretensão e disponibilidade: <PRETENSAO_E_DISPONIBILIDADE>

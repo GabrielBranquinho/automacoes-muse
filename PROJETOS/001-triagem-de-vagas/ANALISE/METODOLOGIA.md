@@ -34,7 +34,8 @@ A regra de ouro: **número só medido, com fonte e data**. Sem registro, escreve
 
 ## Como decidir o ajuste com esses números
 
-- **Muito "a verificar":** o problema é qualidade da fonte (descrição vazia, empresa confidencial), não o portão. Trocar ou complementar portal ataca a causa; afrouxar portão só transforma incerteza em candidatura cega.
+- **Muito "a verificar":** o problema é qualidade da fonte (descrição vazia, empresa confidencial), não o portão. Trocar ou complementar plataforma — a lista indicada da SKILL tem as opções por área e lugar — ataca a causa; afrouxar portão só transforma incerteza em candidatura cega.
+- **Cobertura bruta alta e únicos baixos:** agregador demais marcado (Indeed, Jooble e afins repetem o mesmo anúncio); a quebra por origem mostra qual fonte só traz duplicata e pode sair da ordem sem perder vaga.
 - **Reprovação concentrada num portão:** apresentar à pessoa o número e as duas leituras (portão alto × mercado baixo). Ajuste de piso, raio ou função é decisão dela, registrada com data — nunca ajuste silencioso para "melhorar a taxa".
 - **Retorno zero com cobertura e decisões saudáveis:** amostra ou mercado, não necessariamente defeito. Antes de concluir, conferir se o currículo anexado era o certo e se as candidaturas constam como enviadas na leitura de volta.
 - **Bloqueio recorrente num portal:** parar aquele portal na rodada é o desenho; se bloqueia toda rodada, ele sai da ordem ou muda a rota de acesso — insistir em loop arrisca a conta.

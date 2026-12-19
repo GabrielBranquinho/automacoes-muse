@@ -13,11 +13,49 @@
 # Em cada chave: a pergunta da entrevista (ou a regra) que ela recebe, o que é e para que
 # serve, valores aceitos, padrão seguro e o que acontece se errar, com caso concreto.
 
-# [Pergunta 6 da entrevista (quais portais e em que ordem)]
-# O que é / para que serve: lista dos portais de vagas conferidos um por vez, nesta ordem; a ordem fixa evita pular portal e duplicar candidatura.
-# Valores aceitos: lista de nomes de portal que você realmente usa. Padrão seguro: placeholder até você listar os seus; lista vazia = nenhuma checagem roda.
-# Se errar: portal fora da lista nunca é conferido e a vaga boa dele passa; portal repetido gera candidatura duplicada no mesmo anúncio.
-portais_em_ordem: ["<portal_a>", "<portal_b>"]
+# [Pergunta 6 da entrevista (plataformas: a skill apresenta a lista indicada, você só marca)]
+# O que é / para que serve: lista das plataformas de vagas conferidas uma por vez, nesta ordem; a ordem fixa evita pular fonte e duplicar candidatura. Você não precisa saber os nomes de cabeça: descomente as linhas das plataformas que quer usar (a lista completa, com o que cada uma é e para quem serve, está na seção "Plataformas indicadas" da SKILL.md) e ajuste a ordem — a sugerida é a ordem abaixo.
+# Valores aceitos: lista de nomes de plataforma. Padrão seguro: tudo comentado = nenhuma checagem roda até você marcar as suas; marcar todas gera volume sem aderência, marque as da sua área e do seu lugar.
+# Se errar: plataforma fora da lista nunca é conferida e a vaga boa dela passa; plataforma repetida gera candidatura duplicada no mesmo anúncio; agregador (Indeed, Jooble) duplica anúncio de outro lugar e a deduplicação trata como uma vaga só.
+portais_em_ordem:
+  # --- Brasil (gerais) ---
+  # - "indeed-brasil"      # agregador geral, volume alto
+  # - "linkedin"           # rede profissional, candidatura simplificada
+  # - "gupy"               # ATS: candidatura no site da empresa, via Gupy
+  # - "vagas-com"          # empresas médias/grandes
+  # - "infojobs"           # volume, operacional e administrativo
+  # - "catho"              # volume; assinatura pode limitar
+  # - "trabalha-brasil"    # volume
+  # - "emprega-brasil-sine" # público, gov.br
+  # - "glassdoor"          # vagas + avaliações de empresa
+  # - "jooble"             # agregador
+  # - "bne"                # Banco Nacional de Empregos
+  # - "empregos-com-br"    # volume geral
+  # --- Brasil (nichos) ---
+  # - "geekhunter"         # tecnologia
+  # - "revelo"             # tecnologia
+  # - "programathor"       # tecnologia
+  # - "coodesh"            # tecnologia, com teste técnico
+  # - "trampos"            # criativo/comunicação
+  # - "99jobs"             # jovem/estágio
+  # - "remotar"            # remoto brasileiro
+  # --- Fora do Brasil ---
+  # - "indeed"             # global, busca por país
+  # - "ziprecruiter"       # EUA
+  # - "dice"               # EUA, tecnologia
+  # - "monster"            # EUA
+  # - "careerbuilder"      # EUA
+  # - "stepstone"          # Europa
+  # - "reed"               # Reino Unido
+  # - "seek"               # Austrália/NZ
+  # - "naukri"             # Índia
+  # - "wellfound"          # startups
+  # - "remoteok"           # remoto global
+  # - "we-work-remotely"   # remoto global
+  # - "himalayas"          # remoto global
+  # - "jobspresso"         # remoto global
+  # Página de carreiras de empresa (ATS: Greenhouse, Lever, Workday, Ashby,
+  # SmartRecruiters) entra pela chave comunidades_de_talentos abaixo.
 
 # [Pergunta 7 da entrevista (empresa/comunidade de talentos cadastrada e alertas por e-mail)]
 # O que é / para que serve: empresas onde você já é cadastrado na comunidade de talentos e recebe alertas de vagas por e-mail. Cada uma entra na ordem sequencial das fontes, na posição indicada, com o mesmo processo e os mesmos portões dos portais: o alerta é só ponteiro e a decisão sai do anúncio completo no site externo de carreiras, usando só o perfil externo de candidato — nunca sistema interno de funcionário ou ex-funcionário.
