@@ -7,11 +7,9 @@ description: Peças visuais limpas e técnicas: uma mensagem por peça, contrast
 
 Arquivo autossuficiente: baixe este `.md`, coloque na sua IA e peça para executar. A IA deve fazer as perguntas de adaptação antes de começar e nunca presumir o ambiente de quem escreveu o arquivo. Genérico aqui significa **adaptável** por placeholders, nunca raso: o texto explica em linguagem simples o que a peça precisa fazer e, em linguagem técnica, por que hierarquia, redução e render decidem se ela funciona.
 
-## Relação com a biblioteca de skills (projeto 008) — duplicidade declarada
+## Fonte única (reorganização de 18/12/2026)
 
-Esta é a mesma ferramenta que vive na biblioteca de skills do projeto 008, em `PROJETOS/008-biblioteca-de-skills/SKILLS/design_visual/SKILL.md`, com o mesmo `name: design-visual` no frontmatter. A cópia aqui existe porque o projeto 017 é um agregador: a skill roteadora dele escolhe a ferramenta pelo tipo de saída e carrega a skill individual guardada ao lado dela, na pasta `skills/`. Quem baixar só o projeto 017 leva esta skill completa; quem baixar só a biblioteca leva a outra.
-
-As duas versões têm de dizer a mesma coisa sobre método, portões e limites — uma mensagem por peça, sistema visual consistente, teste no menor tamanho real e conferência da peça renderizada são a mesma regra nas duas. Esta versão nomeia um caso que a da biblioteca resume em "sem ruído": quando o estilo pede fidelidade de época, elemento fora de época é ruído e sai da peça. É aplicação da mesma regra, não regra contrária. Se um dia divergirem de verdade, isso é defeito a corrigir no texto divergente, nunca escolher uma em silêncio. Apagar ou renomear uma das cópias é decisão de quem mantém o repositório, não desta skill.
+Este arquivo é a **fonte única** desta ferramenta. A cópia integral que vivia na biblioteca do projeto 008 virou ponte curta apontando para cá em 18/12/2026, porque duas cópias do mesmo método divergem com o tempo. Regras que só existiam na cópia da biblioteca foram incorporadas aqui antes da ponte; em especial, **anuncie a ferramenta ao dono antes de começar** (qual ferramenta, para quê e quais licenças estão envolvidas) e confira o artefato final renderizado, não só o arquivo-fonte. Quem baixar o projeto 017 leva esta skill completa; quem chegar pela biblioteca é redirecionado para cá.
 
 ## O que é, em linguagem simples
 

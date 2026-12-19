@@ -7,11 +7,9 @@ description: Vídeo programático vertical com Remotion: cenas curtas, legenda e
 
 Arquivo autossuficiente: baixe este `.md`, coloque na sua IA e peça para executar. A IA deve fazer as perguntas de adaptação antes de começar e nunca presumir o ambiente de quem escreveu o arquivo. Genérico aqui significa **adaptável** por placeholders, nunca raso: o texto explica em linguagem simples por que fazer vídeo com código e, em linguagem técnica, como composição, legenda em slot fixo e verificação do arquivo final sustentam a entrega.
 
-## Relação com a biblioteca de skills (projeto 008) — duplicidade declarada
+## Fonte única (reorganização de 18/12/2026)
 
-Esta é a mesma ferramenta que vive na biblioteca de skills do projeto 008, em `PROJETOS/008-biblioteca-de-skills/SKILLS/remotion_video/SKILL.md`, com o mesmo `name: remotion-video` no frontmatter. A cópia aqui existe porque o projeto 017 é um agregador: a skill roteadora dele escolhe a ferramenta pelo tipo de saída e carrega a skill individual guardada ao lado dela, na pasta `skills/`. Quem baixar só o projeto 017 leva esta skill completa; quem baixar só a biblioteca leva a outra.
-
-As duas versões têm de dizer a mesma coisa sobre método, números, portões e limites — composição 1080×1920, cenas de 2–3,5s, legenda curta em slot fixo e zona segura, gancho no primeiro frame, microganchos, payoff, um único CTA e verificação com sondagem técnica e frames são os mesmos nas duas. Se um dia divergirem, isso é defeito a corrigir no texto divergente, nunca escolher uma em silêncio e deixar a outra velha. Apagar ou renomear uma das cópias é decisão de quem mantém o repositório, não desta skill.
+Este arquivo é a **fonte única** desta ferramenta. A cópia integral que vivia na biblioteca do projeto 008 virou ponte curta apontando para cá em 18/12/2026, porque duas cópias do mesmo método divergem com o tempo. Regras que só existiam na cópia da biblioteca foram incorporadas aqui antes da ponte; em especial, **anuncie a ferramenta ao dono antes de começar** (qual ferramenta, para quê e quais licenças estão envolvidas) e confira o artefato final renderizado, não só o arquivo-fonte. Quem baixar o projeto 017 leva esta skill completa; quem chegar pela biblioteca é redirecionado para cá.
 
 ## O que é, em linguagem simples
 
