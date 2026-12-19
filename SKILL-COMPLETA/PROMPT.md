@@ -1,6 +1,6 @@
 # Prompt pronto — Skill completa — Todas as automações e projetos
 
-Este prompt acompanha a [SKILL.md](SKILL.md) desta pasta, o arquivo único com as 41 skills do repositório (25 projetos + 16 skills da biblioteca 008). Ele serve para você dizer ao seu agente qual entrada executar primeiro, com o seu contexto e os seus limites, sem o agente tentar executar tudo ao mesmo tempo nem inventar dado que você não forneceu.
+Este prompt acompanha a [SKILL.md](SKILL.md) desta pasta, o arquivo único com as 27 entradas integrais do repositório (24 projetos ativos + 3 skills integrais da biblioteca 008) e o apêndice das 13 pontes para a fonte única. Ele serve para você dizer ao seu agente qual entrada executar primeiro, com o seu contexto e os seus limites, sem o agente tentar executar tudo ao mesmo tempo nem inventar dado que você não forneceu.
 
 ## Como usar
 
@@ -22,7 +22,7 @@ Este prompt acompanha a [SKILL.md](SKILL.md) desta pasta, o arquivo único com a
 ## Texto copiável (placeholders)
 
 ```text
-Anexei a skill "Skill completa — Todas as automações e projetos", com 41 entradas. Leia o índice e a seção da entrada que eu indicar antes de agir, e siga as regras daquela seção durante toda a tarefa. Execute uma entrada por vez.
+Anexei a skill "Skill completa — Todas as automações e projetos", com 27 entradas integrais e apêndice de 13 pontes. Leia o índice e a seção da entrada que eu indicar antes de agir, e siga as regras daquela seção durante toda a tarefa. Execute uma entrada por vez.
 
 Entrada a executar primeiro: <entrada>
 Objetivo: <objetivo>
@@ -37,7 +37,7 @@ Comece me mostrando um plano curto do que vai fazer, depois execute passo a pass
 ## Exemplo preenchido (fictício)
 
 ```text
-Anexei a skill "Skill completa — Todas as automações e projetos", com 41 entradas. Leia o índice e a seção da entrada que eu indicar antes de agir, e siga as regras daquela seção durante toda a tarefa. Execute uma entrada por vez.
+Anexei a skill "Skill completa — Todas as automações e projetos", com 27 entradas integrais e apêndice de 13 pontes. Leia o índice e a seção da entrada que eu indicar antes de agir, e siga as regras daquela seção durante toda a tarefa. Execute uma entrada por vez.
 
 Entrada a executar primeiro: projeto 013, Retenção de conhecimento.
 Objetivo: transformar os vídeos de técnica que salvo em cartões de revisão.
@@ -51,7 +51,7 @@ Comece me mostrando um plano curto do que vai fazer, depois execute passo a pass
 
 ## O que esta skill faz
 
-Ela reúne, num arquivo só, os métodos dos 25 projetos e das 16 skills da biblioteca: triagem e monitoramento, conteúdo e vídeo, organização e memória, governança do agente, carreira e estudo e as skills individuais de ferramentas. Cada entrada carrega a própria entrevista, passo a passo, portões de aprovação, exemplo preenchido fictício, limites e privacidade. O arquivo único é biblioteca e transporte; a execução é sempre de uma entrada nomeada, e a pasta de origem de cada skill é a fonte que vence em qualquer divergência.
+Ela reúne, num arquivo só, os métodos dos 24 projetos ativos e das 3 skills integrais da biblioteca, com apêndice apontando as 13 pontes para a fonte única: triagem e monitoramento, conteúdo e vídeo, organização e memória, governança do agente, carreira e estudo e as skills individuais de ferramentas. Cada entrada carrega a própria entrevista, passo a passo, portões de aprovação, exemplo preenchido fictício, limites e privacidade. O arquivo único é biblioteca e transporte; a execução é sempre de uma entrada nomeada, e a pasta de origem de cada skill é a fonte que vence em qualquer divergência.
 
 ## Como conferir a resposta e limites
 
