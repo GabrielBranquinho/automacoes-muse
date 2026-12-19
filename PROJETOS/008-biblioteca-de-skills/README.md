@@ -1,4 +1,4 @@
-# 008 — Biblioteca de skills próprias
+# 008 — Biblioteca e inventário de skills, ferramentas e plugins
 
 Skill boa guardada só no ambiente de quem a escreveu ajuda uma pessoa só. E skill compartilhada do jeito errado — com caminho local embutido, nome pessoal, regra privada do ambiente do autor — não funciona na IA de mais ninguém: quem baixa descobre no meio do uso que o arquivo pressupunha um mundo que não é o dele.
 
@@ -6,7 +6,7 @@ Este projeto é uma **biblioteca de skills próprias publicadas como arquivos Ma
 
 - Categoria: biblioteca
 - Dificuldade: média
-- Estado: 16 skills próprias publicadas como arquivos individuais baixáveis em [`SKILLS/`](SKILLS/), com catálogo em [`CATALOGO.md`](CATALOGO.md)
+- Estado: 3 skills integrais e 13 pontes de referência para a fonte única como arquivos individuais baixáveis em [`SKILLS/`](SKILLS/), com catálogo em [`CATALOGO.md`](CATALOGO.md)
 
 ## Como usar
 
@@ -39,8 +39,8 @@ Do outro lado, o exemplo de publicação: ao preparar uma skill própria para a 
 ## O que tem dentro desta pasta
 
 - [`SKILL.md`](SKILL.md) — a regra da biblioteca: padrão autossuficiente, sanitização, catálogo e segurança com skills de terceiros.
-- [`CATALOGO.md`](CATALOGO.md) — catálogo completo das 16 skills publicadas, com a finalidade de cada uma.
-- [`SKILLS/`](SKILLS/) — as 16 skills individuais baixáveis, cada uma em sua pasta: agente de código alternativo, agente de especificação, automação com n8n, conto narrado, design visual, engenharia reversa de vídeo, motion com GSAP, infográfico animado, triagem de vagas, marketing de conteúdo, monitoramento de imóveis, motion design, produzir vídeo dinâmico, vídeo com Remotion, testar página no Chrome e QA de vídeo.
+- [`CATALOGO.md`](CATALOGO.md) — catálogo completo das 16 entradas (3 integrais + 13 pontes), com a finalidade de cada uma.
+- [`SKILLS/`](SKILLS/) — as 16 entradas (3 integrais + 13 pontes) individuais baixáveis, cada uma em sua pasta: agente de código alternativo, agente de especificação, automação com n8n, conto narrado, design visual, engenharia reversa de vídeo, motion com GSAP, infográfico animado, triagem de vagas, marketing de conteúdo, monitoramento de imóveis, motion design, produzir vídeo dinâmico, vídeo com Remotion, testar página no Chrome e QA de vídeo.
 - [`WORKFLOW.md`](WORKFLOW.md) — o fluxo de publicar e manter uma skill na biblioteca.
 - [`PROMPT.md`](PROMPT.md) — pedido inicial reproduzível para a sua IA.
 - [`CONFIG.example.yaml`](CONFIG.example.yaml) — licença, padrão de escrita e versionamento comentados, com placeholders.
@@ -71,3 +71,7 @@ Uma skill está pronta para a biblioteca quando: o arquivo é autossuficiente no
 ## Privacidade
 
 Nenhuma skill publicada contém credencial, dado pessoal ou instrução para contornar segurança. Exemplo dentro de skill é fictício e declarado, sem biografia de quem escreveu disfarçada de exemplo. Regras completas em [`PRIVACIDADE.md`](PRIVACIDADE.md).
+
+## Inventário: o que o agente já tem (absorvido do antigo projeto 006 em 18/12/2026)
+
+Além de publicar skills, esta pasta mantém o **inventário pesquisável de skills, ferramentas e plugins disponíveis ao agente**: cada item com nome, descrição em linguagem clara copiada do próprio item, origem (própria, do sistema, conector, ferramenta instalada), caminho ou identificador público, data de atualização e **permissão de edição** — próprio editável, sistema somente leitura, cópia editável quando criada. O inventário passa por **refresh periódico com diferença**: o aviso lista o que entrou, saiu ou mudou desde o ciclo anterior, o total bate com a soma das origens e **item removido sai ou é marcado removido, nunca fica fantasma**. E a regra que protege o resto: **listar não autoriza** — skill de terceiros no catálogo não é instalada sem inspeção, e descrição é declaração do item, não prova. Exemplo fictício: 5 próprias + 8 do sistema + 3 conectores + 4 ferramentas = 20 itens; no refresh, +1 skill nova, −1 ferramenta removida e 1 descrição alterada mantêm o total em 20, com as três mudanças listadas.

@@ -1,4 +1,4 @@
-# Prompt pronto — Biblioteca de skills próprias
+# Prompt pronto — Biblioteca e inventário de skills, ferramentas e plugins
 
 ## Para que serve este arquivo, em linguagem simples
 
@@ -29,7 +29,7 @@ Seus dados, caminhos locais e credenciais nunca entram em skill publicada nem ne
 
 ```text
 Quero construir e manter minha biblioteca de skills seguindo a skill
-"Biblioteca de skills próprias" (SKILL.md desta pasta): cada método
+"Biblioteca e inventário de skills, ferramentas e plugins" (SKILL.md desta pasta): cada método
 de trabalho vira um arquivo Markdown autossuficiente que outra pessoa
 baixa, coloca na IA dela e adapta à realidade dela. Leia a skill
 inteira antes de agir e faça a entrevista de adaptação comigo antes
@@ -97,7 +97,7 @@ Pessoa, skills e decisões abaixo são inventados para mostrar o nível de preen
 
 ```text
 Quero construir e manter minha biblioteca de skills seguindo a skill
-"Biblioteca de skills próprias" (SKILL.md desta pasta): cada método
+"Biblioteca e inventário de skills, ferramentas e plugins" (SKILL.md desta pasta): cada método
 de trabalho vira um arquivo Markdown autossuficiente que outra pessoa
 baixa, coloca na IA dela e adapta à realidade dela. Leia a skill
 inteira antes de agir e faça a entrevista de adaptação comigo antes
@@ -196,3 +196,7 @@ O pedido está bem executado quando as decisões de publicação, anonimização
 ## Privacidade
 
 A biblioteca publica método, não a vida de quem escreveu: dado pessoal, biografia identificável, caminho local e credencial nunca entram em skill publicada nem neste prompt. Detalhe em [`PRIVACIDADE.md`](PRIVACIDADE.md).
+
+## Inventário (absorvido do antigo projeto 006 em 18/12/2026)
+
+Este arquivo também cobre o inventário de skills, ferramentas e plugins: fontes configuradas (próprias, sistema, conectores, ferramentas), origem e permissão de edição por item (próprio editável, sistema somente leitura, cópia editável quando criada), refresh periódico com diferença (entrou/saiu/mudou, total batendo com a soma das origens), item removido marcado ou fora do catálogo — nunca fantasma — e a regra de que listar não autoriza instalar, conceder credencial ou ampliar permissão. Descrição é declaração do item, não prova de funcionamento.

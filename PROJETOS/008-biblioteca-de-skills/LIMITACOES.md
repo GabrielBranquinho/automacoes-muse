@@ -1,4 +1,4 @@
-# Limitações — Biblioteca de skills próprias
+# Limitações — Biblioteca e inventário de skills, ferramentas e plugins
 
 ## Para que serve este arquivo, em linguagem simples
 
@@ -65,3 +65,7 @@ Baixar a skill não instala conector nem concede permissão; cada ambiente adapt
 ## Resumo em uma frase
 
 A biblioteca garante skills completas, adaptáveis por placeholders e catalogadas com status honesto; ela não instala nada no ambiente de quem baixa, não torna skill de terceiros segura por estar listada e não substitui a adaptação.
+
+## Inventário (absorvido do antigo projeto 006 em 18/12/2026)
+
+Este arquivo também cobre o inventário de skills, ferramentas e plugins: fontes configuradas (próprias, sistema, conectores, ferramentas), origem e permissão de edição por item (próprio editável, sistema somente leitura, cópia editável quando criada), refresh periódico com diferença (entrou/saiu/mudou, total batendo com a soma das origens), item removido marcado ou fora do catálogo — nunca fantasma — e a regra de que listar não autoriza instalar, conceder credencial ou ampliar permissão. Descrição é declaração do item, não prova de funcionamento.

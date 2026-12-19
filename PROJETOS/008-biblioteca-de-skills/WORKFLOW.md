@@ -1,4 +1,4 @@
-# Workflow — Biblioteca de skills próprias
+# Workflow — Biblioteca e inventário de skills, ferramentas e plugins
 
 ## Para que serve este arquivo, em linguagem simples
 
@@ -93,3 +93,7 @@ Uma skill está pronta para a biblioteca quando: finalidade, quando usar, quando
 ## Privacidade
 
 A biblioteca publica método, não a vida de quem escreveu: nome, cidade, caminho local, conta, valor privado e biografia identificável nunca entram em skill publicada, nem disfarçados de exemplo fictício. Credencial nunca aparece em texto de skill, própria ou de terceiros. Detalhe em [`PRIVACIDADE.md`](PRIVACIDADE.md).
+
+## Inventário (absorvido do antigo projeto 006 em 18/12/2026)
+
+Este arquivo também cobre o inventário de skills, ferramentas e plugins: fontes configuradas (próprias, sistema, conectores, ferramentas), origem e permissão de edição por item (próprio editável, sistema somente leitura, cópia editável quando criada), refresh periódico com diferença (entrou/saiu/mudou, total batendo com a soma das origens), item removido marcado ou fora do catálogo — nunca fantasma — e a regra de que listar não autoriza instalar, conceder credencial ou ampliar permissão. Descrição é declaração do item, não prova de funcionamento.

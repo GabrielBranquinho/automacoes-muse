@@ -1,4 +1,4 @@
-# Privacidade — Biblioteca de skills próprias
+# Privacidade — Biblioteca e inventário de skills, ferramentas e plugins
 
 ## Para que serve este arquivo, em linguagem simples
 
@@ -53,3 +53,7 @@ Reprova por expor clientes, preço, caminho pessoal, conta e telefone dentro do 
 ## Se algo vazar
 
 Retire a skill do ar ou corrija o arquivo, troque credencial exposta e registre o incidente com data, versão afetada e alcance. Limite honesto: quem já baixou a versão vazada continua com ela; a correção protege os próximos downloads, não recolhe os anteriores — por isso a varredura é antes de publicar, não depois. Sem fingir que resolveu tudo. O dono pode mandar parar tudo a qualquer momento; execuções e agendamentos param e o estado é reportado.
+
+## Inventário (absorvido do antigo projeto 006 em 18/12/2026)
+
+Este arquivo também cobre o inventário de skills, ferramentas e plugins: fontes configuradas (próprias, sistema, conectores, ferramentas), origem e permissão de edição por item (próprio editável, sistema somente leitura, cópia editável quando criada), refresh periódico com diferença (entrou/saiu/mudou, total batendo com a soma das origens), item removido marcado ou fora do catálogo — nunca fantasma — e a regra de que listar não autoriza instalar, conceder credencial ou ampliar permissão. Descrição é declaração do item, não prova de funcionamento.

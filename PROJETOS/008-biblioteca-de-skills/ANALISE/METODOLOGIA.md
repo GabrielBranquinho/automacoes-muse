@@ -1,4 +1,4 @@
-# Metodologia de análise — Biblioteca de skills próprias
+# Metodologia de análise — Biblioteca e inventário de skills, ferramentas e plugins
 
 ## Para que serve, em linguagem simples
 
@@ -60,3 +60,7 @@ A biblioteca original tem registro histórico próprio (skills reais em uso no a
 - **Passar no padrão não prova uso bom.** Arquivo completo pode ser acionado errado; correção depois do uso é a métrica que fala disso.
 - **Amostra de uso pequena não aposenta skill.** Pouco uso num trimestre pode ser sazonalidade do tema; declara-se e espera-se janela maior.
 - **O que não foi lido não foi conferido.** Auditoria por amostragem é declarada como amostragem, com o que ficou fora nomeado — nunca "biblioteca perfeita" a partir de três arquivos lidos.
+
+## Inventário (absorvido do antigo projeto 006 em 18/12/2026)
+
+Este arquivo também cobre o inventário de skills, ferramentas e plugins: fontes configuradas (próprias, sistema, conectores, ferramentas), origem e permissão de edição por item (próprio editável, sistema somente leitura, cópia editável quando criada), refresh periódico com diferença (entrou/saiu/mudou, total batendo com a soma das origens), item removido marcado ou fora do catálogo — nunca fantasma — e a regra de que listar não autoriza instalar, conceder credencial ou ampliar permissão. Descrição é declaração do item, não prova de funcionamento.

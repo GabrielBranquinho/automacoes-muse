@@ -1,9 +1,9 @@
 ---
 name: biblioteca-de-skills
-description: Coleção das skills próprias do agente, cada uma como arquivo Markdown autossuficiente que outra pessoa pode baixar, adaptar e usar na própria IA, com catálogo e regras de segurança para skills de terceiros.
+description: Biblioteca de skills próprias publicadas como arquivos autossuficientes (3 integrais e 13 pontes para a fonte única) e inventário pesquisável de skills, ferramentas e plugins com origem, permissão de edição e refresh com diferença; listar não autoriza instalar.
 ---
 
-# Biblioteca de skills próprias — SKILL
+# Biblioteca e inventário de skills, ferramentas e plugins — SKILL
 
 Arquivo autossuficiente: baixe este `.md`, coloque na sua IA (Muse, Claude Code ou outra) e peça para executar. A IA deve fazer a entrevista de adaptação antes de começar e nunca presumir os dados do autor original.
 
@@ -20,6 +20,8 @@ Coleção das skills próprias do agente, cada uma como arquivo Markdown autossu
 2. Cada skill pode citar seu nome/cidade ou deve ser totalmente genérica?
 3. Licença de uso para quem baixar?
 4. Como versionar: data, versão semântica, changelog por skill?
+5. Inventário: quais fontes entram (skills próprias, do sistema, conectores, ferramentas instaladas), idioma e nível de detalhe do catálogo?
+6. Quem pode editar o quê? Skill do sistema pode virar cópia editável? Qual a frequência do refresh e o canal de aviso de mudança?
 
 Registre as respostas em uma ficha de configuração e confirme com o dono antes da primeira execução. Campo sem resposta fica vazio e vira pergunta quando necessário.
 
@@ -36,6 +38,17 @@ Registre as respostas em uma ficha de configuração e confirme com o dono antes
 4. Catálogo único com link para cada skill e status honesto (em uso, experimental, aposentada).
 5. Skill de terceiros: inspecionar antes, rodar isolado se for script, nunca conceder credencial ou permissão ampla por indicação.
 6. Ao mudar uma skill, registre a mudança e a data; quem baixou precisa saber o que mudou.
+
+## Inventário de skills, ferramentas e plugins (método absorvido do antigo projeto 006 em 18/12/2026)
+
+A biblioteca também é o **inventário pesquisável** de tudo que está disponível ao agente. Sem inventário, ninguém sabe o que existe: pede-se algo que já tinha ferramenta pronta, duplica-se uma skill que já existia ou tenta-se editar um arquivo do sistema que é somente leitura. O catálogo na cabeça de quem montou não escala.
+
+- **Fontes:** skills próprias, skills do sistema, conectores e ferramentas/plugins instalados — as fontes configuradas na entrevista; fonte ausente no ambiente é declarada ausente, nunca fingida.
+- **Origem e permissão de edição por item:** cada linha traz nome, descrição copiada do item (sem inventar capacidade que ele não declara), origem, caminho ou identificador público, data de atualização e permissão — próprio editável, sistema somente leitura, cópia editável quando criada. Editar skill própria grava no arquivo real e é relido para confirmar; skill do sistema só vira editável como cópia própria, que entra como item novo sem apagar o original.
+- **Refresh com diferença:** na frequência configurada, a coleta é refeita e comparada com o ciclo anterior; o aviso lista só o que entrou, saiu ou mudou, em vez de republicar o catálogo inteiro como novidade. O total exibido tem de bater com a soma das origens.
+- **Item removido não fica fantasma:** item que some da fonte sai do catálogo ou é marcado removido, com data; nunca continua listado como disponível.
+- **Listar não autoriza:** estar no inventário não é autorização de instalação, de concessão de credencial nem de ampliação de permissão. Skill de terceiros listada só é instalada após inspeção, isolada se for script; descrição é declaração do item, não prova de funcionamento no seu ambiente.
+- **Exemplo fictício do refresh:** inventário com 5 skills próprias + 8 do sistema + 3 conectores + 4 ferramentas = 20 itens. No refresh seguinte, uma skill própria nova entra (+1), uma ferramenta some e é marcada removida (−1) e a descrição de um conector muda: total continua 20 (20 + 1 − 1 = 20) e o aviso lista exatamente essas três alterações.
 
 ## Portões de aprovação
 - Nenhuma skill publicada contém credencial, dado pessoal ou instrução para contornar segurança.

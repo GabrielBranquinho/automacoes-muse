@@ -55,3 +55,7 @@ Valores ilustrativos, para mostrar o nível de detalhe esperado — não são da
 - **Sem dado pessoal, sem caminho local, sem credencial** em skill publicada — placeholder e pergunta de adaptação no lugar.
 - **Evidência de conclusão:** skill publicada relida no link do catálogo, na versão registrada, sem dado pessoal nem caminho local. Publicação sem essa leitura de volta não entra como pronta.
 - **Crédito e licença** de skill de terceiros são registrados junto, nunca omitidos.
+
+## Inventário (absorvido do antigo projeto 006 em 18/12/2026)
+
+Este arquivo também cobre o inventário de skills, ferramentas e plugins: fontes configuradas (próprias, sistema, conectores, ferramentas), origem e permissão de edição por item (próprio editável, sistema somente leitura, cópia editável quando criada), refresh periódico com diferença (entrou/saiu/mudou, total batendo com a soma das origens), item removido marcado ou fora do catálogo — nunca fantasma — e a regra de que listar não autoriza instalar, conceder credencial ou ampliar permissão. Descrição é declaração do item, não prova de funcionamento.

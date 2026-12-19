@@ -1,4 +1,4 @@
-# CONFIG.example.yaml — Biblioteca de skills
+# CONFIG.example.yaml — Biblioteca e inventário de skills, ferramentas e plugins
 #
 # O que é: arquivo de exemplo com as regras de publicação da coleção: licença, padrão de cada skill, versionamento e catálogo.
 # Como usar: copie para a sua configuração real (fora de repositório público, se houver dado seu),
@@ -36,3 +36,21 @@ versionamento: semver_ou_data
 # Valores aceitos: nome de arquivo em texto. Padrão seguro: CATALOGO.md, nome genérico do método.
 # Se errar: catálogo desatualizado lista skill removida e esconde a nova.
 catalogo: CATALOGO.md
+
+# [Inventário — pergunta 5 (quais fontes entram)]
+# O que é / para que serve: fontes varridas para o inventário pesquisável.
+# Valores aceitos: subconjunto das quatro fontes. Padrão seguro: as quatro; remova a que seu ambiente não tem, declarando a ausência.
+# Se errar: fonte fora da lista é ferramenta que existe e o agente nunca usa porque não sabe que tem.
+fontes_inventario: [skills_proprias, skills_sistema, conectores, ferramentas]
+
+# [Inventário — pergunta 5 (idioma e detalhe)]
+idioma_catalogo: pt-BR
+
+# [Inventário — pergunta 6 (refresh e aviso)]
+# Refresh com diferença: o aviso lista só o que entrou, saiu ou mudou; item removido é marcado, nunca fantasma.
+frequencia_refresh: diaria
+canal_de_aviso: "<canal de aviso de mudança>"
+
+# [Inventário — regra fixa, sem chave de permissão ampla]
+# Listar não autoriza: instalação de skill de terceiros, credencial e permissão são decisões separadas, com inspeção.
+listar_nao_autoriza: true

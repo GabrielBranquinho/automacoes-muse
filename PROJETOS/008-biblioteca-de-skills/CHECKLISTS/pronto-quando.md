@@ -1,4 +1,4 @@
-# Pronto quando — Biblioteca de skills próprias
+# Pronto quando — Biblioteca e inventário de skills, ferramentas e plugins
 
 ## Para que serve, em linguagem simples
 
@@ -59,3 +59,7 @@ Biblioteca e números inventados para mostrar a lista fechada; não são dados d
 ## O que esta lista não prova
 
 Lista fechada prova que a biblioteca estava completa, sanitizada e coerente na data da conferência; não prova que baixar a skill instala conector ou concede permissão no ambiente de quem baixou, como declara [`../LIMITACOES.md`](../LIMITACOES.md). Cada ambiente adapta pré-requisitos. Skill nova ou alterada reabre os itens dela e os do catálogo: confira de novo antes de confiar de novo — e quem executa não declara a própria skill perfeita; verificador independente lê antes do fechamento.
+
+## Inventário (absorvido do antigo projeto 006 em 18/12/2026)
+
+Este arquivo também cobre o inventário de skills, ferramentas e plugins: fontes configuradas (próprias, sistema, conectores, ferramentas), origem e permissão de edição por item (próprio editável, sistema somente leitura, cópia editável quando criada), refresh periódico com diferença (entrou/saiu/mudou, total batendo com a soma das origens), item removido marcado ou fora do catálogo — nunca fantasma — e a regra de que listar não autoriza instalar, conceder credencial ou ampliar permissão. Descrição é declaração do item, não prova de funcionamento.
