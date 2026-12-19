@@ -221,3 +221,12 @@ A versão 0.4.0 está registrada nos documentos desde 2026-12-05, mas **não foi
 
 - Estrutura inicial do repositório: README, CATÁLOGO, DASHBOARD, CHANGELOG, ÍNDICE, SECURITY, CONTRIBUTING, .gitignore, modelos, guias, padrões e pastas de automações, projetos e conectores.
 - Licença MIT.
+
+## 2026-12-18 — Reorganização: fusão 006+008, pontes na biblioteca, títulos explícitos e contagens
+
+- **Fusão 006+008:** o projeto 008 absorveu o inventário e passou a se chamar "Biblioteca e inventário de skills, ferramentas e plugins" (fontes, origem, permissão de edição, refresh com diferença, item removido e "listar não autoriza" fundidos em README, SKILL, WORKFLOW, CATALOGO, CONFIG e demais arquivos do 008). O 006 virou pasta-ponte só com README de redirecionamento; os outros 10 arquivos dele foram removidos. Pastas e ids não foram renomeados.
+- **Biblioteca 008:** 3 skills integrais (`agente_codigo_opencode`, `marketing_conteudo`, `produzir_video_dinamico`) e 13 pontes curtas para a fonte única (012, 017 ×8, 014 ×2, 001/auto-apply-jobs-agent e 002), com destino, motivo e data no catálogo; regras exclusivas das cópias foram incorporadas aos destinos antes de pontear e os 13 `PROMPT.md` duplicados foram removidos. Conjunto de redes sociais com fronteiras declaradas no catálogo (005, 009, 014, 017, 025).
+- **Títulos explícitos de exibição** (sem renomear pasta/id) nos projetos 002, 003, 005, 007, 008, 009, 010, 012, 014, 016, 017, 018 e 024; o 007 deixou explícito que é coordenação do agente, não estilo/mensagem, referenciando 012/021/022/025; a skill do 018 foi elevada ao padrão completo dos demais.
+- **Validador:** exceção declarada para a pasta-ponte 006 e links internos das vitrines da raiz (README, CATÁLOGO, ÍNDICE, DASHBOARD, PROJETOS/README e SKILL-COMPLETA/PROMPT) passam a ser conferidos, sem enfraquecer as regras existentes.
+- **SKILL-COMPLETA regenerada:** 27 entradas integrais (24 projetos ativos + 3 skills integrais) + apêndice das 13 pontes, entradas idênticas às origens vigentes e links reescritos válidos.
+- **Contagens após a reorganização:** 24 projetos ativos + 1 pasta-ponte, 311 arquivos nas pastas, 48 `SKILL.md` sob `PROJETOS/`, 27 entradas integrais + 13 pontes. Vitrines atualizadas no mesmo ciclo.
