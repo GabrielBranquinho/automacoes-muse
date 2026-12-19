@@ -3,7 +3,7 @@ name: industria-automatica
 description: Operação de uma marca de conteúdo sem o dono aparecer na câmera, com publicação cruzada em Instagram, YouTube Shorts e TikTok: engenharia reversa de vídeos de referência, produção com QA, um pacote exato aprovado cobrindo as três plataformas, publicação só por rota oficial, medição por plataforma em 24 horas e 7 dias e análise antes do próximo vídeo.
 ---
 
-# Marca de conteúdo sem aparecer na câmera — publicação cruzada em 3 plataformas — SKILL
+# Instagram, YouTube e TikTok automático — marca de conteúdo sem aparecer na câmera — SKILL
 
 Arquivo autossuficiente: baixe este `.md`, coloque na sua IA (Muse, Claude Code ou outra) e peça para executar. A IA deve fazer a entrevista de adaptação antes de começar, registrar as respostas na configuração abaixo e nunca presumir os dados, as contas nem o tema de quem escreveu o método.
 

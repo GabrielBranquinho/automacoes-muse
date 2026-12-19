@@ -1,6 +1,8 @@
-# 007 — Sistema operacional do agente
+# 007 — Coordenação do agente de IA — portão, risco, sequência e verificação
 
 Agente de IA capaz executando ordem vaga produz retrabalho de um jeito previsível: critério de aceite difuso ("deixa perfeito"), frentes paralelas disputando o mesmo repositório ou conta, escopo crescendo durante a validação e ninguém sabendo quem verifica o trabalho de quem. O defeito não é execução — é coordenação.
+
+> **Fronteira deste projeto (nome explícito desde 18/12/2026):** isto é **coordenação do agente** — portão, risco, sequência e verificação. Não é comportamento, estilo de escrita nem padrão de mensagem: estilo/comportamento é o [projeto 025](../025-estilo-do-dono/README.md); o portão de especificação isolado é o [projeto 012](../012-agente-de-especificacao/README.md); o protocolo de verificação e estado externo é o [projeto 022](../022-protocolo-de-verificacao/README.md); e a escada de correção de sobrecarga de coordenação é o [projeto 021](../021-sobrecarga-de-coordenacao/README.md). O 007 é a peça que amarra essas regras numa ordem de trabalho; cada vizinho continua dono do seu método.
 
 Este projeto é o **método de coordenação** do agente, um sistema operacional de trabalho: portão de especificação antes de delegar ou escrever fora, análise de risco por níveis, sequência obrigatória no mesmo recurso, verificação independente de quem não fez, e fila de ideias com portão de validação para escopo novo não invadir o trabalho em andamento. Serve para quem usa agente em tarefa média ou grande — delegação, escrita externa, várias frentes — e quer o custo da coordenação pago antes, em minutos de ficha, em vez de depois, em retrabalho. Pergunta simples e leitura não disparam o portão: método que vira burocracia é abandonado justamente quando importa.
 

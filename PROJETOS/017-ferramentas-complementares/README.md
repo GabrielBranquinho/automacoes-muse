@@ -1,4 +1,4 @@
-# 017 — Ferramentas complementares — skills avulsas num projeto só
+# 017 — Ferramentas complementares de produção e automação — skills avulsas reunidas num projeto só
 
 Skill avulsa espalhada não é encontrada na hora do uso, duplica a mesma regra de qualidade em cada arquivo e ninguém sabe qual ferramenta resolve o quê. Criar um projeto para cada skill pequena infla o repositório sem ganho; deixar tudo solto perde o fio.
 

@@ -1,4 +1,4 @@
-# 005 — Marca de conteúdo sem aparecer na câmera, em 3 plataformas
+# 005 — Instagram, YouTube e TikTok automático — marca de conteúdo sem aparecer na câmera
 
 Manter uma marca de conteúdo sem aparecer na câmera parece simples até a operação começar: todo dia precisa de ideia, roteiro, vídeo produzido, legenda, capa, publicação no horário em três plataformas, resposta a comentário e análise do que funcionou em cada uma — e qualquer elo esquecido vira dia sem post, post publicado com defeito que ninguém conferiu, ou conta suspensa por publicar pela rota errada.
 

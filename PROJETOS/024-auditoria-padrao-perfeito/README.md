@@ -1,4 +1,4 @@
-# 024 — Auditoria de padrão perfeito por lotes
+# 024 — Auditoria de qualidade de repositório por lotes — padrão perfeito
 
 Método para elevar uma coleção inteira — um repositório ou uma biblioteca de projetos, skills, guias ou documentos — a um padrão de qualidade definido, sem reescrever tudo de uma vez, sem declarar pronto o que ninguém conferiu e sem perder o estado no meio do caminho. A coleção é auditada contra o padrão, o trabalho vira uma fila externa dividida em lotes, um lote por vez no mesmo recurso, e cada lote só fecha depois de leitura de volta e de verificação independente: quem executa não verifica o próprio trabalho. Dificuldade de adoção: **alta** — o método exige ler cada arquivo inteiro antes de reescrever, manter estado externo atualizado a cada lote e aceitar reprovação como parte normal do processo, não como falha pessoal.
 

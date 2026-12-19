@@ -3,7 +3,7 @@ name: ferramentas-complementares
 description: Projeto agregador das skills complementares (infográfico animado, conto narrado, design, motion, Remotion/GSAP, teste de página e n8n) com skill roteadora que escolhe a ferramenta certa.
 ---
 
-# Ferramentas complementares — skills avulsas num projeto só — SKILL
+# Ferramentas complementares de produção e automação — skills avulsas reunidas num projeto só — SKILL
 
 Arquivo autossuficiente: baixe este `.md`, coloque na sua IA e peça para executar. Troque os espaços entre `< >` pelos seus valores. Genérico aqui significa **adaptável**, nunca raso: o arquivo explica em linguagem simples o que é e para que serve, e em linguagem técnica como o mecanismo funciona, onde ele falha e como conferir se funcionou.
 

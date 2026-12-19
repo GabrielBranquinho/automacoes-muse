@@ -3,7 +3,7 @@ name: salvos-do-instagram
 description: Classifica centenas de posts salvos em coleções temáticas agrupadas, sem remover nada dos salvos, e declara exatamente o que a API não alcança.
 ---
 
-# Organização dos salvos do Instagram — SKILL
+# Organização dos posts salvos do Instagram em coleções — SKILL
 
 Arquivo autossuficiente: baixe este `.md`, coloque na sua IA (Muse, Claude Code ou outra) e peça para executar. A IA deve fazer a entrevista de adaptação antes de começar e nunca presumir os dados do autor original.
 

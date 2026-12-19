@@ -1,4 +1,4 @@
-# 002 — Monitoramento de imóveis
+# 002 — Monitoramento de imóveis para alugar e comprar
 
 Quem procura imóvel para alugar descobre rápido o truque do anúncio: o aluguel anunciado é baixo, mas o condomínio e o IPTU empurram o custo real para muito acima do que cabe no bolso. E quem procura para comprar perde tempo abrindo os mesmos portais toda semana para ver se apareceu algo novo na região.
 

@@ -1,4 +1,4 @@
-# 014 — Engenharia reversa de vídeo + QA gate
+# 014 — Engenharia reversa de vídeo e controle de qualidade de vídeos curtos
 
 Copiar "o estilo" de um vídeo que performou, sem medir, vira imitação vaga: o resultado parece com a referência de longe e não funciona de perto, e ninguém sabe qual ingrediente faltou. Do outro lado, vídeo produzido e entregue sem conferência sai com legenda atrasada, identidade derivando ao longo dos segundos, ritmo de metrônomo e afirmação sem prova — defeitos verificáveis que ninguém verificou.
 

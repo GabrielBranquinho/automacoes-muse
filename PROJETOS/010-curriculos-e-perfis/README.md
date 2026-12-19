@@ -1,4 +1,4 @@
-# 010 — Currículos e perfis profissionais (template anonimizado)
+# 010 — Currículos e perfis profissionais coerentes com a realidade
 
 Quem procura trabalho em mais de uma frente acaba com vários currículos e perfis em portais diferentes — e eles divergem. Um diz uma data, outro diz outra; um afirma um nível de idioma que a pessoa não sustenta numa entrevista; um curso profissionalizante vira "diploma técnico" sem ninguém perceber. Recrutador que compara duas versões encontra a contradição antes de encontrar a pessoa.
 

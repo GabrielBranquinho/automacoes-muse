@@ -1,4 +1,4 @@
-# 012 — Agente de Especificação — portão antes da execução
+# 012 — Agente de Especificação — portão antes de executar tarefa com IA
 
 Ordem curta e vaga é o começo clássico do retrabalho com agente de IA: "deixa perfeito", "atualiza aí e já aproveita e faz outra coisa". Quem executa preenche as lacunas com o plausível, frentes paralelas disputam o mesmo recurso, o escopo cresce no meio da validação e, no fim, "pronto" significava coisas diferentes para quem pediu, quem fez e quem conferiu.
 

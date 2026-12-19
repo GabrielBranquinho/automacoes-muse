@@ -1,4 +1,4 @@
-# 009 — Organização dos salvos do Instagram
+# 009 — Organização dos posts salvos do Instagram em coleções
 
 Salvar post é fácil; encontrar depois é o problema. Com o tempo, os salvos viram uma pilha de centenas de itens sem tema, e a receita, o exercício ou a ideia que você guardou com intenção some no meio de tudo que você salvou por impulso.
 

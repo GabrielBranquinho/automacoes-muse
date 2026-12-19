@@ -1,9 +1,11 @@
 ---
 name: sistema-operacional-do-agente
-description: Método de coordenação do agente: portão de especificação antes de delegar ou escrever fora, análise de risco por níveis, sequência obrigatória no mesmo recurso, verificação independente e fila de ideias com portão de validação.
+description: Coordenação do agente de IA (portão, risco, sequência e verificação; não é estilo nem mensagem) — Método de coordenação do agente: portão de especificação antes de delegar ou escrever fora, análise de risco por níveis, sequência obrigatória no mesmo recurso, verificação independente e fila de ideias com portão de validação.
 ---
 
-# Sistema operacional do agente — SKILL
+# Coordenação do agente de IA — portão, risco, sequência e verificação — SKILL
+
+> **Fronteira deste projeto (nome explícito desde 18/12/2026):** isto é **coordenação do agente** — portão, risco, sequência e verificação. Não é comportamento, estilo de escrita nem padrão de mensagem: estilo/comportamento é o [projeto 025](../025-estilo-do-dono/README.md); o portão de especificação isolado é o [projeto 012](../012-agente-de-especificacao/README.md); o protocolo de verificação e estado externo é o [projeto 022](../022-protocolo-de-verificacao/README.md); e a escada de correção de sobrecarga de coordenação é o [projeto 021](../021-sobrecarga-de-coordenacao/README.md). O 007 é a peça que amarra essas regras numa ordem de trabalho; cada vizinho continua dono do seu método.
 
 Arquivo autossuficiente: baixe este `.md`, coloque na sua IA (Muse, Claude Code ou outra) e peça para executar. A IA deve fazer a entrevista de adaptação antes de começar e nunca presumir os dados do autor original.
 

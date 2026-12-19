@@ -3,7 +3,7 @@ name: concursos-e-superplano
 description: Monitora concursos de um estado/nível, registra o edital oficial de cada um, analisa o alinhamento com o perfil do candidato e mantém um superplano de estudos em checklist, do fundamento ao nível da prova, com prioridade por recorrência.
 ---
 
-# Concursos públicos + superplano de estudos — SKILL
+# Concursos públicos e plano de estudos para a prova — SKILL
 
 Arquivo autossuficiente: baixe este `.md`, coloque na sua IA (Muse, Claude Code ou outra) e peça para executar. A IA deve fazer a entrevista de adaptação antes de começar e nunca presumir os dados do autor original.
 

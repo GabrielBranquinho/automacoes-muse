@@ -3,7 +3,7 @@ name: academia-de-desenvolvimento
 description: Curadoria de cursos gratuitos oficiais em trilha ordenada por especialização, com link verificado na página oficial, idioma e duração confirmados, sem cronograma imposto.
 ---
 
-# Academia de Desenvolvimento — curadoria de cursos gratuitos — SKILL
+# Universidade Digital — curadoria de cursos gratuitos online — SKILL
 
 Arquivo autossuficiente: baixe este `.md`, coloque na sua IA e peça para executar. Troque os espaços entre `< >` pelos seus valores. Genérico aqui significa **adaptável**, nunca raso: o arquivo explica em linguagem simples o que é e para que serve, e em linguagem técnica como o mecanismo funciona, onde ele falha e como conferir se funcionou.
 

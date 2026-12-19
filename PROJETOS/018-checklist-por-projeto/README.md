@@ -1,4 +1,4 @@
-# 018 — Checklist por projeto grande — do plano à manutenção
+# 018 — Organização de projetos grandes com checklist autorizado pelo dono
 
 Projeto grande com agente de IA gera plano longo em arquivo e conversa longa no chat. Para saber o que falta, você relê tudo; para autorizar o próximo passo, escreve o comando de novo. O estado do projeto fica espalhado, e cada retomada custa contexto dos dois lados — o seu e o do agente.
 

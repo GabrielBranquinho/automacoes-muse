@@ -1,4 +1,4 @@
-# 016 — Academia de Desenvolvimento — curadoria de cursos gratuitos
+# 016 — Universidade Digital — curadoria de cursos gratuitos online
 
 Catálogo de curso gratuito é infinito e desordenado: a pessoa gasta o tempo escolhendo em vez de estudando, cai em curso pago disfarçado de gratuito, em link morto ou em conteúdo em outro idioma sem necessidade. O problema não é falta de curso — é falta de curadoria com critério fechado.
 

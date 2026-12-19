@@ -1,4 +1,4 @@
-# 003 — Concursos públicos + superplano de estudos
+# 003 — Concursos públicos e plano de estudos para a prova
 
 Acompanhar concurso público na mão é uma armadilha de prazos: site agregador anuncia vaga que ainda não abriu, o edital oficial sai com retificação, a isenção da taxa vence antes da inscrição e, quando a pessoa finalmente escolhe um concurso, não sabe por onde começar a estudar nem o que cai mais na prova.
 

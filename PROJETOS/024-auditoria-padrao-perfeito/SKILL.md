@@ -3,7 +3,7 @@ name: auditoria-padrao-perfeito
 description: Método para auditar uma coleção inteira (repositório ou biblioteca de projetos, skills, guias ou documentos) contra um padrão perfeito definido — linguagem fácil com exemplo preenchido mais linguagem técnica com mecanismo, limites com caso concreto e evidência, genérico adaptável por placeholders e nunca raso — com diagnóstico contado na fonte por script e leitura de amostras representativas, fila externa por projeto, arquivo e critério dividida em lotes por tipo e impacto, um lote por vez no mesmo recurso, leitura inteira antes de reescrever, publicação com leitura de volta e verificador independente antes de declarar pronto, correção só dos reprovados com nova verificação, CI ou validador conferido após cada lote que toca o caminho vigiado, estado externo e contagens atualizados no mesmo ciclo, candidato novo já nascendo no padrão perfeito e exceções permanentes como decisão do dono com proposta exata.
 ---
 
-# Auditoria de padrão perfeito por lotes
+# Auditoria de qualidade de repositório por lotes — padrão perfeito — SKILL
 
 Arquivo autossuficiente: baixe este `.md`, coloque na sua IA (Muse, Claude Code ou outra) e peça para executar. A IA deve fazer a entrevista de adaptação abaixo antes de começar e nunca presumir os dados do autor original. Genérico aqui significa **adaptável por placeholders**, nunca raso: o método vem completo, com mecanismo, exemplo preenchido e limites; os valores são os seus.
 

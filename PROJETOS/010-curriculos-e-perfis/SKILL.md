@@ -3,7 +3,7 @@ name: curriculos-e-perfis
 description: Método para manter versões de currículo por frente de vaga e perfis de portais coerentes com a realidade, sem inventar diploma, registro ou experiência. Publicado somente como template anonimizado.
 ---
 
-# Currículos e perfis profissionais (template anonimizado) — SKILL
+# Currículos e perfis profissionais coerentes com a realidade — SKILL
 
 Arquivo autossuficiente: baixe este `.md`, coloque na sua IA (Muse, Claude Code ou outra) e peça para executar. A IA deve fazer a entrevista de adaptação antes de começar e nunca presumir os dados do autor original.
 
